@@ -19,7 +19,7 @@ from positionforge.execution.paper import simulate_fill
 from positionforge.execution.safety import check_mode
 from positionforge.execution.testnet import Ex1024TestnetClient, TestnetUnavailable
 from positionforge.hedges import assess
-from positionforge.ledger import Ledger, attribution, replay
+from positionforge.ledger import Ledger, attribution, find_by_request, replay
 from positionforge.model_inputs import Effective, ModelBuild, build_model, effective_rules, load_all, view_age_hours
 from positionforge.optimizer import Group, Limits, evaluate_units, max_feasible_scale, optimize
 from positionforge.orders import build_order, limit_price_for, validate_order
@@ -50,6 +50,8 @@ from positionforge.schemas import (
     Trigger,
     UnderlyingModel,
     ViewResidual,
+    plan_sha256,
+    request_sha256,
 )
 
 PERP_SIDES = (Side.LONG, Side.SHORT)
@@ -137,8 +139,10 @@ class Pipeline:
         self.ctx = ctx
         self.transport = transport
         self.as_of = request.as_of or ctx.clock.now()
-        self.req_hash = content_hash(request.model_dump(mode="json"))
-        self.seed = request.rng_seed if request.rng_seed is not None else int(self.req_hash[:8], 16)
+        self.req_hash = request_sha256(request)
+        # an approved chat plan re-runs with the reviewed plan's seed, so its scenarios match the review
+        seed_hash = request.execution.approved_plan or self.req_hash
+        self.seed = request.rng_seed if request.rng_seed is not None else int(seed_hash[:8], 16)
         self.portfolio_id = f"pf-{self.as_of:%Y%m%dT%H%M}-{self.req_hash[:6]}-{ctx.request_id[-6:]}"
         self.mode = check_mode(request.execution.mode)
         self.assumptions: list[Assumption] = []
@@ -146,6 +150,7 @@ class Pipeline:
     # ------------------------------------------------------------------------------------------
     def run(self) -> PositionForgeResponse:
         req, ctx, as_of = self.req, self.ctx, self.as_of
+        self._request_notes()
         eff = effective_rules(req, ctx, as_of)
         self.assumptions.extend(eff.assumptions)
         data = load_all(req, ctx)
@@ -243,6 +248,30 @@ class Pipeline:
         )
 
     # ------------------------------------------------------------------------------------------
+    def _request_notes(self) -> None:
+        """Pre-trade checks become notices; plan-only runs record the mode an approval would use."""
+        ex = self.req.execution
+        for check in self.req.pretrade_checks:
+            self.ctx.notice(check.severity, "pretrade_check", f"{check.source}: {check.message}", check.instrument_ids)
+        if not ex.submit:
+            self.assumptions.append(
+                Assumption(
+                    name="execution_mode_requested",
+                    value=self.mode,
+                    source="request",
+                    detail="plan only (execution.submit=false): nothing is submitted, filled or written to a ledger",
+                )
+            )
+        if ex.approved_plan:
+            self.assumptions.append(
+                Assumption(
+                    name="approved_plan",
+                    value=ex.approved_plan,
+                    source="request",
+                    detail="input_sha256 of the plan-only run the buyer approved before this execution",
+                )
+            )
+
     def _data_notices(self, snaps: dict[str, InstrumentSnapshot], eff: Effective) -> None:
         ctx = self.ctx
         max_age = self.req.execution.max_quote_age_seconds
@@ -855,6 +884,19 @@ class Pipeline:
                 ExecutionModeLabel.PLAN_ONLY,
                 "PLAN ONLY: orders were built and validated but not submitted (execution.submit=false).",
             )
+        if ex.approved_plan:
+            # A chat approval executes exactly the reviewed plan, and only once.
+            if ex.approved_plan != plan_sha256(self.req):
+                return None, (
+                    "REFUSED: this request differs from the plan that was approved (execution.approved_plan does not "
+                    "match), so nothing was submitted. Review the new plan and approve it."
+                )
+            done = find_by_request(self.ctx.settings.home / "positionforge" / "ledgers", self.req_hash)
+            if done:
+                return None, (
+                    f"REFUSED: this approved plan was already executed as {done}; nothing was submitted again. "
+                    "Ask for a fresh plan to trade again."
+                )
         if self.mode == "paper":
             return ExecutionModeLabel.PAPER, (
                 "PAPER: every order is simulated against the observed order book. No order reaches any venue; no funds move."
@@ -1019,8 +1061,8 @@ class Pipeline:
         label: ExecutionModeLabel,
         decision: str,
     ) -> tuple[LedgerRef | None, Any]:
-        if decision != "positions" or not orders:
-            return None, None
+        if decision != "positions" or not orders or label is ExecutionModeLabel.PLAN_ONLY:
+            return None, None  # plan-only runs never write a ledger
         root = self.ctx.settings.home / "positionforge" / "ledgers"
         ledger = Ledger(root, self.portfolio_id)
         instruments = []
@@ -1065,6 +1107,12 @@ class Pipeline:
                     "rebalance_price_move_pct": eff.rules.rebalance_price_move_pct,
                 },
                 "limits": eff.limits.model_dump(mode="json"),
+                **({"approved_plan": self.req.execution.approved_plan} if self.req.execution.approved_plan else {}),
+                **(
+                    {"pretrade_checks": [c.model_dump(mode="json") for c in self.req.pretrade_checks]}
+                    if self.req.pretrade_checks
+                    else {}
+                ),
             },
             self.as_of,
         )

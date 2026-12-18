@@ -84,6 +84,21 @@ def list_ledgers(root: Path) -> list[Path]:
     return sorted(root.glob("*.jsonl")) if root.is_dir() else []
 
 
+def find_by_request(root: Path, request_sha256: str) -> str | None:
+    """Portfolio id of a ledger created by exactly this request (its first event records the hash)."""
+    if not root.is_dir():
+        return None
+    for path in sorted(root.glob(f"pf-*-{request_sha256[:6]}-*.jsonl")):
+        try:
+            with path.open(encoding="utf-8") as fh:
+                first = json.loads(fh.readline() or "{}")
+        except (OSError, json.JSONDecodeError):
+            continue
+        if (first.get("payload") or {}).get("request_sha256") == request_sha256:
+            return path.stem
+    return None
+
+
 # ---------------------------------------------------------------------------------------------
 # replay
 # ---------------------------------------------------------------------------------------------
