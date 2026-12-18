@@ -1,0 +1,24 @@
+[project]
+name = "thesislab"
+version = "0.1.0"
+description = "ThesisLab: research and decision engine producing falsifiable, scored forecasts from papers, official data, markets and physical signals."
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "Proprietary" }
+dependencies = [
+    "snowbank-core",
+    "numpy>=2.1",
+]
+
+[project.scripts]
+thesislab = "thesislab.cli:main"
+
+[tool.uv.sources]
+snowbank-core = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/thesislab"]

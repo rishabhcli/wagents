@@ -1,0 +1,61 @@
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+snowbank-core = { workspace = true }
+marketgrid = { workspace = true }
+thesislab = { workspace = true }
+positionforge = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+    "pytest-timeout>=2.3",
+    "ruff>=0.17",
+    "mypy>=2.0",
+    "respx>=0.22",
+    "boto3-stubs[bedrock]>=1.40",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "C4", "PT", "DTZ", "S"]
+ignore = [
+    "S101",   # assert is fine in tests and invariants
+    "S311",   # random is used only for seeded simulations, never for secrets
+    "RUF001", "RUF002", "RUF003",  # unicode in finance text (e.g. ≥, –) is intentional
+    "PT011",
+    "E501",   # the formatter owns line length
+    "UP046", "UP047",  # explicit TypeVar generics are kept for readability
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S105", "S106", "S108", "DTZ001", "PT006", "PT007", "PT018", "SIM117"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unused_ignores = false
+plugins = ["pydantic.mypy"]
+disallow_untyped_decorators = false  # uAgents decorators are untyped
+exclude = ["(^|/)tests/", "(^|/)build/"]
+
+[[tool.mypy.overrides]]
+module = ["uagents.*", "uagents_core.*", "botocore.*", "boto3.*", "uvicorn.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers --import-mode=importlib"
+timeout = 300
+markers = [
+    "unit: pure deterministic logic",
+    "contract: schema and adapter contract tests",
+    "integration: multi-module flows over local fixtures",
+    "e2e: full agent run from request to rendered report",
+    "failure: explicit failure-mode coverage",
+    "live: hits real networks or Bedrock; skipped unless SNOWBANK_LIVE_TESTS=1",
+]
+testpaths = ["packages"]

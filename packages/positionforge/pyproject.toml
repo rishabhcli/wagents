@@ -1,0 +1,24 @@
+[project]
+name = "positionforge"
+version = "0.1.0"
+description = "PositionForge: portfolio construction and paper/testnet execution across perpetuals and binary event contracts."
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "Proprietary" }
+dependencies = [
+    "snowbank-core",
+    "numpy>=2.1",
+]
+
+[project.scripts]
+positionforge = "positionforge.cli:main"
+
+[tool.uv.sources]
+snowbank-core = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/positionforge"]
