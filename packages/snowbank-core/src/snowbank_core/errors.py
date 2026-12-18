@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from snowbank_core.schemas import ValidationIssue
+    from snowbank_core.schemas import InferenceLane, ValidationIssue
 
 
 class SnowbankError(Exception):
@@ -88,10 +88,11 @@ class InferenceProviderError(InferenceError):
 
     code = "inference_provider_error"
 
-    def __init__(self, message: str, *, kind: str, retryable: bool = False) -> None:
+    def __init__(self, message: str, *, kind: str, retryable: bool = False, lane: InferenceLane | None = None) -> None:
         super().__init__(message)
         self.kind = kind
         self.retryable = retryable
+        self.lane = lane  # the lane of the last attempt, when known
 
 
 class InferenceOutputInvalid(InferenceError):

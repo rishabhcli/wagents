@@ -1,15 +1,16 @@
-"""``snowbank`` admin CLI: model discovery, configuration, secrets status, audit and agents."""
+"""``snowbank`` admin CLI: model and lane discovery, configuration, secrets status, audit and agents."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import logging
 import sys
 from pathlib import Path
 
 from snowbank_core.agent import address_book_path, read_address_book
 from snowbank_core.audit import AuditLog
-from snowbank_core.config import find_repo_root, load_settings
+from snowbank_core.config import Settings, find_repo_root, inference_config_path, load_settings
 from snowbank_core.errors import SnowbankError
 
 KNOWN_SECRETS = [
@@ -38,6 +39,21 @@ def main(argv: list[str] | None = None) -> int:
     p_disc.add_argument("--probe", action="store_true", help="send a tiny live request to confirm access")
     p_disc.add_argument("--write", action="store_true", help="write the selection to config/inference.toml")
     p_disc.add_argument("--json", action="store_true")
+    p_lanes = msub.add_parser(
+        "lanes",
+        help="find region/inference-profile lanes for the selected model (spreads per-region rate limits)",
+    )
+    p_lanes.add_argument(
+        "--probe",
+        action="store_true",
+        help="send one 16-token request per lane, sequentially, and keep those that answer",
+    )
+    p_lanes.add_argument(
+        "--write", action="store_true", help="record the lanes that answered in config/inference.toml (needs --probe)"
+    )
+    p_lanes.add_argument("--regions", help="comma-separated regions to check (default: every default-enabled region)")
+    p_lanes.add_argument("--model", help="base model id (default: the configured model without its profile prefix)")
+    p_lanes.add_argument("--json", action="store_true")
 
     sub.add_parser("config", help="show non-secret configuration")
     sub.add_parser("secrets", help="show which optional secrets are configured (names only)")
@@ -55,6 +71,9 @@ def main(argv: list[str] | None = None) -> int:
     except SnowbankError as exc:
         print(f"configuration error: {exc.message}", file=sys.stderr)
         return 1
+
+    if args.command == "models" and args.action == "lanes":
+        return _models_lanes(args, settings)
 
     if args.command == "models":
         from snowbank_core.inference.discovery import discover_bedrock_models, write_inference_config
@@ -77,8 +96,7 @@ def main(argv: list[str] | None = None) -> int:
             chosen = report.selected.invoke_id if report.selected else None
             print(f"Selected: {chosen}\nReason: {report.selection_reason}")
         if args.write:
-            root = find_repo_root() or Path.cwd()
-            path = root / "config" / "inference.toml"
+            path = _inference_config_target()
             write_inference_config(report, path)
             print(f"wrote {path}", file=sys.stderr)
         return 0
@@ -115,6 +133,79 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {name:22} {entry['address']}  {entry['endpoint']}")
         return 0
     return 1
+
+
+def _inference_config_target() -> Path:
+    return inference_config_path() or (find_repo_root() or Path.cwd()) / "config" / "inference.toml"
+
+
+def _models_lanes(args: argparse.Namespace, settings: Settings) -> int:
+    from snowbank_core.inference.discovery import discover_lanes, write_lanes_config
+    from snowbank_core.inference.lanes import lanes_for_model
+
+    if args.write and not args.probe:
+        print("--write needs --probe: only lanes that answer are recorded", file=sys.stderr)
+        return 2
+    for noisy in ("httpx", "httpx2", "botocore", "urllib3"):  # one INFO line per probe request otherwise
+        logging.getLogger(noisy).setLevel(logging.WARNING)
+    regions = [r.strip() for r in args.regions.split(",") if r.strip()] if args.regions else None
+    try:
+        report = discover_lanes(settings, base_model_id=args.model, regions=regions, probe=args.probe)
+    except SnowbankError as exc:
+        print(f"lane discovery failed: {exc.message}", file=sys.stderr)
+        return 1
+    except Exception as exc:  # boto3 credential/network problems
+        from snowbank_core.inference.discovery import safe_error
+
+        print(f"lane discovery failed: {safe_error(exc)}", file=sys.stderr)
+        return 1
+    if args.json:
+        print(report.model_dump_json(indent=2))
+    else:
+        active = lanes_for_model(settings, settings.bedrock_model_id)
+        print(
+            f"Base model {report.base_model_id} · profile {report.profile or '(default chain)'} · "
+            f"{len(report.regions)} region(s) · {report.rpm_per_lane} requests/min per lane"
+        )
+        by_region: dict[str, list[str]] = {}
+        for c in report.candidates:
+            if c.probe_ok is None:
+                status = ""
+            elif c.probe_ok:
+                status = f"  probe=ok via {c.probe_auth} ({c.probe_latency_ms:.0f} ms)" + (
+                    f", record auth={c.auth}" if c.auth else ""
+                )
+            else:
+                status = f"  probe=FAILED {c.probe_error}"
+            by_region.setdefault(c.region, []).append(f"{c.model_id}{status}")
+        for r in report.regions:
+            if not r.listed:
+                print(f"  {r.region:15} listing failed: {r.error}")
+            elif not by_region.get(r.region):
+                print(f"  {r.region:15} no route to this model")
+            for line in by_region.get(r.region, []):
+                print(f"  {r.region:15} {line}")
+        if report.probed:
+            answered = report.answered()
+            print(
+                f"Answered: {len(answered)} lane(s) x {report.rpm_per_lane} requests/min = "
+                f"{len(answered) * report.rpm_per_lane} requests/min"
+            )
+        else:
+            print(f"Listed: {len(report.candidates)} candidate lane(s); add --probe to test them")
+        print(
+            f"Configured now: {len(active)} lane(s) for {settings.bedrock_model_id}"
+            + (" (none: single route " + f"{settings.aws_region}/{settings.bedrock_model_id})" if not active else "")
+        )
+    if args.write:
+        path = _inference_config_target()
+        try:
+            lanes = write_lanes_config(report, path)
+        except SnowbankError as exc:
+            print(f"not written: {exc.message}", file=sys.stderr)
+            return 1
+        print(f"wrote {len(lanes)} lane(s) to {path}", file=sys.stderr)
+    return 0
 
 
 if __name__ == "__main__":

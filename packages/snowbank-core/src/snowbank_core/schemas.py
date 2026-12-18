@@ -122,6 +122,18 @@ class ValidationIssue(StrictModel):
     input_value: str | None = Field(default=None, description="Truncated representation of the input")
 
 
+class InferenceLane(StrictModel):
+    """The Bedrock route that served a live call: same model, one of several region/profile lanes."""
+
+    region: str
+    model_id: str = Field(description="the invoke id actually sent (inference profile or regional id)")
+    auth: str | None = Field(default=None, description="credential method used: profile, api_key or default")
+
+    @property
+    def label(self) -> str:
+        return f"{self.region}/{self.model_id}"
+
+
 class InferenceCallRecord(StrictModel):
     """Audit record of one inference task."""
 
@@ -140,6 +152,12 @@ class InferenceCallRecord(StrictModel):
     attempts: int = 0
     repaired: bool = Field(default=False, description="True if a schema-repair retry was needed")
     error: str | None = None
+    # Omitted from serialized output when absent, so records written before lanes existed are unchanged.
+    lane: InferenceLane | None = Field(
+        default=None,
+        description="Bedrock lane (region + invoke id) that served a live call",
+        exclude_if=lambda v: v is None,
+    )
 
 
 class InferenceSummary(StrictModel):
