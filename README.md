@@ -3,15 +3,35 @@
 Three independent finance agents for live market research and paper/testnet execution, built for the
 AgentVerse Winterhack Finance track.
 
-| Product | What a buyer gets | Run it |
-| --- | --- | --- |
-| **MarketGrid** | A source-aware market snapshot across perpetuals, spot references, prediction markets and on-chain oracles: normalized values with provenance, staleness and conflict flags, basis/funding/volatility/liquidity/implied-probability metrics, settlement-rule comparison and exact invalidation conditions. | `uv run marketgrid demo` |
-| **ThesisLab** | A falsifiable research dossier: probability range, evidence table with verified source passages, equations, scenario tree, ablations, walk-forward scores, strongest opposing evidence, monitoring triggers, a paper position or explicit no-position, and a forecast record that can be scored later. | `uv run thesislab demo` |
-| **PositionForge** | A constrained paper portfolio across perpetuals and binary event contracts: allocation, exact paper orders, expected and worst-case P&L, CVaR, hedge validity, triggers, fill and settlement ledgers and attribution. Paper or testnet only. | `uv run positionforge demo` |
+| Product | What a buyer gets | Docs | Ports (HTTP / agent) |
+| --- | --- | --- | --- |
+| **MarketGrid** | A source-aware market snapshot across perpetuals, spot references, prediction markets, on-chain oracles and agent analytics: every value with provenance and freshness, cross-venue consensus with stale/conflict/non-comparable flags, basis, funding, volatility, depth and slippage, fee-adjusted implied probabilities, settlement-rule extraction backed by verbatim quotes, anomalies and exact numeric invalidation conditions. | [docs/marketgrid.md](docs/marketgrid.md) | 8101 / 8001 |
+| **ThesisLab** | A falsifiable research dossier: a probability *range* from pooled signal families and Bayesian updates, an evidence table with verified source passages, extracted equations, scenario tree, ablations, walk-forward Brier/log-loss with a significance test, market-vs-model edge after costs, strongest opposing evidence, invalidation and monitoring triggers, a paper position or an explicit no-position, and a forecast record scored later by `thesislab score`. | [docs/thesislab.md](docs/thesislab.md) | 8102 / 8002 |
+| **PositionForge** | A constrained paper portfolio across perpetuals and binary event contracts: allocation, exact orders, scenario-weighted and worst-case P&L, CVaR, drawdown and concentration, hedge validity (same event/source/window, or rejected with the reason), entry/exit/rebalance/time-stop triggers, a hash-chained fill and settlement ledger, attribution. Paper by default; 1024EX testnet when keyed. No mainnet order path. | [docs/positionforge.md](docs/positionforge.md) | 8103 / 8003 |
 
 The products do not depend on one another at runtime. Each fetches its own data, runs its own
-inference and returns its own versioned contract. They share only `snowbank-core` (schemas,
-provenance, inference, caching, audit and transport).
+inference and returns its own versioned contract (`marketgrid.v1`, `thesislab.v1`,
+`positionforge.v1`). They share only `snowbank-core`: schemas, provenance, the source gateway,
+Bedrock inference, caching, audit and transports.
+
+## Status (verified 2026-12-18)
+
+- **497 tests pass** (`uv run pytest`), including from a fresh clone with no API keys or env files;
+  ruff and strict mypy are clean on all 99 source files; Python 3.13 and 3.14.
+- Each product installs and runs alone (`uv sync --package <product>`); `scripts/verify_clean.sh`
+  checks this from a fresh clone.
+- All three ran **live** end to end with Claude Opus 4.6 on Amazon Bedrock (`us.anthropic.claude-opus-4-6-v1`,
+  us-east-2): MarketGrid with 21 live sources and 3 model calls in ~21 s; ThesisLab with 7 model calls;
+  PositionForge with 8 live sources and 3 model calls. Every narrative passed the number-grounding check.
+- All three agents served typed-protocol calls and AgentChatProtocol round trips locally, and every HTTP API
+  served JSON, Markdown, HTML and its web console.
+
+| Sources | Status |
+| --- | --- |
+| Riverbit testnet, 1024EX (perps and prediction markets), Kalshi, Polymarket, Binance spot mirror, OKX, Chainlink via public RPC, arXiv (incl. PDF text), central-bank research feeds, NOAA, NCEI | live, no key |
+| FRED, EIA, BLS, NOAA CDO, Agentverse insights, Glasser | live with keys (keyless fallbacks where they exist) |
+| 1024EX testnet orders | live HMAC auth; the test account is unfunded because the venue's faucet is down, so a sample order returns the venue's real `TRADE_INSUFFICIENT_MARGIN` rejection |
+| Binance futures (HTTP 451 here), Bybit (403), BEA (503 on BEA's side), Semantic Scholar (keyless rate limit), Riverbit order placement (needs a wallet signature) | reported as `unavailable` with the reason, never filled in |
 
 ## Quickstart from a clean checkout
 
@@ -22,59 +42,83 @@ git clone https://github.com/rishabhcli/wagents.git && cd wagents
 uv sync --all-packages --group dev
 
 # Offline and deterministic: recorded source payloads + recorded real model outputs
+scripts/demo_all.sh                        # all three products, each run independently
 uv run marketgrid    --data-mode fixture --inference-mode fixture demo
 uv run thesislab     --data-mode fixture --inference-mode fixture demo
 uv run positionforge --data-mode fixture --inference-mode fixture demo
-scripts/demo_all.sh                       # all three, still as independent products
 
 # Live: public sources + Claude on Amazon Bedrock (falls back honestly and labels every value)
-cp .env.example .env                      # set SNOWBANK_AWS_PROFILE / SNOWBANK_AWS_REGION
-uv run snowbank models discover --probe   # confirm model access
+cp .env.example .env                       # set SNOWBANK_AWS_PROFILE / SNOWBANK_AWS_REGION (or a Bedrock API key)
+uv run snowbank models discover --probe    # confirm model access in your account
 scripts/demo_all.sh --live
 
-uv run pytest -q                          # full test suite
+uv run pytest -q                           # full suite (offline)
+make verify                                # fresh-clone verification incl. isolated installs
 ```
 
-Install a single product only: `uv sync --package marketgrid` (likewise `thesislab`, `positionforge`).
+Install a single product: `uv sync --package marketgrid` (likewise `thesislab`, `positionforge`).
 
-## Using a product
-
-Every product exposes the same interfaces:
+## Interfaces (identical for every product)
 
 ```bash
-uv run marketgrid run --request packages/marketgrid/examples/requests/<example>.json --format both
-uv run marketgrid ask "Is BTC on Riverbit testnet in line with Binance and the nearest Kalshi contract?"
-uv run marketgrid schema request          # versioned JSON Schema (also: response)
-uv run marketgrid serve                   # HTTP API on :8101 — POST /v1/run, POST /v1/ask, GET /health
-uv run marketgrid agent                   # local uAgent on :8001 — AgentChatProtocol + typed protocol
-uv run marketgrid call --request <file>   # typed call to the running agent
-uv run marketgrid chat "<question>"       # chat-protocol call to the running agent
-scripts/start_agents.sh                   # all three agents and APIs in the background
+uv run marketgrid run --request packages/marketgrid/examples/requests/01_btc_stage_demo.json --format both
+uv run marketgrid ask "Is BTC on the Riverbit testnet perp in line with Binance and Chainlink right now?"
+uv run marketgrid run --request <file> --format html > report.html   # terminal-style HTML report
+uv run marketgrid schema request           # versioned JSON Schema (also: response)
+uv run marketgrid serve                    # HTTP API :8101 — web console at /, POST /v1/run, POST /v1/ask, /docs
+uv run marketgrid agent                    # local uAgent :8001 — AgentChatProtocol 0.3.0 + typed protocol
+uv run marketgrid call --request <file>    # typed call to the running agent
+uv run marketgrid chat "<question>"        # chat-protocol call to the running agent
+scripts/start_agents.sh [start|status|stop]  # all three agents and APIs in the background
+uv run thesislab score --auto              # score stored forecasts whose targets have resolved
+uv run positionforge ledger list           # paper/testnet ledgers: list | show | replay | mark
 ```
 
 Every response carries `status`, `metadata` (request id, `as_of`, data and inference modes, every model
-call labelled `live`/`cached`/`fixture`/`unavailable`, code version, input hash), `sources` (each fetch with
-its status and endpoint), `notices`, and per-value provenance. Every run is written to a replayable,
-redacted audit record (`uv run snowbank audit <product> <request_id>`).
+call labelled `live`/`cached`/`fixture`/`unavailable`, code version, config fingerprint, input hash, RNG
+seed), `sources` (each fetch with its status, endpoint and fallback reason), `notices`, and per-value
+provenance. Each run writes a redacted, replayable audit record (`uv run snowbank audit <product> <request_id>`).
 
 ## How it stays honest
 
-- **Deterministic math, model language.** Prices, spreads, funding, probabilities, simulations, sizing,
-  fees, fills and P&L are tested Python. Claude (Opus 4.6 on Bedrock, discovered and recorded in
-  `config/inference.toml`) parses requests, normalizes contracts, extracts claims and equations and
-  writes explanations, and every extracted passage and every number in its prose is checked against
-  sources and computed facts before release.
-- **Labelled data.** Every value is `live`, `cached`, `fixture` (recorded or explicitly synthetic) or
-  `unavailable`, with retrieval time, source timestamp and endpoint. Missing data is reported, never
-  filled in.
-- **Paper or testnet only.** PositionForge has no mainnet order path. No private keys, seed phrases or
-  wallet signing anywhere.
+- **Deterministic math, model language.** Prices, consensus, spreads, funding, implied probabilities,
+  simulations, Bayesian updates, sizing, fees, fills and P&L are tested Python. Claude parses requests,
+  normalizes contracts, extracts claims, equations and settlement terms, and writes explanations.
+- **Checked model output.** Extracted passages must occur verbatim in the source; model-proposed contract
+  ids must resolve against venue data; every number in model prose must match a computed fact, otherwise
+  the sentence is removed (or the narrative withheld) and the response says which numbers.
+- **Labelled data.** Every value is `live`, `cached`, `fixture` (recorded, or explicitly synthetic) or
+  `unavailable`, with retrieval time, source timestamp and sanitized endpoint. Missing data is reported,
+  never filled in. Testnet venues are kept out of mainnet consensus.
+- **Paper or testnet only.** PositionForge simulates fills against observed books or uses the 1024EX testnet;
+  a test asserts that no order route can reach a mainnet host. No private keys, seed phrases or wallet signing.
+
+## Developer access (no secrets in this repository)
+
+Keys live outside the repository (environment, git-ignored `.env`, or `~/.snowbank/secrets.env`, mode 600);
+`uv run snowbank secrets` shows which are configured, never their values. Accounts set up for development:
+Agentverse (read-only insights key), ASI:One (API key, for later chat testing), Glasser (free credit only;
+paid runs disabled by default and capped per run), 1024EX testnet (trade-only key, withdrawals disabled),
+FRED, EIA, BLS, BEA, NOAA CDO, and Finch (account only). Nothing has been registered, listed, published or
+submitted anywhere (Agentverse, ASI:One, Crewbase, Finch).
+
+## Repository layout
+
+```
+packages/snowbank-core/   shared infrastructure (no product logic)
+packages/marketgrid/      src/, tests/, fixtures/ (recorded sources + model outputs), examples/{requests,outputs}
+packages/thesislab/       same layout
+packages/positionforge/   same layout
+config/inference.toml     discovered Bedrock model and the reason it was chosen
+docs/                     product docs, architecture, configuration, secrets, inference, local agents, venue APIs
+scripts/                  demo_all.sh, start_agents.sh, verify_clean.sh, record_fixtures.py
+```
 
 ## Documentation
 
 - Products: [MarketGrid](docs/marketgrid.md) · [ThesisLab](docs/thesislab.md) · [PositionForge](docs/positionforge.md)
 - [Architecture and engineering contract](docs/architecture.md)
-- [Configuration](docs/configuration.md) · [Secret handling](docs/secret-handling.md) · [Inference](docs/inference.md) · [Local agents](docs/local-agents.md)
+- [Configuration](docs/configuration.md) · [Secret handling](docs/secret-handling.md) · [Inference and model selection](docs/inference.md) · [Local agents](docs/local-agents.md)
 - [Verified venue and data-source APIs](docs/research/venue-apis.md)
 - Planning: [Finance agent design](docs/finance-agents.md) · [Market research](docs/finance-market-research.md) · [Field guide](docs/finance-field-guide.md) · [Event context](docs/winterhack-context.md)
 
@@ -82,4 +126,4 @@ redacted audit record (`uv run snowbank audit <product> <request_id>`).
 
 - Finance track only; testnet and paper trading only.
 - No private keys, seed phrases, passwords or real-money trades.
-- Nothing is registered, listed or submitted by this repository (Agentverse, ASI:One, Crewbase, Finch).
+- No public listing or submission is performed by this repository.
