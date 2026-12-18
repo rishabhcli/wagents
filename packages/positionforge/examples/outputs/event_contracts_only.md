@@ -3,7 +3,7 @@
 > **PAPER EXECUTION — simulated fills against observed books; no order reached any venue; no funds moved.**
 > PAPER: every order is simulated against the observed order book. No order reaches any venue; no funds move.
 
-**Status:** `complete` · **Decision:** `positions` · **Capital:** $5,000.00 · **As of:** 2026-12-18T14:58:54Z · **Portfolio:** `pf-20261218T1458-0e6ba5-b19985`
+**Status:** `complete` · **Decision:** `positions` · **Capital:** $5,000.00 · **As of:** 2026-12-18T14:58:54Z · **Portfolio:** `pf-20261218T1458-0e6ba5-bca43f`
 
 ## Summary
 
@@ -63,17 +63,17 @@ Not traded:
 
 | Client order id | Mode | Venue | Symbol | Action | Side | Type | Limit | Size | TIF | Sent | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pf-ba5-b19985-01-kalshi_btc_44500_5pm | PAPER | kalshi | KXBTCD-26DEC1817-T44499.99 | buy | no | limit | 0.410000 | 93 | IOC | simulated | filled |
-| pf-ba5-b19985-02-poly_btc_46k_sat | PAPER | polymarket | bitcoin-above-46k-on-december-19-2026 | buy | no | limit | 0.850000 | 434 | IOC | simulated | filled |
-| pf-ba5-b19985-03-satoshi_moves_2026 | PAPER | 1024ex_testnet | 990160426 | buy | yes | limit | 0.014000 | 1,360 | IOC | simulated | filled |
+| pf-ba5-bca43f-01-kalshi_btc_44500_5pm | PAPER | kalshi | KXBTCD-26DEC1817-T44499.99 | buy | no | limit | 0.410000 | 93 | IOC | simulated | filled |
+| pf-ba5-bca43f-02-poly_btc_46k_sat | PAPER | polymarket | bitcoin-above-46k-on-december-19-2026 | buy | no | limit | 0.850000 | 434 | IOC | simulated | filled |
+| pf-ba5-bca43f-03-satoshi_moves_2026 | PAPER | 1024ex_testnet | 990160426 | buy | yes | limit | 0.014000 | 1,360 | IOC | simulated | filled |
 
 ## Fill ledger
 
 | Fill | Mode | Instrument | Side | Price | Size | Notional | Fee | Slippage vs mid | Book |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pf-ba5-b19985-01-kalshi_btc_44500_5pm-f1 | PAPER | kalshi_btc_44500_5pm | no | 0.400000 | 93 | $37.20 | $1.5700 | $0.4650 | FIXTURE 2026-12-18T14:59:41.982362Z |
-| pf-ba5-b19985-02-poly_btc_46k_sat-f1 | PAPER | poly_btc_46k_sat | no | 0.840000 | 434 | $364.56 | $0.5833 | $4.3400 | FIXTURE 2026-12-18T14:58:55.140871Z |
-| pf-ba5-b19985-03-satoshi_moves_2026-f1 | PAPER | satoshi_moves_2026 | yes | 0.013000 | 1,360 | $17.68 | $0.0000 | $1.3600 | FIXTURE 2026-12-18T14:58:55.475116Z |
+| pf-ba5-bca43f-01-kalshi_btc_44500_5pm-f1 | PAPER | kalshi_btc_44500_5pm | no | 0.400000 | 93 | $37.20 | $1.5700 | $0.4650 | FIXTURE 2026-12-18T14:59:41.982362Z |
+| pf-ba5-bca43f-02-poly_btc_46k_sat-f1 | PAPER | poly_btc_46k_sat | no | 0.840000 | 434 | $364.56 | $0.5833 | $4.3400 | FIXTURE 2026-12-18T14:58:55.140871Z |
+| pf-ba5-bca43f-03-satoshi_moves_2026-f1 | PAPER | satoshi_moves_2026 | yes | 0.013000 | 1,360 | $17.68 | $0.0000 | $1.3600 | FIXTURE 2026-12-18T14:58:55.475116Z |
 
 ## Settlement ledger
 
@@ -195,21 +195,21 @@ Equations:
 
 | Source | Resource | Status | Retrieved | Latency | Note |
 | --- | --- | --- | --- | --- | --- |
-| kalshi | market:KXBTCD-26DEC1817-T44499.99 | FIXTURE | 2026-12-18T14:59:41.910047Z | n/a | fixture kalshi/market_KXBTCD-26DEC1817-T44499.99.json |
-| polymarket | market:bitcoin-above-44k-on-december-19-2026 | FIXTURE | 2026-12-18T14:58:54.699060Z | n/a | fixture polymarket/market_bitcoin-above-44k-on-december-19-2026.json |
-| kalshi | orderbook:KXBTCD-26DEC1817-T44499.99 | FIXTURE | 2026-12-18T14:59:41.982362Z | n/a | fixture kalshi/orderbook_KXBTCD-26DEC1817-T44499.99.json |
-| polymarket | market:bitcoin-above-46k-on-december-19-2026 | FIXTURE | 2026-12-18T14:58:54.711757Z | n/a | fixture polymarket/market_bitcoin-above-46k-on-december-19-2026.json |
-| polymarket | book:563560148952658309325922657671352202769142260973791674001257860872726904832 | FIXTURE | 2026-12-18T14:58:54.962853Z | n/a | fixture polymarket/book_563560148952658309325922657671352202769142260973791674001257860872726904832.json |
 | 1024ex_testnet | prediction:990160426:detail | FIXTURE | 2026-12-18T14:58:54.956609Z | n/a | fixture 1024ex_testnet/prediction_990160426_detail.json |
-| polymarket | book:563560148952658309325922657671352202769142260973791674001257860872726904833 | FIXTURE | 2026-12-18T14:58:55.147614Z | n/a | fixture polymarket/book_563560148952658309325922657671352202769142260973791674001257860872726904833.json |
-| kalshi | series:KXBTCD | FIXTURE | 2026-12-18T14:59:42.068453Z | n/a | fixture kalshi/series_KXBTCD.json |
-| binance | bookTicker:BTCUSDT | FIXTURE | 2026-12-18T15:02:19.542177Z | n/a | fixture binance/bookTicker_BTCUSDT.json |
 | 1024ex_testnet | prediction:990160426:orderbook:0 | FIXTURE | 2026-12-18T14:58:55.475116Z | n/a | fixture 1024ex_testnet/prediction_990160426_orderbook_0.json |
-| polymarket | book:792317291715857945154508108866708154890870486342069224929778135575639883776 | FIXTURE | 2026-12-18T14:58:54.955660Z | n/a | fixture polymarket/book_792317291715857945154508108866708154890870486342069224929778135575639883776.json |
 | 1024ex_testnet | prediction:990160426:orderbook:1 | FIXTURE | 2026-12-18T14:58:55.763938Z | n/a | fixture 1024ex_testnet/prediction_990160426_orderbook_1.json |
-| polymarket | book:792317291715857945154508108866708154890870486342069224929778135575639883777 | FIXTURE | 2026-12-18T14:58:55.140871Z | n/a | fixture polymarket/book_792317291715857945154508108866708154890870486342069224929778135575639883777.json |
+| binance | bookTicker:BTCUSDT | FIXTURE | 2026-12-18T15:02:19.542177Z | n/a | fixture binance/bookTicker_BTCUSDT.json |
 | binance | bookTicker:BTCUSDT | FIXTURE | 2026-12-18T15:02:19.542177Z | n/a | fixture binance/bookTicker_BTCUSDT.json |
 | binance | klines:BTCUSDT:1h:168 | FIXTURE | 2026-12-18T15:02:19.673256Z | n/a | fixture binance/klines_BTCUSDT_1h_168.json |
+| kalshi | market:KXBTCD-26DEC1817-T44499.99 | FIXTURE | 2026-12-18T14:59:41.910047Z | n/a | fixture kalshi/market_KXBTCD-26DEC1817-T44499.99.json |
+| kalshi | orderbook:KXBTCD-26DEC1817-T44499.99 | FIXTURE | 2026-12-18T14:59:41.982362Z | n/a | fixture kalshi/orderbook_KXBTCD-26DEC1817-T44499.99.json |
+| kalshi | series:KXBTCD | FIXTURE | 2026-12-18T14:59:42.068453Z | n/a | fixture kalshi/series_KXBTCD.json |
+| polymarket | book:563560148952658309325922657671352202769142260973791674001257860872726904832 | FIXTURE | 2026-12-18T14:58:54.962853Z | n/a | fixture polymarket/book_563560148952658309325922657671352202769142260973791674001257860872726904832.json |
+| polymarket | book:563560148952658309325922657671352202769142260973791674001257860872726904833 | FIXTURE | 2026-12-18T14:58:55.147614Z | n/a | fixture polymarket/book_563560148952658309325922657671352202769142260973791674001257860872726904833.json |
+| polymarket | book:792317291715857945154508108866708154890870486342069224929778135575639883776 | FIXTURE | 2026-12-18T14:58:54.955660Z | n/a | fixture polymarket/book_792317291715857945154508108866708154890870486342069224929778135575639883776.json |
+| polymarket | book:792317291715857945154508108866708154890870486342069224929778135575639883777 | FIXTURE | 2026-12-18T14:58:55.140871Z | n/a | fixture polymarket/book_792317291715857945154508108866708154890870486342069224929778135575639883777.json |
+| polymarket | market:bitcoin-above-44k-on-december-19-2026 | FIXTURE | 2026-12-18T14:58:54.699060Z | n/a | fixture polymarket/market_bitcoin-above-44k-on-december-19-2026.json |
+| polymarket | market:bitcoin-above-46k-on-december-19-2026 | FIXTURE | 2026-12-18T14:58:54.711757Z | n/a | fixture polymarket/market_bitcoin-above-46k-on-december-19-2026.json |
 
 ## Assumptions
 
@@ -241,14 +241,14 @@ Equations:
 
 ## Ledger
 
-`/private/tmp/claude-501/s/249034955185/scratchpad/pf/demo-home/positionforge/ledgers/pf-20261218T1458-0e6ba5-b19985.jsonl` · 11 events · head `a97101b8a01ffeb5…` (replay with `positionforge ledger replay pf-20261218T1458-0e6ba5-b19985`)
+`$SNOWBANK_HOME/positionforge/ledgers/pf-20261218T1458-0e6ba5-bca43f.jsonl` · 11 events · head `a0989d41a49f0418…` (replay with `positionforge ledger replay pf-20261218T1458-0e6ba5-bca43f`)
 
 ## Run record
 
-- Request `pos-6373485f91c840b19985` · positionforge 0.1.0 · schema positionforge.v1
-- As of 2026-12-18T14:58:54Z · started 2026-12-18T15:04:10.462722Z · 45 ms
+- Request `pos-401b0e753af641bca43f` · positionforge 0.1.0 · schema positionforge.v1
+- As of 2026-12-18T14:58:54Z · started 2026-12-18T15:05:45.990733Z · 44 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=5)
-- Code `3c2737e82ad2-dirty` · config `175e17ca3ba9e793` · input sha256 `0e6ba5fc54a9b4bf…`
+- Code `eba10ef56b2f-dirty` · config `175e17ca3ba9e793` · input sha256 `0e6ba5fc54a9b4bf…`
 - Simulation seed `241935868`
   - inference `positionforge.extract_terms` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T14:59:51.250760Z
   - inference `positionforge.extract_terms` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T14:59:03.580147Z

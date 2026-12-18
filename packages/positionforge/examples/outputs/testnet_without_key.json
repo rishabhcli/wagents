@@ -4,7 +4,7 @@
   "decision": "rejected",
   "execution_mode": "plan_only",
   "execution_notice": "NO ORDERS EXECUTED: the portfolio was rejected; any orders shown are plan-only.",
-  "portfolio_id": "pf-20261218T1502-fd7bac-e09309",
+  "portfolio_id": "pf-20261218T1502-fd7bac-738c38",
   "portfolio_name": "Testnet execution requested without 1024EX testnet credentials",
   "capital": 10000.0,
   "currency": "USD",
@@ -548,7 +548,7 @@
   "hedges": [],
   "orders": [
     {
-      "client_order_id": "pf-bac-e09309-01-btc_perp_1024ex",
+      "client_order_id": "pf-bac-738c38-01-btc_perp_1024ex",
       "instrument_id": "btc_perp_1024ex",
       "venue": "1024ex_testnet",
       "venue_symbol": "BTC-USDC",
@@ -571,7 +571,7 @@
         "size": "0.0243",
         "leverage": 2,
         "timeInForce": "IOC",
-        "clientOrderId": "pf-bac-e09309-01-btc_perp_1024ex",
+        "clientOrderId": "pf-bac-738c38-01-btc_perp_1024ex",
         "price": "44862.233"
       },
       "submission": null,
@@ -720,13 +720,13 @@
   ],
   "sources": [
     {
-      "source": "binance",
-      "resource": "bookTicker:BTCUSDT",
+      "source": "1024ex_testnet",
+      "resource": "perp:BTC-USDC:orderbook",
       "status": "fixture",
-      "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
-      "retrieved_at": "2026-12-18T15:02:19.542177Z",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/orderbook",
+      "retrieved_at": "2026-12-18T15:02:19.355891Z",
       "latency_ms": null,
-      "fixture_id": "binance/bookTicker_BTCUSDT.json",
+      "fixture_id": "1024ex_testnet/perp_BTC-USDC_orderbook.json",
       "synthetic": false,
       "cache_age_seconds": null,
       "error": null,
@@ -759,13 +759,13 @@
       "fallback_from": null
     },
     {
-      "source": "1024ex_testnet",
-      "resource": "perp:BTC-USDC:orderbook",
+      "source": "binance",
+      "resource": "bookTicker:BTCUSDT",
       "status": "fixture",
-      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/orderbook",
-      "retrieved_at": "2026-12-18T15:02:19.355891Z",
+      "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+      "retrieved_at": "2026-12-18T15:02:19.542177Z",
       "latency_ms": null,
-      "fixture_id": "1024ex_testnet/perp_BTC-USDC_orderbook.json",
+      "fixture_id": "binance/bookTicker_BTCUSDT.json",
       "synthetic": false,
       "cache_age_seconds": null,
       "error": null,
@@ -799,12 +799,12 @@
     }
   ],
   "metadata": {
-    "request_id": "pos-192cb7e4bab240e09309",
+    "request_id": "pos-2e305b9b613e44738c38",
     "product": "positionforge",
     "product_version": "0.1.0",
     "schema_version": "positionforge.v1",
-    "started_at": "2026-12-18T15:04:10.691938Z",
-    "finished_at": "2026-12-18T15:04:10.700623Z",
+    "started_at": "2026-12-18T15:05:46.219634Z",
+    "finished_at": "2026-12-18T15:05:46.228364Z",
     "duration_ms": 8.7,
     "as_of": "2026-12-18T15:02:18Z",
     "data_mode": "fixture",
@@ -829,7 +829,7 @@
         }
       ]
     },
-    "code_version": "3c2737e82ad2-dirty",
+    "code_version": "eba10ef56b2f-dirty",
     "config_fingerprint": "175e17ca3ba9e793",
     "input_sha256": "fd7bac28cffde3adb29218cd4b91b5228233f3d1ebad5c30a2319eae4ccaaa6a",
     "rng_seed": 4252740648

@@ -11,6 +11,7 @@ from itertools import pairwise
 from zoneinfo import ZoneInfo
 
 import numpy as np
+from snowbank_core.config import InferenceMode
 from snowbank_core.inference.grounding import quote_in_source
 from snowbank_core.runtime import RunContext
 from snowbank_core.schemas import DataStatus
@@ -179,8 +180,13 @@ def load_all(req: PositionForgeRequest, ctx: RunContext) -> dict[str, AdapterRes
         for r in results
         if r.snapshot.kind is InstrumentKind.BINARY and r.snapshot.data_status is not DataStatus.UNAVAILABLE
     ]
-    with ThreadPoolExecutor(max_workers=max(1, min(4, len(binaries)))) as pool:
-        terms = list(pool.map(lambda r: resolve_terms(ctx, r, user_terms.get(r.snapshot.id)), binaries))
+    if ctx.settings.inference_mode in (InferenceMode.LIVE, InferenceMode.AUTO) and len(binaries) > 1:
+        # live model calls are slow: extract terms in parallel
+        with ThreadPoolExecutor(max_workers=min(4, len(binaries))) as pool:
+            terms = list(pool.map(lambda r: resolve_terms(ctx, r, user_terms.get(r.snapshot.id)), binaries))
+    else:
+        # replays run in request order so the recorded call sequence (and the output) is byte-stable
+        terms = [resolve_terms(ctx, r, user_terms.get(r.snapshot.id)) for r in binaries]
     for r, t in zip(binaries, terms, strict=True):
         r.snapshot.terms = t
         if t is not None and t.underlying and not r.snapshot.underlying:

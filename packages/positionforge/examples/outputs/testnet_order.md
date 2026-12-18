@@ -3,7 +3,7 @@
 > **TESTNET EXECUTION — 1024EX testnet only; other venues simulated on paper; no mainnet route exists.**
 > TESTNET (replayed): the recorded 1024EX testnet replies are replayed in fixture mode; nothing is sent. Every other venue is simulated on paper (labelled per order). No mainnet order route exists.
 
-**Status:** `complete` · **Decision:** `positions` · **Capital:** $1,000.00 · **As of:** 2026-12-18T14:56:44Z · **Portfolio:** `pf-20261218T1456-16482e-cd821e`
+**Status:** `complete` · **Decision:** `positions` · **Capital:** $1,000.00 · **As of:** 2026-12-18T14:56:44Z · **Portfolio:** `pf-20261218T1456-16482e-23a22a`
 
 ## Summary
 
@@ -56,9 +56,9 @@ Concentration by venue: 1024ex_testnet 1.3%
 
 | Client order id | Mode | Venue | Symbol | Action | Side | Type | Limit | Size | TIF | Sent | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pf-82e-cd821e-01-btc_perp_1024ex | TESTNET | 1024ex_testnet | BTC-USDC | buy | long | limit | 44,737.980000 | 0.0003 | IOC | replayed | rejected (testnet: TRADE_INSUFFICIENT_MARGIN: Insufficient margin: 6.717407 required, 0.000000 available) |
+| pf-82e-23a22a-01-btc_perp_1024ex | TESTNET | 1024ex_testnet | BTC-USDC | buy | long | limit | 44,737.980000 | 0.0003 | IOC | replayed | rejected (testnet: TRADE_INSUFFICIENT_MARGIN: Insufficient margin: 6.717407 required, 0.000000 available) |
 
-- `pf-82e-cd821e-01-btc_perp_1024ex` was replayed from the recording of the 1024EX testnet (api-testnet-stable.1024ex.com): rejected - venue reply: testnet: TRADE_INSUFFICIENT_MARGIN: Insufficient margin: 6.717407 required, 0.000000 available.
+- `pf-82e-23a22a-01-btc_perp_1024ex` was replayed from the recording of the 1024EX testnet (api-testnet-stable.1024ex.com): rejected - venue reply: testnet: TRADE_INSUFFICIENT_MARGIN: Insufficient margin: 6.717407 required, 0.000000 available.
 
 ## Results at decision time
 
@@ -113,10 +113,10 @@ Equations:
 
 | Source | Resource | Status | Retrieved | Latency | Note |
 | --- | --- | --- | --- | --- | --- |
-| binance | bookTicker:BTCUSDT | FIXTURE | 2026-12-18T15:02:19.542177Z | n/a | fixture binance/bookTicker_BTCUSDT.json |
+| 1024ex_testnet | perp:BTC-USDC:orderbook | FIXTURE | 2026-12-18T15:02:19.355891Z | n/a | fixture 1024ex_testnet/perp_BTC-USDC_orderbook.json |
 | 1024ex_testnet | perp:BTC-USDC:spec | FIXTURE | 2026-12-18T15:02:19.157141Z | n/a | fixture 1024ex_testnet/perp_BTC-USDC_spec.json |
 | 1024ex_testnet | perp:BTC-USDC:ticker | FIXTURE | 2026-12-18T15:02:19.275754Z | n/a | fixture 1024ex_testnet/perp_BTC-USDC_ticker.json |
-| 1024ex_testnet | perp:BTC-USDC:orderbook | FIXTURE | 2026-12-18T15:02:19.355891Z | n/a | fixture 1024ex_testnet/perp_BTC-USDC_orderbook.json |
+| binance | bookTicker:BTCUSDT | FIXTURE | 2026-12-18T15:02:19.542177Z | n/a | fixture binance/bookTicker_BTCUSDT.json |
 | binance | bookTicker:BTCUSDT | FIXTURE | 2026-12-18T15:02:19.542177Z | n/a | fixture binance/bookTicker_BTCUSDT.json |
 | binance | klines:BTCUSDT:1h:168 | FIXTURE | 2026-12-18T15:02:19.673256Z | n/a | fixture binance/klines_BTCUSDT_1h_168.json |
 
@@ -138,17 +138,17 @@ Equations:
 
 - ℹ️ **instrument_not_live**: btc_perp_1024ex: market data is fixture, not live
 - ℹ️ **instrument_not_live**: btc_reference: market data is fixture, not live
-- ⚠️ **testnet_order_not_filled**: pf-82e-cd821e-01-btc_perp_1024ex: TRADE_INSUFFICIENT_MARGIN: Insufficient margin: 6.717407 required, 0.000000 available
+- ⚠️ **testnet_order_not_filled**: pf-82e-23a22a-01-btc_perp_1024ex: TRADE_INSUFFICIENT_MARGIN: Insufficient margin: 6.717407 required, 0.000000 available
 
 ## Ledger
 
-`/private/tmp/claude-501/s/249034955185/scratchpad/pf/demo-home/positionforge/ledgers/pf-20261218T1456-16482e-cd821e.jsonl` · 2 events · head `0bd050de4e921bcd…` (replay with `positionforge ledger replay pf-20261218T1456-16482e-cd821e`)
+`$SNOWBANK_HOME/positionforge/ledgers/pf-20261218T1456-16482e-23a22a.jsonl` · 2 events · head `31c1a15a0c622970…` (replay with `positionforge ledger replay pf-20261218T1456-16482e-23a22a`)
 
 ## Run record
 
-- Request `pos-e0625e45df8e45cd821e` · positionforge 0.1.0 · schema positionforge.v1
-- As of 2026-12-18T14:56:44Z · started 2026-12-18T15:04:10.665244Z · 9 ms
+- Request `pos-625b7ace54f54e23a22a` · positionforge 0.1.0 · schema positionforge.v1
+- As of 2026-12-18T14:56:44Z · started 2026-12-18T15:05:46.193036Z · 9 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=1)
-- Code `3c2737e82ad2-dirty` · config `175e17ca3ba9e793` · input sha256 `16482e8c3a4d40b4…`
+- Code `eba10ef56b2f-dirty` · config `175e17ca3ba9e793` · input sha256 `16482e8c3a4d40b4…`
 - Simulation seed `373829260`
   - inference `positionforge.narrative` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T15:03:52.016461Z
