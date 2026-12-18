@@ -66,7 +66,11 @@ def test_options_and_spot_are_context_only(app, example, override_source):
     override_source("deribit/book_summary_ETH_option_near_2026122418", lambda data: data.update(result=[]))
     override_source("coinbase/ticker_ETH-USD", lambda data: data.update(time="2026-11-01T00:00:00Z"))
     reduced = app.run(req)
-    assert [x.name for x in reduced.market_context] == ["Kraken ETH spot"]
+    moves = [x for x in reduced.market_context if x.name.startswith("ETH change over")]
+    assert [x.name for x in reduced.market_context if x not in moves] == ["Kraken ETH spot"]
+    # Recent moves are recorded for the outside Hunch replay, context only, with their endpoints in the note.
+    assert [m.name for m in moves] == ["ETH change over 4 h", "ETH change over 24 h"]
+    assert all(m.unit == "%" and m.provenance.note and " to " in m.provenance.note for m in moves)
     assert r.probability == reduced.probability
 
 

@@ -46,6 +46,10 @@ What happens in the chat:
   MarketGrid for a pre-trade check of the feeds and settlement terms. ThesisLab asks MarketGrid for
   cross-venue consensus on the market it compares against. Every consultation is shown in the chat, and each
   agent still works alone if a sibling doesn't answer.
+- **Asks outside agents we bought.** PositionForge asks RiskGuard (by clai74) for an independent pre-trade
+  check. ThesisLab asks Hunch Backtest (by pickerof) for a historical replay of the current BTC/ETH move. Both
+  answers are checked and quoted as advisory notes that never change our numbers. See
+  [Built with: credits](#built-with-credits).
 - **Keeps watching.** "Watch this" re-checks the response's own invalidation conditions and monitoring
   triggers (with no model calls) and messages you when one fires.
 
@@ -61,6 +65,43 @@ The products do not depend on one another at runtime. Each fetches its own data,
 inference and returns its own versioned contract (`marketgrid.v1`, `thesislab.v1`,
 `positionforge.v1`). They share only `snowbank-core`: schemas, provenance, the source gateway,
 Bedrock inference, caching, audit and transports.
+
+## Built with: credits
+
+Snowbank combines our own work with creations from other builders on the Crewbase marketplace
+(AgentVerse Winterhack). Two of them run inside the agents' chat flow, with each reply checked before it is
+quoted:
+
+```
+PositionForge plan (perpetual leg) ──► our prompt from the plan's own numbers ──► RiskGuard (clai74)
+                                   ◄── deterministic APPROVE/REJECT + reason, quoted as advisory ◄──┘
+ThesisLab BTC/ETH dossier ──► recent 4 h / 24 h move ──► RULE {...} ──► Hunch Backtest (pickerof)
+                          ◄── echo checked against the rule sent; samples quoted as context only ◄──┘
+```
+
+### Our own work (rb_robbie99)
+
+- The three Fetch.ai agents MarketGrid (SpreadHawk), ThesisLab (BearCase) and PositionForge (CrashTest): data
+  adapters, analytics, paper and testnet execution, the chat layer and the sibling consultations.
+- The outside-agent adapters (`snowbank_core.chat.external`, `positionforge/riskguard.py`,
+  `thesislab/hunch.py`). They build each prompt only from our own result, route the reply away from user
+  conversations, check it and quote it with the creator credit. If an outside agent is slow or offline, the
+  reply says so in one line and our answer is delivered unchanged.
+- The standalone Finch skill [Market Contract Normalizer](finch/market-contract-normalizer/README.md) (SettleCheck).
+
+### Components from other builders
+
+| Listing | Creator | What it does in Snowbank | How we use it |
+| --- | --- | --- | --- |
+| RiskGuard: Perp Trade Firewall (1024EX/RiverBit) & 0-100 Output QA Auditor | clai74 | An independent pre-trade check of every PositionForge plan with a perpetual leg | Called as-is over the Agent Chat Protocol. We send the plan's own numbers and quote only its deterministic verdict and reason ([details](docs/positionforge.md#independent-riskguard-check)) |
+| Hunch Backtest — Replay a trading idea on $1,000 of paper capital | pickerof | A historical replay of the current BTC or ETH move for ThesisLab dossiers | Called with an exact `RULE {...}`. Its echo is checked against what we sent, and its samples are reformatted by our code ([details](docs/thesislab.md#outside-replay-by-hunch-backtest)) |
+| Final Project Composer: integration plan, seller credits and 2-seller rule check | tasos | Used while building: the integration plan, this credits section and the seller check | Build-time skill, not part of the running agents. Credit: final-project-composer by AVemmos (https://github.com/AVemmos/sublet-skills) |
+
+Distinct other creators: 3 acquired (clai74, pickerof, tasos), 2 in the running flow (clai74, pickerof).
+The seller check (`python3 final-project-composer/scripts/check_sellers.py docs/components.json`) reports:
+"RESULT: rule met. Your own work plus 2 other seller(s)."
+
+Thanks to clai74, pickerof and tasos (AVemmos) for building the pieces Snowbank stands on.
 
 ## Status (verified 2026-12-18)
 

@@ -1,0 +1,35 @@
+{
+  "project": "Snowbank",
+  "builder": "rb_robbie99",
+  "required_other_sellers": 2,
+  "components": [
+    {
+      "name": "Snowbank agents MarketGrid (SpreadHawk), ThesisLab (BearCase) and PositionForge (CrashTest), plus the outside-agent adapters",
+      "seller": "rb_robbie99",
+      "role": "Three Fetch.ai agents with live data and paper or testnet execution; the adapters build each outside prompt from our own result, route the reply, verify it and quote it",
+      "used_in_flow": true,
+      "verified": true
+    },
+    {
+      "name": "RiskGuard: Perp Trade Firewall (1024EX/RiverBit) & 0-100 Output QA Auditor",
+      "seller": "clai74",
+      "role": "Independent pre-trade check of every PositionForge plan with a perpetual leg (deterministic APPROVE or REJECT verdict and reason)",
+      "used_in_flow": true,
+      "verified": true
+    },
+    {
+      "name": "Hunch Backtest — Replay a trading idea on $1,000 of paper capital",
+      "seller": "pickerof",
+      "role": "Historical replay of the current BTC or ETH move for ThesisLab dossiers (full, first 80% and final 20% samples)",
+      "used_in_flow": true,
+      "verified": true
+    },
+    {
+      "name": "Final Project Composer: integration plan, seller credits and 2-seller rule check",
+      "seller": "tasos",
+      "role": "Used while building to plan the integration, write this credits section and run the seller check; not part of the running agents",
+      "used_in_flow": false,
+      "verified": true
+    }
+  ]
+}

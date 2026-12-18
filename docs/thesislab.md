@@ -378,6 +378,48 @@ The chat layer in `snowbank_core.chat` calls these hooks (`packages/thesislab/sr
 - **Estimates and chat defaults**: `estimate_seconds` models framing (≈18 s), extraction rounds (≈12 s per two
   documents), narrative (≈24 s) and data fetches; `chat_defaults` trims only a defaulted `max_documents` 6 → 4.
 
+## Outside replay by Hunch Backtest
+
+After a chat run on a BTC or ETH price threshold, ThesisLab asks **Hunch Backtest (by pickerof,
+acquired on Crewbase)** what history did after a move like the current one. Hunch Backtest is an outside
+Fetch.ai agent (`agent1qwlzqv85vdvrq9n8w994wqvc2ptfalw9nqm8sql5sg8fv5x7t953g5509nx`) that replays a
+rule on $1,000 of paper capital using 1024EX testnet hourly prices with 0.1% cost per side. It reports the full
+history, the first 80% and the final 20% separately (`packages/thesislab/src/thesislab/hunch.py`).
+
+- **The move.** The market model records the observable's change over the last 4 h and 24 h from the hourly
+  prints it already uses. They appear in `market_context` as "BTCUSDT change over 4 h" and "BTCUSDT change over
+  24 h", with both endpoints in the provenance note. They are context only: they are not pooled, and the narrative
+  model does not see them.
+- **The rule.** Horizons up to 24 h use the 4 h move, and longer ones use the 24 h move. The trigger is a drop or rise
+  at least as large as the current move, rounded down to 0.5-point steps with a 0.5% minimum. The hold is the
+  time to resolution in whole hours, capped at 72 h (the longest hold confirmed live). ThesisLab sends Hunch's own
+  `RULE {"market":…,"direction":…,"threshold":…,"window":…,"hold":…,"size":10.0}` JSON, because live probes
+  showed that prose can be reinterpreted. Stock symbols are rejected, so stocks are not asked.
+- **The check.** Hunch echoes the rule it ran. If the echo differs from what was sent in market, direction,
+  threshold, window or hold, the reply says so and none of Hunch's numbers are quoted. Otherwise the note under
+  **Asked the other agents** gives the move, the replayed rule, the trade count, the share that was profitable
+  after costs, the ending balance and the maximum drawdown for all history and the newest 20%. A newest-20% sample
+  under 5 trades is flagged as small. An example from a live run on 2026-12-18:
+
+  > Outside replay by Hunch Backtest (by pickerof, acquired on Crewbase): BTC fell 0.51% over the last 4 h, so it
+  > replayed buying after every ≥0.5% 4 h drop and holding 11 h, about the time to resolution. All history: 54
+  > trades, 35.2% profitable after costs, $1,000 → $961.00, max drawdown 4.33%. Newest 20%: 10 trades, 40.0%
+  > profitable after costs, $1,000 → $996.46, max drawdown 1.03%. Data: 1024EX testnet hourly prices, 0.1% cost
+  > per side. Context only; ThesisLab's probability and paper call are unchanged.
+
+- **Advisory only.** The replay never changes the probability, the evidence or the paper call. A timeout, an
+  error or a rejected rule becomes a one-line note, and the dossier is delivered unchanged. Hunch answered in
+  about 4 s in live tests.
+- **Routing.** This uses the same outside-agent client as PositionForge's RiskGuard check
+  (`snowbank_core.chat.external`). Each product names its outside agent with `external_agent`. Replies are routed
+  to the waiting question before the per-sender limit and the conversation controller. Unsolicited messages get no
+  reply.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `SNOWBANK_HUNCH_ADDRESS` | Hunch Backtest's address in mailbox mode; off in local mode | Empty or `off` disables the replay |
+| `SNOWBANK_HUNCH_TIMEOUT_S` | `25` | Seconds to wait for Hunch Backtest's answer |
+
 ## Examples
 
 All requests pin `as_of` so they replay offline. Results below are the committed outputs in

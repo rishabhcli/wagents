@@ -148,6 +148,7 @@ class CheckedService(ProductService[_Req, _Resp]):
     request_model = _Req
     response_model = _Resp
     package_root: ClassVar[Path] = Path(__file__).parent
+    external_agent: ClassVar[str | None] = "riskguard"
 
     def execute(self, request: _Req, ctx: RunContext) -> _Resp:
         return _Resp(value=request.value)
@@ -272,6 +273,8 @@ def clean_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> pytest.MonkeyP
         "SNOWBANK_AGENT_MODE",
         "SNOWBANK_RISKGUARD_ADDRESS",
         "SNOWBANK_RISKGUARD_TIMEOUT_S",
+        "SNOWBANK_HUNCH_ADDRESS",
+        "SNOWBANK_HUNCH_TIMEOUT_S",
         "SNOWBANK_ENV_FILE",
     ):
         monkeypatch.delenv(name, raising=False)
@@ -314,3 +317,74 @@ def test_summarize_quotes_only_riskguards_deterministic_verdict() -> None:
     ok = "**Deterministic Pre-Trade Firewall:** `APPROVE`\n- Leverage 2x is within 5x policy.\n---\nmore"
     assert summarize(ok) == "APPROVE: Leverage 2x is within 5x policy."
     assert summarize("plain answer   with  spaces") == "plain answer with spaces"
+
+
+# --------------------------------------------------------------------------------------------
+# several outside agents: each product names its own (RiskGuard, Hunch Backtest)
+# --------------------------------------------------------------------------------------------
+def test_hunch_defaults_follow_the_agent_mode_and_can_be_switched_off(clean_env: pytest.MonkeyPatch) -> None:
+    from snowbank_core.chat.external import HUNCH_ADDRESS
+
+    assert load_settings().hunch_address is None
+    clean_env.setenv("SNOWBANK_AGENT_MODE", "mailbox")
+    settings = load_settings()
+    assert settings.hunch_address == HUNCH_ADDRESS and settings.hunch_timeout_s == 25.0
+    clean_env.setenv("SNOWBANK_HUNCH_ADDRESS", "off")
+    clean_env.setenv("SNOWBANK_HUNCH_TIMEOUT_S", "15")
+    settings = load_settings()
+    assert settings.hunch_address is None and settings.hunch_timeout_s == 15.0
+    assert settings.riskguard_address == RISKGUARD_ADDRESS  # switching one off leaves the other alone
+    clean_env.setenv("SNOWBANK_HUNCH_ADDRESS", "nope")
+    with pytest.raises(ConfigError):
+        load_settings()
+
+
+class ReplayService(CheckedService):
+    product: ClassVar[str] = "thesislab"
+    external_agent: ClassVar[str | None] = "hunch"
+
+    def external_check_note(
+        self, request: _Req, response: _Resp, status: str, text: str | None, timeout_s: float
+    ) -> str | None:
+        return f"replay note: {status}: {text}" if status == "answered" else None
+
+
+def test_outside_client_follows_each_products_external_agent(tmp_path: Path) -> None:
+    from snowbank_core.agent import outside_client
+    from snowbank_core.chat.external import HUNCH_ADDRESS, HUNCH_CREDIT, HUNCH_PURPOSE
+
+    settings = make_settings(tmp_path, riskguard_address=RISKGUARD_ADDRESS, hunch_address=HUNCH_ADDRESS)
+    riskguard = outside_client(CheckedService(settings, audit=False), settings)
+    assert riskguard is not None and riskguard.address == RISKGUARD_ADDRESS and riskguard.credit == RISKGUARD_CREDIT
+    hunch = outside_client(ReplayService(settings, audit=False), settings)
+    assert hunch is not None and hunch.address == HUNCH_ADDRESS
+    assert (hunch.credit, hunch.purpose, hunch.name) == (HUNCH_CREDIT, HUNCH_PURPOSE, "Hunch Backtest")
+    off = make_settings(tmp_path, riskguard_address=RISKGUARD_ADDRESS, hunch_address=None)
+    assert outside_client(ReplayService(off, audit=False), off) is None
+
+
+def test_product_note_and_purpose_replace_the_generic_ones(tmp_path: Path) -> None:
+    from snowbank_core.chat.external import HUNCH_ADDRESS, HUNCH_CREDIT, HUNCH_PURPOSE
+
+    controller = ChatController(ReplayService(make_settings(tmp_path), audit=False), MemorySessionStore())
+    client = ExternalChatClient(
+        HUNCH_ADDRESS, name="Hunch Backtest", credit=HUNCH_CREDIT, purpose=HUNCH_PURPOSE, timeout_s=2
+    )
+    controller.external = client
+
+    class HunchCtx(Ctx):
+        async def send(self, to: str, msg: Any) -> None:
+            self.sent.append((to, msg))
+            if to == HUNCH_ADDRESS and isinstance(msg, ChatMessage):
+                back = Ctx(session=self.session)
+
+                async def answer() -> None:
+                    await asyncio.sleep(0)
+                    await client.on_message(back, HUNCH_ADDRESS, ChatMessage(content=[TextContent(text="RULE ok")]))
+
+                asyncio.get_running_loop().create_task(answer())
+
+    out = _chat(controller, HunchCtx(), json.dumps({"value": 3}))
+    texts = [m.text() for m in out]
+    assert any(f"Asking **{HUNCH_CREDIT}** for {HUNCH_PURPOSE}" in t for t in texts)
+    assert "replay note: answered: RULE ok" in texts[-1]

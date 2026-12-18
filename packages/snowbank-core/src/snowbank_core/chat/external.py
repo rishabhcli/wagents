@@ -1,7 +1,9 @@
 """One-question chats with an outside agent over the Agent Chat Protocol.
 
 PositionForge asks RiskGuard (by clai74, acquired on the Crewbase marketplace) for an independent
-pre-trade check. RiskGuard speaks only the Agent Chat Protocol, so its answer arrives at our own
+pre-trade check, and ThesisLab asks Hunch Backtest (by pickerof, also acquired there) for a
+historical replay. Each product uses at most one outside agent, chosen by its service's
+``external_agent``. Both speak only the Agent Chat Protocol, so their answers arrive at our own
 ``ChatMessage`` handler like any other chat. :class:`ExternalChatClient` sends one prompt, then the
 agent's chat handler routes every message from that address here (before the sender limiter and
 the conversation controller):
@@ -29,6 +31,11 @@ _LOG = get_logger("chat.external")
 RISKGUARD_ADDRESS = "agent1qd5rqhvj5858xff7w8j39fmafjkupr9mfz4p9gkqkf64mezv98weqc3749r"
 RISKGUARD_NAME = "RiskGuard"
 RISKGUARD_CREDIT = "RiskGuard (by clai74, acquired on Crewbase)"
+RISKGUARD_PURPOSE = "an independent check of the plan"
+HUNCH_ADDRESS = "agent1qwlzqv85vdvrq9n8w994wqvc2ptfalw9nqm8sql5sg8fv5x7t953g5509nx"
+HUNCH_NAME = "Hunch Backtest"
+HUNCH_CREDIT = "Hunch Backtest (by pickerof, acquired on Crewbase)"
+HUNCH_PURPOSE = "a historical replay of the current setup"
 MAX_QUOTE_CHARS = 700
 
 
@@ -87,11 +94,13 @@ class ExternalChatClient:
         *,
         name: str = RISKGUARD_NAME,
         credit: str = RISKGUARD_CREDIT,
+        purpose: str = RISKGUARD_PURPOSE,
         timeout_s: float = 25.0,
     ) -> None:
         self.address = address
         self.name = name
         self.credit = credit
+        self.purpose = purpose
         self.timeout_s = timeout_s
         self._waiting: list[_Waiter] = []
 

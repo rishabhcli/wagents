@@ -982,8 +982,9 @@ class ChatController:
             prompt = self._external_prompt(request, response)
             if prompt is not None and self.external is not None:
                 self._update_active(sender, active, f"asking {self.external.name}")
-                yield _progress(f"Asking **{self.external.credit}** for an independent check of the plan…")
-                notes.append(self.external.note(await self.external.ask(ctx, prompt)))
+                yield _progress(f"Asking **{self.external.credit}** for {self.external.purpose}…")
+                reply = await self.external.ask(ctx, prompt)
+                notes.append(self._external_note(request, response, reply))
             yield self._deliver(sender, request, response, notes)
         finally:
             self._end_active(sender, active)
@@ -997,6 +998,17 @@ class ChatController:
             log_event(_LOG, 30, "external_check_prompt failed", product=self.service.product, error=type(exc).__name__)
             return None
         return prompt.strip() if isinstance(prompt, str) and prompt.strip() else None
+
+    def _external_note(self, request: Any, response: Any, reply: Any) -> str:
+        """The product's own line for the outside answer, else the client's generic one."""
+        try:
+            note = self.service.external_check_note(
+                request, response, reply.status, reply.text, self.external.timeout_s
+            )
+        except Exception as exc:
+            log_event(_LOG, 30, "external_check_note failed", product=self.service.product, error=type(exc).__name__)
+            note = None
+        return note if isinstance(note, str) and note.strip() else str(self.external.note(reply))
 
     def _deliver(self, sender: str, request: Any, response: Any, notes: list[str]) -> ChatMessage:
         summary = self.service.chat_summary(response)

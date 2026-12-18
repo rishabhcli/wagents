@@ -160,6 +160,29 @@ def _error_payload(exc: Exception) -> tuple[str, str]:
     return "error", body.model_dump_json()
 
 
+def outside_client(service: ProductService[Any, Any], settings: Settings) -> Any:
+    """The outside chat agent ``service`` asks after chat runs (``service.external_agent``), or None.
+
+    PositionForge asks RiskGuard and ThesisLab asks Hunch Backtest. Each is on by default only in
+    mailbox mode and disabled by setting its address to ``off``.
+    """
+    from snowbank_core.chat import external as ext
+
+    if type(service).external_check_prompt is ProductService.external_check_prompt:
+        return None
+    if service.external_agent == "riskguard" and settings.riskguard_address:
+        return ext.ExternalChatClient(settings.riskguard_address, timeout_s=settings.riskguard_timeout_s)
+    if service.external_agent == "hunch" and settings.hunch_address:
+        return ext.ExternalChatClient(
+            settings.hunch_address,
+            name=ext.HUNCH_NAME,
+            credit=ext.HUNCH_CREDIT,
+            purpose=ext.HUNCH_PURPOSE,
+            timeout_s=settings.hunch_timeout_s,
+        )
+    return None
+
+
 def build_agent(
     service: ProductService[Any, Any],
     *,
@@ -208,11 +231,8 @@ def build_agent(
 
     limiter = SenderLimiter(settings.sender_limits, blocked=settings.blocked_senders, exempt=_is_sibling)
 
-    # -- outside advisory check (RiskGuard), only for products that ask one ----------------------
-    if settings.riskguard_address and type(service).external_check_prompt is not ProductService.external_check_prompt:
-        from snowbank_core.chat.external import ExternalChatClient
-
-        controller.external = ExternalChatClient(settings.riskguard_address, timeout_s=settings.riskguard_timeout_s)
+    # -- outside advisory check (RiskGuard or Hunch Backtest), only for products that ask one ---------
+    controller.external = outside_client(service, settings)
 
     def _log_rejection(sender: str, kind: str, admission: Any) -> None:
         log_event(

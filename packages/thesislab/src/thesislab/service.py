@@ -19,7 +19,7 @@ from snowbank_core.service import ProductService, extract_json_object
 from snowbank_core.timeutil import utcnow
 from snowbank_core.validation import issue
 
-from thesislab import __version__
+from thesislab import __version__, hunch
 from thesislab import chat as tchat
 from thesislab.adapters.markets import fetch_market
 from thesislab.forecasts import ForecastStore
@@ -38,6 +38,7 @@ class ThesisLabService(ProductService[ThesisRequest, ThesisResponse]):
     request_model = ThesisRequest
     response_model = ThesisResponse
     package_root: ClassVar[Path] = PACKAGE_ROOT
+    external_agent: ClassVar[str | None] = "hunch"
     discovery_example: ClassVar[str] = (
         "BearCase example with fictional inputs. For BTC above $100,000 at year-end UTC, suppose the "
         "forecast is 52–60% and a YES contract costs 58¢. Expected profit ranges from −6¢ to +2¢ per "
@@ -325,6 +326,14 @@ class ThesisLabService(ProductService[ThesisRequest, ThesisResponse]):
         self, request: ThesisRequest, results: list[ConsultResult]
     ) -> tuple[ThesisRequest, list[str]]:
         return tchat.apply_marketgrid(request, results, self.request_hash(request))
+
+    def external_check_prompt(self, request: ThesisRequest, response: ThesisResponse) -> str | None:
+        return hunch.check_prompt(response)
+
+    def external_check_note(
+        self, request: ThesisRequest, response: ThesisResponse, status: str, text: str | None, timeout_s: float
+    ) -> str | None:
+        return hunch.check_note(response, status, text, timeout_s)
 
 
 _ASSETS = {

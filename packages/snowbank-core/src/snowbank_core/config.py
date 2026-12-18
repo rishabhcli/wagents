@@ -223,6 +223,10 @@ class Settings(BaseModel):
     # (PositionForge). On by default only in mailbox (published) mode; None disables it.
     riskguard_address: str | None = None
     riskguard_timeout_s: float = Field(default=25.0, gt=0, le=120)
+    # Outside Hunch Backtest agent asked for a historical replay by ThesisLab (BTC/ETH dossiers).
+    # Same defaults: on only in mailbox (published) mode; None disables it.
+    hunch_address: str | None = None
+    hunch_timeout_s: float = Field(default=25.0, gt=0, le=120)
     # Payment Protocol: off, or testnet FET only (never mainnet).
     payments: Literal["off", "testnet"] = "off"
 
@@ -305,17 +309,26 @@ def _bool(value: str | None) -> bool:
 
 def _riskguard_address(raw: str | None, agent_mode: str) -> str | None:
     """``SNOWBANK_RISKGUARD_ADDRESS``: unset means on in mailbox mode only; empty or ``off`` disables."""
-    if raw is None:
-        if agent_mode != "mailbox":
-            return None
-        from snowbank_core.chat.external import RISKGUARD_ADDRESS
+    from snowbank_core.chat.external import RISKGUARD_ADDRESS
 
-        return RISKGUARD_ADDRESS
+    return _outside_address(raw, agent_mode, RISKGUARD_ADDRESS, "SNOWBANK_RISKGUARD_ADDRESS")
+
+
+def _hunch_address(raw: str | None, agent_mode: str) -> str | None:
+    """``SNOWBANK_HUNCH_ADDRESS``: unset means on in mailbox mode only; empty or ``off`` disables."""
+    from snowbank_core.chat.external import HUNCH_ADDRESS
+
+    return _outside_address(raw, agent_mode, HUNCH_ADDRESS, "SNOWBANK_HUNCH_ADDRESS")
+
+
+def _outside_address(raw: str | None, agent_mode: str, default: str, env_name: str) -> str | None:
+    if raw is None:
+        return default if agent_mode == "mailbox" else None
     value = raw.strip()
     if value.lower() in {"", "off", "0", "false", "no", "none"}:
         return None
     if not value.startswith("agent1"):
-        raise ConfigError(f"SNOWBANK_RISKGUARD_ADDRESS must be an agent1… address or 'off', got {value!r}")
+        raise ConfigError(f"{env_name} must be an agent1… address or 'off', got {value!r}")
     return value
 
 
@@ -424,6 +437,13 @@ def load_settings(**overrides: Any) -> Settings:
             (get("SNOWBANK_AGENT_MODE") or "local").strip().lower(),
         ),
         "riskguard_timeout_s": float(get("SNOWBANK_RISKGUARD_TIMEOUT_S") or 25.0),
+        "hunch_address": _hunch_address(
+            os.environ["SNOWBANK_HUNCH_ADDRESS"]
+            if "SNOWBANK_HUNCH_ADDRESS" in os.environ
+            else file_values.get("SNOWBANK_HUNCH_ADDRESS"),
+            (get("SNOWBANK_AGENT_MODE") or "local").strip().lower(),
+        ),
+        "hunch_timeout_s": float(get("SNOWBANK_HUNCH_TIMEOUT_S") or 25.0),
         "payments": (get("SNOWBANK_PAYMENTS") or "off").strip().lower(),
     }
     values.update({k: v for k, v in overrides.items() if v is not None})

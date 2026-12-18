@@ -72,6 +72,7 @@ from thesislab.schemas import (
 
 MODEL_VERSION = "thesislab-model-2026.12.18"
 ESTIMATOR_FAMILIES = {"market_model", "macro_model", "prediction_market", "historical_analogues", "prior"}
+_RECENT_MOVE = re.compile(r" change over \d+ h$")
 GAS_KEYWORDS = ("natural gas", "natgas", "henry hub", "mmbtu", "dhhngsp", "gas storage")
 
 
@@ -728,6 +729,31 @@ class Pipeline:
             (end - last).total_seconds() / 3600.0, 0.0
         )
 
+    def _narrative_context(self) -> list[ObservedInput]:
+        """Context items the narrative may cite: the recent-move items exist only for the outside replay."""
+        return [i for i in self.g.context if not _RECENT_MOVE.search(i.name)]
+
+    def _recent_moves(self, series: Series, pts: list[tuple[datetime, float]]) -> None:
+        """Context-only percentage changes over the last 4 h and 24 h of hourly prints (never pooled).
+
+        The outside Hunch Backtest replay asks what history did after a move like the current one, so
+        the move it conditions on is recorded here with its own provenance.
+        """
+        last_t, last_v = pts[-1]
+        by_time = dict(pts)
+        obs = self.req.target.observable
+        label = obs.series if obs is not None else series.series_id
+        for hours in (4, 24):
+            name = f"{label} change over {hours} h"
+            then = by_time.get(last_t - timedelta(hours=hours))
+            if then is None or then <= 0 or any(c.name == name for c in self.g.context):
+                continue
+            change = round((last_v / then - 1.0) * 100.0, 3)
+            note = f"{then:.6g} at {last_t - timedelta(hours=hours):%Y-%m-%d %H:%MZ} to {last_v:.6g} at {last_t:%Y-%m-%d %H:%MZ}"
+            self.g.context.append(
+                ObservedInput(name=name, value=change, unit="%", provenance=series.provenance_at(last_t, change, note))
+            )
+
     def _market_family(self) -> fam.EstimatorResult | None:
         if not self._level_target():
             self._skip(
@@ -757,6 +783,8 @@ class Pipeline:
         inputs = [
             ObservedInput(name="spot", value=last_v, unit=series.unit, provenance=series.provenance_at(last_t, last_v))
         ]
+        if freq == "hourly" and series.source in ("binance", "hyperliquid"):
+            self._recent_moves(series, pts)
         result.rationale = (
             f"spot {last_v:.6g} at the last print ({last_t:%Y-%m-%d %H:%MZ}) vs strike {strike:.6g}; "
             f"{horizon_eff:.1f} h from that print to resolution ({self.horizon_hours:.1f} h from as_of); "
@@ -2278,10 +2306,10 @@ class Pipeline:
                 {
                     "context_only_excluded_from_posterior": [
                         {"name": i.name, "value": i.value, "unit": i.unit, "note": i.provenance.note}
-                        for i in self.g.context
+                        for i in self._narrative_context()
                     ]
                 }
-                if self.g.context
+                if self._narrative_context()
                 else {}
             ),
             "family_details": {

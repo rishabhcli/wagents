@@ -43,6 +43,8 @@ class ProductService(ABC, Generic[Req, Resp]):
     response_model: ClassVar[type[BaseModel]]
     package_root: ClassVar[Path]
     description: ClassVar[str] = ""
+    # Outside chat agent asked about finished chat runs: "riskguard", "hunch" or None (see chat.external).
+    external_agent: ClassVar[str | None] = None
 
     def __init__(
         self,
@@ -163,6 +165,15 @@ class ProductService(ABC, Generic[Req, Resp]):
 
         Products that return a prompt get one advisory answer quoted in the chat reply. The answer never
         changes the response. Default: no outside check.
+        """
+        return None
+
+    def external_check_note(
+        self, request: Req, response: Resp, status: str, text: str | None, timeout_s: float
+    ) -> str | None:
+        """The line shown for the outside agent's answer, or None to use the client's generic note.
+
+        ``status`` is "answered", "timeout", "unavailable" or "error"; ``text`` is the reply when answered.
         """
         return None
 
