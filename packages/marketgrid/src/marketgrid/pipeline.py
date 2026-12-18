@@ -1175,7 +1175,10 @@ _TASK_RANK = {
     "marketgrid.narrative": 3,
 }
 _FEED_QUALITY = re.compile(
-    r"\b(trust\w*|reliab\w*|usable as evidence|credib\w*|which feeds?|data quality|accura\w*)\b", re.I
+    r"\b(trust\w*|reliab\w*|usable as evidence|credib\w*|which feeds?|data quality|accura\w*|"
+    r"(?:feed|data|quote|price) freshness|(?:flag|identify|check for|report|highlight) (?:any )?"
+    r"(?:stale|conflicting) (?:feeds?|quotes?|prices?|data))\b",
+    re.I,
 )
 _ADVICE = re.compile(r"\b(should i|buy|sell|long|short|advice|recommend\w*)\b", re.I)
 _NAME_WITH_DIGITS = re.compile(r"(?i)\b1024\s*ex\b")

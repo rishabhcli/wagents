@@ -146,6 +146,25 @@ def _candidates() -> list[ev.Candidate]:
 INTENT = ParsedIntent(assets=["BTC"], venues=[Venue.EX1024], fields=[], comparison="cross_venue", parsed_by="model")
 
 
+def test_stale_feed_checks_are_supported_without_accepting_advice(tmp_path: Path) -> None:
+    scripted = ScriptedProvider(
+        {
+            "ParsedRequest": {
+                "assets": ["ETH"],
+                "venues": ["coinbase", "kraken"],
+                "fields": ["price"],
+                "instruments": [],
+                "unsupported": ["flag any stale feeds", "which feeds should I buy on?", "email me tomorrow"],
+            }
+        }
+    )
+    pipe = _pipeline(tmp_path, scripted)
+    pipe.req = MarketGridRequest(question="Compare ETH on Coinbase and Kraken. Flag any stale feeds.")
+    intent = pipe._intent()
+    assert intent.unsupported == ["which feeds should I buy on?", "email me tomorrow"]
+    assert any("flag any stale feeds" in note and "stale/conflict" in note for note in intent.notes)
+
+
 def test_model_contract_matches_are_validated_against_venue_listings(tmp_path: Path) -> None:
     scripted = ScriptedProvider(
         {
