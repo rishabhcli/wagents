@@ -168,6 +168,7 @@ scripts/                  demo_all.sh, start_agents.sh, verify_clean.sh, record_
 - [Configuration](docs/configuration.md) · [Secret handling](docs/secret-handling.md) · [Inference and model selection](docs/inference.md) · [Local agents](docs/local-agents.md)
 - [Verified venue and data-source APIs](docs/research/venue-apis.md)
 - Planning: [Finance agent design](docs/finance-agents.md) · [Market research](docs/finance-market-research.md) · [Field guide](docs/finance-field-guide.md) · [Event context](docs/winterhack-context.md)
+- [Published marketplace listings and buyer prompts](docs/sponsor-integrations.md#published-crewbase-listings)
 
 ## Scope
 

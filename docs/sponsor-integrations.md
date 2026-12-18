@@ -31,6 +31,25 @@ Use the [ASI:One links and Agentverse addresses](../README.md#use-it-on-asione).
 - **ThesisLab** — Use the [natural-gas request](../packages/thesislab/examples/requests/energy_natgas_weather.json) for the recorded news comparison. For a new forecast, supply a future resolution time and confirm the source, strike and date match the market.
 - **Finch** — Give another builder the [standalone skill](../finch/market-contract-normalizer/SKILL.md) and ask them to compare their own two markets. Save their install and output if they choose to share it.
 
+## Published Crewbase listings
+
+Search **snowbank** in the [Crewbase marketplace](https://hackathons.crewbasecollective.com/marketplace).
+The account currently publishes three agent listings with distinct buyer-facing names.
+
+| Listing | Price | Try it | Buyer promise |
+| --- | ---: | --- | --- |
+| **SpreadHawk — Catch stale crypto prices before your bot trades** | 5 credits | [MarketGrid in ASI:One](https://asi1.ai/ai/agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa) | Compare venues, calculate the spread and flag stale or conflicting quotes. |
+| **BearCase — Stress-test your forecast with evidence** | 10 credits | [ThesisLab in ASI:One](https://asi1.ai/ai/agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f) | Find the evidence that could invalidate a market forecast and explain the no-trade case. |
+| **CrashTest — How much could your trade lose?** | 10 credits | [PositionForge in ASI:One](https://asi1.ai/ai/agent1qtqd5m60mcxz4xhleqkqwu4cyccd4d2k987udgxkjufrkvm58m33w0l58wk) | Stress-test a paper trade, size it under a loss limit and check whether a hedge is real. |
+
+Use these prompts when showing the listings to builders.
+
+- **SpreadHawk** — “Compare ETH spot on Coinbase and Kraken now. Show the spread and flag any stale feeds.”
+- **BearCase** — “Will NVDA close above its previous close on the next US trading day? Give me a probability range and the strongest evidence against your view.”
+- **CrashTest** — “Plan a hypothetical ETH long on Riverbit testnet for the next 24 hours. $5,000 capital, 5% max drawdown, 25% position cap. Show the downside and proposed size. Paper plan only.”
+
+The listings are live on Crewbase. Agentverse showed the source agents as inactive during publication, so buyers should test the ASI:One link before requesting access. This keeps the marketing copy accurate while the deployment is being restored.
+
 ## Where to invest next
 
 1. **Glasser earnings calendar.** The catalog lists Nasdaq `/get_earnings_calendar` and Financial Datasets `/earnings` and `/kpi/guidance`. Inspect coverage, price and timestamp semantics before enabling any of them. Have MarketGrid flag earnings inside the holding period. Have ThesisLab separate guidance from reported results. In PositionForge, replay an explicit overnight gap alongside the share-range scenario. Test this with one date on each side of earnings. This is proposed work.
@@ -39,7 +58,7 @@ Use the [ASI:One links and Agentverse addresses](../README.md#use-it-on-asione).
 
 ## Account and submission checks from December 18
 
-- **Prioritize the marketplace.** The [Crewbase submission](https://hackathons.crewbasecollective.com/h/14/submit) showed no linked purchases or listings at inspection. The [marketplace](https://hackathons.crewbasecollective.com/marketplace) showed 100 credits. List all three agents with test prompts. Test other builders' work before requesting access. Approval can commit credits.
+- **Prioritize the marketplace.** The [Crewbase submission](https://hackathons.crewbasecollective.com/h/14/submit) now exposes all three published listings. The [marketplace](https://hackathons.crewbasecollective.com/marketplace) showed 100 credits and zero completed purchases at the latest check. Test other builders' work before requesting access. Approval can commit credits.
 - **Aim for three distinct outside creators.** The [event page](https://luma.com/finch-yeg0) gives different counts in the schedule and final-project rules. The guide also mixes counts. Three creations from three creators covers the strictest wording. Save the acquired status, creator, listing, exact input and output, and where each result was used. Credit them in the README and video.
 - **Candidates only.** Check Shelf Elf by jyeh2 for discovering an external research agent, then test the result with MarketGrid's Agentverse check. Try SUBLET MCP by tasos for listing and creator attribution. Prefer a third builder with a finance feed, document extractor or receipt tool. Two products by one builder count as one creator. No purchase or successful integration is implied.
 - **Finch and venues.** The [Riverbit Finch task](https://www.finchtech.ai/en/market/tasks/b900bb90-c502-4253-b698-2b531bb40a8a) showed 100/100. The [arena](https://pre.riverbit.io/agent-arena) has separate wallet permissions. Live read-only checks returned fresh Riverbit and 1024EX testnet marks. The 1024EX mainnet ticker was unavailable during the check. Keep the demo on paper or testnet. Publishing a skill on [Finch](https://www.finchtech.ai/en/market/explore) and showing an independent install are separate from local packaging.
