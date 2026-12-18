@@ -213,10 +213,10 @@ Settlement terms: _If the simple average of the sixty seconds of CF Benchmarks' 
 _No warnings._
 
 ## Run metadata
-- Request `the-e1dfcd152edf4a92a732` · thesislab 0.1.0 · schema thesislab.v1
-- As of 2026-12-18T11:07:32Z · started 2026-12-18T11:12:41.269330Z · 51 ms
+- Request `the-ec5b5da19cf74535acd1` · thesislab 0.1.0 · schema thesislab.v1
+- As of 2026-12-18T11:07:32Z · started 2026-12-18T14:55:31.818677Z · 56 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=7)
-- Code `1e754bde557a-dirty` · config `adbb92ccd5046d09` · input sha256 `ed81865af46b3b50…`
+- Code `22f022812041` · config `175e17ca3ba9e793` · input sha256 `ed81865af46b3b50…`
 - Simulation seed `3984688730`
   - inference `thesislab.dossier_narrative` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T11:08:48.564816Z
   - inference `thesislab.dossier_narrative` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T11:08:31.691364Z

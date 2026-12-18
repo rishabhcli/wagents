@@ -264,10 +264,10 @@ Settlement terms: _If the close price of the 1-minute candlestick for natural ga
 - ⚠️ **stale_price**: latest NG.RNGWHHD.D observation is 82.8 h old at as_of
 
 ## Run metadata
-- Request `the-ea41a4bd0afd40d9ae54` · thesislab 0.1.0 · schema thesislab.v1
-- As of 2026-12-18T10:46:42Z · started 2026-12-18T11:12:41.464193Z · 87 ms
+- Request `the-2fdd4c9b520b4513a523` · thesislab 0.1.0 · schema thesislab.v1
+- As of 2026-12-18T10:46:42Z · started 2026-12-18T14:55:32.015137Z · 89 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=8)
-- Code `1e754bde557a-dirty` · config `adbb92ccd5046d09` · input sha256 `d8bb62b1db184b32…`
+- Code `22f022812041` · config `175e17ca3ba9e793` · input sha256 `d8bb62b1db184b32…`
 - Simulation seed `3636159153`
   - inference `thesislab.dossier_narrative` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T11:12:40.959926Z
   - inference `thesislab.extract_evidence` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T11:10:16.437827Z

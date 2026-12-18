@@ -326,7 +326,7 @@ Model: Claude Opus 4.6 (`us.anthropic.claude-opus-4-6-v1`) through the core Bedr
 | `thesislab.dossier_narrative` | `thesislab.narrative.2026-12-18.2` | computed facts only | summary, scenario explanations, opposing evidence, what would change the view |
 
 Extraction runs two documents at a time (larger bursts were throttled). Fixture replay covers every
-model call in every example. The build used 79 successful live model calls; another 9 attempts
+model call in every example. The build used 84 successful live model calls, including the live demo; another 9 attempts
 failed (an expired AWS session and throttling).
 
 ## Examples
@@ -336,7 +336,7 @@ All requests pin `as_of` so they replay offline. Results below are the committed
 
 | request | what it exercises | result |
 | --- | --- | --- |
-| `macro_cpi_kalshi` | BLS CPI-U month-over-month with reporting rounding (effective threshold −0.05); FRED gasoline nowcast; Kalshi `KXCPI-26DEC-T-0.1`; central-bank research and arXiv/NBER evidence (one claim caught dating "December" as 2026, graded D) | 50.3%–64.8% (median 57.1%) vs market mid 0.465. **No position**: conservative edge 0.006 < 0.03, and the nowcast's walk-forward skill (BSS −0.049 over 81 months) is not significant |
+| `macro_cpi_kalshi` | BLS CPI-U month-over-month with reporting rounding (effective threshold −0.05); FRED gasoline nowcast; Kalshi `KXCPI-26DEC-T-0.1`; central-bank research and arXiv/NBER evidence. One claim reads a February 2026 post's "December" as December 2025; the passage does not state the year, so the claim is graded D | 50.3%–64.8% (median 57.1%) vs market mid 0.465. **No position**: conservative edge 0.006 < 0.03, and the nowcast's walk-forward skill (BSS −0.049 over 81 months) is not significant |
 | `btc_threshold_kalshi` | Binance hourly market model with a 150-case walk-forward; analogues; funding from OKX, Riverbit and 1024EX; Kalshi `KXBTCD-26DEC1817-T44499.99` same-event check (BRTI rules); arXiv and NBER evidence | 48.9%–57.7% (median 53.4%) vs mid 0.565. **No position**: no edge after costs and no significant skill |
 | `btc_threshold_ablation` | the same request with `prediction_market` disabled | 43.4%–57.7% (median 50.6%); the model-only view sits below the market, but without demonstrated skill it is reported, not traded |
 | `energy_natgas_weather` | EIA Henry Hub (business-daily), NWS and NCEI heating degree days (−25%), EIA storage (+6.2% vs 5-year), arXiv full texts with quoted equations, Glasser headlines, a Kalshi weekly natural-gas market on another date | 19.3%–36.9% (median 27.3%). The Kalshi market is excluded (different date, settlement source and strike). **No position** |
