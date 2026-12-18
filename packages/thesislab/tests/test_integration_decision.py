@@ -75,7 +75,7 @@ def test_position_when_every_check_passes(pipeline: Pipeline) -> None:
     assert depth is None or decision.contracts <= depth
     # expected value and the risk-averse certainty equivalent are positive at the conservative bound
     assert decision.expected_value is not None and decision.expected_value > 0
-    assert decision.certainty_equivalent_gain is not None and 0 < decision.certainty_equivalent_gain
+    assert decision.certainty_equivalent_gain is not None and decision.certainty_equivalent_gain > 0
     # fees follow Kalshi's published formula on the whole order
     assert kalshi_fee(ask, decision.contracts) <= decision.cost
 
