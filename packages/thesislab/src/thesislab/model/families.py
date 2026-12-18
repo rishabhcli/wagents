@@ -68,10 +68,13 @@ def log_returns(prices: Sequence[float]) -> np.ndarray:
 
 
 def ewma_vol(returns: np.ndarray, lam: float = 0.94) -> float:
-    """EWMA (RiskMetrics) volatility per observation interval."""
+    """EWMA (RiskMetrics) volatility per observation interval.
+
+    Zero-mean convention throughout: the recursion averages squared returns, so it is seeded with the
+    mean squared return of the first (up to) 20 observations rather than their demeaned variance."""
     if returns.size == 0:
         raise ValueError("no returns for volatility")
-    var = float(np.var(returns[: min(20, returns.size)])) if returns.size > 1 else float(returns[0] ** 2)
+    var = float(np.mean(np.square(returns[: min(20, returns.size)])))
     for r in returns:
         var = lam * var + (1 - lam) * float(r) ** 2
     return math.sqrt(max(var, 1e-12))

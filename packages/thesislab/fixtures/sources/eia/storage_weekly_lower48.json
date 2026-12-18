@@ -1,0 +1,416 @@
+{
+ "fixture_version": 1,
+ "source": "eia",
+ "resource": "storage:weekly:lower48",
+ "endpoint": "https://ir.eia.gov/ngs/wngsr.json",
+ "captured_at": "2026-12-18T10:46:49.573498Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "cddc4363ae4de03a7fd6759707a941feb9c2f7f8d74085f0a50e085402268aef",
+ "data": {
+  "release_name": "Weekly Natural Gas Storage Report",
+  "release_date": "2026-Dec-17 00:00:00",
+  "current_week": "2026-12-11",
+  "week_ago": "2026-12-04",
+  "year_ago": "2025-12-11",
+  "5yr_avg": "5-year (2021-25) average",
+  "fuel_type": "natural gas",
+  "process": "storage",
+  "periodicity": "weekly",
+  "series": [
+   {
+    "series_id": "png.nw2_epg0_swo_r48_bcf.w",
+    "name": "total lower 48 states",
+    "source": "U.S. Energy Information Administration",
+    "iso1366": "USA",
+    "units": "billion cubic feet",
+    "unitsshort": "bcf",
+    "calculated": {
+     "5yr-avg": 3537,
+     "revision_flag_5yr-avg": "false",
+     "reclassification_flag_5yr-avg": "false",
+     "net_change": -55,
+     "revision_flag_net_change": "false",
+     "reclassification_flag_net_change": "false",
+     "implied_flow": -55,
+     "revision_flag_implied_flow": "false",
+     "reclassification_flag_implied_flow": "false",
+     "pct-change_yrago": 4.2,
+     "revision_flag_pct-change_yrago": "false",
+     "reclassification_flag_pct-change_yrago": "false",
+     "pct-chg_5yr-avg": 6.2,
+     "revision_flag_pct-chg_5yr-avg": "false",
+     "reclassification_flag_pct-chg_5yr-avg": "false"
+    },
+    "data": [
+     [
+      "2026-12-11",
+      3756
+     ],
+     [
+      "2026-12-04",
+      3811
+     ],
+     [
+      "2025-12-11",
+      3603
+     ]
+    ],
+    "revision_flag": [
+     "false",
+     "false",
+     "false"
+    ],
+    "reclassification_flag": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "series_id": "png.nw2_epg0_swo_r31_bcf.w",
+    "name": "east region",
+    "source": "U.S. Energy Information Administration",
+    "iso1366": "USA",
+    "units": "billion cubic feet",
+    "unitsshort": "bcf",
+    "calculated": {
+     "5yr-avg": 822,
+     "revision_flag_5yr-avg": "false",
+     "reclassification_flag_5yr-avg": "false",
+     "net_change": -10,
+     "revision_flag_net_change": "false",
+     "reclassification_flag_net_change": "false",
+     "implied_flow": -10,
+     "revision_flag_implied_flow": "false",
+     "reclassification_flag_implied_flow": "false",
+     "pct-change_yrago": 11.2,
+     "revision_flag_pct-change_yrago": "false",
+     "reclassification_flag_pct-change_yrago": "false",
+     "pct-chg_5yr-avg": 8.8,
+     "revision_flag_pct-chg_5yr-avg": "false",
+     "reclassification_flag_pct-chg_5yr-avg": "false"
+    },
+    "data": [
+     [
+      "2026-12-11",
+      894
+     ],
+     [
+      "2026-12-04",
+      904
+     ],
+     [
+      "2025-12-11",
+      804
+     ]
+    ],
+    "revision_flag": [
+     "false",
+     "false",
+     "false"
+    ],
+    "reclassification_flag": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "series_id": "png.nw2_epg0_swo_r32_bcf.w",
+    "name": "midwest region",
+    "source": "U.S. Energy Information Administration",
+    "iso1366": "USA",
+    "units": "billion cubic feet",
+    "unitsshort": "bcf",
+    "calculated": {
+     "5yr-avg": 1002,
+     "revision_flag_5yr-avg": "false",
+     "reclassification_flag_5yr-avg": "false",
+     "net_change": -21,
+     "revision_flag_net_change": "false",
+     "reclassification_flag_net_change": "false",
+     "implied_flow": -21,
+     "revision_flag_implied_flow": "false",
+     "reclassification_flag_implied_flow": "false",
+     "pct-change_yrago": 9.1,
+     "revision_flag_pct-change_yrago": "false",
+     "reclassification_flag_pct-change_yrago": "false",
+     "pct-chg_5yr-avg": 6.2,
+     "revision_flag_pct-chg_5yr-avg": "false",
+     "reclassification_flag_pct-chg_5yr-avg": "false"
+    },
+    "data": [
+     [
+      "2026-12-11",
+      1064
+     ],
+     [
+      "2026-12-04",
+      1085
+     ],
+     [
+      "2025-12-11",
+      975
+     ]
+    ],
+    "revision_flag": [
+     "false",
+     "false",
+     "false"
+    ],
+    "reclassification_flag": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "series_id": "png.nw2_epg0_swo_r34_bcf.w",
+    "name": "mountain region",
+    "source": "U.S. Energy Information Administration",
+    "iso1366": "USA",
+    "units": "billion cubic feet",
+    "unitsshort": "bcf",
+    "calculated": {
+     "5yr-avg": 234,
+     "revision_flag_5yr-avg": "false",
+     "reclassification_flag_5yr-avg": "false",
+     "net_change": -9,
+     "revision_flag_net_change": "false",
+     "reclassification_flag_net_change": "false",
+     "implied_flow": -9,
+     "revision_flag_implied_flow": "false",
+     "reclassification_flag_implied_flow": "false",
+     "pct-change_yrago": -9.2,
+     "revision_flag_pct-change_yrago": "false",
+     "reclassification_flag_pct-change_yrago": "false",
+     "pct-chg_5yr-avg": 5.6,
+     "revision_flag_pct-chg_5yr-avg": "false",
+     "reclassification_flag_pct-chg_5yr-avg": "false"
+    },
+    "data": [
+     [
+      "2026-12-11",
+      247
+     ],
+     [
+      "2026-12-04",
+      256
+     ],
+     [
+      "2025-12-11",
+      272
+     ]
+    ],
+    "revision_flag": [
+     "false",
+     "false",
+     "false"
+    ],
+    "reclassification_flag": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "series_id": "png.nw2_epg0_swo_r35_bcf.w",
+    "name": "pacific region",
+    "source": "U.S. Energy Information Administration",
+    "iso1366": "USA",
+    "units": "billion cubic feet",
+    "unitsshort": "bcf",
+    "calculated": {
+     "5yr-avg": 269,
+     "revision_flag_5yr-avg": "false",
+     "reclassification_flag_5yr-avg": "false",
+     "net_change": -7,
+     "revision_flag_net_change": "false",
+     "reclassification_flag_net_change": "false",
+     "implied_flow": -7,
+     "revision_flag_implied_flow": "false",
+     "reclassification_flag_implied_flow": "false",
+     "pct-change_yrago": -4.6,
+     "revision_flag_pct-change_yrago": "false",
+     "reclassification_flag_pct-change_yrago": "false",
+     "pct-chg_5yr-avg": 7.8,
+     "revision_flag_pct-chg_5yr-avg": "false",
+     "reclassification_flag_pct-chg_5yr-avg": "false"
+    },
+    "data": [
+     [
+      "2026-12-11",
+      290
+     ],
+     [
+      "2026-12-04",
+      297
+     ],
+     [
+      "2025-12-11",
+      304
+     ]
+    ],
+    "revision_flag": [
+     "false",
+     "false",
+     "false"
+    ],
+    "reclassification_flag": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "series_id": "png.nw2_epg0_swo_r33_bcf.w",
+    "name": "south central region",
+    "source": "U.S. Energy Information Administration",
+    "iso1366": "USA",
+    "units": "billion cubic feet",
+    "unitsshort": "bcf",
+    "calculated": {
+     "5yr-avg": 1210,
+     "revision_flag_5yr-avg": "false",
+     "reclassification_flag_5yr-avg": "false",
+     "net_change": -9,
+     "revision_flag_net_change": "false",
+     "reclassification_flag_net_change": "false",
+     "implied_flow": -9,
+     "revision_flag_implied_flow": "false",
+     "reclassification_flag_implied_flow": "false",
+     "pct-change_yrago": 0.9,
+     "revision_flag_pct-change_yrago": "false",
+     "reclassification_flag_pct-change_yrago": "false",
+     "pct-chg_5yr-avg": 4.1,
+     "revision_flag_pct-chg_5yr-avg": "false",
+     "reclassification_flag_pct-chg_5yr-avg": "false"
+    },
+    "data": [
+     [
+      "2026-12-11",
+      1260
+     ],
+     [
+      "2026-12-04",
+      1269
+     ],
+     [
+      "2025-12-11",
+      1249
+     ]
+    ],
+    "revision_flag": [
+     "false",
+     "false",
+     "false"
+    ],
+    "reclassification_flag": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "series_id": "png.nw2_epg0_sso_r33_bcf.w",
+    "name": "south central salt region",
+    "source": "U.S. Energy Information Administration",
+    "iso1366": "USA",
+    "units": "billion cubic feet",
+    "unitsshort": "bcf",
+    "calculated": {
+     "5yr-avg": 336,
+     "revision_flag_5yr-avg": "false",
+     "reclassification_flag_5yr-avg": "false",
+     "net_change": 5,
+     "revision_flag_net_change": "false",
+     "reclassification_flag_net_change": "false",
+     "implied_flow": 5,
+     "revision_flag_implied_flow": "false",
+     "reclassification_flag_implied_flow": "false",
+     "pct-change_yrago": 4.7,
+     "revision_flag_pct-change_yrago": "false",
+     "reclassification_flag_pct-change_yrago": "false",
+     "pct-chg_5yr-avg": 6.0,
+     "revision_flag_pct-chg_5yr-avg": "false",
+     "reclassification_flag_pct-chg_5yr-avg": "false"
+    },
+    "data": [
+     [
+      "2026-12-11",
+      356
+     ],
+     [
+      "2026-12-04",
+      351
+     ],
+     [
+      "2025-12-11",
+      340
+     ]
+    ],
+    "revision_flag": [
+     "false",
+     "false",
+     "false"
+    ],
+    "reclassification_flag": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "series_id": "png.nw2_epg0_sno_r33_bcf.w",
+    "name": "south central nonsalt region",
+    "source": "U.S. Energy Information Administration",
+    "iso1366": "USA",
+    "units": "billion cubic feet",
+    "unitsshort": "bcf",
+    "calculated": {
+     "5yr-avg": 873,
+     "revision_flag_5yr-avg": "false",
+     "reclassification_flag_5yr-avg": "false",
+     "net_change": -13,
+     "revision_flag_net_change": "false",
+     "reclassification_flag_net_change": "false",
+     "implied_flow": -13,
+     "revision_flag_implied_flow": "false",
+     "reclassification_flag_implied_flow": "false",
+     "pct-change_yrago": -0.3,
+     "revision_flag_pct-change_yrago": "false",
+     "reclassification_flag_pct-change_yrago": "false",
+     "pct-chg_5yr-avg": 3.7,
+     "revision_flag_pct-chg_5yr-avg": "false",
+     "reclassification_flag_pct-chg_5yr-avg": "false"
+    },
+    "data": [
+     [
+      "2026-12-11",
+      905
+     ],
+     [
+      "2026-12-04",
+      918
+     ],
+     [
+      "2025-12-11",
+      908
+     ]
+    ],
+    "revision_flag": [
+     "false",
+     "false",
+     "false"
+    ],
+    "reclassification_flag": [
+     "false",
+     "false",
+     "false"
+    ]
+   }
+  ]
+ },
+ "notes": []
+}

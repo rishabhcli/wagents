@@ -1,0 +1,64 @@
+{
+ "input_sha256": "455f4c873828879e4e463c74bde589413f8538150fd5958c0be91b7d4e0a6577",
+ "input_tokens": 2601,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "ambiguities": [
+   "Whether 'increases by more than -0.1%' means strictly greater than -0.1% or greater than or equal to -0.1% (the market text says 'more than', implying strict inequality)",
+   "Seasonal-factor revisions could change the reported value after initial publication; resolution appears to use the first-published figure",
+   "A federal government shutdown could delay publication and extend the expiration date, shifting the resolution timeline",
+   "The target description specifies series CUSR0000SA0 but the Kalshi rules text does not explicitly name the series; it references the BLS CPI broadly"
+  ],
+  "comparator": ">",
+  "competing_hypotheses": [
+   "Shelter and core services inflation offset the energy decline in December, pushing MoM CPI above -0.1%",
+   "Seasonal-factor revisions move the reported December print relative to expectations",
+   "Energy-led disinflation keeps December CPI at or below -0.1% month over month",
+   "A broad-based demand slowdown reinforces the energy decline, pulling CPI further negative"
+  ],
+  "market_alignment": [
+   {
+    "market_id": "KXCPI-26DEC-T-0.1",
+    "mismatch_notes": [
+     "The target specifies series CUSR0000SA0 explicitly while the Kalshi rules text references the BLS CPI broadly without naming the specific series, though in practice they refer to the same number",
+     "The market close time is 2027-01-13T13:29:00 while target resolution_time is 2027-01-13T13:30:00, a trivial one-minute difference"
+    ],
+    "rule_quote": "If the Consumer Price Index (CPI) increases by more than -0.1% in December 2026, as reported to one decimal place, then the market resolves to Yes.",
+    "same_resolution_source": true,
+    "same_time": true,
+    "same_variable": true
+   }
+  ],
+  "notes": "The question asks whether the seasonally adjusted CPI-U MoM change for December 2026 will be strictly greater than -0.1%. The hypothesis posits energy-led disinflation keeps CPI at or below -0.1%, which would mean the market resolves No. The competing view is that sticky shelter and core services inflation offsets energy declines. The as_of date is 2026-12-18, so December data is still being collected; the BLS release is expected around 2027-01-13. Historical base rates strongly favor MoM CPI being above -0.1% in most months, as negative MoM CPI prints are relatively rare.",
+  "physical_mechanism": {
+   "applies": false,
+   "mechanism_chain": [],
+   "rationale": "CPI is a macroeconomic statistical aggregate reflecting a broad basket of consumer prices. While energy prices have a physical component (weather → heating demand → energy prices), the overall CPI is driven by a wide mix of economic, policy, and behavioral factors (wages, rent, monetary policy, supply chains) that are not primarily physical mechanisms. Forcing a single physical causal chain would be misleading.",
+   "required_data": []
+  },
+  "relevant_signal_families": [
+   "energy_prices",
+   "shelter_inflation",
+   "core_services_inflation",
+   "seasonal_factor_adjustments",
+   "food_prices"
+  ],
+  "search_terms": [
+   "US CPI December 2026 forecast",
+   "BLS CPI-U month over month outlook",
+   "energy prices CPI disinflation December 2026",
+   "core services inflation shelter CPI December 2026",
+   "seasonal adjustment CPI monthly revision"
+  ],
+  "target_variable": "BLS CPI-U all items, seasonally adjusted (series CUSR0000SA0), December 2026 month-over-month percent change, reported to one decimal place",
+  "threshold": -0.1,
+  "threshold_quote": "If the Consumer Price Index (CPI) increases by more than -0.1% in December 2026, as reported to one decimal place, then the market resolves to Yes.",
+  "unit": "percent"
+ },
+ "output_tokens": 879,
+ "prompt_version": "thesislab.frame.2026-12-18.1",
+ "recorded_at": "2026-12-18T10:50:19.019593+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.frame_question"
+}

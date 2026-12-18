@@ -1,0 +1,18 @@
+{
+ "input_sha256": "6a03d5b0a2f93e89f2d6034de9697ae8da39f6b37cd4246c8ff62e37f62b08b0",
+ "input_tokens": 2350,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "claims": [],
+  "document_relevant": false,
+  "equations": [],
+  "notes": "The document addresses unsupervised clustering of residential heating load profiles using natural gas boiler data from 29 buildings in Greece. It does not contain any information about Henry Hub natural gas spot prices, price forecasting, price drivers, or price distribution modeling. The connection to natural gas is only on the demand/consumption side for a small sample of Greek residential buildings, which is too indirect and localized to inform the specific target of Henry Hub spot price levels on December 31, 2026.",
+  "sample_definition": null
+ },
+ "output_tokens": 129,
+ "prompt_version": "thesislab.extract.2026-12-18.2",
+ "recorded_at": "2026-12-18T10:49:15.800959+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.extract_evidence"
+}

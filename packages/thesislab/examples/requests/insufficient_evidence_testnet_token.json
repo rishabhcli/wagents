@@ -10,6 +10,14 @@
     "resolution_source": "Riverbit testnet metaAndAssetCtxs markPx"
   },
   "decision_deadline": "2027-01-07T00:00:00Z",
-  "sources": {"families": ["papers"], "search_terms": ["Riverbit RBT token price"]},
-  "acceptable_uncertainty": 0.3
+  "sources": {
+    "families": [
+      "papers"
+    ],
+    "search_terms": [
+      "Riverbit RBT token price"
+    ]
+  },
+  "acceptable_uncertainty": 0.3,
+  "as_of": "2026-12-18T10:46:42Z"
 }

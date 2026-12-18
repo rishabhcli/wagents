@@ -1,0 +1,335 @@
+{
+  "schema_version": "thesislab.v1",
+  "status": "insufficient_evidence",
+  "metadata": {
+    "request_id": "the-a0393749cac746ef8d6d",
+    "product": "thesislab",
+    "product_version": "0.1.0",
+    "schema_version": "thesislab.v1",
+    "started_at": "2026-12-18T10:50:48.508325Z",
+    "finished_at": "2026-12-18T10:50:48.511281Z",
+    "duration_ms": 3.0,
+    "as_of": "2026-12-18T10:46:42Z",
+    "data_mode": "fixture",
+    "inference": {
+      "configured_mode": "fixture",
+      "model_id": "us.anthropic.claude-opus-4-6-v1",
+      "calls": [
+        {
+          "task": "thesislab.frame_question",
+          "prompt_version": "thesislab.frame.2026-12-18.1",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "807077207e0912b9c005c688d00b5a0d8918ed18744e4b50d9df27bcdb6a843f",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:50:06.410534Z",
+          "latency_ms": null,
+          "input_tokens": 2158,
+          "output_tokens": 654,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        }
+      ]
+    },
+    "code_version": "f5bcb07bc0b3-dirty",
+    "config_fingerprint": "ab2b91f7f25b70ca",
+    "input_sha256": "7e167580442a4b05ae35a1df826f2de298205f9163193a292ff7aee02fcf49b3",
+    "rng_seed": 2115401088
+  },
+  "question": "Will the Riverbit testnet RBT token trade above 150 before January 8, 2027?",
+  "hypothesis": null,
+  "target": {
+    "kind": "threshold",
+    "description": "Riverbit testnet RBT mark price exceeds 150 at any time before 2027-01-08T00:00:00Z.",
+    "observable": null,
+    "comparator": ">",
+    "threshold": 150.0,
+    "effective_threshold": 150.0,
+    "unit": "testnet USD",
+    "resolution_time": "2027-01-08T00:00:00Z",
+    "resolution_source": "Riverbit testnet metaAndAssetCtxs markPx",
+    "horizon_hours": 493.22,
+    "filled_by_model": [],
+    "ambiguities": [
+      "'Riverbit testnet' is not a widely known or publicly documented exchange; resolution source clarity depends on the availability and reliability of the Riverbit testnet metaAndAssetCtxs markPx endpoint.",
+      "Whether the mark price must be sustained above 150 or merely touch it once ('at any time') — the target description suggests any single observation suffices.",
+      "Testnet tokens typically have no real economic value; price dynamics may be driven by artificial liquidity, test participants, or manipulative behavior rather than genuine market forces.",
+      "It is unclear what order book depth or trading volume underpins the mark price, making it susceptible to anomalous prints.",
+      "No specification of how frequently the mark price is sampled or whether there is a minimum duration above the threshold."
+    ]
+  },
+  "competing_hypotheses": [
+    "(model-suggested) Low liquidity on the testnet allows a single participant to push the mark price above 150 through a large or manipulative order.",
+    "(model-suggested) The testnet remains inactive or thinly traded enough that the mark price stays near current levels and never reaches 150.",
+    "(model-suggested) A coordinated testnet event, airdrop, or promotional campaign drives speculative activity that pushes the price above 150.",
+    "(model-suggested) Technical issues or resets on the Riverbit testnet cause the mark price data to become unreliable or unavailable, leaving the question unresolvable."
+  ],
+  "probability": null,
+  "combination_method": "Weighted logarithmic pooling of estimator families (weights = declared base × walk-forward skill, Dirichlet-perturbed), then Bayesian log-likelihood-ratio updates from adjustment families; 20000 seeded Monte Carlo draws (seed 2115401088).",
+  "model_averaging_alternative": null,
+  "signal_families": [
+    {
+      "family": "market_model",
+      "role": "estimator",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "target is not a price level observed on Binance or FRED"
+    },
+    {
+      "family": "macro_model",
+      "role": "estimator",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "target is not a transformed macro print"
+    },
+    {
+      "family": "prediction_market",
+      "role": "estimator",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "prediction_markets family not allowed"
+    },
+    {
+      "family": "historical_analogues",
+      "role": "estimator",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "historical_analogues family not allowed"
+    },
+    {
+      "family": "funding_liquidity",
+      "role": "adjustment",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "no perpetual venues supplied"
+    },
+    {
+      "family": "physical_constraints",
+      "role": "adjustment",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "physical family not allowed"
+    },
+    {
+      "family": "literature",
+      "role": "adjustment",
+      "status": "unavailable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "no relevant evidence extracted"
+    },
+    {
+      "family": "company_industry",
+      "role": "adjustment",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "company family not allowed"
+    },
+    {
+      "family": "prior",
+      "role": "estimator",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "no prior supplied"
+    }
+  ],
+  "evidence": [],
+  "strongest_opposing_evidence": [],
+  "assumptions": [
+    {
+      "assumption_id": "A1",
+      "text": "Signal families are conditionally independent given the target after declared weighting; correlated literature is discounted geometrically.",
+      "kind": "model",
+      "source_id": null
+    },
+    {
+      "assumption_id": "A2",
+      "text": "Prediction markets are one prior among several, never ground truth; a market that settles on a different definition gets half weight and wider uncertainty and is never traded.",
+      "kind": "model",
+      "source_id": null
+    },
+    {
+      "assumption_id": "A3",
+      "text": "The probability range is the central credible interval of the Monte Carlo posterior, not a frequentist confidence interval.",
+      "kind": "model",
+      "source_id": null
+    }
+  ],
+  "equations": [
+    {
+      "equation_id": "M1",
+      "expression": "logit P = Σᵢ wᵢ·logit pᵢ + Σⱼ ℓⱼ",
+      "meaning": "posterior log-odds: weighted log pool of estimator families plus log likelihood ratios of adjustment families",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M2",
+      "expression": "wᵢ ∝ w₀ᵢ·clip(1 + BSSᵢ, 0.25, 2), w ~ Dirichlet(60·w)",
+      "meaning": "weights from declared base weights and walk-forward Brier skill, with weight uncertainty",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    }
+  ],
+  "scenario_tree": [],
+  "ablation": [],
+  "sensitivity": [],
+  "walk_forward": [],
+  "market_comparison": null,
+  "decision": {
+    "action": "no_position",
+    "execution": "paper",
+    "venue": null,
+    "market_id": null,
+    "contracts": 0,
+    "limit_price": null,
+    "cost": 0.0,
+    "max_loss": 0.0,
+    "expected_value": 0.0,
+    "expected_value_per_contract": null,
+    "certainty_equivalent_gain": null,
+    "kelly_fraction_full": null,
+    "kelly_fraction_applied": null,
+    "probability_used": null,
+    "reasons": [
+      "no paper decision was requested"
+    ],
+    "checks": []
+  },
+  "limitations": [
+    "evidence extraction skipped: no observable, market or prior is available to the allowed source families, so literature alone cannot form a probability"
+  ],
+  "invalidation_conditions": [],
+  "monitoring_triggers": [
+    {
+      "trigger_id": "T1",
+      "description": "Decision deadline approaching.",
+      "source": "clock",
+      "metric": "hours to decision deadline",
+      "condition": "≤ 24 h",
+      "action": "final re-run before the deadline"
+    }
+  ],
+  "forecast_record": null,
+  "narrative": {
+    "text": null,
+    "source": "unavailable",
+    "grounding": "not_applicable",
+    "ungrounded_numbers": [],
+    "note": "no probability was formed, so no narrative was written"
+  },
+  "sources": [
+    {
+      "source": "arxiv",
+      "resource": "search:(all:riverbit AND all:rbt AND all:token):max=6",
+      "status": "fixture",
+      "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:riverbit+AND+all:rbt+AND+all:token%29&start=0&max_results=6&sortBy=relevance",
+      "retrieved_at": "2026-12-18T10:46:59.945152Z",
+      "latency_ms": null,
+      "fixture_id": "arxiv/search_all_riverbit_AND_all_rbt_AND_all_token_max=6.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "nber",
+      "resource": "search:Riverbit RBT token price:rows=5",
+      "status": "fixture",
+      "endpoint": "https://api.crossref.org/works?filter=prefix:10.3386&query=Riverbit+RBT+token+price&rows=5&select=DOI,title,abstract,published,issued,author,URL",
+      "retrieved_at": "2026-12-18T10:47:00.518133Z",
+      "latency_ms": null,
+      "fixture_id": "nber/search_Riverbit_RBT_token_price_rows=5.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "semantic_scholar",
+      "resource": "search:Riverbit RBT token price:limit=6",
+      "status": "unavailable",
+      "endpoint": null,
+      "retrieved_at": null,
+      "latency_ms": null,
+      "fixture_id": null,
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": "no fixture recorded for this resource (data mode: fixture)",
+      "fallback_from": null
+    }
+  ],
+  "notices": [
+    {
+      "level": "critical",
+      "code": "insufficient_evidence",
+      "message": "No estimator family could produce a probability from the allowed sources; ThesisLab does not guess. Allow more source families or supply an observable or a market.",
+      "related": []
+    }
+  ]
+}
