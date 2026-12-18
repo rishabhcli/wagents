@@ -7,11 +7,15 @@ import json
 import logging
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from snowbank_core.agent import address_book_path, read_address_book
 from snowbank_core.audit import AuditLog
 from snowbank_core.config import Settings, find_repo_root, inference_config_path, load_settings
 from snowbank_core.errors import SnowbankError
+
+if TYPE_CHECKING:
+    import httpx
 
 KNOWN_SECRETS = [
     "AWS_BEARER_TOKEN_BEDROCK",
@@ -29,7 +33,8 @@ KNOWN_SECRETS = [
 ]
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, *, transport: httpx.BaseTransport | None = None) -> int:
+    """Entry point. ``transport`` replaces the HTTP transport of the Agentverse commands (tests)."""
     parser = argparse.ArgumentParser(prog="snowbank", description="Snowbank administration")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -63,7 +68,25 @@ def main(argv: list[str] | None = None) -> int:
     p_audit.add_argument("request_id", nargs="?")
     p_audit.add_argument("--limit", type=int, default=20)
 
-    sub.add_parser("agents", help="show the local agent address book")
+    p_agents = sub.add_parser("agents", help="local address book; Agentverse connect/profile/addresses")
+    asub = p_agents.add_subparsers(dest="action")
+    p_conn = asub.add_parser("connect", help="connect running mailbox agents to Agentverse (POST /connect)")
+    p_prof = asub.add_parser("profile", help="push starter prompts, README and metadata to Agentverse")
+    for p in (p_conn, p_prof):
+        p.add_argument("--product", action="append", default=[], help="only this product (repeatable)")
+        p.add_argument(
+            "--key-env",
+            default="AGENTVERSE_API_KEY",
+            help="name of the secret holding a write-capable Agentverse API key (value is never printed)",
+        )
+    p_addr = asub.add_parser("addresses", help="names, addresses and Agentverse profile links")
+    p_addr.add_argument(
+        "--write", action="store_true", help="write addresses into config/agents.toml (mailbox host or --set)"
+    )
+    p_addr.add_argument(
+        "--set", action="append", default=[], metavar="PRODUCT=ADDRESS", help="record an address from another host"
+    )
+    p_addr.add_argument("--json", action="store_true")
 
     args = parser.parse_args(argv)
     try:
@@ -127,11 +150,17 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "agents":
-        book = read_address_book(settings)
-        print(f"address book: {address_book_path(settings)}")
-        for name, entry in sorted(book.items()):
-            print(f"  {name:22} {entry['address']}  {entry['endpoint']}")
-        return 0
+        if args.action is None:
+            book = read_address_book(settings)
+            print(f"address book: {address_book_path(settings)}")
+            for name, entry in sorted(book.items()):
+                print(f"  {name:22} {entry['address']}  {entry['endpoint']}")
+            return 0
+        try:
+            return _agents_command(settings, args, transport)
+        except SnowbankError as exc:
+            print(f"agents {args.action} failed: {exc.message}", file=sys.stderr)
+            return 1
     return 1
 
 
@@ -206,6 +235,84 @@ def _models_lanes(args: argparse.Namespace, settings: Settings) -> int:
             return 1
         print(f"wrote {len(lanes)} lane(s) to {path}", file=sys.stderr)
     return 0
+
+
+def _agents_command(settings: Settings, args: argparse.Namespace, transport: httpx.BaseTransport | None) -> int:
+    from snowbank_core.publish import (
+        MANUAL_PROFILE_STEPS,
+        AgentverseAdmin,
+        agents_config_path,
+        load_agent_listings,
+        published_addresses,
+        write_listing_addresses,
+    )
+
+    listings = load_agent_listings()
+
+    if args.action == "addresses":
+        found = published_addresses(settings, listings) if settings.published else {}
+        for item in args.set:
+            product, _, address = item.partition("=")
+            if product not in listings or not address:
+                print(f"--set expects PRODUCT=ADDRESS with PRODUCT in {sorted(listings)}", file=sys.stderr)
+                return 2
+            found[product] = address.strip()
+        rows = []
+        for product, listing in listings.items():
+            address = found.get(product) or listing.address
+            rows.append(
+                {
+                    "product": product,
+                    "name": listing.name,
+                    "agent_name": listing.agent_name,
+                    "address": address or None,
+                    "profile_url": listing.profile_url(address),
+                    "handle": listing.handle,
+                }
+            )
+        if args.json:
+            print(json.dumps(rows, indent=2))
+        else:
+            for row in rows:
+                print(f"{row['name']}")
+                print(f"  address  {row['address'] or '(not registered yet)'}")
+                if row["profile_url"]:
+                    print(f"  profile  {row['profile_url']}  (ASI:One: open the profile -> Chat with Agent)")
+        if args.write:
+            if not found:
+                print(
+                    "nothing to write: run on the mailbox host (SNOWBANK_AGENT_MODE=mailbox, agents started) "
+                    "or pass --set PRODUCT=ADDRESS",
+                    file=sys.stderr,
+                )
+                return 1
+            path = write_listing_addresses(found, agents_config_path())
+            print(f"wrote {len(found)} address(es) to {path}", file=sys.stderr)
+        return 0
+
+    selected = args.product or list(listings)
+    unknown = [p for p in selected if p not in listings]
+    if unknown:
+        print(f"unknown product(s) {unknown}; listed: {sorted(listings)}", file=sys.stderr)
+        return 2
+    secret = settings.secret(args.key_env)
+    if secret is None:
+        print(f"{args.key_env} is not set (environment or SNOWBANK_ENV_FILE)", file=sys.stderr)
+        return 1
+    failures = 0
+    with AgentverseAdmin(settings, secret.get_secret_value(), transport=transport) as admin:
+        for product in selected:
+            listing = listings[product]
+            result = admin.connect(listing) if args.action == "connect" else admin.push_profile(listing)
+            mark = "ok  " if result.ok else "FAIL"
+            address = f" {result.address}" if result.address else ""
+            print(f"{mark} {listing.agent_name:14}{address}  {result.message}")
+            failures += 0 if result.ok else 1
+    if args.action == "connect" and failures < len(selected):
+        print("next: `snowbank agents profile` (a reconnect resets the starter prompts)", file=sys.stderr)
+    if args.action == "profile" and failures:
+        print(MANUAL_PROFILE_STEPS, file=sys.stderr)
+    return 0 if failures == 0 else 1
 
 
 if __name__ == "__main__":
