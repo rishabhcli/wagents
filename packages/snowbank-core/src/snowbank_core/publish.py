@@ -340,9 +340,9 @@ class AgentverseAdmin:
         info = resp.json()
         if not isinstance(info, dict) or "address" not in info:
             return None, f"/agent_info at {base} returned an unexpected body"
-        if info.get("agent_type") != "mailbox":
+        if info.get("agent_type") not in {"mailbox", "custom"}:
             return None, (
-                f"agent at {base} is a '{info.get('agent_type')}' agent, not a mailbox agent; "
+                f"agent at {base} is a '{info.get('agent_type')}' agent, not a mailbox or public-endpoint agent; "
                 "restart it with SNOWBANK_AGENT_MODE=mailbox"
             )
         return info, ""
@@ -355,7 +355,16 @@ class AgentverseAdmin:
         info, why = self.agent_info(listing)
         if info is None:
             return StepResult(listing.product, False, why)
-        body = AgentverseConnectRequest(user_token=self._token, agent_type="mailbox").model_dump(mode="json")
+        # A public-endpoint agent (SNOWBANK_PUBLIC_ENDPOINT) registers as "custom" with its own URL, so
+        # Agentverse and ASI:One deliver to that URL instead of the mailbox.
+        agent_type = str(info.get("agent_type") or "mailbox")
+        public = next((e.get("url") for e in info.get("endpoints") or [] if isinstance(e, dict)), None)
+        request = (
+            AgentverseConnectRequest(user_token=self._token, agent_type="custom", endpoint=public)
+            if agent_type == "custom" and public
+            else AgentverseConnectRequest(user_token=self._token, agent_type="mailbox")
+        )
+        body = request.model_dump(mode="json")
         base = self.local_base(listing)
         try:
             resp = self._client.post(f"{base}/connect", json=body)
@@ -372,7 +381,8 @@ class AgentverseAdmin:
             )
         result = resp.json() if resp.content else {}
         if isinstance(result, dict) and result.get("success"):
-            return StepResult(listing.product, True, "connected: mailbox registered on Agentverse", info["address"])
+            how = f"public endpoint {public}" if request.agent_type == "custom" else "mailbox"
+            return StepResult(listing.product, True, f"connected: {how} registered on Agentverse", info["address"])
         detail = result.get("detail") if isinstance(result, dict) else result
         return StepResult(listing.product, False, f"Agentverse refused: {self._clean(str(detail))}", info["address"])
 

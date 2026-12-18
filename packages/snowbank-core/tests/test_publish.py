@@ -395,6 +395,26 @@ def test_connect_posts_to_each_running_mailbox_agent(
     assert not any(url.startswith("https://agentverse.ai") for _, url in seen)  # the agent talks to Agentverse
 
 
+def test_connect_registers_a_public_endpoint_agent_as_custom(
+    cli_env: dict[str, Any], capsys: pytest.CaptureFixture[str]
+) -> None:
+    address = cli_env["addresses"]["marketgrid"]
+    url = "https://agents.example.org/marketgrid/submit"
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/agent_info":
+            info = _agent_info(address) | {"agent_type": "custom", "endpoints": [{"url": url, "weight": 1}]}
+            return httpx.Response(200, json=info)
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json={"success": True, "detail": None})
+
+    code, text = _run(["agents", "connect", "--product", "marketgrid"], handler, capsys)
+    assert code == 0
+    assert bodies and bodies[0]["agent_type"] == "custom" and bodies[0]["endpoint"] == url
+    assert f"public endpoint {url}" in text
+
+
 def test_connect_reports_refusals_without_the_key(cli_env: dict[str, Any], capsys: pytest.CaptureFixture[str]) -> None:
     address = cli_env["addresses"]["marketgrid"]
 
