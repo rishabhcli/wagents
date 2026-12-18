@@ -2,13 +2,13 @@
   "schema_version": "thesislab.v1",
   "status": "partial",
   "metadata": {
-    "request_id": "the-ea41a4bd0afd40d9ae54",
+    "request_id": "the-2fdd4c9b520b4513a523",
     "product": "thesislab",
     "product_version": "0.1.0",
     "schema_version": "thesislab.v1",
-    "started_at": "2026-12-18T11:12:41.464193Z",
-    "finished_at": "2026-12-18T11:12:41.551187Z",
-    "duration_ms": 87.0,
+    "started_at": "2026-12-18T14:55:32.015137Z",
+    "finished_at": "2026-12-18T14:55:32.104047Z",
+    "duration_ms": 88.9,
     "as_of": "2026-12-18T10:46:42Z",
     "data_mode": "fixture",
     "inference": {
@@ -137,8 +137,8 @@
         }
       ]
     },
-    "code_version": "1e754bde557a-dirty",
-    "config_fingerprint": "adbb92ccd5046d09",
+    "code_version": "22f022812041",
+    "config_fingerprint": "175e17ca3ba9e793",
     "input_sha256": "d8bb62b1db184b3220aa65806dd0ee79ccf665bac6b081c579a0403080c2c3d2",
     "rng_seed": 3636159153
   },

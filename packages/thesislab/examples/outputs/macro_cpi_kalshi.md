@@ -209,10 +209,10 @@ Settlement terms: _If the Consumer Price Index (CPI) increases by more than -0.1
 - ℹ️ **claim_period_unsupported**: E1: the claim states 2025, which the quoted passage does not; graded D (no weight) because the period it describes is not established by the source text
 
 ## Run metadata
-- Request `the-333dfff466ce4d3a9ca2` · thesislab 0.1.0 · schema thesislab.v1
-- As of 2026-12-18T10:46:42Z · started 2026-12-18T11:12:41.630081Z · 48 ms
+- Request `the-0a9e7eb84605493caace` · thesislab 0.1.0 · schema thesislab.v1
+- As of 2026-12-18T10:46:42Z · started 2026-12-18T14:55:32.179754Z · 48 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=5)
-- Code `1e754bde557a-dirty` · config `adbb92ccd5046d09` · input sha256 `39c36c3ebaeeebb1…`
+- Code `22f022812041` · config `175e17ca3ba9e793` · input sha256 `39c36c3ebaeeebb1…`
 - Simulation seed `969108542`
   - inference `thesislab.dossier_narrative` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T11:11:46.088906Z
   - inference `thesislab.extract_evidence` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T11:11:13.655538Z
