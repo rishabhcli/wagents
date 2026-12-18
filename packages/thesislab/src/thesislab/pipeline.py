@@ -424,6 +424,16 @@ class Pipeline:
     # ------------------------------------------------------------------------------------------
     # framing
     # ------------------------------------------------------------------------------------------
+    def _resolution_source(self) -> str:
+        """Use the same validated session for model inputs and the reader's dossier."""
+        target = self.req.target
+        source = target.resolution_source
+        if target.observable and target.observable.source == "yahoo":
+            local = target.resolution_time.astimezone(calendar.NEW_YORK)
+            label = "early close" if calendar.is_early_close(local.date()) else "close"
+            source += f" ({local:%Y-%m-%d} {label} at {local:%H:%M} ET / {target.resolution_time:%H:%M} UTC)"
+        return source
+
     def _target_payload(self) -> dict[str, Any]:
         t = self.req.target
         return {
@@ -434,7 +444,7 @@ class Pipeline:
             "threshold": self.threshold,
             "unit": t.unit,
             "resolution_time": t.resolution_time.isoformat(),
-            "resolution_source": t.resolution_source,
+            "resolution_source": self._resolution_source(),
         }
 
     def _frame(self) -> None:
@@ -2194,7 +2204,7 @@ class Pipeline:
             effective_threshold=round(eff, 6) if eff is not None else None,
             unit=t.unit,
             resolution_time=t.resolution_time,
-            resolution_source=t.resolution_source,
+            resolution_source=self._resolution_source(),
             horizon_hours=round(self.horizon_hours, 2),
             filled_by_model=self.filled_by_model,
             ambiguities=self.ambiguities,
@@ -2348,7 +2358,7 @@ class Pipeline:
             question=self.req.question,
             resolution_definition=t.description,
             resolution_time=t.resolution_time,
-            resolution_source=t.resolution_source,
+            resolution_source=self._resolution_source(),
             lower=pr.lower,
             median=pr.median,
             upper=pr.upper,

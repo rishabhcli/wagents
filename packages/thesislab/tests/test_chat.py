@@ -19,7 +19,7 @@ from snowbank_core.errors import RequestValidationError
 from snowbank_core.inference.grounding import ungrounded_numbers
 from snowbank_core.testing import fixed_clock, make_settings
 from thesislab import chat as tchat
-from thesislab.prompts import MarketDraft, ObservableDraft, TargetDraft, ThesisDraft
+from thesislab.prompts import MarketDraft, ObservableDraft, TargetDraft, ThesisDraft, parse_request_task
 from thesislab.schemas import ThesisRequest, ThesisResponse
 from thesislab.service import ThesisLabService
 from tl_helpers import PKG, load_output, load_request
@@ -199,6 +199,33 @@ def test_numbers_and_tickers_the_message_does_not_state_are_dropped() -> None:
     assert any("threshold" in n for n in notes) and any("market id" in n for n in notes)
     ok, _ = tchat.draft_to_request(_draft(), message, [], glasser_allowed=True)
     assert ok["target"]["threshold"] == 60000.0 and ok["sources"]["glasser_queries"] == ["bitcoin price"]
+
+
+@pytest.mark.parametrize(
+    "date,time,label",
+    [("2026-12-24", "18:00", "early close at 13:00 ET"), ("2026-12-23", "21:00", "close at 16:00 ET")],
+)
+def test_stock_chat_uses_exchange_hours_over_parser_commentary(
+    chat_service: ThesisLabService, date: str, time: str, label: str
+) -> None:
+    message = f"Will NVDA close above $140 by {date} at {time} UTC?"
+    task = parse_request_task(message=message, as_of_iso=CHAT["as_of"], as_of_weekday="Friday", market_links=[])
+    data = _draft(
+        threshold=140,
+        threshold_quote="$140",
+        resolution_time_utc=f"{date}T{time}:00Z",
+        resolution_time_quote=f"{date} at {time} UTC",
+        description=message,
+    ).model_dump()
+    data.update(question=message, decision_market=None, asset="NVDA", notes="This is intraday, not the close.")
+    data["target"]["observable"].update(source="yahoo", series="NVDA")
+    draft = task.output_model.model_validate(data)
+    payload, _ = tchat.draft_to_request(draft, message, [], glasser_allowed=False)
+    req = chat_service.parse_request(payload)
+    response = chat_service.run(req)
+    assert f"{label} / {time} UTC" in response.target.resolution_source
+    assert "intraday" not in (req.context.notes or "")
+    assert "Earlier touches" in (req.context.notes or "")
 
 
 def test_missing_threshold_and_series_are_asked_together(tmp_path: Path) -> None:

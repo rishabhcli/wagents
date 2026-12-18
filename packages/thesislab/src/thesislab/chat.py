@@ -331,7 +331,8 @@ def draft_to_request(
     if t.unit:
         target["unit"] = _clip(t.unit, 40)
     when = coerce_time(t.resolution_time_utc)
-    if observable and observable["source"] == "yahoo" and not market:
+    stock = observable is not None and observable["source"] == "yahoo"
+    if stock and not market:
         # Resolve an explicit date-only stock question against exchange hours. Leave any
         # stated time intact so semantic validation can reject an off-session target.
         dates = re.findall(r"\b\d{4}-\d{2}-\d{2}\b", message)
@@ -350,7 +351,9 @@ def draft_to_request(
             notes.append("resolution time dropped: its quote is not in the message")
     description = t.description if t.description and len(t.description) >= 10 else payload["question"]
     target["description"] = _clip(description, 1000)
-    source_text = t.resolution_source
+    # A stock draft may assume a normal close on a half-day. The pipeline supplies
+    # actual hours after validating the final target, including edits made in chat.
+    source_text = None if stock and not market else t.resolution_source
     if not source_text and observable:
         source_text = RESOLUTION_SOURCES[observable["source"]].format(series=observable["series"])
     if not source_text and market:
@@ -396,7 +399,11 @@ def draft_to_request(
         context["asset"] = _clip(draft.asset, 80)
     if market is not None:
         context["market"] = _clip(f"{venue_name(market['venue'])} {market['market_id']}", 120)
-    parse_notes = " ".join(x for x in [draft.notes, *notes] if x)
+    # Don't repeat the parser's unverified session commentary in a stock dossier.
+    # Keep validation warnings and the distinction between a close and a touch.
+    if stock and re.search(r"\b(?:by|before)\b", message, re.I):
+        notes.append("The target is evaluated at the session close. Earlier touches are excluded.")
+    parse_notes = " ".join(x for x in ["" if stock else draft.notes, *notes] if x)
     if parse_notes:
         context["notes"] = _clip("Read from chat: " + parse_notes, 1000)
     if context:

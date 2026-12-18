@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -51,6 +52,12 @@ MAX_SETTLEMENT_LOOKAHEAD = timedelta(days=60)
 DEFAULT_VOL = 0.60
 
 
+def _only_plan_instructions(text: str) -> bool:
+    """Recognize only whole instructions already enforced by execution.submit=false."""
+    parts = {" ".join(p.split()) for p in re.split(r"[.!;,\n]+", text.lower()) if p.strip()}
+    return bool(parts) and parts <= {"plan only", "plan-only", "do not submit", "do not submit orders"}
+
+
 @dataclass
 class Effective:
     limits: RiskLimits
@@ -69,7 +76,7 @@ def effective_rules(req: PositionForgeRequest, ctx: RunContext, as_of: datetime)
     assumptions: list[Assumption] = []
     time_stop = rules.time_stop or req.horizon.horizon_end
     parsed: ConstraintDraft | None = None
-    if rules.constraints_text:
+    if rules.constraints_text and (req.execution.submit or not _only_plan_instructions(rules.constraints_text)):
         tz = "America/New_York"
         local = as_of.astimezone(ZoneInfo(tz))
         res = ctx.engine.run(
@@ -163,6 +170,8 @@ def effective_rules(req: PositionForgeRequest, ctx: RunContext, as_of: datetime)
                         venues.discard(v)
                         assumptions.append(Assumption(name="excluded_venue", value=v.value, source="parsed_constraint"))
             for item in parsed.unparsed:
+                if not req.execution.submit and _only_plan_instructions(item):
+                    continue
                 ctx.notice("info", "constraint_unmapped", f"constraint not mapped to a rule: {item}")
     rules.time_stop = time_stop
     eval_end = min(req.horizon.horizon_end, time_stop)

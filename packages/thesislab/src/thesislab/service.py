@@ -321,7 +321,7 @@ _PRICE_RE = re.compile(
     r"\b(" + "|".join(map(re.escape, _ASSETS)) + r")\b.*?\b(above|below|over|under)\b\s*\$?([\d,]+(?:\.\d+)?)\s*(k)?",
     re.I,
 )
-_DATE_RE = re.compile(r"\b(?:by|on|at)\s+(\d{4}-\d{2}-\d{2})(?:[ t](\d{2}:\d{2}))?", re.I)
+_DATE_RE = re.compile(r"\b(?:by|on|at)\s+(\d{4}-\d{2}-\d{2})(?:(?:t|\s+(?:at\s+)?)(\d{2}:\d{2}))?", re.I)
 
 
 def _template_from_text(text: str) -> dict[str, Any]:

@@ -45,6 +45,9 @@ def test_text_stock_early_close_and_crypto_request(app):
     assert data["target"]["observable"]["source"] == "yahoo"
     assert datetime.fromisoformat(data["target"]["resolution_time"]) == datetime(2026, 12, 24, 18, tzinfo=UTC)
     assert "company" in data["sources"]["families"]
+    with pytest.raises(RequestValidationError) as exc:
+        app.request_from_text("Will NVDA close above $140 on 2026-12-24 at 21:00 UTC?")
+    assert any(i.field == "target.resolution_time" for i in exc.value.issues)
     coin = app.draft_from_text("Will HYPE be above $25 on 2026-12-24 18:00 UTC?")
     assert coin["target"]["observable"]["source"] == "hyperliquid"
 

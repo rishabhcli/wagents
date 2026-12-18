@@ -335,6 +335,8 @@ def parse_request_task(
     )
     guide = (
         "Use yahoo for a US stock or ETF ticker with daily frequency and its regular session close. "
+        "Keep explicit times as stated. Code checks the exchange calendar including early closes. "
+        "Do not assume or comment on session hours. "
         "Use hyperliquid for a perpetual price, coin only, hourly or daily UTC candle close. Use binance for crypto spot. "
         if expanded
         else "Observables come only from binance, fred, bls or eia. "
@@ -353,8 +355,13 @@ def parse_request_task(
             + KALSHI_TICKER_GUIDE
             + " market_links lists links and tickers that code found in the message; pick the decision_market from "
             "them or from a ticker written in the message, copying the id exactly. Never construct a ticker. "
-            "Resolve relative dates ('tonight', 'Friday', 'end of the year') against as_of; 'tonight' or 'today's "
-            "close' for US markets means 16:00 ET, which is 21:00 UTC in winter. When a date has no time: daily "
+            "Resolve relative dates ('tonight', 'Friday', 'end of the year') against as_of"
+            + (
+                ". "
+                if expanded
+                else "; 'tonight' or 'today's close' for US markets means 16:00 ET, which is 21:00 UTC in winter. "
+            )
+            + "When a date has no time: daily "
             "official series (EIA, FRED) use 23:59 UTC of that date; for crypto leave resolution_time_utc null and "
             "list 'resolution time of day (UTC)' in missing_information. ThesisLab observes the level at one instant: "
             "if the message says 'by'/'before' a date, use that date and say in notes that touching earlier is not "

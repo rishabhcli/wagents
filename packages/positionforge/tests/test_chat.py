@@ -19,6 +19,7 @@ import httpx
 import pytest
 from positionforge import chat
 from positionforge.ledger import list_ledgers
+from positionforge.model_inputs import effective_rules
 from positionforge.pipeline import fact_numbers
 from positionforge.schemas import PositionForgeRequest, PositionForgeResponse
 from positionforge.service import PositionForgeService
@@ -26,7 +27,7 @@ from snowbank_core.chat.types import ConsultResult
 from snowbank_core.config import DataMode, InferenceMode
 from snowbank_core.errors import ExecutionForbidden, RequestValidationError
 from snowbank_core.inference.grounding import find_numbers
-from snowbank_core.testing import fixed_clock, make_settings, mock_transport
+from snowbank_core.testing import ScriptedProvider, fixed_clock, make_settings, mock_transport
 
 pytestmark = pytest.mark.contract
 
@@ -154,6 +155,50 @@ def test_link_prompt_runs_end_to_end_plan_only(service: PositionForgeService) ->
 # ---------------------------------------------------------------------------------------------
 # review before execution
 # ---------------------------------------------------------------------------------------------
+def test_plan_instruction_is_already_enforced_by_chat(service: PositionForgeService) -> None:
+    payload = example("btc_perp_hedged_kalshi")
+    payload["rules"]["constraints_text"] = "Plan only. Do not submit orders."
+    req, plan = plan_only(service, payload)
+    assert not req.execution.submit and plan.orders and not plan.fills
+    assert not plan.ledger and not ledgers(service)
+    assert not any(c.task == "positionforge.parse_constraints" for c in plan.metadata.inference.calls)
+    assert not any(n.code in {"constraint_unmapped", "constraints_not_parsed"} for n in plan.notices)
+
+
+def test_plan_instruction_preserves_other_constraints(tmp_path: Path) -> None:
+    payload = example("btc_perp_hedged_kalshi")
+    payload["rules"]["constraints_text"] = "Plan only. Max drawdown 3%. Avoid news."
+    provider = ScriptedProvider(
+        {
+            "ConstraintDraft": {
+                "max_loss_per_position_pct": None,
+                "max_position_pct": None,
+                "max_drawdown_pct": 0.03,
+                "close_all_by_utc": None,
+                "stop_loss_pct": None,
+                "excluded_venues": [],
+                "quotes": [{"field": "max_drawdown_pct", "quote": "Max drawdown 3%"}],
+                "unparsed": ["Plan only.", "Avoid news."],
+            }
+        }
+    )
+    service = PositionForgeService(
+        make_settings(tmp_path, inference_mode=InferenceMode.LIVE),
+        provider_factory=lambda _: provider,
+        clock=fixed_clock(PARSED_AT),
+    )
+    req = service.chat_defaults(service.parse_request(payload))
+    ctx = service.new_context()
+    try:
+        effective = effective_rules(req, ctx, ctx.clock.now())
+        assert effective.limits.max_drawdown_pct == 0.03
+        assert [n.message for n in ctx.notices if n.code == "constraint_unmapped"] == [
+            "constraint not mapped to a rule: Avoid news."
+        ]
+    finally:
+        ctx.close()
+
+
 def test_plan_only_then_approve_executes_the_reviewed_plan_once(service: PositionForgeService) -> None:
     req, plan = plan_only(service, example("btc_perp_hedged_kalshi"))
     assert plan.decision == "positions" and plan.execution_mode.value == "plan_only"

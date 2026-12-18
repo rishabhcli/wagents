@@ -18,6 +18,9 @@ to act on, and the model never sets a price, probability, size or fill.
 ## Use it on ASI:One
 
 Select an agent name to chat on ASI:One or its address to open its Agentverse profile.
+For a quick live check, ask MarketGrid to “Compare ETH spot on Coinbase and Kraken now. Show the spread
+and flag any stale feeds.” The [offline examples](examples/depth/README.md) cover crypto and stocks
+across all three agents using recorded data.
 
 | Agent | Ask it | Address |
 | --- | --- | --- |
@@ -136,12 +139,12 @@ provenance. Each run writes a redacted, replayable audit record (`uv run snowban
 
 ## Developer access (no secrets in this repository)
 
-Keys live outside the repository (environment, git-ignored `.env`, or `~/.snowbank/secrets.env`, mode 600);
-`uv run snowbank secrets` shows which are configured, never their values. Accounts set up for development:
-Agentverse (read-only insights key), ASI:One (API key, for later chat testing), Glasser (free credit only;
-paid runs disabled by default and capped per run), 1024EX testnet (trade-only key, withdrawals disabled),
-FRED, EIA, BLS, BEA, NOAA CDO, and Finch (account only). Nothing has been registered, listed, published or
-submitted anywhere (Agentverse, ASI:One, Crewbase, Finch).
+Keep keys in the environment, a git-ignored `.env`, or `~/.snowbank/secrets.env` with mode 600.
+`uv run snowbank secrets` shows which keys are configured without printing their values.
+The three agents above are registered on Agentverse. Local runs use separate identities by default.
+An Agentverse read-only key supports insights. Connecting a mailbox and publishing a profile require
+write access. See [mailbox setup](docs/local-agents.md#publishing-on-agentverse-mailbox-mode) and
+[AWS deployment](deploy/aws/README.md). Paid Glasser runs are disabled by default and capped per run.
 
 ## Repository layout
 
@@ -167,4 +170,4 @@ scripts/                  demo_all.sh, start_agents.sh, verify_clean.sh, record_
 
 - Finance track only; testnet and paper trading only.
 - No private keys, seed phrases, passwords or real-money trades.
-- No public listing or submission is performed by this repository.
+- Local mode and offline demos do not register agents or publish profiles.
