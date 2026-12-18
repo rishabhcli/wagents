@@ -4,20 +4,24 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import ClassVar
+from typing import Any, ClassVar
 
+from snowbank_core.chat.types import ChatSummary, FormFieldSpec, WatchSpec
+from snowbank_core.errors import RequestValidationError
+from snowbank_core.logging import get_logger, log_event
 from snowbank_core.runtime import RunContext
 from snowbank_core.schemas import ValidationIssue
 from snowbank_core.service import ProductService, extract_json_object
 from snowbank_core.validation import issue
 
-from marketgrid import __version__
+from marketgrid import __version__, chat
 from marketgrid.pipeline import Pipeline
 from marketgrid.registry import ASSETS, VENUE_KINDS, canonical_asset, parse_explicit_symbol
 from marketgrid.render import render
 from marketgrid.schemas import SCHEMA_VERSION, InstrumentKind, MarketGridRequest, MarketGridResponse, Venue
 
 _KALSHI_TICKER = re.compile(r"^[A-Z0-9]+(-[A-Z0-9.]+){0,3}$")
+_LOG = get_logger("marketgrid.service")
 
 
 class MarketGridService(ProductService[MarketGridRequest, MarketGridResponse]):
@@ -106,8 +110,45 @@ class MarketGridService(ProductService[MarketGridRequest, MarketGridResponse]):
     def render_markdown(self, response: MarketGridResponse) -> str:
         return render(response)
 
-    def request_from_text(self, text: str) -> MarketGridRequest:
+    # -- chat (Agent Chat Protocol / ASI:One); see marketgrid.chat -----------------------------------------------
+    starter_prompts: ClassVar[tuple[str, ...]] = chat.STARTER_PROMPTS
+
+    def draft_from_text(self, text: str) -> dict[str, Any]:
+        """JSON (raw or fenced) as is; otherwise the question plus instruments from market links, an Agentverse
+        agent check for ``agent1q…`` addresses, or a settlement-only request for "normalize this contract: …"."""
         payload = extract_json_object(text)
         if payload is not None:
-            return self.parse_request(payload)
-        return self.parse_request({"question": text.strip()[:4000]})
+            return payload
+        return chat.draft_from_text(text)
+
+    def chat_summary(self, response: MarketGridResponse) -> ChatSummary:
+        return chat.chat_summary(response, self.watch_spec(response))
+
+    def form_fields(self) -> list[FormFieldSpec]:
+        return list(chat.FORM_FIELDS)
+
+    def estimate_seconds(self, request: MarketGridRequest) -> int:
+        return chat.estimate_seconds(request)
+
+    def chat_defaults(self, request: MarketGridRequest) -> MarketGridRequest:
+        return chat.chat_defaults(request)
+
+    def watch_spec(self, response: MarketGridResponse) -> WatchSpec | None:
+        """Watch conditions from the response; the re-check request starts from the audited original request when
+        it is on record (exact freshness, notional and allowlist settings), else from the response itself."""
+        original = None
+        if self.audit is not None:
+            record = self.audit.load(response.metadata.request_id)
+            if record and isinstance(record.get("request"), dict):
+                original = record["request"]
+        spec = chat.watch_spec(response, original)
+        if spec is None:
+            return None
+        try:
+            self.parse_request(spec.recheck_request)
+        except RequestValidationError as exc:
+            log_event(
+                _LOG, 30, "watch recheck request invalid", request_id=response.metadata.request_id, error=str(exc)
+            )
+            return None
+        return spec
