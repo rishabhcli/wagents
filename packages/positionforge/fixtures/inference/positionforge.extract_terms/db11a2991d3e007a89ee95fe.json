@@ -1,0 +1,54 @@
+{
+ "input_sha256": "db11a2991d3e007a89ee95fe798bfc86b3e347c0688791341d07b63e57274924",
+ "input_tokens": 1887,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "ambiguities": [
+   "The rule text specifies resolution at 12:00 ET noon on December 19, which in December (EST, UTC-5) would be 2026-12-19T17:00:00Z. The structured_fields settlement_time matches this, but the year is not explicitly stated in the question title ('December 19') — only the symbol and end_date suggest 2026.",
+   "The description says the 1m candle 'closing at 12:00' ET — it is ambiguous whether this means the candle that opens at 11:59 and closes at 12:00, or the candle that opens at 12:00 and closes at 12:01.",
+   "No explicit mention of whether the market can close early before the resolution date.",
+   "BTC/USDT is a USDT-denominated pair; the question says '$46,000' using a dollar sign, implicitly treating USDT as equivalent to USD, which may not always hold."
+  ],
+  "averaging_window_seconds": null,
+  "comparator": "above",
+  "early_close_possible": null,
+  "quotes": [
+   {
+    "field": "underlying",
+    "quote": "Will the price of Bitcoin be above $46,000 on December 19?"
+   },
+   {
+    "field": "reference_index",
+    "quote": "the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price"
+   },
+   {
+    "field": "settlement_source",
+    "quote": "The resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT"
+   },
+   {
+    "field": "comparator",
+    "quote": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title."
+   },
+   {
+    "field": "strike",
+    "quote": "Will the price of Bitcoin be above $46,000 on December 19?"
+   },
+   {
+    "field": "settlement_time_utc",
+    "quote": "closing at 12:00 in the ET timezone (noon) on the date specified in the title"
+   }
+  ],
+  "reference_index": "BTC/USDT 1 minute candle Close price",
+  "settlement_source": "Binance",
+  "settlement_time_utc": "2026-12-19T17:00:00Z",
+  "strike": 46000.0,
+  "strike_upper": null,
+  "underlying": "BTC"
+ },
+ "output_tokens": 581,
+ "prompt_version": "2026-12-18.3",
+ "recorded_at": "2026-12-18T14:59:03.243371+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "positionforge.extract_terms"
+}

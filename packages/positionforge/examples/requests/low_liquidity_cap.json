@@ -1,0 +1,51 @@
+{
+  "schema_version": "positionforge.v1",
+  "portfolio_name": "Strong BTC view on the thin 1024EX testnet perp book",
+  "capital": 25000,
+  "currency": "USD",
+  "instruments": [
+    {
+      "id": "btc_perp_1024ex",
+      "venue": "1024ex_testnet",
+      "symbol": "BTC-USDC",
+      "allowed_sides": [
+        "long"
+      ]
+    },
+    {
+      "id": "btc_reference",
+      "venue": "binance",
+      "symbol": "BTCUSDT",
+      "tradable": false
+    }
+  ],
+  "price_views": [
+    {
+      "underlying": "BTC",
+      "expected_return": 0.012,
+      "source": "buyer view: short squeeze into the US open",
+      "as_of": "2026-12-18T09:45:00Z"
+    }
+  ],
+  "limits": {
+    "max_drawdown_pct": 0.1,
+    "max_position_pct": 0.5,
+    "max_concentration_pct": 0.6,
+    "max_gross_leverage": 1.0,
+    "kelly_fraction": 0.5
+  },
+  "execution": {
+    "mode": "paper",
+    "order_style": "limit",
+    "limit_offset_bps": 10,
+    "time_in_force": "IOC"
+  },
+  "horizon": {
+    "horizon_end": "2026-12-18T22:00:00Z"
+  },
+  "costs": {
+    "max_slippage_bps": 20,
+    "max_book_participation": 0.25
+  },
+  "as_of": "2026-12-18T14:59:30Z"
+}

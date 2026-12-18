@@ -1,0 +1,48 @@
+{
+  "schema_version": "positionforge.v1",
+  "portfolio_name": "Testnet execution requested without 1024EX testnet credentials",
+  "capital": 10000,
+  "currency": "USD",
+  "instruments": [
+    {
+      "id": "btc_perp_1024ex",
+      "venue": "1024ex_testnet",
+      "symbol": "BTC-USDC",
+      "allowed_sides": [
+        "long"
+      ]
+    },
+    {
+      "id": "btc_reference",
+      "venue": "binance",
+      "symbol": "BTCUSDT",
+      "tradable": false
+    }
+  ],
+  "price_views": [
+    {
+      "underlying": "BTC",
+      "expected_return": 0.01,
+      "source": "buyer view: short squeeze into the US open",
+      "as_of": "2026-12-18T09:45:00Z"
+    }
+  ],
+  "limits": {
+    "max_drawdown_pct": 0.05,
+    "max_position_pct": 0.3,
+    "max_concentration_pct": 0.6,
+    "max_gross_leverage": 1.0
+  },
+  "execution": {
+    "mode": "testnet",
+    "allow_paper_fallback": false
+  },
+  "horizon": {
+    "horizon_end": "2026-12-18T22:00:00Z"
+  },
+  "costs": {
+    "max_slippage_bps": 30,
+    "max_book_participation": 0.25
+  },
+  "as_of": "2026-12-18T15:02:18Z"
+}

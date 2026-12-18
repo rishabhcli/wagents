@@ -1,0 +1,22 @@
+{
+ "input_sha256": "bb075944b3e7dcad3a0b033ddd04b77141c5757265ff36dc26d29ba47a2a23d0",
+ "input_tokens": 1271,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "hedge_reasoning": "The proposed hedge pairing btc_perp as the primary with kalshi_btc_44500_5pm as the hedge was classified as partial_window rather than valid. The first stated reason is that the hedge settles at 2026-12-18T22:00:00+00:00, which is 19.0 hours before the primary exits at 2026-12-19T17:00:00+00:00, leaving the position unhedged after the hedge's settlement. The second stated reason is that the settlement indices also differ: the hedge references riverbit_oracle while the primary references cf_brti. Because this required hedge could only provide partial coverage, the entire trade was rejected — the portfolio engine will not enter the primary leg without adequate protection.",
+  "key_risks": [
+   "The 19.0-hour gap between the hedge settlement and the primary exit leaves the position completely unhedged overnight, exposing the portfolio to uncovered directional Bitcoin risk during that window.",
+   "The settlement index mismatch between riverbit_oracle and cf_brti introduces basis risk even during the period when both legs would be live, since the two oracles can diverge.",
+   "The candidate kalshi_btc_44500_5pm contract shows no positive edge on any allowed side, with the best available side carrying a cost of -514.2 bps of notional, meaning even absent the hedge issue the trade would destroy value after costs.",
+   "A deadline trigger is set at 2026-12-18T21:00:00+00:00; any resubmission or reassessment would need to occur before that cutoff or the opportunity window closes entirely."
+  ],
+  "plan_changes_if": "The plan would change if the hedge settlement window were extended to cover or exceed the primary exit at 2026-12-19T17:00:00+00:00, eliminating the 19.0-hour unhedged gap. Alternatively, if the settlement indices were aligned (both using the same oracle) the basis-risk concern would be removed, though the partial_window issue would still need resolution. On the edge side, the trade would only become viable if costs fell or the model probability moved enough to turn the -514.2 bps of notional deficit positive. The deadline trigger at 2026-12-18T21:00:00+00:00 is also a hard constraint: any revised terms would need to arrive before that time.",
+  "summary": "This portfolio is a rejection with no positions taken, running in plan_only execution mode against a capital base of 10000.0 USD. The candidate trade on kalshi_btc_44500_5pm was not traded because there was no positive edge after costs on any allowed side, with the best side (no) showing -514.2 bps of notional. Beyond the lack of edge, the required hedge relationship between btc_perp and kalshi_btc_44500_5pm was judged only partial_window, which itself triggered the rejection."
+ },
+ "output_tokens": 664,
+ "prompt_version": "2026-12-18.3",
+ "recorded_at": "2026-12-18T15:03:42.813373+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "positionforge.narrative"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "positionforge.v1",
+  "portfolio_name": "Invalid: unknown venue",
+  "capital": 10000,
+  "instruments": [
+    {
+      "id": "btc_perp",
+      "venue": "ftx_mainnet",
+      "symbol": "BTC-PERP"
+    }
+  ],
+  "price_views": [
+    {
+      "underlying": "BTC",
+      "expected_return": 0.01,
+      "source": "buyer view",
+      "as_of": "2026-12-18T09:45:00Z"
+    }
+  ],
+  "limits": {
+    "max_drawdown_pct": 0.05
+  },
+  "horizon": {
+    "horizon_end": "2026-12-18T22:00:00Z"
+  },
+  "as_of": "2026-12-18T10:15:00Z"
+}

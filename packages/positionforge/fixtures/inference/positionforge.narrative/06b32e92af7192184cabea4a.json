@@ -1,0 +1,22 @@
+{
+ "input_sha256": "06b32e92af7192184cabea4a8847960e23494a063e84489e579c7964a26ef4fd",
+ "input_tokens": 2242,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "hedge_reasoning": "No hedges were requested or placed for this portfolio. All three positions are classified as standalone positions, and the hedges list is empty.",
+  "key_risks": [
+   "The 95th-percentile drawdown is 421.59, approaching the drawdown limit of 500.0, leaving limited room for adverse moves before the portfolio breaches its risk ceiling.",
+   "The poly_btc_46k_sat leg alone carries a max loss bound of 365.14, representing the dominant share of portfolio risk and creating concentration in a single settlement outcome.",
+   "All three positions settle within a narrow window — the earliest at 2026-12-18T22:00:00+00:00 and the latest at 2027-01-01T23:59:59+00:00 — so adverse Bitcoin price action in the near term could trigger losses across all legs simultaneously.",
+   "If any contract's settlement terms hash differs from the ledger record, a rebalance is triggered, which could force repositioning under unfavorable conditions."
+  ],
+  "plan_changes_if": "The portfolio would change if the entry fill for kalshi_btc_44500_5pm cannot be achieved at or better than 0.4, if poly_btc_46k_sat cannot fill at or better than 0.84, or if satoshi_moves_2026 cannot fill at or better than 0.013, since all entries are IOC with remainder cancelled. A rebalance is triggered if any contract's settlement terms hash differs from the ledger record. A deadline condition applies at time > 2026-12-18T21:00:00+00:00, and a time stop fires at time >= 2027-01-02T00:00:00+00:00, either of which would alter the plan.",
+  "summary": "This paper-traded portfolio takes three standalone positions on Bitcoin-related prediction markets against a capital base of 5000.0 USD. It sells 93 contracts of kalshi_btc_44500_5pm at a notional of 38.77, sells 434 contracts of poly_btc_46k_sat at a notional of 365.14, and buys 1360 contracts of satoshi_moves_2026 at a notional of 17.68. The combined expected P&L is 44.88 with a worst-case loss of -421.59 and a probability of loss of 0.106. One instrument, poly_btc_44k_sat, was not traded because there was \"no positive edge after costs on any allowed side (best yes: -166.4 bps of notional)\"."
+ },
+ "output_tokens": 590,
+ "prompt_version": "2026-12-18.3",
+ "recorded_at": "2026-12-18T15:03:13.173943+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "positionforge.narrative"
+}

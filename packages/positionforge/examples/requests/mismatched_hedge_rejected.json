@@ -1,0 +1,79 @@
+{
+  "schema_version": "positionforge.v1",
+  "portfolio_name": "BTC long into Saturday noon ET, 'hedged' with Friday's 5pm Kalshi contract",
+  "capital": 10000,
+  "currency": "USD",
+  "instruments": [
+    {
+      "id": "btc_perp",
+      "venue": "riverbit_testnet",
+      "symbol": "BTC",
+      "allowed_sides": [
+        "long"
+      ]
+    },
+    {
+      "id": "kalshi_btc_44500_5pm",
+      "venue": "kalshi",
+      "symbol": "KXBTCD-26DEC1817-T44499.99",
+      "allowed_sides": [
+        "no"
+      ]
+    },
+    {
+      "id": "btc_reference",
+      "venue": "binance",
+      "symbol": "BTCUSDT",
+      "tradable": false
+    }
+  ],
+  "probability_views": [
+    {
+      "instrument_id": "kalshi_btc_44500_5pm",
+      "probability": 0.6,
+      "source": "desk view: spot ETF inflow rebound into the US close",
+      "as_of": "2026-12-18T09:45:00Z"
+    }
+  ],
+  "price_views": [
+    {
+      "underlying": "BTC",
+      "expected_return": 0.015,
+      "source": "desk view: weekend continuation after the ETF inflow rebound",
+      "as_of": "2026-12-18T09:45:00Z"
+    }
+  ],
+  "limits": {
+    "max_drawdown_pct": 0.08,
+    "max_position_pct": 0.5,
+    "max_concentration_pct": 1.0,
+    "max_gross_leverage": 1.5,
+    "kelly_fraction": 0.25
+  },
+  "execution": {
+    "mode": "paper",
+    "order_style": "limit",
+    "limit_offset_bps": 15,
+    "time_in_force": "IOC"
+  },
+  "horizon": {
+    "horizon_end": "2026-12-19T17:00:00Z",
+    "decision_deadline": "2026-12-18T21:00:00Z"
+  },
+  "rules": {
+    "stop_loss_pct": 0.03,
+    "hedges": [
+      {
+        "primary": "btc_perp",
+        "hedge": "kalshi_btc_44500_5pm",
+        "relation": "protective",
+        "required": true
+      }
+    ]
+  },
+  "costs": {
+    "max_slippage_bps": 75,
+    "max_book_participation": 0.5
+  },
+  "as_of": "2026-12-18T14:59:41Z"
+}

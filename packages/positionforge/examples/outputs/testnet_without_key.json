@@ -1,0 +1,837 @@
+{
+  "schema_version": "positionforge.v1",
+  "status": "rejected",
+  "decision": "rejected",
+  "execution_mode": "plan_only",
+  "execution_notice": "NO ORDERS EXECUTED: the portfolio was rejected; any orders shown are plan-only.",
+  "portfolio_id": "pf-20261218T1502-fd7bac-738c38",
+  "portfolio_name": "Testnet execution requested without 1024EX testnet credentials",
+  "capital": 10000.0,
+  "currency": "USD",
+  "instruments": [
+    {
+      "id": "btc_perp_1024ex",
+      "venue": "1024ex_testnet",
+      "symbol": "BTC-USDC",
+      "kind": "perpetual",
+      "display_name": "1024EX testnet BTC-USDC perpetual",
+      "underlying": "BTC",
+      "status": "active",
+      "tradable": true,
+      "reference_price": {
+        "value": 44821.75,
+        "units": "USDC",
+        "provenance": {
+          "source": "1024ex_testnet",
+          "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+          "document": null,
+          "retrieved_at": "2026-12-18T15:02:19.275754Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "1024ex_testnet/perp_BTC-USDC_ticker.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "data.markPrice",
+          "raw_value": "44821.75",
+          "content_sha256": "9f29f674f28e679950749a68fa580822afebc4a3539ea0a3c1c67a189c256710",
+          "note": null
+        }
+      },
+      "oracle_price": {
+        "value": 44821.75,
+        "units": "USDC",
+        "provenance": {
+          "source": "1024ex_testnet",
+          "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+          "document": null,
+          "retrieved_at": "2026-12-18T15:02:19.275754Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "1024ex_testnet/perp_BTC-USDC_ticker.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "data.indexPrice",
+          "raw_value": "44821.75",
+          "content_sha256": "9f29f674f28e679950749a68fa580822afebc4a3539ea0a3c1c67a189c256710",
+          "note": null
+        }
+      },
+      "funding_rate": {
+        "value": 5e-05,
+        "units": "fraction_per_interval",
+        "provenance": {
+          "source": "1024ex_testnet",
+          "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+          "document": null,
+          "retrieved_at": "2026-12-18T15:02:19.275754Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "1024ex_testnet/perp_BTC-USDC_ticker.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "data.fundingRate",
+          "raw_value": "5e-05",
+          "content_sha256": "9f29f674f28e679950749a68fa580822afebc4a3539ea0a3c1c67a189c256710",
+          "note": "interval 8h"
+        }
+      },
+      "funding_interval_hours": 8.0,
+      "open_interest": {
+        "value": 0.0084,
+        "units": "BTC",
+        "provenance": {
+          "source": "1024ex_testnet",
+          "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+          "document": null,
+          "retrieved_at": "2026-12-18T15:02:19.275754Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "1024ex_testnet/perp_BTC-USDC_ticker.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "data.openInterest",
+          "raw_value": "0.0084",
+          "content_sha256": "9f29f674f28e679950749a68fa580822afebc4a3539ea0a3c1c67a189c256710",
+          "note": null
+        }
+      },
+      "volume_24h": {
+        "value": 0.0,
+        "units": "BTC",
+        "provenance": {
+          "source": "1024ex_testnet",
+          "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+          "document": null,
+          "retrieved_at": "2026-12-18T15:02:19.275754Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "1024ex_testnet/perp_BTC-USDC_ticker.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "data.volume24h",
+          "raw_value": "0.0",
+          "content_sha256": "9f29f674f28e679950749a68fa580822afebc4a3539ea0a3c1c67a189c256710",
+          "note": null
+        }
+      },
+      "books": [
+        {
+          "side_label": "perp",
+          "bids": [
+            {
+              "price": 44794.191,
+              "size": 0.005133
+            },
+            {
+              "price": 44790.109,
+              "size": 0.005412
+            },
+            {
+              "price": 44784.432,
+              "size": 0.004631
+            },
+            {
+              "price": 44780.35,
+              "size": 0.00491
+            },
+            {
+              "price": 44776.072,
+              "size": 0.006193
+            },
+            {
+              "price": 44771.99,
+              "size": 0.012833
+            },
+            {
+              "price": 44768.106,
+              "size": 0.011271
+            },
+            {
+              "price": 44762.231,
+              "size": 0.011829
+            },
+            {
+              "price": 44757.953,
+              "size": 0.014395
+            },
+            {
+              "price": 44753.871,
+              "size": 0.014953
+            },
+            {
+              "price": 44749.987,
+              "size": 0.026782
+            },
+            {
+              "price": 44744.112,
+              "size": 0.027674
+            },
+            {
+              "price": 44739.833,
+              "size": 0.018301
+            },
+            {
+              "price": 44735.752,
+              "size": 0.034951
+            },
+            {
+              "price": 44731.867,
+              "size": 0.016292
+            },
+            {
+              "price": 44727.786,
+              "size": 0.031334
+            },
+            {
+              "price": 44723.29,
+              "size": 0.018747
+            },
+            {
+              "price": 44717.416,
+              "size": 0.01964
+            },
+            {
+              "price": 44713.531,
+              "size": 0.016515
+            },
+            {
+              "price": 44709.45,
+              "size": 0.017631
+            }
+          ],
+          "asks": [
+            {
+              "price": 44817.415,
+              "size": 0.005021
+            },
+            {
+              "price": 44823.29,
+              "size": 0.009439
+            },
+            {
+              "price": 44827.174,
+              "size": 0.004519
+            },
+            {
+              "price": 44831.256,
+              "size": 0.008536
+            },
+            {
+              "price": 44835.534,
+              "size": 0.006025
+            },
+            {
+              "price": 44839.616,
+              "size": 0.01261
+            },
+            {
+              "price": 44845.293,
+              "size": 0.011047
+            },
+            {
+              "price": 44849.375,
+              "size": 0.011605
+            },
+            {
+              "price": 44853.654,
+              "size": 0.014172
+            },
+            {
+              "price": 44857.735,
+              "size": 0.014618
+            },
+            {
+              "price": 44863.413,
+              "size": 0.026112
+            },
+            {
+              "price": 44867.494,
+              "size": 0.027228
+            },
+            {
+              "price": 44871.773,
+              "size": 0.017854
+            },
+            {
+              "price": 44875.854,
+              "size": 0.01897
+            },
+            {
+              "price": 44881.532,
+              "size": 0.015846
+            },
+            {
+              "price": 44885.613,
+              "size": 0.016739
+            },
+            {
+              "price": 44890.109,
+              "size": 0.018078
+            },
+            {
+              "price": 44894.19,
+              "size": 0.019193
+            },
+            {
+              "price": 44898.075,
+              "size": 0.016069
+            },
+            {
+              "price": 44903.949,
+              "size": 0.017185
+            }
+          ],
+          "source_timestamp": "2026-12-18T15:02:19.310000Z",
+          "provenance": {
+            "source": "1024ex_testnet",
+            "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/orderbook",
+            "document": null,
+            "retrieved_at": "2026-12-18T15:02:19.355891Z",
+            "source_timestamp": "2026-12-18T15:02:19.310000Z",
+            "data_status": "fixture",
+            "fixture_id": "1024ex_testnet/perp_BTC-USDC_orderbook.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "data.bids/asks",
+            "raw_value": null,
+            "content_sha256": "825614861992a33be6f61fa4fbd1abe206e44dce10968c1bc57968855efe4900",
+            "note": null
+          },
+          "derived_from": null
+        }
+      ],
+      "tick_size": 0.001,
+      "lot_size": 0.0001,
+      "min_size": 0.0001,
+      "min_notional": 8.066759,
+      "max_leverage": 5000.0,
+      "terms": {
+        "underlying": "BTC",
+        "reference_index": "1024EX indexPrice (multi-exchange composite)",
+        "settlement_source": "1024EX (continuous mark-to-market, no expiry)",
+        "comparator": null,
+        "strike": null,
+        "strike_upper": null,
+        "settlement_time": null,
+        "averaging_window_seconds": null,
+        "resolution_mechanism": null,
+        "payout_per_contract": 1.0,
+        "early_close_possible": null,
+        "ambiguities": [],
+        "quotes": [],
+        "terms_source": "venue_reference",
+        "inference_source": null
+      },
+      "fee_model": {
+        "kind": "bps_of_notional",
+        "taker_bps": 5.0,
+        "rate": null,
+        "exponent": null,
+        "source": "default_assumption",
+        "note": "1024EX perp fees are not exposed by the public API; 5 bps taker assumed"
+      },
+      "data_status": "fixture",
+      "issues": []
+    },
+    {
+      "id": "btc_reference",
+      "venue": "binance",
+      "symbol": "BTCUSDT",
+      "kind": "reference",
+      "display_name": "Binance BTCUSDT spot (reference only)",
+      "underlying": "BTC",
+      "status": "reference",
+      "tradable": false,
+      "reference_price": {
+        "value": 44818.615000000005,
+        "units": "USDT",
+        "provenance": {
+          "source": "binance",
+          "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+          "document": null,
+          "retrieved_at": "2026-12-18T15:02:19.542177Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "binance/bookTicker_BTCUSDT.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "bidPrice/askPrice",
+          "raw_value": "44818.615000000005",
+          "content_sha256": "a9ff5500d7ce3afd566656ff2011f2404166d8d5cbbade19d3d65406c379c0bd",
+          "note": null
+        }
+      },
+      "oracle_price": null,
+      "funding_rate": null,
+      "funding_interval_hours": null,
+      "open_interest": null,
+      "volume_24h": null,
+      "books": [
+        {
+          "side_label": "spot",
+          "bids": [
+            {
+              "price": 44818.61,
+              "size": 2.8706
+            }
+          ],
+          "asks": [
+            {
+              "price": 44818.62,
+              "size": 0.8389
+            }
+          ],
+          "source_timestamp": null,
+          "provenance": {
+            "source": "binance",
+            "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+            "document": null,
+            "retrieved_at": "2026-12-18T15:02:19.542177Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "binance/bookTicker_BTCUSDT.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "bookTicker",
+            "raw_value": null,
+            "content_sha256": "a9ff5500d7ce3afd566656ff2011f2404166d8d5cbbade19d3d65406c379c0bd",
+            "note": null
+          },
+          "derived_from": null
+        }
+      ],
+      "tick_size": null,
+      "lot_size": null,
+      "min_size": null,
+      "min_notional": null,
+      "max_leverage": null,
+      "terms": null,
+      "fee_model": {
+        "kind": "none",
+        "taker_bps": null,
+        "rate": null,
+        "exponent": null,
+        "source": "default_assumption",
+        "note": "reference instrument; never traded"
+      },
+      "data_status": "fixture",
+      "issues": [
+        "reference only: Binance is never traded by PositionForge"
+      ]
+    }
+  ],
+  "views": [],
+  "scenario_model": {
+    "method": "correlated log-normal paths + index-basis noise + independent event draws, reweighted by entropy pooling",
+    "scenario_count": 4000,
+    "steps": 7,
+    "rng_seed": 4252740648,
+    "underlyings": [
+      {
+        "underlying": "BTC",
+        "spot": {
+          "value": 44818.615000000005,
+          "units": "USDT",
+          "provenance": {
+            "source": "binance",
+            "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+            "document": null,
+            "retrieved_at": "2026-12-18T15:02:19.542177Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "binance/bookTicker_BTCUSDT.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "bidPrice/askPrice",
+            "raw_value": "44818.61000000/44818.62000000",
+            "content_sha256": "a9ff5500d7ce3afd566656ff2011f2404166d8d5cbbade19d3d65406c379c0bd",
+            "note": "BTCUSDT best bid/ask mid"
+          }
+        },
+        "volatility_annualized": 0.602173044965891,
+        "volatility_source": "observed_realized",
+        "realized_vol_window": "BTCUSDT 1h closes 2026-12-11T16:00:00+00:00 to 2026-12-18T15:59:59.999000+00:00 (168 candles)",
+        "drift_annualized_posterior": 12.520694030225675,
+        "expected_return_to_time_stop": 0.010000000000000231,
+        "views_applied": [
+          "E[return to time stop] [BTC]"
+        ]
+      }
+    ],
+    "independent_events": [],
+    "view_residuals": [
+      {
+        "view": "E[return to time stop] [BTC]",
+        "target": 0.01,
+        "achieved": 0.010000000000000625,
+        "prior": 0.009743069997895535
+      }
+    ],
+    "effective_sample_size": 3999.1147717564522,
+    "entropy_pooling_converged": true,
+    "equations": [
+      "ln S(t+dt) = ln S(t) + (mu - sigma^2/2) dt + sigma sqrt(dt) Z,  Z ~ N(0, Corr)",
+      "settlement value on index I at t: S(t) exp(e_I,t),  e ~ N(0, b^2), e = 0 for the Binance reference",
+      "q = argmin KL(q || p) s.t. E_q[g_j] = v_j  (entropy pooling)",
+      "CE = -(C / gamma) ln E_q[exp(-gamma X / C)]",
+      "binary Kelly f* = (p - c) / (1 - c);  linear Kelly f* = E[r] / Var[r];  cap = kelly_fraction x f*",
+      "CVaR_c = E_q[X | X in worst (1 - c) tail]"
+    ]
+  },
+  "allocation": [
+    {
+      "instrument_id": "btc_perp_1024ex",
+      "venue": "1024ex_testnet",
+      "kind": "perpetual",
+      "side": "long",
+      "size": 0.0243,
+      "entry_price_estimate": 44824.54269576132,
+      "notional": 1089.236387507,
+      "weight_of_capital": 0.1089236387507,
+      "margin_required": 544.6181937535,
+      "expected_pnl": 9.396829113396535,
+      "worst_case_pnl": -57.07678467571185,
+      "max_loss_bound": 94.10617869069365,
+      "kelly_full_fraction": 28.96313978688525,
+      "kelly_cap_fraction": 7.240784946721313,
+      "caps": {
+        "position_size": 0.0669275806253625,
+        "kelly": 1.6153607277086723,
+        "liquidity": 0.024398,
+        "concentration": 0.133855161250725
+      },
+      "binding_constraints": [
+        "liquidity"
+      ],
+      "fees_estimate": 1.3766773515040087,
+      "funding_estimate": 0.04739312906892438,
+      "slippage_estimate": 0.45537460700016524,
+      "rationale_codes": [
+        "exit:time_stop=100%",
+        "no stop: max loss bound uses a 5-sigma horizon move (8.49%)"
+      ]
+    }
+  ],
+  "metrics": {
+    "capital": 10000.0,
+    "pnl": {
+      "expected": 9.396829113396535,
+      "median": 9.486866636462938,
+      "p05": -21.404113518414164,
+      "p95": 40.82426807337264,
+      "worst_case": -57.07678467571185,
+      "best_case": 70.3524647546508,
+      "cvar": -29.624137937988717,
+      "probability_of_loss": 0.3134668990709124
+    },
+    "max_loss_bound": 94.10617869069365,
+    "drawdown_p95": 27.755214334497232,
+    "drawdown_limit": 500.0,
+    "expected_max_drawdown": 12.032441674727501,
+    "certainty_equivalent": 9.34382556755727,
+    "expected_utility_gain": 9.34382556755727,
+    "gross_exposure": 1089.236387507,
+    "net_exposure_by_underlying": {
+      "BTC": 1089.236387507
+    },
+    "concentration_by_cluster": {
+      "BTC": 0.1089236387507
+    },
+    "concentration_by_venue": {
+      "1024ex_testnet": 0.1089236387507
+    },
+    "capital_used": 544.6181937535,
+    "costs_total": 1.8794450875730984,
+    "scale_factor": 1.0,
+    "binding_limits": []
+  },
+  "hedges": [],
+  "orders": [
+    {
+      "client_order_id": "pf-bac-738c38-01-btc_perp_1024ex",
+      "instrument_id": "btc_perp_1024ex",
+      "venue": "1024ex_testnet",
+      "venue_symbol": "BTC-USDC",
+      "side": "long",
+      "action": "buy",
+      "order_type": "limit",
+      "limit_price": 44862.233,
+      "size": 0.0243,
+      "time_in_force": "IOC",
+      "reduce_only": false,
+      "execution_mode": "plan_only",
+      "status": "planned",
+      "reject_reason": null,
+      "venue_order_id": null,
+      "created_at": "2026-12-18T15:02:18Z",
+      "wire_payload": {
+        "market": "BTC-USDC",
+        "side": "buy",
+        "type": "limit",
+        "size": "0.0243",
+        "leverage": 2,
+        "timeInForce": "IOC",
+        "clientOrderId": "pf-bac-738c38-01-btc_perp_1024ex",
+        "price": "44862.233"
+      },
+      "submission": null,
+      "venue_response": null
+    }
+  ],
+  "fills": [],
+  "settlements": [],
+  "positions": [],
+  "results": null,
+  "attribution": [
+    {
+      "instrument_id": "btc_perp_1024ex",
+      "price_pnl": 11.276274200969633,
+      "funding_pnl": -0.04739312906892438,
+      "fees": 1.3766773515040087,
+      "slippage": 0.45537460700016524,
+      "settlement_pnl": 0.0,
+      "total": 9.396829113396535,
+      "basis": "expected_at_horizon"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "entry-btc_perp_1024ex",
+      "kind": "entry",
+      "instrument_id": "btc_perp_1024ex",
+      "condition": "fill long 0.0243 at or better than 44824.5 (IOC remainder cancelled)",
+      "level": 44824.54269576132,
+      "at_time": null,
+      "action": "enter position"
+    },
+    {
+      "id": "rebalance-btc_perp_1024ex",
+      "kind": "rebalance",
+      "instrument_id": "btc_perp_1024ex",
+      "condition": "|mark / 44824.5 - 1| >= 0.02 or funding rate changes sign",
+      "level": null,
+      "at_time": null,
+      "action": "re-run PositionForge with the ledger marks and resize"
+    },
+    {
+      "id": "time-stop",
+      "kind": "time_stop",
+      "instrument_id": null,
+      "condition": "time >= 2026-12-18T22:00:00+00:00",
+      "level": null,
+      "at_time": "2026-12-18T22:00:00Z",
+      "action": "close every open position that has not settled"
+    },
+    {
+      "id": "terms-change",
+      "kind": "rebalance",
+      "instrument_id": null,
+      "condition": "any contract's settlement terms hash differs from the ledger record",
+      "level": null,
+      "at_time": null,
+      "action": "stop adding risk; re-run hedge validation"
+    }
+  ],
+  "assumptions": [
+    {
+      "name": "BTC scenario anchor",
+      "value": "44818.6",
+      "source": "observed",
+      "detail": "binance BTCUSDT best bid/ask mid"
+    },
+    {
+      "name": "BTC volatility (annualised)",
+      "value": "0.6022",
+      "source": "observed",
+      "detail": "BTCUSDT 1h closes 2026-12-11T16:00:00+00:00 to 2026-12-18T15:59:59.999000+00:00 (168 candles)"
+    },
+    {
+      "name": "correlation",
+      "value": "single underlying",
+      "source": "derived",
+      "detail": null
+    },
+    {
+      "name": "btc_perp_1024ex fee model",
+      "value": "bps_of_notional",
+      "source": "default_assumption",
+      "detail": "1024EX perp fees are not exposed by the public API; 5 bps taker assumed"
+    },
+    {
+      "name": "btc_perp_1024ex funding",
+      "value": "0.00005000 per 8h",
+      "source": "observed",
+      "detail": "current rate assumed to persist over the holding period"
+    },
+    {
+      "name": "btc_perp_1024ex venue basis",
+      "value": "0.70 bps",
+      "source": "observed",
+      "detail": "venue mark vs reference held constant through the horizon"
+    },
+    {
+      "name": "index basis at settlement",
+      "value": "6 bps std-dev",
+      "source": "request",
+      "detail": "different settlement indices diverge by this much at the settlement instant"
+    },
+    {
+      "name": "stops",
+      "value": "evaluated on a 8-point grid",
+      "source": "derived",
+      "detail": "intra-step gaps beyond a stop are captured as gap losses"
+    },
+    {
+      "name": "exit costs",
+      "value": "observed half-spread plus taker fee",
+      "source": "observed",
+      "detail": null
+    }
+  ],
+  "rejection_reasons": [
+    "REFUSED: testnet execution needs EX1024_TESTNET_API_KEY and EX1024_TESTNET_API_SECRET (environment or ~/.snowbank/secrets.env); none were configured (as recorded). Nothing was sent. Re-run with execution.mode='paper' or allow_paper_fallback=true."
+  ],
+  "not_traded": [],
+  "ledger": null,
+  "narrative": {
+    "text": "This plan was rejected before any orders were sent. The intended trade was a long position of 0.0243 BTC perpetual (btc_perp_1024ex) with a notional of 1089.24 USD against a capital base of 10000.0 USD. The expected P&L was 9.4 USD with a worst-case P&L of -57.08 USD and a CVaR of -29.62 USD. The execution mode is plan_only, meaning no live or paper orders were routed.\n\nNo hedges were requested for this portfolio. The single allocation leg is described as a standalone position with no accompanying protective legs.\n\nThe plan was refused outright because testnet execution requires EX1024_TESTNET_API_KEY and EX1024_TESTNET_API_SECRET, and neither was configured. Nothing was sent to any venue.\n\nThe worst-case P&L is -57.08 USD, which exceeds the max loss bound of 94.11 USD only by remaining below it, but a probability of loss of 0.3135 means roughly one-in-three scenarios end in a loss.\n\nThe 5th-percentile P&L stands at -21.4 USD, indicating meaningful left-tail exposure even in the more moderate adverse scenarios.\n\nIf the rejection is resolved and the position is entered, a rebalance trigger fires when the mark price deviates by 0.02 or more from the 44824.5 entry level, or when the funding rate changes sign — either event could force unplanned activity.\n\nThe plan would change if execution credentials (EX1024_TESTNET_API_KEY and EX1024_TESTNET_API_SECRET) are properly configured, or if execution.mode is set to 'paper' or allow_paper_fallback is set to true, as stated in the rejection reason. Once live, the entry trigger requires a fill of long 0.0243 at or better than 44824.5 on an IOC basis. A rebalance is triggered when the mark price moves 0.02 or more from 44824.5, when the funding rate changes sign, or when any contract's settlement terms hash differs from the ledger record. A time stop fires at 2026-12-18T22:00:00+00:00.",
+    "source": "fixture",
+    "grounding": "verified",
+    "ungrounded_numbers": [],
+    "note": null
+  },
+  "notices": [
+    {
+      "level": "info",
+      "code": "instrument_not_live",
+      "message": "btc_perp_1024ex: market data is fixture, not live",
+      "related": [
+        "btc_perp_1024ex"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "instrument_not_live",
+      "message": "btc_reference: market data is fixture, not live",
+      "related": [
+        "btc_reference"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "1024ex_testnet",
+      "resource": "perp:BTC-USDC:orderbook",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/orderbook",
+      "retrieved_at": "2026-12-18T15:02:19.355891Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex_testnet/perp_BTC-USDC_orderbook.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex_testnet",
+      "resource": "perp:BTC-USDC:spec",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC",
+      "retrieved_at": "2026-12-18T15:02:19.157141Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex_testnet/perp_BTC-USDC_spec.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex_testnet",
+      "resource": "perp:BTC-USDC:ticker",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+      "retrieved_at": "2026-12-18T15:02:19.275754Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex_testnet/perp_BTC-USDC_ticker.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "bookTicker:BTCUSDT",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+      "retrieved_at": "2026-12-18T15:02:19.542177Z",
+      "latency_ms": null,
+      "fixture_id": "binance/bookTicker_BTCUSDT.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "bookTicker:BTCUSDT",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+      "retrieved_at": "2026-12-18T15:02:19.542177Z",
+      "latency_ms": null,
+      "fixture_id": "binance/bookTicker_BTCUSDT.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "klines:BTCUSDT:1h:168",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=168",
+      "retrieved_at": "2026-12-18T15:02:19.673256Z",
+      "latency_ms": null,
+      "fixture_id": "binance/klines_BTCUSDT_1h_168.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    }
+  ],
+  "metadata": {
+    "request_id": "pos-2e305b9b613e44738c38",
+    "product": "positionforge",
+    "product_version": "0.1.0",
+    "schema_version": "positionforge.v1",
+    "started_at": "2026-12-18T15:05:46.219634Z",
+    "finished_at": "2026-12-18T15:05:46.228364Z",
+    "duration_ms": 8.7,
+    "as_of": "2026-12-18T15:02:18Z",
+    "data_mode": "fixture",
+    "inference": {
+      "configured_mode": "fixture",
+      "model_id": "us.anthropic.claude-opus-4-6-v1",
+      "calls": [
+        {
+          "task": "positionforge.narrative",
+          "prompt_version": "2026-12-18.3",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "336b8dcd7d48ccd52160654e8a8f347e4378390fa52e8d3839e5f56b9cacadce",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T15:04:01.514632Z",
+          "latency_ms": null,
+          "input_tokens": 1463,
+          "output_tokens": 550,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        }
+      ]
+    },
+    "code_version": "eba10ef56b2f-dirty",
+    "config_fingerprint": "175e17ca3ba9e793",
+    "input_sha256": "fd7bac28cffde3adb29218cd4b91b5228233f3d1ebad5c30a2319eae4ccaaa6a",
+    "rng_seed": 4252740648
+  }
+}

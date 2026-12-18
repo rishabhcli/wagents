@@ -1,0 +1,249 @@
+{
+ "fixture_version": 1,
+ "source": "1024ex_testnet",
+ "resource": "prediction:990160426:orderbook:1",
+ "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990160426/orderbook?outcomeIndex=1",
+ "captured_at": "2026-12-18T14:58:55.763938Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "92a159d09ae571043d8f2937871d7d3e6c6067fe61a03fa8f0c19958325a1e2c",
+ "data": {
+  "success": true,
+  "data": {
+   "marketId": "990160426",
+   "marketType": "BINARY",
+   "outcomeIndex": 1,
+   "bids": [
+    {
+     "price": 0.987,
+     "shares": 1677.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.986,
+     "shares": 4579.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.985,
+     "shares": 1759.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.984,
+     "shares": 1566.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.983,
+     "shares": 1833.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.982,
+     "shares": 1474.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.981,
+     "shares": 1627.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.98,
+     "shares": 2018.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.979,
+     "shares": 1504.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.978,
+     "shares": 1480.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.977,
+     "shares": 1936.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.976,
+     "shares": 1742.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.973,
+     "shares": 95.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.97,
+     "shares": 267.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.967,
+     "shares": 230.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.963,
+     "shares": 205.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.96,
+     "shares": 337.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.957,
+     "shares": 283.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.954,
+     "shares": 391.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.95,
+     "shares": 193.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.947,
+     "shares": 203.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.944,
+     "shares": 452.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.94,
+     "shares": 301.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.937,
+     "shares": 263.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.934,
+     "shares": 487.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.931,
+     "shares": 388.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.927,
+     "shares": 264.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.924,
+     "shares": 215.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.921,
+     "shares": 603.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.917,
+     "shares": 560.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.914,
+     "shares": 401.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.911,
+     "shares": 335.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.908,
+     "shares": 231.0,
+     "orderCount": 1
+    }
+   ],
+   "asks": [
+    {
+     "price": 0.989,
+     "shares": 25672.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.99,
+     "shares": 572886.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.991,
+     "shares": 242322.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.992,
+     "shares": 238246.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.993,
+     "shares": 235028.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.994,
+     "shares": 223443.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.995,
+     "shares": 275470.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.996,
+     "shares": 237177.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.997,
+     "shares": 196236.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.998,
+     "shares": 285244.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.999,
+     "shares": 226302.0,
+     "orderCount": 1
+    }
+   ],
+   "lastUpdated": "2026-12-18T14:58:55.717088877Z",
+   "dustLevelNotionalE6": 10000000
+  },
+  "meta": {
+   "requestId": "req_f859c5e2adc040f8acfeb11a28075679",
+   "timestamp": 1797605935717
+  }
+ },
+ "notes": []
+}

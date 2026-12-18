@@ -1,0 +1,59 @@
+{
+  "schema_version": "positionforge.v1",
+  "portfolio_name": "One small BTC-USDC order on the 1024EX testnet (real testnet submission)",
+  "capital": 1000,
+  "currency": "USD",
+  "instruments": [
+    {
+      "id": "btc_perp_1024ex",
+      "venue": "1024ex_testnet",
+      "symbol": "BTC-USDC",
+      "allowed_sides": [
+        "long"
+      ]
+    },
+    {
+      "id": "btc_reference",
+      "venue": "binance",
+      "symbol": "BTCUSDT",
+      "tradable": false
+    }
+  ],
+  "price_views": [
+    {
+      "underlying": "BTC",
+      "expected_return": 0.005,
+      "source": "buyer view: small long to exercise the testnet order path",
+      "as_of": "2026-12-18T14:30:00Z"
+    }
+  ],
+  "fixed_positions": [
+    {
+      "instrument_id": "btc_perp_1024ex",
+      "side": "long",
+      "size": 0.0003
+    }
+  ],
+  "limits": {
+    "max_drawdown_pct": 0.1,
+    "max_position_pct": 0.5,
+    "max_concentration_pct": 0.6,
+    "max_gross_leverage": 1.0
+  },
+  "execution": {
+    "mode": "testnet",
+    "allow_paper_fallback": false,
+    "order_style": "limit",
+    "limit_offset_bps": 10,
+    "time_in_force": "IOC",
+    "leverage": 2
+  },
+  "horizon": {
+    "horizon_end": "2026-12-18T22:00:00Z"
+  },
+  "costs": {
+    "max_slippage_bps": 30,
+    "max_book_participation": 0.5
+  },
+  "as_of": "2026-12-18T14:56:44Z"
+}
