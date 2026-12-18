@@ -17,7 +17,7 @@ from snowbank_core.service import ProductService, extract_json_object
 from snowbank_core.timeutil import parse_timestamp
 from snowbank_core.validation import issue
 
-from positionforge import __version__, chat, consult
+from positionforge import __version__, chat, consult, riskguard
 from positionforge.adapters import infer_kind
 from positionforge.adapters.public import REFERENCE_VENUES
 from positionforge.execution.safety import check_mode
@@ -293,6 +293,9 @@ class PositionForgeService(ProductService[PositionForgeRequest, PositionForgeRes
         self, request: PositionForgeRequest, results: list[ConsultResult]
     ) -> tuple[PositionForgeRequest, list[str]]:
         return consult.apply_consultations(request, results)
+
+    def external_check_prompt(self, request: PositionForgeRequest, response: PositionForgeResponse) -> str | None:
+        return riskguard.audit_prompt(request, response)
 
 
 def _fraction(value: float) -> float:

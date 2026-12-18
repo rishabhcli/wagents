@@ -208,6 +208,12 @@ def build_agent(
 
     limiter = SenderLimiter(settings.sender_limits, blocked=settings.blocked_senders, exempt=_is_sibling)
 
+    # -- outside advisory check (RiskGuard), only for products that ask one ----------------------
+    if settings.riskguard_address and type(service).external_check_prompt is not ProductService.external_check_prompt:
+        from snowbank_core.chat.external import ExternalChatClient
+
+        controller.external = ExternalChatClient(settings.riskguard_address, timeout_s=settings.riskguard_timeout_s)
+
     def _log_rejection(sender: str, kind: str, admission: Any) -> None:
         log_event(
             _LOG,
@@ -272,6 +278,11 @@ def build_agent(
 
     @chat.on_message(ChatMessage)
     async def on_chat(ctx: Context, sender: str, msg: Any) -> None:
+        external = controller.external
+        if external is not None and external.handles(sender):
+            # The outside check agent's answers are not a user conversation and are never rate limited.
+            await external.on_message(ctx, sender, msg)
+            return
         admission = limiter.admit(sender)
         if not admission.allowed:
             # One short notice per rejection streak, then silence: never answer a looping sender.

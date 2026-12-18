@@ -314,6 +314,8 @@ class ChatController:
         self.watches = WatchManager(service, self.sessions)
         # snowbank_core.payments.PaymentGate when SNOWBANK_PAYMENTS=testnet (set by build_agent), else None.
         self.payments: Any = None
+        # snowbank_core.chat.external.ExternalChatClient for an outside advisory check (set by build_agent).
+        self.external: Any = None
         self._active_lock = threading.Lock()
         self._active: dict[str, _ActiveRun] = {}
 
@@ -977,9 +979,24 @@ class ChatController:
                 f"This usually takes about {seconds} s."
             )
             response = await asyncio.to_thread(self.service.run, request, chat=True)
+            prompt = self._external_prompt(request, response)
+            if prompt is not None and self.external is not None:
+                self._update_active(sender, active, f"asking {self.external.name}")
+                yield _progress(f"Asking **{self.external.credit}** for an independent check of the plan…")
+                notes.append(self.external.note(await self.external.ask(ctx, prompt)))
             yield self._deliver(sender, request, response, notes)
         finally:
             self._end_active(sender, active)
+
+    def _external_prompt(self, request: Any, response: Any) -> str | None:
+        if self.external is None:
+            return None
+        try:
+            prompt = self.service.external_check_prompt(request, response)
+        except Exception as exc:
+            log_event(_LOG, 30, "external_check_prompt failed", product=self.service.product, error=type(exc).__name__)
+            return None
+        return prompt.strip() if isinstance(prompt, str) and prompt.strip() else None
 
     def _deliver(self, sender: str, request: Any, response: Any, notes: list[str]) -> ChatMessage:
         summary = self.service.chat_summary(response)

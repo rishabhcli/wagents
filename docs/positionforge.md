@@ -266,6 +266,30 @@ Envelope fields follow `docs/architecture.md` (`schema_version`, `status`, `noti
     results, flags a changed rule-text hash, fires stop/take-profit/time-stop/rebalance triggers and,
     with `--execute-exits`, closes on paper.
 
+## Independent RiskGuard check
+
+After a chat run builds a plan with a perpetual leg, PositionForge asks
+**RiskGuard (by clai74, acquired on Crewbase)** for a second opinion. RiskGuard is an outside
+Fetch.ai agent (`agent1qd5rqhvj5858xff7w8j39fmafjkupr9mfz4p9gkqkf64mezv98weqc3749r`) that enforces
+a 5x leverage ceiling, a kill switch above 10x, a mandatory stop-loss, reward-to-risk and Kelly
+sizing.
+
+- PositionForge sends one plain-text Agent Chat Protocol message built only from the plan: side,
+  size, venue, estimated entry, leverage setting, notional against capital, stop loss and take
+  profit. Event-contract legs are named but not audited.
+- RiskGuard's answer is quoted under **Asked the other agents** as
+  “Independent check by RiskGuard (by clai74, acquired on Crewbase): …”.
+- The check is advisory. It never changes sizes, approves a plan or submits an order. When RiskGuard
+  does not answer within the timeout, the reply says so in one line and the plan is delivered
+  unchanged.
+- RiskGuard's replies are routed to the waiting check, not into a user conversation. They are not
+  counted by the per-sender limit. Unsolicited messages from RiskGuard get no reply.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `SNOWBANK_RISKGUARD_ADDRESS` | RiskGuard's address in mailbox mode; off in local mode | Empty or `off` disables the check |
+| `SNOWBANK_RISKGUARD_TIMEOUT_S` | `25` | Seconds to wait for RiskGuard's answer |
+
 ## Venues and live status (verified 2026-12-18)
 
 | Venue | Endpoints used | Data | Execution |

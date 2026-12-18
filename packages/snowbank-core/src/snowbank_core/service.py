@@ -158,6 +158,14 @@ class ProductService(ABC, Generic[Req, Resp]):
         """Fold sibling answers into the request. Returns the new request and lines to show the user."""
         return request, []
 
+    def external_check_prompt(self, request: Req, response: Resp) -> str | None:
+        """Plain-text question for the outside check agent (RiskGuard) about a finished run, or None.
+
+        Products that return a prompt get one advisory answer quoted in the chat reply. The answer never
+        changes the response. Default: no outside check.
+        """
+        return None
+
     # -- shared behaviour -----------------------------------------------------------------------
     def parse_request(self, payload: Any) -> Req:
         request: Req = parse_model(self.request_model, payload)  # type: ignore[assignment]

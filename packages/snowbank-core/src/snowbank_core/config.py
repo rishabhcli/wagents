@@ -219,6 +219,10 @@ class Settings(BaseModel):
     sender_limits: tuple[tuple[int, int], ...] = ((20, 300), (60, 3600))
     # Sender addresses whose messages are dropped without a reply.
     blocked_senders: tuple[str, ...] = ()
+    # Outside RiskGuard agent asked for an advisory pre-trade check by products that support one
+    # (PositionForge). On by default only in mailbox (published) mode; None disables it.
+    riskguard_address: str | None = None
+    riskguard_timeout_s: float = Field(default=25.0, gt=0, le=120)
     # Payment Protocol: off, or testnet FET only (never mainnet).
     payments: Literal["off", "testnet"] = "off"
 
@@ -297,6 +301,22 @@ def _first(*values: str | None) -> str | None:
 
 def _bool(value: str | None) -> bool:
     return (value or "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _riskguard_address(raw: str | None, agent_mode: str) -> str | None:
+    """``SNOWBANK_RISKGUARD_ADDRESS``: unset means on in mailbox mode only; empty or ``off`` disables."""
+    if raw is None:
+        if agent_mode != "mailbox":
+            return None
+        from snowbank_core.chat.external import RISKGUARD_ADDRESS
+
+        return RISKGUARD_ADDRESS
+    value = raw.strip()
+    if value.lower() in {"", "off", "0", "false", "no", "none"}:
+        return None
+    if not value.startswith("agent1"):
+        raise ConfigError(f"SNOWBANK_RISKGUARD_ADDRESS must be an agent1… address or 'off', got {value!r}")
+    return value
 
 
 def _sender_limits(raw: str | None) -> tuple[tuple[int, int], ...]:
@@ -397,6 +417,13 @@ def load_settings(**overrides: Any) -> Settings:
         "blocked_senders": tuple(
             a.strip() for a in (get("SNOWBANK_BLOCKED_SENDERS") or "").replace(";", ",").split(",") if a.strip()
         ),
+        "riskguard_address": _riskguard_address(
+            os.environ["SNOWBANK_RISKGUARD_ADDRESS"]
+            if "SNOWBANK_RISKGUARD_ADDRESS" in os.environ
+            else file_values.get("SNOWBANK_RISKGUARD_ADDRESS"),
+            (get("SNOWBANK_AGENT_MODE") or "local").strip().lower(),
+        ),
+        "riskguard_timeout_s": float(get("SNOWBANK_RISKGUARD_TIMEOUT_S") or 25.0),
         "payments": (get("SNOWBANK_PAYMENTS") or "off").strip().lower(),
     }
     values.update({k: v for k, v in overrides.items() if v is not None})
