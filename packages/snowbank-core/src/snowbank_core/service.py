@@ -114,6 +114,7 @@ class ProductService(ABC, Generic[Req, Resp]):
         return draft, missing
 
     # -- chat hooks (used by snowbank_core.chat; defaults keep every product chat-capable) ------
+    discovery_example: ClassVar[str] = ""
     starter_prompts: ClassVar[tuple[str, ...]] = ()
 
     def chat_summary(self, response: Resp) -> ChatSummary:

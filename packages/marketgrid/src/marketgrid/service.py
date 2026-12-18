@@ -31,6 +31,11 @@ class MarketGridService(ProductService[MarketGridRequest, MarketGridResponse]):
     request_model = MarketGridRequest
     response_model = MarketGridResponse
     package_root: ClassVar[Path] = Path(__file__).resolve().parents[2]
+    discovery_example: ClassVar[str] = (
+        "SpreadHawk example with simulated ETH quotes. Coinbase $3,000, Kraken $3,003, both 2 seconds old. "
+        "The gap is $3 or 10 basis points relative to Coinbase, before fees. If Kraken is 90 seconds old "
+        "and your freshness limit is 30 seconds, discard the comparison."
+    )
     description: ClassVar[str] = (
         "MarketGrid compares crypto spot, perpetuals, options, US stocks, issuer filings, oracles and event "
         "contracts. Each snapshot reports sources, data age, price conflicts, settlement terms and conditions "

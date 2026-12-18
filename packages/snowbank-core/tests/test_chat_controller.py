@@ -484,6 +484,13 @@ def test_discovery_question_replies_without_running_a_job(tmp_path: Path) -> Non
     assert not service.runs
 
 
+def test_intro_includes_worked_output_when_available(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    service, controller = make(tmp_path)
+    monkeypatch.setattr(ToyService, "discovery_example", "A 10% cap on $100 limits the size to $10.")
+    (msg,) = say(controller, "What can you do? Show a short example.")
+    assert service.discovery_example in msg.text() and not service.runs
+
+
 def test_full_report_is_split_into_chunks(tmp_path: Path) -> None:
     service, controller = make(tmp_path)
     service.report_size = 2_000  # ~70 kB report

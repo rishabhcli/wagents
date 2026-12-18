@@ -47,6 +47,10 @@ class PositionForgeService(ProductService[PositionForgeRequest, PositionForgeRes
     request_model = PositionForgeRequest
     response_model = PositionForgeResponse
     package_root: ClassVar[Path] = PACKAGE_ROOT
+    discovery_example: ClassVar[str] = (
+        "CrashTest paper example. A 25% cap on $5,000 limits an unleveraged ETH long to $1,250. "
+        "A 10% price drop costs $125 before fees, using half of a $250 drawdown budget. No order placed."
+    )
     description: ClassVar[str] = (
         "PositionForge builds and paper-executes a constrained portfolio across perpetuals and binary event "
         "contracts from your own views: joint scenarios, hedge validation, capped Kelly / CVaR sizing, exact "

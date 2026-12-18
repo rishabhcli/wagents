@@ -38,6 +38,11 @@ class ThesisLabService(ProductService[ThesisRequest, ThesisResponse]):
     request_model = ThesisRequest
     response_model = ThesisResponse
     package_root: ClassVar[Path] = PACKAGE_ROOT
+    discovery_example: ClassVar[str] = (
+        "BearCase example with fictional inputs. For BTC above $100,000 at year-end UTC, suppose the "
+        "forecast is 52–60% and a YES contract costs 58¢. Expected profit ranges from −6¢ to +2¢ per "
+        "contract before fees. The range crosses zero, so the paper decision is to pass."
+    )
     description: ClassVar[str] = (
         "ThesisLab: research and decision engine. Turns a market question into a falsifiable, scored forecast: "
         "probability range, verified evidence, equations, scenarios, ablations, walk-forward scores, market edge "

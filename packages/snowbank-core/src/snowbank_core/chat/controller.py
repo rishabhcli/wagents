@@ -394,6 +394,8 @@ class ChatController:
         if words <= 80 and _INTRO.search(text):
             prompts = self.service.starter_prompts
             example = f'\n\nTry “{prompts[0]}”' if prompts else ""
+            if self.service.discovery_example:
+                example = f"\n\n{self.service.discovery_example}"
             yield self._final(sender, f"{self.service.description}{example}")
             return
         if _ALERTS.match(text):
