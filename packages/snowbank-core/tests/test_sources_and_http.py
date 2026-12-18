@@ -154,3 +154,14 @@ def test_http_non_json_is_an_error(tmp_path: Path) -> None:
     fetcher = HttpFetcher(make_settings(tmp_path), transport=mock_transport({"/html": "<html>"}))
     with pytest.raises(SourceFetchError):
         fetcher.get_json("https://x.test/html", source="x")
+
+
+def test_http_result_exposes_raw_bytes(tmp_path: Path) -> None:
+    payload = b"%PDF-1.7\x00\xff\xfe binary"
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=payload, headers={"content-type": "application/pdf"})
+
+    fetcher = HttpFetcher(make_settings(tmp_path), transport=httpx.MockTransport(handler))
+    result = fetcher.request("GET", "https://x.test/paper.pdf", source="x")
+    assert result.content == payload

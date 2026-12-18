@@ -1,0 +1,413 @@
+"""Research-document adapters: arXiv, Semantic Scholar, NBER (via Crossref), central-bank
+research feeds (Federal Reserve FEDS/Notes/IFDP, NY Fed Liberty Street, ECB, BIS) and URLs."""
+
+from __future__ import annotations
+
+import io
+import re
+import threading
+import time
+import xml.etree.ElementTree as ET
+from datetime import datetime
+from typing import Any
+from urllib.parse import quote_plus
+
+from snowbank_core.errors import SourceFetchError
+from snowbank_core.runtime import RunContext
+from snowbank_core.sources import LiveFetch, SourcePayload
+from snowbank_core.timeutil import parse_timestamp
+
+from thesislab.adapters.common import Document, strip_html
+
+ATOM = "{http://www.w3.org/2005/Atom}"
+ARXIV = "{http://arxiv.org/schemas/atom}"
+ARXIV_API = "https://export.arxiv.org/api/query"
+S2_API = "https://api.semanticscholar.org/graph/v1/paper/search"
+S2_FIELDS = "title,abstract,year,authors,citationCount,externalIds,url,venue,publicationDate,tldr"
+CROSSREF_API = "https://api.crossref.org/works"
+
+CENTRAL_BANK_FEEDS: dict[str, tuple[str, str]] = {
+    "fed_feds": ("Federal Reserve FEDS working papers", "https://www.federalreserve.gov/feeds/feds.xml"),
+    "fed_notes": ("Federal Reserve FEDS Notes", "https://www.federalreserve.gov/feeds/feds_notes.xml"),
+    "fed_ifdp": ("Federal Reserve IFDP", "https://www.federalreserve.gov/feeds/ifdp.xml"),
+    "nyfed_lse": ("NY Fed Liberty Street Economics", "https://libertystreeteconomics.newyorkfed.org/feed/"),
+    "ecb_wp": ("ECB working papers", "https://www.ecb.europa.eu/rss/wppub.html"),
+    "bis_wp": ("BIS working papers", "https://www.bis.org/doclist/wppubls.rss"),
+}
+
+_ARXIV_LOCK = threading.Lock()
+_ARXIV_LAST = [0.0]
+_ARXIV_ID_RE = re.compile(r"^(\d{4}\.\d{4,5}|[a-z\-]+(\.[A-Z]{2})?/\d{7})(v\d+)?$")
+
+
+def _arxiv_polite_wait() -> None:
+    """arXiv asks API clients to wait ~3 s between requests."""
+    with _ARXIV_LOCK:
+        wait = 3.0 - (time.monotonic() - _ARXIV_LAST[0])
+        if wait > 0:
+            time.sleep(wait)
+        _ARXIV_LAST[0] = time.monotonic()
+
+
+def valid_arxiv_id(value: str) -> bool:
+    return bool(_ARXIV_ID_RE.match(value.strip()))
+
+
+# ----------------------------------------------------------------------------------------------
+# arXiv
+# ----------------------------------------------------------------------------------------------
+def parse_arxiv_atom(xml_text: str, payload: SourcePayload) -> list[Document]:
+    try:
+        root = ET.fromstring(xml_text)  # noqa: S314 - arXiv Atom feed, no DTDs/entities expected
+    except ET.ParseError as exc:
+        raise ValueError(f"arXiv response is not valid Atom XML: {exc}") from exc
+    docs: list[Document] = []
+    for entry in root.findall(f"{ATOM}entry"):
+        abs_url = (entry.findtext(f"{ATOM}id") or "").strip()
+        title = " ".join((entry.findtext(f"{ATOM}title") or "").split())
+        summary = " ".join((entry.findtext(f"{ATOM}summary") or "").split())
+        if not abs_url or not title or title.lower() == "error":
+            continue
+        arxiv_id = abs_url.rsplit("/abs/", 1)[-1]
+        authors = [(a.findtext(f"{ATOM}name") or "").strip() for a in entry.findall(f"{ATOM}author")]
+        published = parse_timestamp(entry.findtext(f"{ATOM}published"))
+        doi = entry.findtext(f"{ARXIV}doi")
+        category = entry.find(f"{ARXIV}primary_category")
+        docs.append(
+            Document(
+                source_id=f"arxiv:{arxiv_id}",
+                source="arxiv",
+                title=title,
+                text=summary,
+                text_basis="abstract" if summary else "metadata_only",
+                payload=payload,
+                authors=[a for a in authors if a],
+                year=published.year if published else None,
+                venue=f"arXiv {category.get('term')}" if category is not None else "arXiv",
+                url=abs_url.replace("http://", "https://"),
+                doi=doi.strip() if doi else None,
+                arxiv_id=arxiv_id,
+                published=published,
+            )
+        )
+    return docs
+
+
+def arxiv_search(ctx: RunContext, terms: list[str], max_results: int = 8) -> tuple[list[Document], SourcePayload]:
+    query = " AND ".join(f'all:"{t}"' if " " in t else f"all:{t}" for t in terms[:4]) or "all:finance"
+    params = {"search_query": query, "start": "0", "max_results": str(max_results), "sortBy": "relevance"}
+    resource = f"search:{query}:max={max_results}"
+
+    def live() -> LiveFetch:
+        _arxiv_polite_wait()
+        text, res = ctx.http.get_text(ARXIV_API, source="arxiv", params=params)
+        return LiveFetch(data=text, endpoint=res.url, latency_ms=res.latency_ms)
+
+    payload = ctx.gateway.fetch("arxiv", resource, live)
+    if not payload.ok or not isinstance(payload.data, str):
+        return [], payload
+    return parse_arxiv_atom(payload.data, payload), payload
+
+
+def arxiv_by_ids(ctx: RunContext, ids: list[str], *, full_text: bool = True) -> list[Document]:
+    clean = [i.strip() for i in ids if valid_arxiv_id(i)]
+    if not clean:
+        return []
+    resource = f"ids:{','.join(sorted(clean))}"
+
+    def live() -> LiveFetch:
+        _arxiv_polite_wait()
+        text, res = ctx.http.get_text(
+            ARXIV_API, source="arxiv", params={"id_list": ",".join(clean), "max_results": str(len(clean))}
+        )
+        return LiveFetch(data=text, endpoint=res.url, latency_ms=res.latency_ms)
+
+    payload = ctx.gateway.fetch("arxiv", resource, live)
+    if not payload.ok or not isinstance(payload.data, str):
+        return []
+    docs = parse_arxiv_atom(payload.data, payload)
+    if full_text:
+        for doc in docs:
+            pdf_doc = arxiv_full_text(ctx, doc)
+            if pdf_doc is not None:
+                doc.text = pdf_doc.text
+                doc.text_basis = "full_text"
+                doc.payload = pdf_doc.payload
+    return docs
+
+
+def extract_pdf_text(pdf_bytes: bytes, max_pages: int = 8, max_chars: int = 24_000) -> str:
+    from pypdf import PdfReader
+
+    reader = PdfReader(io.BytesIO(pdf_bytes))
+    chunks: list[str] = []
+    for page in reader.pages[:max_pages]:
+        try:
+            chunks.append(page.extract_text() or "")
+        except Exception:
+            continue
+        if sum(len(c) for c in chunks) > max_chars:
+            break
+    text = re.sub(r"[ \t]+", " ", "\n".join(chunks))
+    return text[:max_chars]
+
+
+def arxiv_full_text(ctx: RunContext, doc: Document) -> Document | None:
+    """First pages of the paper PDF as text (stored as text, never as PDF bytes)."""
+    if not doc.arxiv_id:
+        return None
+    url = f"https://arxiv.org/pdf/{doc.arxiv_id}"
+
+    def live() -> LiveFetch:
+        _arxiv_polite_wait()
+        result = ctx.http.request("GET", url, source="arxiv")
+        try:
+            text = extract_pdf_text(result.content)
+        except Exception as exc:
+            raise SourceFetchError(f"PDF text extraction failed: {exc}", source="arxiv", endpoint=url) from exc
+        if len(text) < 500:
+            raise SourceFetchError("PDF yielded too little text", source="arxiv", endpoint=url)
+        return LiveFetch(data={"arxiv_id": doc.arxiv_id, "text": text}, endpoint=url, latency_ms=result.latency_ms)
+
+    payload = ctx.gateway.fetch("arxiv_pdf", f"fulltext:{doc.arxiv_id}", live)
+    if not payload.ok or not isinstance(payload.data, dict) or not payload.data.get("text"):
+        return None
+    return Document(
+        source_id=doc.source_id,
+        source="arxiv",
+        title=doc.title,
+        text=str(payload.data["text"]),
+        text_basis="full_text",
+        payload=payload,
+    )
+
+
+# ----------------------------------------------------------------------------------------------
+# Semantic Scholar
+# ----------------------------------------------------------------------------------------------
+def parse_semantic_scholar(data: Any, payload: SourcePayload) -> list[Document]:
+    if not isinstance(data, dict):
+        raise ValueError("Semantic Scholar response must be a JSON object")
+    docs: list[Document] = []
+    for item in data.get("data") or []:
+        title = (item.get("title") or "").strip()
+        if not title:
+            continue
+        abstract = (item.get("abstract") or "").strip()
+        tldr = ((item.get("tldr") or {}).get("text") or "").strip()
+        ext = item.get("externalIds") or {}
+        docs.append(
+            Document(
+                source_id=f"s2:{item.get('paperId')}",
+                source="semantic_scholar",
+                title=title,
+                text=abstract or tldr,
+                text_basis="abstract" if abstract else ("summary" if tldr else "metadata_only"),
+                payload=payload,
+                authors=[a.get("name", "") for a in item.get("authors") or [] if a.get("name")],
+                year=item.get("year"),
+                venue=item.get("venue") or None,
+                url=item.get("url"),
+                doi=ext.get("DOI"),
+                arxiv_id=ext.get("ArXiv"),
+                published=parse_timestamp(item.get("publicationDate")),
+                citations=item.get("citationCount"),
+            )
+        )
+    return docs
+
+
+def semantic_scholar_search(ctx: RunContext, terms: list[str], limit: int = 8) -> tuple[list[Document], SourcePayload]:
+    query = " ".join(terms[:4]) or "forecasting"
+    resource = f"search:{query}:limit={limit}"
+    key = ctx.settings.secret("SEMANTIC_SCHOLAR_API_KEY")
+
+    def live() -> LiveFetch:
+        headers = {"x-api-key": key.get_secret_value()} if key else None
+        data, res = ctx.http.get_json(
+            S2_API,
+            source="semantic_scholar",
+            params={"query": query, "limit": str(limit), "fields": S2_FIELDS},
+            headers=headers,
+        )
+        return LiveFetch(data=data, endpoint=res.url, latency_ms=res.latency_ms)
+
+    payload = ctx.gateway.fetch("semantic_scholar", resource, live)
+    if not payload.ok:
+        return [], payload
+    return parse_semantic_scholar(payload.data, payload), payload
+
+
+# ----------------------------------------------------------------------------------------------
+# NBER via Crossref (NBER blocks scripted clients; Crossref indexes NBER DOIs 10.3386/*)
+# ----------------------------------------------------------------------------------------------
+def parse_crossref(data: Any, payload: SourcePayload, *, source: str = "nber") -> list[Document]:
+    if not isinstance(data, dict):
+        raise ValueError("Crossref response must be a JSON object")
+    docs: list[Document] = []
+    for item in (data.get("message") or {}).get("items") or []:
+        titles = item.get("title") or []
+        if not titles:
+            continue
+        doi = item.get("DOI")
+        abstract = strip_html(item.get("abstract"))
+        parts = ((item.get("published") or item.get("issued") or {}).get("date-parts") or [[None]])[0]
+        year = parts[0] if parts and isinstance(parts[0], int) else None
+        number = doi.rsplit("/", 1)[-1] if doi else None
+        docs.append(
+            Document(
+                source_id=f"nber:{number}" if source == "nber" and number else f"doi:{doi}",
+                source=source,
+                title=" ".join(titles[0].split()),
+                text=abstract,
+                text_basis="abstract" if abstract else "metadata_only",
+                payload=payload,
+                authors=[" ".join(p for p in (a.get("given"), a.get("family")) if p) for a in item.get("author") or []],
+                year=year,
+                venue="NBER Working Paper" if source == "nber" else (item.get("container-title") or [None])[0],
+                url=item.get("URL") or (f"https://doi.org/{doi}" if doi else None),
+                doi=doi,
+            )
+        )
+    return docs
+
+
+def nber_search(ctx: RunContext, terms: list[str], rows: int = 6) -> tuple[list[Document], SourcePayload]:
+    query = " ".join(terms[:4]) or "forecasting"
+    resource = f"search:{query}:rows={rows}"
+
+    def live() -> LiveFetch:
+        data, res = ctx.http.get_json(
+            CROSSREF_API,
+            source="nber",
+            params={
+                "filter": "prefix:10.3386",
+                "query": query,
+                "rows": str(rows),
+                "select": "DOI,title,abstract,published,issued,author,URL",
+            },
+        )
+        return LiveFetch(data=data, endpoint=res.url, latency_ms=res.latency_ms)
+
+    payload = ctx.gateway.fetch("nber", resource, live)
+    if not payload.ok:
+        return [], payload
+    return parse_crossref(payload.data, payload), payload
+
+
+def doi_lookup(ctx: RunContext, doi: str) -> Document | None:
+    resource = f"doi:{doi.lower()}"
+
+    def live() -> LiveFetch:
+        data, res = ctx.http.get_json(f"{CROSSREF_API}/{quote_plus(doi, safe='/')}", source="crossref")
+        return LiveFetch(
+            data={"message": {"items": [data.get("message", {})]}}, endpoint=res.url, latency_ms=res.latency_ms
+        )
+
+    payload = ctx.gateway.fetch("crossref", resource, live)
+    if not payload.ok:
+        return None
+    docs = parse_crossref(payload.data, payload, source="nber" if doi.startswith("10.3386/") else "crossref")
+    return docs[0] if docs else None
+
+
+# ----------------------------------------------------------------------------------------------
+# Central-bank research feeds (RSS 2.0 or RSS 1.0/RDF)
+# ----------------------------------------------------------------------------------------------
+def parse_rss(xml_text: str, payload: SourcePayload, feed_id: str, feed_name: str) -> list[Document]:
+    try:
+        root = ET.fromstring(xml_text.lstrip("\ufeff"))  # noqa: S314 - public RSS feeds
+    except ET.ParseError as exc:
+        raise ValueError(f"{feed_name} feed is not valid XML: {exc}") from exc
+    items = [el for el in root.iter() if el.tag.rsplit("}", 1)[-1] == "item"]
+    docs: list[Document] = []
+    for item in items:
+        fields: dict[str, str] = {}
+        for child in item:
+            tag = child.tag.rsplit("}", 1)[-1]
+            if tag in {"title", "link", "description", "pubDate", "date", "creator", "encoded"} and child.text:
+                fields.setdefault(tag, child.text.strip())
+        title = " ".join(fields.get("title", "").split())
+        if not title:
+            continue
+        link = fields.get("link") or item.attrib.get("{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about")
+        summary = strip_html(fields.get("description") or fields.get("encoded"))
+        published = parse_timestamp(fields.get("date")) or _rfc822(fields.get("pubDate"))
+        docs.append(
+            Document(
+                source_id=f"{feed_id}:{link or title}",
+                source="central_bank_research",
+                title=title,
+                text=summary[:4000],
+                text_basis="summary" if summary else "metadata_only",
+                payload=payload,
+                authors=[fields["creator"]] if fields.get("creator") else [],
+                year=published.year if published else None,
+                venue=feed_name,
+                url=link,
+                published=published,
+            )
+        )
+    return docs
+
+
+def _rfc822(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    from email.utils import parsedate_to_datetime
+
+    try:
+        return parsedate_to_datetime(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def central_bank_feeds(ctx: RunContext) -> tuple[list[Document], list[SourcePayload]]:
+    docs: list[Document] = []
+    payloads: list[SourcePayload] = []
+    for feed_id, (name, url) in CENTRAL_BANK_FEEDS.items():
+
+        def live(url: str = url) -> LiveFetch:
+            text, res = ctx.http.get_text(url, source="central_bank_research")
+            return LiveFetch(data=text, endpoint=res.url, latency_ms=res.latency_ms)
+
+        payload = ctx.gateway.fetch("central_bank_research", f"feed:{feed_id}", live)
+        payloads.append(payload)
+        if payload.ok and isinstance(payload.data, str):
+            try:
+                docs.extend(parse_rss(payload.data, payload, feed_id, name))
+            except ValueError as exc:
+                ctx.notice("warning", "feed_unparseable", f"{name}: {exc}", [feed_id])
+    return docs, payloads
+
+
+# ----------------------------------------------------------------------------------------------
+# Explicit URLs
+# ----------------------------------------------------------------------------------------------
+def url_document(ctx: RunContext, url: str) -> Document | None:
+    def live() -> LiveFetch:
+        result = ctx.http.request("GET", url, source="url")
+        ctype = result.headers.get("content-type", "")
+        if "pdf" in ctype:
+            text = extract_pdf_text(result.content)
+        else:
+            text = strip_html(result.text)
+        title_match = re.search(r"(?is)<title[^>]*>(.*?)</title>", result.text)
+        return LiveFetch(
+            data={"url": url, "title": strip_html(title_match.group(1)) if title_match else url, "text": text[:24_000]},
+            endpoint=result.url,
+            latency_ms=result.latency_ms,
+        )
+
+    payload = ctx.gateway.fetch("url", f"url:{url}", live)
+    if not payload.ok or not isinstance(payload.data, dict):
+        return None
+    return Document(
+        source_id=f"url:{url}",
+        source="url",
+        title=str(payload.data.get("title") or url),
+        text=str(payload.data.get("text") or ""),
+        text_basis="full_text",
+        payload=payload,
+        url=url,
+    )
