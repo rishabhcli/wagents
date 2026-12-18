@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 from datetime import UTC, datetime
@@ -29,9 +30,13 @@ PKG = Path(__file__).resolve().parents[1]
 ROOT = PKG.parents[1]
 
 
-def run(args: list[str], env: dict[str, str] | None = None) -> int:
-    print("$ " + " ".join(args), file=sys.stderr)
-    return subprocess.run(args, cwd=ROOT, env=env, check=False).returncode  # noqa: S603
+def run(args: list[str], env: dict[str, str] | None = None, timeout: int = 900) -> int:
+    print("$ " + " ".join(args), file=sys.stderr, flush=True)
+    try:
+        return subprocess.run(args, cwd=ROOT, env=env, check=False, timeout=timeout).returncode  # noqa: S603
+    except subprocess.TimeoutExpired:
+        print(f"!! timed out after {timeout}s", file=sys.stderr, flush=True)
+        return 124
 
 
 def main() -> int:
@@ -57,8 +62,13 @@ def main() -> int:
             env["SNOWBANK_GLASSER_ALLOW_RUNS"] = "1"
         run([*base, "--data-mode", "live", "--inference-mode", "off", "--record-fixtures",
              "run", "--request", str(path), "--format", "none"], env)
-    for path in files:  # pass 2: real model outputs against the recorded sources
-        run([*base, "--data-mode", "fixture", "--inference-mode", "live", "--record-fixtures",
+    # pass 2: real model outputs against the recorded sources. The local inference cache is cleared so the
+    # first occurrence of every input is a live, recorded call; identical inputs in later examples are served
+    # from this session's cache, which was recorded when first produced.
+    home = Path(os.environ.get("SNOWBANK_HOME") or ROOT / ".snowbank")
+    shutil.rmtree(home / "cache" / "inference", ignore_errors=True)
+    for path in files:
+        run([*base, "--data-mode", "fixture", "--inference-mode", "auto", "--record-fixtures",
              "run", "--request", str(path), "--format", "none"])
     cmd = [*base, "--data-mode", "fixture", "--inference-mode", "fixture", "demo", "--out", str(PKG / "examples" / "outputs")]
     return run(cmd)  # pass 3: offline regeneration
