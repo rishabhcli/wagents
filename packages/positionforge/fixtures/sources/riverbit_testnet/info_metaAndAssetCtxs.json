@@ -1,0 +1,723 @@
+{
+ "fixture_version": 1,
+ "source": "riverbit_testnet",
+ "resource": "info:metaAndAssetCtxs",
+ "endpoint": "https://pre-api.riverbit.io/info {'type': 'metaAndAssetCtxs'}",
+ "captured_at": "2026-12-18T14:59:42.369772Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "7b28309cc587160302f87a28196b6bb61c9246d85a47ba75def629cc06371e43",
+ "data": [
+  {
+   "universe": [
+    {
+     "name": "RBT",
+     "szDecimals": 2,
+     "maxLeverage": 20,
+     "marginMode": "normal",
+     "status": "paused",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "BTC",
+     "szDecimals": 5,
+     "maxLeverage": 40,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "ETH",
+     "szDecimals": 4,
+     "maxLeverage": 25,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "SOL",
+     "szDecimals": 2,
+     "maxLeverage": 20,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "DOT",
+     "szDecimals": 1,
+     "maxLeverage": 10,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "NVDA",
+     "szDecimals": 3,
+     "maxLeverage": 20,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "XRP",
+     "szDecimals": 0,
+     "maxLeverage": 20,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "BNB",
+     "szDecimals": 3,
+     "maxLeverage": 10,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "TRX",
+     "szDecimals": 0,
+     "maxLeverage": 10,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "ADA",
+     "szDecimals": 0,
+     "maxLeverage": 10,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "LINK",
+     "szDecimals": 1,
+     "maxLeverage": 10,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "AVAX",
+     "szDecimals": 2,
+     "maxLeverage": 10,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "SUI",
+     "szDecimals": 1,
+     "maxLeverage": 10,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "LTC",
+     "szDecimals": 2,
+     "maxLeverage": 10,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "ARB",
+     "szDecimals": 1,
+     "maxLeverage": 10,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "UNI",
+     "szDecimals": 1,
+     "maxLeverage": 10,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "AAVE",
+     "szDecimals": 2,
+     "maxLeverage": 10,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "NEAR",
+     "szDecimals": 1,
+     "maxLeverage": 10,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "OP",
+     "szDecimals": 1,
+     "maxLeverage": 5,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "POL",
+     "szDecimals": 0,
+     "maxLeverage": 5,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    },
+    {
+     "name": "DOGE",
+     "szDecimals": 0,
+     "maxLeverage": 10,
+     "marginMode": "normal",
+     "status": "active",
+     "marketSlippage": {
+      "frontendMarketBps": 800,
+      "triggerMarketBps": 1000
+     }
+    }
+   ],
+   "marginTables": [
+    [
+     50,
+     {
+      "description": "",
+      "marginTiers": [
+       {
+        "lowerBound": "0.000000",
+        "maxLeverage": 50
+       }
+      ]
+     }
+    ],
+    [
+     51,
+     {
+      "description": "tiered 10x",
+      "marginTiers": [
+       {
+        "lowerBound": "0.000000",
+        "maxLeverage": 10
+       },
+       {
+        "lowerBound": "3000000.000000",
+        "maxLeverage": 5
+       }
+      ]
+     }
+    ],
+    [
+     52,
+     {
+      "description": "tiered 10x (2)",
+      "marginTiers": [
+       {
+        "lowerBound": "0.000000",
+        "maxLeverage": 10
+       },
+       {
+        "lowerBound": "20000000.000000",
+        "maxLeverage": 5
+       }
+      ]
+     }
+    ],
+    [
+     53,
+     {
+      "description": "tiered 20x",
+      "marginTiers": [
+       {
+        "lowerBound": "0.000000",
+        "maxLeverage": 20
+       },
+       {
+        "lowerBound": "40000000.000000",
+        "maxLeverage": 10
+       }
+      ]
+     }
+    ],
+    [
+     54,
+     {
+      "description": "tiered 20x (2)",
+      "marginTiers": [
+       {
+        "lowerBound": "0.000000",
+        "maxLeverage": 20
+       },
+       {
+        "lowerBound": "70000000.000000",
+        "maxLeverage": 10
+       }
+      ]
+     }
+    ],
+    [
+     55,
+     {
+      "description": "tiered 25x",
+      "marginTiers": [
+       {
+        "lowerBound": "0.000000",
+        "maxLeverage": 25
+       },
+       {
+        "lowerBound": "100000000.000000",
+        "maxLeverage": 15
+       }
+      ]
+     }
+    ],
+    [
+     56,
+     {
+      "description": "tiered 40x",
+      "marginTiers": [
+       {
+        "lowerBound": "0.000000",
+        "maxLeverage": 40
+       },
+       {
+        "lowerBound": "150000000.000000",
+        "maxLeverage": 20
+       }
+      ]
+     }
+    ],
+    [
+     57,
+     {
+      "description": "single 100x (PRE test)",
+      "marginTiers": [
+       {
+        "lowerBound": "0.000000",
+        "maxLeverage": 100
+       }
+      ]
+     }
+    ],
+    [
+     58,
+     {
+      "description": "tiered 100x small (PRE test)",
+      "marginTiers": [
+       {
+        "lowerBound": "0.000000",
+        "maxLeverage": 100
+       },
+       {
+        "lowerBound": "500.000000",
+        "maxLeverage": 50
+       },
+       {
+        "lowerBound": "1000.000000",
+        "maxLeverage": 40
+       },
+       {
+        "lowerBound": "2500.000000",
+        "maxLeverage": 20
+       },
+       {
+        "lowerBound": "5000.000000",
+        "maxLeverage": 10
+       }
+      ]
+     }
+    ],
+    [
+     59,
+     {
+      "description": "DOT 100x first tier 100k testnet-rust 2026-10-23",
+      "marginTiers": [
+       {
+        "lowerBound": "0.000000",
+        "maxLeverage": 100
+       },
+       {
+        "lowerBound": "100000.000000",
+        "maxLeverage": 50
+       },
+       {
+        "lowerBound": "200000.000000",
+        "maxLeverage": 40
+       },
+       {
+        "lowerBound": "500000.000000",
+        "maxLeverage": 20
+       },
+       {
+        "lowerBound": "1000000.000000",
+        "maxLeverage": 10
+       }
+      ]
+     }
+    ]
+   ],
+   "collateralToken": 0
+  },
+  [
+   {
+    "openInterest": "2435.22",
+    "markPx": "101.4282",
+    "oraclePx": "100.7650",
+    "midPx": null,
+    "funding": null,
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "0",
+    "dayBaseVlm": "0",
+    "prevDayPx": "101.4282",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "723.43262",
+    "markPx": "44717.0",
+    "oraclePx": "44739.3",
+    "midPx": "44792.0",
+    "funding": "0.000012499999999999999",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "3911211.30839",
+    "dayBaseVlm": "86.65734",
+    "prevDayPx": "46020.0",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "1130.9429",
+    "markPx": "1460.45",
+    "oraclePx": "1461.04",
+    "midPx": "1461.10",
+    "funding": "0.000012500000000000002",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "4067660.5114",
+    "dayBaseVlm": "2802.1947",
+    "prevDayPx": "1479.80",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "22304.36",
+    "markPx": "55.5610",
+    "oraclePx": "55.5550",
+    "midPx": "55.7075",
+    "funding": null,
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "358374.88182",
+    "dayBaseVlm": "6271.08",
+    "prevDayPx": "58.0350",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "1480806.5",
+    "markPx": "0.57395",
+    "oraclePx": "0.57450",
+    "midPx": "0.57412",
+    "funding": "-0.000020549127728358525",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "37513.33713",
+    "dayBaseVlm": "65064.3",
+    "prevDayPx": "0.58506",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "482.261",
+    "markPx": "135.885",
+    "oraclePx": "136.270",
+    "midPx": "135.880",
+    "funding": "-0.00020213982089453133",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "411682.87353",
+    "dayBaseVlm": "3036.549",
+    "prevDayPx": "133.640",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "327709",
+    "markPx": "0.760112",
+    "oraclePx": "0.760550",
+    "midPx": "0.760375",
+    "funding": "0.000012499999999999999",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "821451.74905",
+    "dayBaseVlm": "1070937",
+    "prevDayPx": "0.772470",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "710.326",
+    "markPx": "436.060",
+    "oraclePx": "435.850",
+    "midPx": "436.150",
+    "funding": "0.000012499999999999999",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "100068.34148",
+    "dayBaseVlm": "228.494",
+    "prevDayPx": "442.400",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "1214467",
+    "markPx": "0.280750",
+    "oraclePx": "0.280875",
+    "midPx": "0.280765",
+    "funding": "0.0000125",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "27650.0358",
+    "dayBaseVlm": "98677",
+    "prevDayPx": "0.280710",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "2763734",
+    "markPx": "0.126778",
+    "oraclePx": "0.126950",
+    "midPx": "0.126830",
+    "funding": "0.000012499999999999999",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "123301.21464",
+    "dayBaseVlm": "964146",
+    "prevDayPx": "0.127860",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "28890.3",
+    "markPx": "7.62650",
+    "oraclePx": "7.63150",
+    "midPx": "7.62880",
+    "funding": "0.000012499999999999999",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "144365.41909",
+    "dayBaseVlm": "19062.2",
+    "prevDayPx": "7.58600",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "28084.14",
+    "markPx": "5.9189",
+    "oraclePx": "5.9240",
+    "midPx": "5.9201",
+    "funding": "-0.00001301921410342556",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "88339.808696",
+    "dayBaseVlm": "14863.41",
+    "prevDayPx": "6.0287",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "674484.2",
+    "markPx": "0.56825",
+    "oraclePx": "0.56855",
+    "midPx": "0.56834",
+    "funding": "0.000012499999999999999",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "100179.474871",
+    "dayBaseVlm": "176778.9",
+    "prevDayPx": "0.57196",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "9832.06",
+    "markPx": "40.7830",
+    "oraclePx": "40.8150",
+    "midPx": "40.7760",
+    "funding": "-0.000012631158564521019",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "198758.48842",
+    "dayBaseVlm": "4850.31",
+    "prevDayPx": "41.3150",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "4318835.6",
+    "markPx": "0.10572",
+    "oraclePx": "0.10575",
+    "midPx": "0.10572",
+    "funding": "0.000005188438582799051",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "47482.957342",
+    "dayBaseVlm": "450630.2",
+    "prevDayPx": "0.10643",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "84133.6",
+    "markPx": "4.06350",
+    "oraclePx": "4.06700",
+    "midPx": "4.06355",
+    "funding": "0.000003444208140005939",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "69240.55104",
+    "dayBaseVlm": "17151.5",
+    "prevDayPx": "4.05940",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "4138.33",
+    "markPx": "92.6850",
+    "oraclePx": "92.7550",
+    "midPx": "92.6785",
+    "funding": "-0.00001757430816818779",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "204402.15805",
+    "dayBaseVlm": "2202.64",
+    "prevDayPx": "93.7860",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "91338",
+    "markPx": "2.27415",
+    "oraclePx": "2.27550",
+    "midPx": "2.27420",
+    "funding": "0.000012500000000000002",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "447633.03997",
+    "dayBaseVlm": "195903.6",
+    "prevDayPx": "2.34650",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "2135341.3",
+    "markPx": "0.06409",
+    "oraclePx": "0.06415",
+    "midPx": "0.06411",
+    "funding": "-0.000005355009498413522",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "17061.78833",
+    "dayBaseVlm": "261318.4",
+    "prevDayPx": "0.06490",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "3374103",
+    "markPx": "0.058725",
+    "oraclePx": "0.058780",
+    "midPx": "0.058704",
+    "funding": "0.004471134164934397",
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "27793.423841",
+    "dayBaseVlm": "463726",
+    "prevDayPx": "0.058627",
+    "premium": null,
+    "impactPxs": null
+   },
+   {
+    "openInterest": "2001760",
+    "markPx": "0.046115",
+    "oraclePx": "0.046115",
+    "midPx": null,
+    "funding": null,
+    "nextFundingTime": 1797606000000,
+    "fundingIntervalHours": 1,
+    "dayNtlVlm": "328.905",
+    "dayBaseVlm": "7200",
+    "prevDayPx": "0.042800",
+    "premium": null,
+    "impactPxs": null
+   }
+  ]
+ ],
+ "notes": []
+}

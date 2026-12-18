@@ -1,0 +1,57 @@
+{
+  "schema_version": "positionforge.v1",
+  "portfolio_name": "Fixed 0.2 BTC long against a 1% drawdown limit",
+  "capital": 20000,
+  "currency": "USD",
+  "instruments": [
+    {
+      "id": "btc_perp",
+      "venue": "riverbit_testnet",
+      "symbol": "BTC",
+      "allowed_sides": [
+        "long"
+      ]
+    },
+    {
+      "id": "btc_reference",
+      "venue": "binance",
+      "symbol": "BTCUSDT",
+      "tradable": false
+    }
+  ],
+  "price_views": [
+    {
+      "underlying": "BTC",
+      "expected_return": 0.006,
+      "source": "buyer view: mean reversion after the overnight sell-off",
+      "as_of": "2026-12-18T09:45:00Z"
+    }
+  ],
+  "fixed_positions": [
+    {
+      "instrument_id": "btc_perp",
+      "side": "long",
+      "size": 0.2
+    }
+  ],
+  "limits": {
+    "max_drawdown_pct": 0.01,
+    "max_position_pct": 0.8,
+    "max_concentration_pct": 0.8,
+    "max_gross_leverage": 1.0
+  },
+  "execution": {
+    "mode": "paper",
+    "order_style": "limit",
+    "limit_offset_bps": 60,
+    "time_in_force": "IOC"
+  },
+  "horizon": {
+    "horizon_end": "2026-12-18T22:00:00Z"
+  },
+  "costs": {
+    "max_slippage_bps": 75,
+    "max_book_participation": 0.75
+  },
+  "as_of": "2026-12-18T14:59:18Z"
+}

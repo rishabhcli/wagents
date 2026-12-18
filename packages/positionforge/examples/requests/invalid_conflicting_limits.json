@@ -1,0 +1,30 @@
+{
+  "schema_version": "positionforge.v1",
+  "portfolio_name": "Invalid: conflicting limits",
+  "capital": 10000,
+  "instruments": [
+    {
+      "id": "btc_perp",
+      "venue": "riverbit_testnet",
+      "symbol": "BTC"
+    }
+  ],
+  "price_views": [
+    {
+      "underlying": "BTC",
+      "expected_return": 0.01,
+      "source": "buyer view",
+      "as_of": "2026-12-18T09:45:00Z"
+    }
+  ],
+  "limits": {
+    "max_drawdown_pct": 0.05,
+    "max_loss_per_position_pct": 0.2,
+    "max_position_pct": 0.7,
+    "max_concentration_pct": 0.5
+  },
+  "horizon": {
+    "horizon_end": "2026-12-18T22:00:00Z"
+  },
+  "as_of": "2026-12-18T10:15:00Z"
+}

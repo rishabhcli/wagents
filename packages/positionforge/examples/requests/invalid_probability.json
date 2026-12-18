@@ -1,0 +1,27 @@
+{
+  "schema_version": "positionforge.v1",
+  "portfolio_name": "Invalid: probability outside [0, 1]",
+  "capital": 10000,
+  "instruments": [
+    {
+      "id": "kalshi_btc_44500_5pm",
+      "venue": "kalshi",
+      "symbol": "KXBTCD-26DEC1817-T44499.99"
+    }
+  ],
+  "probability_views": [
+    {
+      "instrument_id": "kalshi_btc_44500_5pm",
+      "probability": 1.3,
+      "source": "typo: meant 0.13",
+      "as_of": "2026-12-18T09:45:00Z"
+    }
+  ],
+  "limits": {
+    "max_drawdown_pct": 0.08
+  },
+  "horizon": {
+    "horizon_end": "2026-12-18T22:00:00Z"
+  },
+  "as_of": "2026-12-18T10:15:00Z"
+}

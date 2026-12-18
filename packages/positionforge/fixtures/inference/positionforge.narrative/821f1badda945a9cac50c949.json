@@ -1,0 +1,23 @@
+{
+ "input_sha256": "821f1badda945a9cac50c9491955afae3a3c90623564eb0c5f058a7bba03fdfd",
+ "input_tokens": 2019,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "hedge_reasoning": "The Kalshi binary contract is classified as a proxy hedge rather than a direct hedge because, while it shares the same underlying asset (BTC), it references a different settlement index (cf_brti versus riverbit_oracle for the perpetual), leaving basis risk in play. The scenario correlation of per-unit P&L between the two legs is -0.81, confirming a meaningful but imperfect inverse relationship. The hedge leg is protection bought at an expected cost of -1.57 USD, with a maximum loss bound of 38.77 USD; it is not a standalone directional bet. The \"no\" side was taken on the binary at 0.4, consistent with a model probability of 0.6 for the buyer side.",
+  "key_risks": [
+   "Basis risk persists because the perpetual and the Kalshi contract settle on different indices (riverbit_oracle vs cf_brti), so the hedge may not offset the primary leg as intended.",
+   "The probability of loss on the combined portfolio is 0.5773, meaning a loss is more likely than a gain on any single instance of this trade.",
+   "The 95% CVaR is -115.79 USD, and the 5th-percentile P&L is -95.9 USD, indicating material downside even at moderate confidence.",
+   "The hedge expires at settlement observed at 2026-12-18T22:00:00+00:00, after which the perpetual leg would be unhedged if still open.",
+   "The perpetual's stop-loss is set at BTC mark <= 43514.1, below which the position exits, locking in a realized loss up to the worst-case of -221.39 USD on that leg alone."
+  ],
+  "plan_changes_if": "The plan would change if the BTC mark moves 0.02 or more away from 44859.9 or the funding rate changes sign, triggering a rebalance of the perpetual leg. A stop-loss fires if BTC mark falls to or below 43514.1. The hedge leg settles at 2026-12-18T22:00:00+00:00, at which point the hedge expires and must be replaced or the primary position reconsidered. A hard deadline at 2026-12-18T21:00:00+00:00 would also prompt action. If any contract's settlement terms hash differs from the ledger record, a rebalance is triggered immediately.",
+  "summary": "This paper-traded portfolio takes a long position in BTC perpetual futures as the primary leg, sized at 0.11144 contracts with notional exposure of 4999.19 USD against total capital of 10000.0 USD. It is hedged with a proxy hedge on a Kalshi BTC binary event contract, buying 93 \"no\" contracts at a notional cost of 38.77 USD. The combined expected P&L is 11.11 USD with a worst-case portfolio loss of -215.14 USD. Both orders were filled in paper simulation against the observed book."
+ },
+ "output_tokens": 684,
+ "prompt_version": "2026-12-18.3",
+ "recorded_at": "2026-12-18T15:03:02.863944+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "positionforge.narrative"
+}

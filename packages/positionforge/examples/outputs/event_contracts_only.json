@@ -1,0 +1,3630 @@
+{
+  "schema_version": "positionforge.v1",
+  "status": "complete",
+  "decision": "positions",
+  "execution_mode": "paper",
+  "execution_notice": "PAPER: every order is simulated against the observed order book. No order reaches any venue; no funds move.",
+  "portfolio_id": "pf-20261218T1458-0e6ba5-bca43f",
+  "portfolio_name": "Event contracts only: BTC strikes on Kalshi and Polymarket plus a 1024EX testnet event",
+  "capital": 5000.0,
+  "currency": "USD",
+  "instruments": [
+    {
+      "id": "kalshi_btc_44500_5pm",
+      "venue": "kalshi",
+      "symbol": "KXBTCD-26DEC1817-T44499.99",
+      "kind": "binary",
+      "display_name": "Kalshi KXBTCD-26DEC1817-T44499.99: Bitcoin price on Dec 18, 2026? $44,500 or above",
+      "underlying": "BTC",
+      "status": "active",
+      "tradable": true,
+      "reference_price": {
+        "value": 0.605,
+        "units": "probability",
+        "provenance": {
+          "source": "kalshi",
+          "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXBTCD-26DEC1817-T44499.99",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:59:41.910047Z",
+          "source_timestamp": "2026-12-11T21:00:00.905272Z",
+          "data_status": "fixture",
+          "fixture_id": "kalshi/market_KXBTCD-26DEC1817-T44499.99.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "market.yes_bid_dollars/yes_ask_dollars",
+          "raw_value": "0.6000/0.6100",
+          "content_sha256": "d896f77d1002dff88630773b32f6d93c043db1a798dbc3ec959837c297531f25",
+          "note": "YES mid"
+        }
+      },
+      "oracle_price": null,
+      "funding_rate": null,
+      "funding_interval_hours": null,
+      "open_interest": {
+        "value": 68779.06,
+        "units": "contracts",
+        "provenance": {
+          "source": "kalshi",
+          "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXBTCD-26DEC1817-T44499.99",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:59:41.910047Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "kalshi/market_KXBTCD-26DEC1817-T44499.99.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "market.open_interest_fp",
+          "raw_value": "68779.06",
+          "content_sha256": "d896f77d1002dff88630773b32f6d93c043db1a798dbc3ec959837c297531f25",
+          "note": null
+        }
+      },
+      "volume_24h": {
+        "value": 165170.94,
+        "units": "contracts",
+        "provenance": {
+          "source": "kalshi",
+          "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXBTCD-26DEC1817-T44499.99",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:59:41.910047Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "kalshi/market_KXBTCD-26DEC1817-T44499.99.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "market.volume_24h_fp",
+          "raw_value": "165170.94",
+          "content_sha256": "d896f77d1002dff88630773b32f6d93c043db1a798dbc3ec959837c297531f25",
+          "note": null
+        }
+      },
+      "books": [
+        {
+          "side_label": "yes",
+          "bids": [
+            {
+              "price": 0.6,
+              "size": 11012.47
+            },
+            {
+              "price": 0.59,
+              "size": 31477.91
+            },
+            {
+              "price": 0.58,
+              "size": 1725.1
+            },
+            {
+              "price": 0.55,
+              "size": 307.0
+            },
+            {
+              "price": 0.54,
+              "size": 207.0
+            },
+            {
+              "price": 0.52,
+              "size": 5100.0
+            },
+            {
+              "price": 0.5,
+              "size": 644.0
+            },
+            {
+              "price": 0.49,
+              "size": 5729.0
+            },
+            {
+              "price": 0.48,
+              "size": 14.0
+            },
+            {
+              "price": 0.46,
+              "size": 250.0
+            },
+            {
+              "price": 0.45,
+              "size": 150.0
+            },
+            {
+              "price": 0.44,
+              "size": 100.0
+            },
+            {
+              "price": 0.43,
+              "size": 100.0
+            },
+            {
+              "price": 0.41,
+              "size": 1100.0
+            },
+            {
+              "price": 0.38,
+              "size": 351.0
+            },
+            {
+              "price": 0.36,
+              "size": 3.24
+            },
+            {
+              "price": 0.34,
+              "size": 200.0
+            },
+            {
+              "price": 0.32,
+              "size": 0.2
+            },
+            {
+              "price": 0.31,
+              "size": 3.0
+            },
+            {
+              "price": 0.3,
+              "size": 0.2
+            },
+            {
+              "price": 0.28,
+              "size": 1.0
+            },
+            {
+              "price": 0.27,
+              "size": 3620.0
+            },
+            {
+              "price": 0.26,
+              "size": 203.2
+            },
+            {
+              "price": 0.25,
+              "size": 4873.0
+            },
+            {
+              "price": 0.24,
+              "size": 0.8
+            },
+            {
+              "price": 0.21,
+              "size": 1133.0
+            },
+            {
+              "price": 0.2,
+              "size": 1.0
+            },
+            {
+              "price": 0.18,
+              "size": 8.0
+            },
+            {
+              "price": 0.16,
+              "size": 8.0
+            },
+            {
+              "price": 0.15,
+              "size": 12676.0
+            },
+            {
+              "price": 0.14,
+              "size": 4737.0
+            },
+            {
+              "price": 0.13,
+              "size": 504.29
+            },
+            {
+              "price": 0.12,
+              "size": 5509.0
+            },
+            {
+              "price": 0.1,
+              "size": 2736.66
+            },
+            {
+              "price": 0.08,
+              "size": 9.0
+            },
+            {
+              "price": 0.06,
+              "size": 2.0
+            },
+            {
+              "price": 0.05,
+              "size": 36499.0
+            },
+            {
+              "price": 0.04,
+              "size": 25100.0
+            },
+            {
+              "price": 0.03,
+              "size": 12165.0
+            },
+            {
+              "price": 0.02,
+              "size": 17327.0
+            },
+            {
+              "price": 0.01,
+              "size": 288529.22
+            }
+          ],
+          "asks": [
+            {
+              "price": 0.61,
+              "size": 76.0
+            },
+            {
+              "price": 0.62,
+              "size": 3073.0
+            },
+            {
+              "price": 0.63,
+              "size": 650.46
+            },
+            {
+              "price": 0.64,
+              "size": 30818.38
+            },
+            {
+              "price": 0.65,
+              "size": 728.25
+            },
+            {
+              "price": 0.66,
+              "size": 7100.0
+            },
+            {
+              "price": 0.67,
+              "size": 14.0
+            },
+            {
+              "price": 0.68,
+              "size": 14.0
+            },
+            {
+              "price": 0.69,
+              "size": 5250.0
+            },
+            {
+              "price": 0.72,
+              "size": 8.0
+            },
+            {
+              "price": 0.73,
+              "size": 100.0
+            },
+            {
+              "price": 0.74,
+              "size": 453.0
+            },
+            {
+              "price": 0.75,
+              "size": 5172.0
+            },
+            {
+              "price": 0.81,
+              "size": 3291.2
+            },
+            {
+              "price": 0.82,
+              "size": 9408.0
+            },
+            {
+              "price": 0.83,
+              "size": 1100.0
+            },
+            {
+              "price": 0.84,
+              "size": 11434.94
+            },
+            {
+              "price": 0.85,
+              "size": 301.0
+            },
+            {
+              "price": 0.86,
+              "size": 1649.2
+            },
+            {
+              "price": 0.88,
+              "size": 1100.2
+            },
+            {
+              "price": 0.89,
+              "size": 1.0
+            },
+            {
+              "price": 0.9,
+              "size": 2599.0
+            },
+            {
+              "price": 0.92,
+              "size": 31799.66
+            },
+            {
+              "price": 0.93,
+              "size": 3198.0
+            },
+            {
+              "price": 0.94,
+              "size": 3714.0
+            },
+            {
+              "price": 0.95,
+              "size": 52426.75
+            },
+            {
+              "price": 0.96,
+              "size": 5106.0
+            },
+            {
+              "price": 0.97,
+              "size": 86745.0
+            },
+            {
+              "price": 0.98,
+              "size": 9964.0
+            },
+            {
+              "price": 0.99,
+              "size": 268164.28
+            }
+          ],
+          "source_timestamp": null,
+          "provenance": {
+            "source": "kalshi",
+            "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXBTCD-26DEC1817-T44499.99/orderbook",
+            "document": null,
+            "retrieved_at": "2026-12-18T14:59:41.982362Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "kalshi/orderbook_KXBTCD-26DEC1817-T44499.99.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "orderbook_fp.yes_dollars/no_dollars",
+            "raw_value": null,
+            "content_sha256": "1b755843e07afc83cddda8f10ed563ebc07d8d20795223211dc1dd0357cd2a4a",
+            "note": null
+          },
+          "derived_from": "yes asks = 1 - no bids"
+        },
+        {
+          "side_label": "no",
+          "bids": [
+            {
+              "price": 0.39,
+              "size": 76.0
+            },
+            {
+              "price": 0.38,
+              "size": 3073.0
+            },
+            {
+              "price": 0.37,
+              "size": 650.46
+            },
+            {
+              "price": 0.36,
+              "size": 30818.38
+            },
+            {
+              "price": 0.35,
+              "size": 728.25
+            },
+            {
+              "price": 0.34,
+              "size": 7100.0
+            },
+            {
+              "price": 0.33,
+              "size": 14.0
+            },
+            {
+              "price": 0.32,
+              "size": 14.0
+            },
+            {
+              "price": 0.31,
+              "size": 5250.0
+            },
+            {
+              "price": 0.28,
+              "size": 8.0
+            },
+            {
+              "price": 0.27,
+              "size": 100.0
+            },
+            {
+              "price": 0.26,
+              "size": 453.0
+            },
+            {
+              "price": 0.25,
+              "size": 5172.0
+            },
+            {
+              "price": 0.19,
+              "size": 3291.2
+            },
+            {
+              "price": 0.18,
+              "size": 9408.0
+            },
+            {
+              "price": 0.17,
+              "size": 1100.0
+            },
+            {
+              "price": 0.16,
+              "size": 11434.94
+            },
+            {
+              "price": 0.15,
+              "size": 301.0
+            },
+            {
+              "price": 0.14,
+              "size": 1649.2
+            },
+            {
+              "price": 0.12,
+              "size": 1100.2
+            },
+            {
+              "price": 0.11,
+              "size": 1.0
+            },
+            {
+              "price": 0.1,
+              "size": 2599.0
+            },
+            {
+              "price": 0.08,
+              "size": 31799.66
+            },
+            {
+              "price": 0.07,
+              "size": 3198.0
+            },
+            {
+              "price": 0.06,
+              "size": 3714.0
+            },
+            {
+              "price": 0.05,
+              "size": 52426.75
+            },
+            {
+              "price": 0.04,
+              "size": 5106.0
+            },
+            {
+              "price": 0.03,
+              "size": 86745.0
+            },
+            {
+              "price": 0.02,
+              "size": 9964.0
+            },
+            {
+              "price": 0.01,
+              "size": 268164.28
+            }
+          ],
+          "asks": [
+            {
+              "price": 0.4,
+              "size": 11012.47
+            },
+            {
+              "price": 0.41,
+              "size": 31477.91
+            },
+            {
+              "price": 0.42,
+              "size": 1725.1
+            },
+            {
+              "price": 0.45,
+              "size": 307.0
+            },
+            {
+              "price": 0.46,
+              "size": 207.0
+            },
+            {
+              "price": 0.48,
+              "size": 5100.0
+            },
+            {
+              "price": 0.5,
+              "size": 644.0
+            },
+            {
+              "price": 0.51,
+              "size": 5729.0
+            },
+            {
+              "price": 0.52,
+              "size": 14.0
+            },
+            {
+              "price": 0.54,
+              "size": 250.0
+            },
+            {
+              "price": 0.55,
+              "size": 150.0
+            },
+            {
+              "price": 0.56,
+              "size": 100.0
+            },
+            {
+              "price": 0.57,
+              "size": 100.0
+            },
+            {
+              "price": 0.59,
+              "size": 1100.0
+            },
+            {
+              "price": 0.62,
+              "size": 351.0
+            },
+            {
+              "price": 0.64,
+              "size": 3.24
+            },
+            {
+              "price": 0.66,
+              "size": 200.0
+            },
+            {
+              "price": 0.68,
+              "size": 0.2
+            },
+            {
+              "price": 0.69,
+              "size": 3.0
+            },
+            {
+              "price": 0.7,
+              "size": 0.2
+            },
+            {
+              "price": 0.72,
+              "size": 1.0
+            },
+            {
+              "price": 0.73,
+              "size": 3620.0
+            },
+            {
+              "price": 0.74,
+              "size": 203.2
+            },
+            {
+              "price": 0.75,
+              "size": 4873.0
+            },
+            {
+              "price": 0.76,
+              "size": 0.8
+            },
+            {
+              "price": 0.79,
+              "size": 1133.0
+            },
+            {
+              "price": 0.8,
+              "size": 1.0
+            },
+            {
+              "price": 0.82,
+              "size": 8.0
+            },
+            {
+              "price": 0.84,
+              "size": 8.0
+            },
+            {
+              "price": 0.85,
+              "size": 12676.0
+            },
+            {
+              "price": 0.86,
+              "size": 4737.0
+            },
+            {
+              "price": 0.87,
+              "size": 504.29
+            },
+            {
+              "price": 0.88,
+              "size": 5509.0
+            },
+            {
+              "price": 0.9,
+              "size": 2736.66
+            },
+            {
+              "price": 0.92,
+              "size": 9.0
+            },
+            {
+              "price": 0.94,
+              "size": 2.0
+            },
+            {
+              "price": 0.95,
+              "size": 36499.0
+            },
+            {
+              "price": 0.96,
+              "size": 25100.0
+            },
+            {
+              "price": 0.97,
+              "size": 12165.0
+            },
+            {
+              "price": 0.98,
+              "size": 17327.0
+            },
+            {
+              "price": 0.99,
+              "size": 288529.22
+            }
+          ],
+          "source_timestamp": null,
+          "provenance": {
+            "source": "kalshi",
+            "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXBTCD-26DEC1817-T44499.99/orderbook",
+            "document": null,
+            "retrieved_at": "2026-12-18T14:59:41.982362Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "kalshi/orderbook_KXBTCD-26DEC1817-T44499.99.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "orderbook_fp.no_dollars/yes_dollars",
+            "raw_value": null,
+            "content_sha256": "1b755843e07afc83cddda8f10ed563ebc07d8d20795223211dc1dd0357cd2a4a",
+            "note": null
+          },
+          "derived_from": "no asks = 1 - yes bids"
+        }
+      ],
+      "tick_size": 0.01,
+      "lot_size": 1.0,
+      "min_size": 1.0,
+      "min_notional": null,
+      "max_leverage": null,
+      "terms": {
+        "underlying": "BTC",
+        "reference_index": "CF Benchmarks' Bitcoin Real-Time Index (BRTI)",
+        "settlement_source": "CF Benchmarks",
+        "comparator": "above",
+        "strike": 44499.99,
+        "strike_upper": null,
+        "settlement_time": "2026-12-18T22:00:00Z",
+        "averaging_window_seconds": 60,
+        "resolution_mechanism": "exchange-determined (Kalshi); expected expiration 2026-12-18T22:05:00Z; settlement timer 60s",
+        "payout_per_contract": 1.0,
+        "early_close_possible": true,
+        "ambiguities": [
+          "model: The subtitle says '$44,500 or above' but the rule text uses 'above 44499.99', which is equivalent but could cause confusion if the exact boundary value of 44500.00 were observed—technically 44500.00 > 44499.99 so it resolves Yes, matching the subtitle.",
+          "model: The rule text says 'before 5 PM EST' for the averaging window and 'at 5 PM EST' for the settlement moment, but the close time is given as 2026-12-18T22:00:00Z which corresponds to 5 PM EST (UTC-5). It is slightly ambiguous whether the final observation is at exactly 5 PM EST or one second before.",
+          "model: Expected expiration (22:05:00Z) differs from close time (22:00:00Z) by 5 minutes; it is unclear whether settlement value is locked at close time or at expected expiration."
+        ],
+        "quotes": [
+          {
+            "field": "reference_index",
+            "quote": "CF Benchmarks' Bitcoin Real-Time Index (BRTI)",
+            "verified": true
+          },
+          {
+            "field": "settlement_source",
+            "quote": "CF Benchmarks (https://www.cfbenchmarks.com/data/indices/BRTI?ref=blog.cfbenchmarks.com)",
+            "verified": true
+          },
+          {
+            "field": "comparator",
+            "quote": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 44499.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes.",
+            "verified": true
+          },
+          {
+            "field": "strike",
+            "quote": "above 44499.99",
+            "verified": true
+          },
+          {
+            "field": "settlement_time",
+            "quote": "Close time: 2026-12-18T22:00:00Z",
+            "verified": true
+          },
+          {
+            "field": "averaging_window_seconds",
+            "quote": "the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST",
+            "verified": true
+          },
+          {
+            "field": "early_close_possible",
+            "quote": "expected expiration: 2026-12-18T22:05:00Z",
+            "verified": true
+          },
+          {
+            "field": "underlying",
+            "quote": "Bitcoin price on Dec 18, 2026?",
+            "verified": true
+          }
+        ],
+        "terms_source": "structured+model",
+        "inference_source": "fixture"
+      },
+      "fee_model": {
+        "kind": "kalshi_quadratic",
+        "taker_bps": null,
+        "rate": 0.07,
+        "exponent": 1.0,
+        "source": "default_assumption",
+        "note": "Kalshi published taker fee: ceil_to_cent(0.07 x contracts x P x (1 - P)); not exposed by the API"
+      },
+      "data_status": "fixture",
+      "issues": []
+    },
+    {
+      "id": "poly_btc_44k_sat",
+      "venue": "polymarket",
+      "symbol": "bitcoin-above-44k-on-december-19-2026",
+      "kind": "binary",
+      "display_name": "Polymarket: Will the price of Bitcoin be above $44,000 on December 19?",
+      "underlying": "BTC",
+      "status": "active",
+      "tradable": true,
+      "reference_price": {
+        "value": 0.69,
+        "units": "probability",
+        "provenance": {
+          "source": "polymarket",
+          "endpoint": "https://gamma-api.polymarket.com/markets?slug=bitcoin-above-44k-on-december-19-2026",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:58:54.699060Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "polymarket/market_bitcoin-above-44k-on-december-19-2026.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "bestBid/bestAsk",
+          "raw_value": "0.68/0.7",
+          "content_sha256": "7d8f62d138c7600d52a4f0f33ebf1c3cf901358addc2ea59eeaa6779c8166893",
+          "note": "YES mid"
+        }
+      },
+      "oracle_price": null,
+      "funding_rate": null,
+      "funding_interval_hours": null,
+      "open_interest": null,
+      "volume_24h": {
+        "value": 33269.810392,
+        "units": "USDC",
+        "provenance": {
+          "source": "polymarket",
+          "endpoint": "https://gamma-api.polymarket.com/markets?slug=bitcoin-above-44k-on-december-19-2026",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:58:54.699060Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "polymarket/market_bitcoin-above-44k-on-december-19-2026.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "volume24hr",
+          "raw_value": "33269.810392",
+          "content_sha256": "7d8f62d138c7600d52a4f0f33ebf1c3cf901358addc2ea59eeaa6779c8166893",
+          "note": null
+        }
+      },
+      "books": [
+        {
+          "side_label": "yes",
+          "bids": [
+            {
+              "price": 0.69,
+              "size": 344.0
+            },
+            {
+              "price": 0.68,
+              "size": 479.06
+            },
+            {
+              "price": 0.67,
+              "size": 4873.0
+            },
+            {
+              "price": 0.65,
+              "size": 70.0
+            },
+            {
+              "price": 0.64,
+              "size": 19.03
+            },
+            {
+              "price": 0.63,
+              "size": 255.0
+            },
+            {
+              "price": 0.62,
+              "size": 312.04
+            },
+            {
+              "price": 0.58,
+              "size": 19.0
+            },
+            {
+              "price": 0.52,
+              "size": 3850.0
+            },
+            {
+              "price": 0.51,
+              "size": 100.0
+            },
+            {
+              "price": 0.48,
+              "size": 100.0
+            },
+            {
+              "price": 0.45,
+              "size": 50.0
+            },
+            {
+              "price": 0.43,
+              "size": 100.0
+            },
+            {
+              "price": 0.4,
+              "size": 5010.0
+            },
+            {
+              "price": 0.39,
+              "size": 250.0
+            },
+            {
+              "price": 0.37,
+              "size": 69.75
+            },
+            {
+              "price": 0.33,
+              "size": 250.0
+            },
+            {
+              "price": 0.3,
+              "size": 5320.0
+            },
+            {
+              "price": 0.27,
+              "size": 6632.03
+            },
+            {
+              "price": 0.25,
+              "size": 250.0
+            },
+            {
+              "price": 0.19,
+              "size": 7135.0
+            },
+            {
+              "price": 0.18,
+              "size": 250.0
+            },
+            {
+              "price": 0.15,
+              "size": 12306.66
+            },
+            {
+              "price": 0.13,
+              "size": 250.0
+            },
+            {
+              "price": 0.11,
+              "size": 15645.0
+            },
+            {
+              "price": 0.08,
+              "size": 20125.0
+            },
+            {
+              "price": 0.07,
+              "size": 5.0
+            },
+            {
+              "price": 0.06,
+              "size": 5.0
+            },
+            {
+              "price": 0.03,
+              "size": 7138.33
+            },
+            {
+              "price": 0.02,
+              "size": 1006.0
+            },
+            {
+              "price": 0.01,
+              "size": 1005.0
+            }
+          ],
+          "asks": [
+            {
+              "price": 0.72,
+              "size": 4600.0
+            },
+            {
+              "price": 0.73,
+              "size": 355.0
+            },
+            {
+              "price": 0.74,
+              "size": 410.0
+            },
+            {
+              "price": 0.75,
+              "size": 92.0
+            },
+            {
+              "price": 0.76,
+              "size": 425.0
+            },
+            {
+              "price": 0.77,
+              "size": 50.0
+            },
+            {
+              "price": 0.78,
+              "size": 59.03
+            },
+            {
+              "price": 0.79,
+              "size": 147.03
+            },
+            {
+              "price": 0.84,
+              "size": 100.0
+            },
+            {
+              "price": 0.87,
+              "size": 100.0
+            },
+            {
+              "price": 0.89,
+              "size": 100.0
+            },
+            {
+              "price": 0.9,
+              "size": 505.0
+            },
+            {
+              "price": 0.91,
+              "size": 250.0
+            },
+            {
+              "price": 0.92,
+              "size": 20125.0
+            },
+            {
+              "price": 0.93,
+              "size": 250.0
+            },
+            {
+              "price": 0.96,
+              "size": 4045.0
+            },
+            {
+              "price": 0.97,
+              "size": 460.0
+            },
+            {
+              "price": 0.98,
+              "size": 5543.0
+            },
+            {
+              "price": 0.99,
+              "size": 1090.0
+            }
+          ],
+          "source_timestamp": "2026-12-18T14:58:54.730000Z",
+          "provenance": {
+            "source": "polymarket",
+            "endpoint": "https://clob.polymarket.com/book?token_id=563560148952658309325922657671352202769142260973791674001257860872726904832",
+            "document": null,
+            "retrieved_at": "2026-12-18T14:58:54.962853Z",
+            "source_timestamp": "2026-12-18T14:58:54.730000Z",
+            "data_status": "fixture",
+            "fixture_id": "polymarket/book_563560148952658309325922657671352202769142260973791674001257860872726904832.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "bids/asks",
+            "raw_value": null,
+            "content_sha256": "2645d91e108fe45eeaad096f86c7f1b793cc1c5995ddbd1258621a7961d1f262",
+            "note": null
+          },
+          "derived_from": null
+        },
+        {
+          "side_label": "no",
+          "bids": [
+            {
+              "price": 0.28,
+              "size": 4600.0
+            },
+            {
+              "price": 0.27,
+              "size": 355.0
+            },
+            {
+              "price": 0.26,
+              "size": 410.0
+            },
+            {
+              "price": 0.25,
+              "size": 92.0
+            },
+            {
+              "price": 0.24,
+              "size": 425.0
+            },
+            {
+              "price": 0.23,
+              "size": 50.0
+            },
+            {
+              "price": 0.22,
+              "size": 59.03
+            },
+            {
+              "price": 0.21,
+              "size": 147.03
+            },
+            {
+              "price": 0.16,
+              "size": 100.0
+            },
+            {
+              "price": 0.13,
+              "size": 100.0
+            },
+            {
+              "price": 0.11,
+              "size": 100.0
+            },
+            {
+              "price": 0.1,
+              "size": 505.0
+            },
+            {
+              "price": 0.09,
+              "size": 250.0
+            },
+            {
+              "price": 0.08,
+              "size": 20125.0
+            },
+            {
+              "price": 0.07,
+              "size": 250.0
+            },
+            {
+              "price": 0.04,
+              "size": 4045.0
+            },
+            {
+              "price": 0.03,
+              "size": 460.0
+            },
+            {
+              "price": 0.02,
+              "size": 5543.0
+            },
+            {
+              "price": 0.01,
+              "size": 1090.0
+            }
+          ],
+          "asks": [
+            {
+              "price": 0.31,
+              "size": 344.0
+            },
+            {
+              "price": 0.32,
+              "size": 279.06
+            },
+            {
+              "price": 0.33,
+              "size": 4873.0
+            },
+            {
+              "price": 0.34,
+              "size": 300.0
+            },
+            {
+              "price": 0.35,
+              "size": 70.0
+            },
+            {
+              "price": 0.36,
+              "size": 19.03
+            },
+            {
+              "price": 0.37,
+              "size": 255.0
+            },
+            {
+              "price": 0.38,
+              "size": 312.04
+            },
+            {
+              "price": 0.42,
+              "size": 19.0
+            },
+            {
+              "price": 0.48,
+              "size": 3850.0
+            },
+            {
+              "price": 0.49,
+              "size": 100.0
+            },
+            {
+              "price": 0.52,
+              "size": 100.0
+            },
+            {
+              "price": 0.55,
+              "size": 50.0
+            },
+            {
+              "price": 0.57,
+              "size": 100.0
+            },
+            {
+              "price": 0.6,
+              "size": 5010.0
+            },
+            {
+              "price": 0.61,
+              "size": 250.0
+            },
+            {
+              "price": 0.63,
+              "size": 69.75
+            },
+            {
+              "price": 0.67,
+              "size": 250.0
+            },
+            {
+              "price": 0.7,
+              "size": 5320.0
+            },
+            {
+              "price": 0.73,
+              "size": 6632.03
+            },
+            {
+              "price": 0.75,
+              "size": 250.0
+            },
+            {
+              "price": 0.81,
+              "size": 7135.0
+            },
+            {
+              "price": 0.82,
+              "size": 250.0
+            },
+            {
+              "price": 0.85,
+              "size": 12306.66
+            },
+            {
+              "price": 0.87,
+              "size": 250.0
+            },
+            {
+              "price": 0.89,
+              "size": 15645.0
+            },
+            {
+              "price": 0.92,
+              "size": 20125.0
+            },
+            {
+              "price": 0.93,
+              "size": 5.0
+            },
+            {
+              "price": 0.94,
+              "size": 5.0
+            },
+            {
+              "price": 0.97,
+              "size": 7138.33
+            },
+            {
+              "price": 0.98,
+              "size": 1006.0
+            },
+            {
+              "price": 0.99,
+              "size": 1005.0
+            }
+          ],
+          "source_timestamp": "2026-12-18T14:58:54.967000Z",
+          "provenance": {
+            "source": "polymarket",
+            "endpoint": "https://clob.polymarket.com/book?token_id=563560148952658309325922657671352202769142260973791674001257860872726904833",
+            "document": null,
+            "retrieved_at": "2026-12-18T14:58:55.147614Z",
+            "source_timestamp": "2026-12-18T14:58:54.967000Z",
+            "data_status": "fixture",
+            "fixture_id": "polymarket/book_563560148952658309325922657671352202769142260973791674001257860872726904833.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "bids/asks",
+            "raw_value": null,
+            "content_sha256": "bdfc97fd4ff65150f2ef12d90ff1d1ec326effe6defd1e1348a7ce14ec037816",
+            "note": null
+          },
+          "derived_from": null
+        }
+      ],
+      "tick_size": 0.01,
+      "lot_size": 1.0,
+      "min_size": 5.0,
+      "min_notional": null,
+      "max_leverage": null,
+      "terms": {
+        "underlying": "BTC",
+        "reference_index": "BTC/USDT 1 minute candle Close price",
+        "settlement_source": "Binance",
+        "comparator": "above",
+        "strike": 44000.0,
+        "strike_upper": null,
+        "settlement_time": "2026-12-19T17:00:00Z",
+        "averaging_window_seconds": null,
+        "resolution_mechanism": "UMA optimistic oracle (Polymarket)",
+        "payout_per_contract": 1.0,
+        "early_close_possible": null,
+        "ambiguities": [
+          "model: The rule text specifies the closing price of the 1m candle at 12:00 ET noon, which on December 19 (EST, UTC-5) would be 2026-12-19T17:00:00Z. This matches the structured end date, but the year is not stated in the question title ('December 19') — the year 2026 is only inferred from the end date and symbol.",
+          "model: The comparator is 'higher than' (strictly above), but the question title says 'above' — these are consistent but 'above' could sometimes be interpreted as >=. The description clarifies 'higher than'.",
+          "model: No explicit mention of whether the market can close early before the settlement date.",
+          "model: USDT is a stablecoin pegged to USD but not identical to USD; the strike of $44,000 uses a dollar sign while the actual pair is BTC/USDT."
+        ],
+        "quotes": [
+          {
+            "field": "underlying",
+            "quote": "the price of Bitcoin",
+            "verified": true
+          },
+          {
+            "field": "reference_index",
+            "quote": "the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price",
+            "verified": true
+          },
+          {
+            "field": "settlement_source",
+            "quote": "The resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT",
+            "verified": true
+          },
+          {
+            "field": "comparator",
+            "quote": "has a final \"Close\" price higher than the price specified in the title",
+            "verified": true
+          },
+          {
+            "field": "strike",
+            "quote": "Will the price of Bitcoin be above $44,000 on December 19?",
+            "verified": true
+          },
+          {
+            "field": "settlement_time",
+            "quote": "the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title",
+            "verified": true
+          }
+        ],
+        "terms_source": "structured+model",
+        "inference_source": "fixture"
+      },
+      "fee_model": {
+        "kind": "polymarket_schedule",
+        "taker_bps": null,
+        "rate": 0.01,
+        "exponent": 1.0,
+        "source": "observed",
+        "note": "Polymarket taker fee = C x rate x (p x (1 - p))^exponent from the market feeSchedule; makers pay 0"
+      },
+      "data_status": "fixture",
+      "issues": []
+    },
+    {
+      "id": "poly_btc_46k_sat",
+      "venue": "polymarket",
+      "symbol": "bitcoin-above-46k-on-december-19-2026",
+      "kind": "binary",
+      "display_name": "Polymarket: Will the price of Bitcoin be above $46,000 on December 19?",
+      "underlying": "BTC",
+      "status": "active",
+      "tradable": true,
+      "reference_price": {
+        "value": 0.16,
+        "units": "probability",
+        "provenance": {
+          "source": "polymarket",
+          "endpoint": "https://gamma-api.polymarket.com/markets?slug=bitcoin-above-46k-on-december-19-2026",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:58:54.711757Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "polymarket/market_bitcoin-above-46k-on-december-19-2026.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "bestBid/bestAsk",
+          "raw_value": "0.15/0.17",
+          "content_sha256": "5c0da9d57347e4328ffb00902c1e836cf623225f5147817f697ed2a7b79d2d2d",
+          "note": "YES mid"
+        }
+      },
+      "oracle_price": null,
+      "funding_rate": null,
+      "funding_interval_hours": null,
+      "open_interest": null,
+      "volume_24h": {
+        "value": 30295.371607,
+        "units": "USDC",
+        "provenance": {
+          "source": "polymarket",
+          "endpoint": "https://gamma-api.polymarket.com/markets?slug=bitcoin-above-46k-on-december-19-2026",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:58:54.711757Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "polymarket/market_bitcoin-above-46k-on-december-19-2026.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "volume24hr",
+          "raw_value": "30295.371607",
+          "content_sha256": "5c0da9d57347e4328ffb00902c1e836cf623225f5147817f697ed2a7b79d2d2d",
+          "note": null
+        }
+      },
+      "books": [
+        {
+          "side_label": "yes",
+          "bids": [
+            {
+              "price": 0.16,
+              "size": 1210.0
+            },
+            {
+              "price": 0.15,
+              "size": 5746.0
+            },
+            {
+              "price": 0.14,
+              "size": 4760.0
+            },
+            {
+              "price": 0.13,
+              "size": 85.0
+            },
+            {
+              "price": 0.12,
+              "size": 50.0
+            },
+            {
+              "price": 0.11,
+              "size": 30.0
+            },
+            {
+              "price": 0.1,
+              "size": 14.99
+            },
+            {
+              "price": 0.09,
+              "size": 160.0
+            },
+            {
+              "price": 0.08,
+              "size": 11.11
+            },
+            {
+              "price": 0.07,
+              "size": 19.03
+            },
+            {
+              "price": 0.06,
+              "size": 507.99
+            },
+            {
+              "price": 0.05,
+              "size": 490.0
+            },
+            {
+              "price": 0.04,
+              "size": 100.0
+            },
+            {
+              "price": 0.03,
+              "size": 855.0
+            },
+            {
+              "price": 0.02,
+              "size": 255.0
+            },
+            {
+              "price": 0.01,
+              "size": 5375.0
+            }
+          ],
+          "asks": [
+            {
+              "price": 0.18,
+              "size": 4625.0
+            },
+            {
+              "price": 0.19,
+              "size": 663.0
+            },
+            {
+              "price": 0.2,
+              "size": 755.0
+            },
+            {
+              "price": 0.21,
+              "size": 374.0
+            },
+            {
+              "price": 0.23,
+              "size": 69.7
+            },
+            {
+              "price": 0.25,
+              "size": 15.0
+            },
+            {
+              "price": 0.26,
+              "size": 30.0
+            },
+            {
+              "price": 0.27,
+              "size": 201.03
+            },
+            {
+              "price": 0.31,
+              "size": 116.0
+            },
+            {
+              "price": 0.32,
+              "size": 100.0
+            },
+            {
+              "price": 0.36,
+              "size": 100.0
+            },
+            {
+              "price": 0.37,
+              "size": 37.0
+            },
+            {
+              "price": 0.4,
+              "size": 260.0
+            },
+            {
+              "price": 0.44,
+              "size": 65.0
+            },
+            {
+              "price": 0.48,
+              "size": 4245.0
+            },
+            {
+              "price": 0.49,
+              "size": 900.0
+            },
+            {
+              "price": 0.5,
+              "size": 3215.0
+            },
+            {
+              "price": 0.51,
+              "size": 1200.0
+            },
+            {
+              "price": 0.52,
+              "size": 500.0
+            },
+            {
+              "price": 0.57,
+              "size": 250.0
+            },
+            {
+              "price": 0.59,
+              "size": 4695.0
+            },
+            {
+              "price": 0.62,
+              "size": 181.81
+            },
+            {
+              "price": 0.64,
+              "size": 250.0
+            },
+            {
+              "price": 0.69,
+              "size": 37.25
+            },
+            {
+              "price": 0.7,
+              "size": 5533.33
+            },
+            {
+              "price": 0.74,
+              "size": 6145.0
+            },
+            {
+              "price": 0.78,
+              "size": 81.51
+            },
+            {
+              "price": 0.8,
+              "size": 6420.0
+            },
+            {
+              "price": 0.85,
+              "size": 11295.0
+            },
+            {
+              "price": 0.88,
+              "size": 16548.33
+            },
+            {
+              "price": 0.91,
+              "size": 20111.11
+            },
+            {
+              "price": 0.92,
+              "size": 5.0
+            },
+            {
+              "price": 0.93,
+              "size": 5.0
+            },
+            {
+              "price": 0.97,
+              "size": 5338.33
+            },
+            {
+              "price": 0.98,
+              "size": 1101.0
+            },
+            {
+              "price": 0.99,
+              "size": 1005.0
+            }
+          ],
+          "source_timestamp": "2026-12-18T14:58:54.683000Z",
+          "provenance": {
+            "source": "polymarket",
+            "endpoint": "https://clob.polymarket.com/book?token_id=792317291715857945154508108866708154890870486342069224929778135575639883776",
+            "document": null,
+            "retrieved_at": "2026-12-18T14:58:54.955660Z",
+            "source_timestamp": "2026-12-18T14:58:54.683000Z",
+            "data_status": "fixture",
+            "fixture_id": "polymarket/book_792317291715857945154508108866708154890870486342069224929778135575639883776.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "bids/asks",
+            "raw_value": null,
+            "content_sha256": "6f9714e696f3a289b7da3303d1ae67b9b532ff6657c736bce2c2d35c0f64fdbd",
+            "note": null
+          },
+          "derived_from": null
+        },
+        {
+          "side_label": "no",
+          "bids": [
+            {
+              "price": 0.82,
+              "size": 4625.0
+            },
+            {
+              "price": 0.81,
+              "size": 663.0
+            },
+            {
+              "price": 0.8,
+              "size": 755.0
+            },
+            {
+              "price": 0.79,
+              "size": 374.0
+            },
+            {
+              "price": 0.77,
+              "size": 69.7
+            },
+            {
+              "price": 0.75,
+              "size": 15.0
+            },
+            {
+              "price": 0.74,
+              "size": 30.0
+            },
+            {
+              "price": 0.73,
+              "size": 201.03
+            },
+            {
+              "price": 0.69,
+              "size": 116.0
+            },
+            {
+              "price": 0.68,
+              "size": 100.0
+            },
+            {
+              "price": 0.64,
+              "size": 100.0
+            },
+            {
+              "price": 0.63,
+              "size": 37.0
+            },
+            {
+              "price": 0.6,
+              "size": 260.0
+            },
+            {
+              "price": 0.56,
+              "size": 65.0
+            },
+            {
+              "price": 0.52,
+              "size": 4245.0
+            },
+            {
+              "price": 0.51,
+              "size": 900.0
+            },
+            {
+              "price": 0.5,
+              "size": 3215.0
+            },
+            {
+              "price": 0.49,
+              "size": 1200.0
+            },
+            {
+              "price": 0.48,
+              "size": 500.0
+            },
+            {
+              "price": 0.43,
+              "size": 250.0
+            },
+            {
+              "price": 0.41,
+              "size": 4695.0
+            },
+            {
+              "price": 0.38,
+              "size": 181.81
+            },
+            {
+              "price": 0.36,
+              "size": 250.0
+            },
+            {
+              "price": 0.31,
+              "size": 37.25
+            },
+            {
+              "price": 0.3,
+              "size": 5533.33
+            },
+            {
+              "price": 0.26,
+              "size": 6145.0
+            },
+            {
+              "price": 0.22,
+              "size": 81.51
+            },
+            {
+              "price": 0.2,
+              "size": 6420.0
+            },
+            {
+              "price": 0.15,
+              "size": 11295.0
+            },
+            {
+              "price": 0.12,
+              "size": 16548.33
+            },
+            {
+              "price": 0.09,
+              "size": 20111.11
+            },
+            {
+              "price": 0.08,
+              "size": 5.0
+            },
+            {
+              "price": 0.07,
+              "size": 5.0
+            },
+            {
+              "price": 0.03,
+              "size": 5338.33
+            },
+            {
+              "price": 0.02,
+              "size": 1101.0
+            },
+            {
+              "price": 0.01,
+              "size": 1005.0
+            }
+          ],
+          "asks": [
+            {
+              "price": 0.84,
+              "size": 1210.0
+            },
+            {
+              "price": 0.85,
+              "size": 5746.0
+            },
+            {
+              "price": 0.86,
+              "size": 4760.0
+            },
+            {
+              "price": 0.87,
+              "size": 85.0
+            },
+            {
+              "price": 0.88,
+              "size": 50.0
+            },
+            {
+              "price": 0.89,
+              "size": 30.0
+            },
+            {
+              "price": 0.9,
+              "size": 14.99
+            },
+            {
+              "price": 0.91,
+              "size": 160.0
+            },
+            {
+              "price": 0.92,
+              "size": 11.11
+            },
+            {
+              "price": 0.93,
+              "size": 19.03
+            },
+            {
+              "price": 0.94,
+              "size": 507.99
+            },
+            {
+              "price": 0.95,
+              "size": 490.0
+            },
+            {
+              "price": 0.96,
+              "size": 100.0
+            },
+            {
+              "price": 0.97,
+              "size": 855.0
+            },
+            {
+              "price": 0.98,
+              "size": 255.0
+            },
+            {
+              "price": 0.99,
+              "size": 5375.0
+            }
+          ],
+          "source_timestamp": "2026-12-18T14:58:54.683000Z",
+          "provenance": {
+            "source": "polymarket",
+            "endpoint": "https://clob.polymarket.com/book?token_id=792317291715857945154508108866708154890870486342069224929778135575639883777",
+            "document": null,
+            "retrieved_at": "2026-12-18T14:58:55.140871Z",
+            "source_timestamp": "2026-12-18T14:58:54.683000Z",
+            "data_status": "fixture",
+            "fixture_id": "polymarket/book_792317291715857945154508108866708154890870486342069224929778135575639883777.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "bids/asks",
+            "raw_value": null,
+            "content_sha256": "9b4bd55ededdf24ab8c01b2e44d3b1dbb1abfdb06e17adfc56ba5331fd751149",
+            "note": null
+          },
+          "derived_from": null
+        }
+      ],
+      "tick_size": 0.01,
+      "lot_size": 1.0,
+      "min_size": 5.0,
+      "min_notional": null,
+      "max_leverage": null,
+      "terms": {
+        "underlying": "BTC",
+        "reference_index": "BTC/USDT 1 minute candle Close price",
+        "settlement_source": "Binance",
+        "comparator": "above",
+        "strike": 46000.0,
+        "strike_upper": null,
+        "settlement_time": "2026-12-19T17:00:00Z",
+        "averaging_window_seconds": null,
+        "resolution_mechanism": "UMA optimistic oracle (Polymarket)",
+        "payout_per_contract": 1.0,
+        "early_close_possible": null,
+        "ambiguities": [
+          "model: The rule text specifies resolution at 12:00 ET noon on December 19, which in December (EST, UTC-5) would be 2026-12-19T17:00:00Z. The structured_fields settlement_time matches this, but the year is not explicitly stated in the question title ('December 19') — only the symbol and end_date suggest 2026.",
+          "model: The description says the 1m candle 'closing at 12:00' ET — it is ambiguous whether this means the candle that opens at 11:59 and closes at 12:00, or the candle that opens at 12:00 and closes at 12:01.",
+          "model: No explicit mention of whether the market can close early before the resolution date.",
+          "model: BTC/USDT is a USDT-denominated pair; the question says '$46,000' using a dollar sign, implicitly treating USDT as equivalent to USD, which may not always hold."
+        ],
+        "quotes": [
+          {
+            "field": "underlying",
+            "quote": "Will the price of Bitcoin be above $46,000 on December 19?",
+            "verified": true
+          },
+          {
+            "field": "reference_index",
+            "quote": "the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price",
+            "verified": true
+          },
+          {
+            "field": "settlement_source",
+            "quote": "The resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT",
+            "verified": true
+          },
+          {
+            "field": "comparator",
+            "quote": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title.",
+            "verified": true
+          },
+          {
+            "field": "strike",
+            "quote": "Will the price of Bitcoin be above $46,000 on December 19?",
+            "verified": true
+          },
+          {
+            "field": "settlement_time",
+            "quote": "closing at 12:00 in the ET timezone (noon) on the date specified in the title",
+            "verified": true
+          }
+        ],
+        "terms_source": "structured+model",
+        "inference_source": "fixture"
+      },
+      "fee_model": {
+        "kind": "polymarket_schedule",
+        "taker_bps": null,
+        "rate": 0.01,
+        "exponent": 1.0,
+        "source": "observed",
+        "note": "Polymarket taker fee = C x rate x (p x (1 - p))^exponent from the market feeSchedule; makers pay 0"
+      },
+      "data_status": "fixture",
+      "issues": []
+    },
+    {
+      "id": "satoshi_moves_2026",
+      "venue": "1024ex_testnet",
+      "symbol": "990160426",
+      "kind": "binary",
+      "display_name": "1024EX testnet event: Will Satoshi move any Bitcoin in 2026?",
+      "underlying": "BTC",
+      "status": "active",
+      "tradable": true,
+      "reference_price": {
+        "value": 0.012,
+        "units": "probability",
+        "provenance": {
+          "source": "1024ex_testnet",
+          "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990160426/orderbook?outcomeIndex=0",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:58:55.475116Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "1024ex_testnet/prediction_990160426_orderbook_0.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "orderbook(outcomeIndex=0) best bid/ask mid",
+          "raw_value": "0.012",
+          "content_sha256": "2dee2dfdeaa5c58193e4bca41dce184b897027a0a3c15763513d71e9857f37c1",
+          "note": "mid of best YES bid/ask"
+        }
+      },
+      "oracle_price": null,
+      "funding_rate": null,
+      "funding_interval_hours": null,
+      "open_interest": {
+        "value": 0.0,
+        "units": "USDC",
+        "provenance": {
+          "source": "1024ex_testnet",
+          "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990160426",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:58:54.956609Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "1024ex_testnet/prediction_990160426_detail.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "data.openInterestE6",
+          "raw_value": "0.0",
+          "content_sha256": "bec19325618b70a8d4c8391683eb321fe2ca506c653fd4e986e116465f6e6504",
+          "note": null
+        }
+      },
+      "volume_24h": {
+        "value": 87.765,
+        "units": "USDC",
+        "provenance": {
+          "source": "1024ex_testnet",
+          "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990160426",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:58:54.956609Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "1024ex_testnet/prediction_990160426_detail.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "data.totalVolumeE6",
+          "raw_value": "87.765",
+          "content_sha256": "bec19325618b70a8d4c8391683eb321fe2ca506c653fd4e986e116465f6e6504",
+          "note": "total volume (24h volume not in detail payload)"
+        }
+      },
+      "books": [
+        {
+          "side_label": "yes",
+          "bids": [
+            {
+              "price": 0.011,
+              "size": 32841.0
+            },
+            {
+              "price": 0.01,
+              "size": 660403.0
+            },
+            {
+              "price": 0.009,
+              "size": 235476.0
+            },
+            {
+              "price": 0.008,
+              "size": 238246.0
+            },
+            {
+              "price": 0.007,
+              "size": 235028.0
+            },
+            {
+              "price": 0.006,
+              "size": 223443.0
+            },
+            {
+              "price": 0.005,
+              "size": 275470.0
+            },
+            {
+              "price": 0.004,
+              "size": 237177.0
+            },
+            {
+              "price": 0.003,
+              "size": 196236.0
+            },
+            {
+              "price": 0.002,
+              "size": 269103.0
+            },
+            {
+              "price": 0.001,
+              "size": 226302.0
+            }
+          ],
+          "asks": [
+            {
+              "price": 0.013,
+              "size": 1398.0
+            },
+            {
+              "price": 0.014,
+              "size": 4579.0
+            },
+            {
+              "price": 0.015,
+              "size": 1622.0
+            },
+            {
+              "price": 0.016,
+              "size": 1566.0
+            },
+            {
+              "price": 0.017,
+              "size": 1870.0
+            },
+            {
+              "price": 0.018,
+              "size": 1474.0
+            },
+            {
+              "price": 0.019,
+              "size": 1627.0
+            },
+            {
+              "price": 0.02,
+              "size": 2018.0
+            },
+            {
+              "price": 0.021,
+              "size": 1504.0
+            },
+            {
+              "price": 0.022,
+              "size": 1480.0
+            },
+            {
+              "price": 0.023,
+              "size": 1936.0
+            },
+            {
+              "price": 0.024,
+              "size": 1742.0
+            },
+            {
+              "price": 0.04,
+              "size": 337.0
+            },
+            {
+              "price": 0.043,
+              "size": 283.0
+            },
+            {
+              "price": 0.046,
+              "size": 391.0
+            },
+            {
+              "price": 0.053,
+              "size": 203.0
+            },
+            {
+              "price": 0.056,
+              "size": 452.0
+            },
+            {
+              "price": 0.06,
+              "size": 301.0
+            },
+            {
+              "price": 0.063,
+              "size": 263.0
+            },
+            {
+              "price": 0.066,
+              "size": 487.0
+            },
+            {
+              "price": 0.069,
+              "size": 354.0
+            },
+            {
+              "price": 0.073,
+              "size": 264.0
+            },
+            {
+              "price": 0.076,
+              "size": 215.0
+            },
+            {
+              "price": 0.079,
+              "size": 603.0
+            },
+            {
+              "price": 0.083,
+              "size": 560.0
+            },
+            {
+              "price": 0.086,
+              "size": 401.0
+            },
+            {
+              "price": 0.089,
+              "size": 335.0
+            },
+            {
+              "price": 0.092,
+              "size": 231.0
+            }
+          ],
+          "source_timestamp": "2026-12-18T14:58:55.417591Z",
+          "provenance": {
+            "source": "1024ex_testnet",
+            "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990160426/orderbook?outcomeIndex=0",
+            "document": null,
+            "retrieved_at": "2026-12-18T14:58:55.475116Z",
+            "source_timestamp": "2026-12-18T14:58:55.417591Z",
+            "data_status": "fixture",
+            "fixture_id": "1024ex_testnet/prediction_990160426_orderbook_0.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "data (outcomeIndex=0)",
+            "raw_value": null,
+            "content_sha256": "2dee2dfdeaa5c58193e4bca41dce184b897027a0a3c15763513d71e9857f37c1",
+            "note": null
+          },
+          "derived_from": null
+        },
+        {
+          "side_label": "no",
+          "bids": [
+            {
+              "price": 0.987,
+              "size": 1677.0
+            },
+            {
+              "price": 0.986,
+              "size": 4579.0
+            },
+            {
+              "price": 0.985,
+              "size": 1759.0
+            },
+            {
+              "price": 0.984,
+              "size": 1566.0
+            },
+            {
+              "price": 0.983,
+              "size": 1833.0
+            },
+            {
+              "price": 0.982,
+              "size": 1474.0
+            },
+            {
+              "price": 0.981,
+              "size": 1627.0
+            },
+            {
+              "price": 0.98,
+              "size": 2018.0
+            },
+            {
+              "price": 0.979,
+              "size": 1504.0
+            },
+            {
+              "price": 0.978,
+              "size": 1480.0
+            },
+            {
+              "price": 0.977,
+              "size": 1936.0
+            },
+            {
+              "price": 0.976,
+              "size": 1742.0
+            },
+            {
+              "price": 0.973,
+              "size": 95.0
+            },
+            {
+              "price": 0.97,
+              "size": 267.0
+            },
+            {
+              "price": 0.967,
+              "size": 230.0
+            },
+            {
+              "price": 0.963,
+              "size": 205.0
+            },
+            {
+              "price": 0.96,
+              "size": 337.0
+            },
+            {
+              "price": 0.957,
+              "size": 283.0
+            },
+            {
+              "price": 0.954,
+              "size": 391.0
+            },
+            {
+              "price": 0.95,
+              "size": 193.0
+            },
+            {
+              "price": 0.947,
+              "size": 203.0
+            },
+            {
+              "price": 0.944,
+              "size": 452.0
+            },
+            {
+              "price": 0.94,
+              "size": 301.0
+            },
+            {
+              "price": 0.937,
+              "size": 263.0
+            },
+            {
+              "price": 0.934,
+              "size": 487.0
+            },
+            {
+              "price": 0.931,
+              "size": 388.0
+            },
+            {
+              "price": 0.927,
+              "size": 264.0
+            },
+            {
+              "price": 0.924,
+              "size": 215.0
+            },
+            {
+              "price": 0.921,
+              "size": 603.0
+            },
+            {
+              "price": 0.917,
+              "size": 560.0
+            },
+            {
+              "price": 0.914,
+              "size": 401.0
+            },
+            {
+              "price": 0.911,
+              "size": 335.0
+            },
+            {
+              "price": 0.908,
+              "size": 231.0
+            }
+          ],
+          "asks": [
+            {
+              "price": 0.989,
+              "size": 25672.0
+            },
+            {
+              "price": 0.99,
+              "size": 572886.0
+            },
+            {
+              "price": 0.991,
+              "size": 242322.0
+            },
+            {
+              "price": 0.992,
+              "size": 238246.0
+            },
+            {
+              "price": 0.993,
+              "size": 235028.0
+            },
+            {
+              "price": 0.994,
+              "size": 223443.0
+            },
+            {
+              "price": 0.995,
+              "size": 275470.0
+            },
+            {
+              "price": 0.996,
+              "size": 237177.0
+            },
+            {
+              "price": 0.997,
+              "size": 196236.0
+            },
+            {
+              "price": 0.998,
+              "size": 285244.0
+            },
+            {
+              "price": 0.999,
+              "size": 226302.0
+            }
+          ],
+          "source_timestamp": "2026-12-18T14:58:55.717088Z",
+          "provenance": {
+            "source": "1024ex_testnet",
+            "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990160426/orderbook?outcomeIndex=1",
+            "document": null,
+            "retrieved_at": "2026-12-18T14:58:55.763938Z",
+            "source_timestamp": "2026-12-18T14:58:55.717088Z",
+            "data_status": "fixture",
+            "fixture_id": "1024ex_testnet/prediction_990160426_orderbook_1.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "data (outcomeIndex=1)",
+            "raw_value": null,
+            "content_sha256": "92a159d09ae571043d8f2937871d7d3e6c6067fe61a03fa8f0c19958325a1e2c",
+            "note": null
+          },
+          "derived_from": null
+        }
+      ],
+      "tick_size": 0.001,
+      "lot_size": 1.0,
+      "min_size": 1.0,
+      "min_notional": null,
+      "max_leverage": null,
+      "terms": {
+        "underlying": "BTC",
+        "reference_index": "Arkham's Intel Explorer - Satoshi Nakamoto entity page",
+        "settlement_source": "Arkham",
+        "comparator": "event",
+        "strike": null,
+        "strike_upper": null,
+        "settlement_time": "2027-01-01T23:59:59Z",
+        "averaging_window_seconds": null,
+        "resolution_mechanism": "uma oracle; challenge 86400s",
+        "payout_per_contract": 1.0,
+        "early_close_possible": true,
+        "ambiguities": [
+          "model: The observation window spans nearly a full year (Jan 9, 2026 1:00 PM ET to Dec 31, 2026 11:59 PM ET), but the formal settlement/resolution time is 2027-01-01T23:59:59Z — the market could resolve 'Yes' early if an outflow is detected at any point during the window",
+          "model: The rule text says 'any wallet labeled as belonging to Satoshi Nakamoto on Arkham's Intel Explorer' — the set of labeled wallets could change over time and is at Arkham's discretion",
+          "model: Fallback resolution ('consensus of credible sources') if Arkham becomes permanently unavailable is vague and undefined",
+          "model: No explicit definition of what constitutes an 'Outflow' or 'Swaps' transaction (e.g., dust transactions, consolidation, or coinjoin artifacts)",
+          "model: The rule text does not clarify whether transactions initiated by others (e.g., someone sending tokens to and then swapping from a Satoshi-labeled address) count"
+        ],
+        "quotes": [
+          {
+            "field": "underlying",
+            "quote": "Will Satoshi move any Bitcoin in 2026?",
+            "verified": true
+          },
+          {
+            "field": "reference_index",
+            "quote": "The resolution source for this market is Arkham's Intel Explorer, specifically the entity page for Satoshi Nakamoto available at https://intel.arkm.com/explorer/entity/satoshi-nakamoto",
+            "verified": true
+          },
+          {
+            "field": "settlement_source",
+            "quote": "The resolution source for this market is Arkham's Intel Explorer",
+            "verified": true
+          },
+          {
+            "field": "comparator",
+            "quote": "This market will resolve to \"Yes\" if any wallet labeled as belonging to Satoshi Nakamoto on Arkham's Intel Explorer shows an \"Outflow\" or \"Swaps\" transaction",
+            "verified": true
+          },
+          {
+            "field": "settlement_time",
+            "quote": "End time: 2027-01-01T23:59:59Z; resolution time: 2027-01-01T23:59:59Z",
+            "verified": true
+          },
+          {
+            "field": "early_close_possible",
+            "quote": "This market will resolve to \"Yes\" if any wallet labeled as belonging to Satoshi Nakamoto on Arkham's Intel Explorer shows an \"Outflow\" or \"Swaps\" transaction at any time between January 9, 2026, 1:00 PM ET and December 31, 2026, 11:59 PM ET",
+            "verified": true
+          }
+        ],
+        "terms_source": "structured+model",
+        "inference_source": "fixture"
+      },
+      "fee_model": {
+        "kind": "bps_of_notional",
+        "taker_bps": 0.0,
+        "rate": null,
+        "exponent": null,
+        "source": "default_assumption",
+        "note": "1024EX prediction fees are not exposed by the public API; 0 bps assumed (creator fee reported separately)"
+      },
+      "data_status": "fixture",
+      "issues": [
+        "market creatorFeeBps=50 (not included in the fee model)"
+      ]
+    },
+    {
+      "id": "btc_reference",
+      "venue": "binance",
+      "symbol": "BTCUSDT",
+      "kind": "reference",
+      "display_name": "Binance BTCUSDT spot (reference only)",
+      "underlying": "BTC",
+      "status": "reference",
+      "tradable": false,
+      "reference_price": {
+        "value": 44818.615000000005,
+        "units": "USDT",
+        "provenance": {
+          "source": "binance",
+          "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+          "document": null,
+          "retrieved_at": "2026-12-18T15:02:19.542177Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "binance/bookTicker_BTCUSDT.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "bidPrice/askPrice",
+          "raw_value": "44818.615000000005",
+          "content_sha256": "a9ff5500d7ce3afd566656ff2011f2404166d8d5cbbade19d3d65406c379c0bd",
+          "note": null
+        }
+      },
+      "oracle_price": null,
+      "funding_rate": null,
+      "funding_interval_hours": null,
+      "open_interest": null,
+      "volume_24h": null,
+      "books": [
+        {
+          "side_label": "spot",
+          "bids": [
+            {
+              "price": 44818.61,
+              "size": 2.8706
+            }
+          ],
+          "asks": [
+            {
+              "price": 44818.62,
+              "size": 0.8389
+            }
+          ],
+          "source_timestamp": null,
+          "provenance": {
+            "source": "binance",
+            "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+            "document": null,
+            "retrieved_at": "2026-12-18T15:02:19.542177Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "binance/bookTicker_BTCUSDT.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "bookTicker",
+            "raw_value": null,
+            "content_sha256": "a9ff5500d7ce3afd566656ff2011f2404166d8d5cbbade19d3d65406c379c0bd",
+            "note": null
+          },
+          "derived_from": null
+        }
+      ],
+      "tick_size": null,
+      "lot_size": null,
+      "min_size": null,
+      "min_notional": null,
+      "max_leverage": null,
+      "terms": null,
+      "fee_model": {
+        "kind": "none",
+        "taker_bps": null,
+        "rate": null,
+        "exponent": null,
+        "source": "default_assumption",
+        "note": "reference instrument; never traded"
+      },
+      "data_status": "fixture",
+      "issues": [
+        "reference only: Binance is never traded by PositionForge"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "instrument_id": "kalshi_btc_44500_5pm",
+      "user_probability": 0.56,
+      "user_source": "buyer estimate: US-session ETF flows",
+      "user_as_of": "2026-12-18T09:45:00Z",
+      "model_probability": 0.5599999999999952,
+      "market_yes_bid": 0.6,
+      "market_yes_ask": 0.61,
+      "market_implied_mid": 0.605,
+      "edge_yes_after_costs": -0.07554779295014778,
+      "edge_no_after_costs": 0.023199961967866764,
+      "view_age_hours": 5.2316666666666665
+    },
+    {
+      "instrument_id": "poly_btc_44k_sat",
+      "user_probability": 0.71,
+      "user_source": "buyer estimate: US-session ETF flows",
+      "user_as_of": "2026-12-18T09:45:00Z",
+      "model_probability": 0.709999999999999,
+      "market_yes_bid": 0.69,
+      "market_yes_ask": 0.72,
+      "market_implied_mid": 0.705,
+      "edge_yes_after_costs": -0.012016000000001009,
+      "edge_no_after_costs": -0.022138997849323265,
+      "view_age_hours": 5.2316666666666665
+    },
+    {
+      "instrument_id": "poly_btc_46k_sat",
+      "user_probability": 0.11,
+      "user_source": "buyer estimate: upside capped by weekend liquidity",
+      "user_as_of": "2026-12-18T09:45:00Z",
+      "model_probability": 0.11000000000000058,
+      "market_yes_bid": 0.16,
+      "market_yes_ask": 0.18,
+      "market_implied_mid": 0.16999999999999998,
+      "edge_yes_after_costs": -0.07147599999999942,
+      "edge_no_after_costs": 0.045634799884990834,
+      "view_age_hours": 5.2316666666666665
+    },
+    {
+      "instrument_id": "satoshi_moves_2026",
+      "user_probability": 0.03,
+      "user_source": "buyer's own estimate",
+      "user_as_of": "2026-12-18T09:45:00Z",
+      "model_probability": 0.02888863677080102,
+      "market_yes_bid": 0.011,
+      "market_yes_ask": 0.013,
+      "market_implied_mid": 0.012,
+      "edge_yes_after_costs": 0.015824223185390278,
+      "edge_no_after_costs": -0.01871707779071885,
+      "view_age_hours": 5.2316666666666665
+    }
+  ],
+  "scenario_model": {
+    "method": "correlated log-normal paths + index-basis noise + independent event draws, reweighted by entropy pooling",
+    "scenario_count": 4000,
+    "steps": 50,
+    "rng_seed": 241935868,
+    "underlyings": [
+      {
+        "underlying": "BTC",
+        "spot": {
+          "value": 44818.615000000005,
+          "units": "USDT",
+          "provenance": {
+            "source": "binance",
+            "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+            "document": null,
+            "retrieved_at": "2026-12-18T15:02:19.542177Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "binance/bookTicker_BTCUSDT.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "bidPrice/askPrice",
+            "raw_value": "44818.61000000/44818.62000000",
+            "content_sha256": "a9ff5500d7ce3afd566656ff2011f2404166d8d5cbbade19d3d65406c379c0bd",
+            "note": "BTCUSDT best bid/ask mid"
+          }
+        },
+        "volatility_annualized": 0.602173044965891,
+        "volatility_source": "observed_realized",
+        "realized_vol_window": "BTCUSDT 1h closes 2026-12-11T16:00:00+00:00 to 2026-12-18T15:59:59.999000+00:00 (168 candles)",
+        "drift_annualized_posterior": -3.226094755126608,
+        "expected_return_to_time_stop": -0.11932080207066298,
+        "views_applied": [
+          "P(kalshi_btc_44500_5pm YES) [BTC]",
+          "P(poly_btc_44k_sat YES) [BTC]",
+          "P(poly_btc_46k_sat YES) [BTC]"
+        ]
+      }
+    ],
+    "independent_events": [
+      "satoshi_moves_2026"
+    ],
+    "view_residuals": [
+      {
+        "view": "P(kalshi_btc_44500_5pm YES) [BTC]",
+        "target": 0.56,
+        "achieved": 0.5599999999999941,
+        "prior": 0.5984999999999827
+      },
+      {
+        "view": "P(poly_btc_44k_sat YES) [BTC]",
+        "target": 0.71,
+        "achieved": 0.7100000000000017,
+        "prior": 0.5894999999999835
+      },
+      {
+        "view": "P(poly_btc_46k_sat YES) [BTC]",
+        "target": 0.11,
+        "achieved": 0.11000000000000047,
+        "prior": 0.12225000000000008
+      }
+    ],
+    "effective_sample_size": 3630.85294557787,
+    "entropy_pooling_converged": true,
+    "equations": [
+      "ln S(t+dt) = ln S(t) + (mu - sigma^2/2) dt + sigma sqrt(dt) Z,  Z ~ N(0, Corr)",
+      "settlement value on index I at t: S(t) exp(e_I,t),  e ~ N(0, b^2), e = 0 for the Binance reference",
+      "q = argmin KL(q || p) s.t. E_q[g_j] = v_j  (entropy pooling)",
+      "CE = -(C / gamma) ln E_q[exp(-gamma X / C)]",
+      "binary Kelly f* = (p - c) / (1 - c);  linear Kelly f* = E[r] / Var[r];  cap = kelly_fraction x f*",
+      "CVaR_c = E_q[X | X in worst (1 - c) tail]"
+    ]
+  },
+  "allocation": [
+    {
+      "instrument_id": "kalshi_btc_44500_5pm",
+      "venue": "kalshi",
+      "kind": "binary",
+      "side": "no",
+      "size": 93.0,
+      "entry_price_estimate": 0.4,
+      "notional": 38.77,
+      "weight_of_capital": 0.0077540000000000005,
+      "margin_required": 38.77,
+      "expected_pnl": 2.1500000000004658,
+      "worst_case_pnl": -38.77,
+      "max_loss_bound": 38.77,
+      "kelly_full_fraction": 0.03978045864335211,
+      "kelly_cap_fraction": 0.009945114660838028,
+      "caps": {
+        "position_size": 2999.0400334455267,
+        "kelly": 119.3031880202371,
+        "liquidity": 10622.0,
+        "concentration": 7197.696080269264
+      },
+      "binding_constraints": [],
+      "fees_estimate": 1.5700000000000003,
+      "funding_estimate": 0.0,
+      "slippage_estimate": 0.4650000000000004,
+      "rationale_codes": [
+        "held to settlement",
+        "held to settlement inside the horizon"
+      ]
+    },
+    {
+      "instrument_id": "poly_btc_46k_sat",
+      "venue": "polymarket",
+      "kind": "binary",
+      "side": "no",
+      "size": 434.0,
+      "entry_price_estimate": 0.84,
+      "notional": 365.14329599999996,
+      "weight_of_capital": 0.0730286592,
+      "margin_required": 365.14329599999996,
+      "expected_pnl": 21.116703999999764,
+      "worst_case_pnl": -365.14329599999996,
+      "max_loss_bound": 365.14329599999996,
+      "kelly_full_fraction": 0.293217197687878,
+      "kelly_cap_fraction": 0.0733042994219695,
+      "caps": {
+        "position_size": 1480.402081741101,
+        "kelly": 434.07934985942654,
+        "liquidity": 1739.0,
+        "concentration": 3552.964996178642
+      },
+      "binding_constraints": [
+        "kelly"
+      ],
+      "fees_estimate": 0.583296,
+      "funding_estimate": 0.0,
+      "slippage_estimate": 4.340000000000003,
+      "rationale_codes": [
+        "held to settlement",
+        "held to settlement inside the horizon"
+      ]
+    },
+    {
+      "instrument_id": "satoshi_moves_2026",
+      "venue": "1024ex_testnet",
+      "kind": "binary",
+      "side": "yes",
+      "size": 1360.0,
+      "entry_price_estimate": 0.013,
+      "notional": 17.68,
+      "weight_of_capital": 0.003536,
+      "margin_required": 17.68,
+      "expected_pnl": 21.60854600828938,
+      "worst_case_pnl": -17.68,
+      "max_loss_bound": 17.68,
+      "kelly_full_fraction": 0.01603369399504344,
+      "kelly_cap_fraction": 0.00400842349876086,
+      "caps": {
+        "position_size": 95679.76333785825,
+        "kelly": 1534.1000468773955,
+        "liquidity": 1494.0,
+        "concentration": 229631.43201085983
+      },
+      "binding_constraints": [],
+      "fees_estimate": 0.0,
+      "funding_estimate": 0.0,
+      "slippage_estimate": 1.3599999999999988,
+      "rationale_codes": [
+        "held to settlement",
+        "event contract held to settlement inside the horizon"
+      ]
+    }
+  ],
+  "metrics": {
+    "capital": 5000.0,
+    "pnl": {
+      "expected": 44.87525000828962,
+      "median": 12.406704000000005,
+      "p05": -421.59329599999995,
+      "p95": 105.40670400000002,
+      "worst_case": -421.59329599999995,
+      "best_case": 1465.406704,
+      "cvar": -421.59329599999995,
+      "probability_of_loss": 0.10603928523853218
+    },
+    "max_loss_bound": 421.59329599999995,
+    "drawdown_p95": 421.59329599999995,
+    "drawdown_limit": 500.0,
+    "expected_max_drawdown": 112.97735151266122,
+    "certainty_equivalent": 25.437129720078296,
+    "expected_utility_gain": 25.437129720078296,
+    "gross_exposure": 421.59329599999995,
+    "net_exposure_by_underlying": {
+      "BTC": 421.59329599999995
+    },
+    "concentration_by_cluster": {
+      "BTC": 0.08431865919999999
+    },
+    "concentration_by_venue": {
+      "kalshi": 0.0077540000000000005,
+      "polymarket": 0.0730286592,
+      "1024ex_testnet": 0.003536
+    },
+    "capital_used": 421.59329599999995,
+    "costs_total": 8.318296000000002,
+    "scale_factor": 1.0,
+    "binding_limits": []
+  },
+  "hedges": [],
+  "orders": [
+    {
+      "client_order_id": "pf-ba5-bca43f-01-kalshi_btc_44500_5pm",
+      "instrument_id": "kalshi_btc_44500_5pm",
+      "venue": "kalshi",
+      "venue_symbol": "KXBTCD-26DEC1817-T44499.99",
+      "side": "no",
+      "action": "buy",
+      "order_type": "limit",
+      "limit_price": 0.41,
+      "size": 93.0,
+      "time_in_force": "IOC",
+      "reduce_only": false,
+      "execution_mode": "paper",
+      "status": "filled",
+      "reject_reason": null,
+      "venue_order_id": null,
+      "created_at": "2026-12-18T14:58:54Z",
+      "wire_payload": {
+        "simulated": true,
+        "ticker": "KXBTCD-26DEC1817-T44499.99",
+        "action": "buy",
+        "side": "no",
+        "count": 93,
+        "type": "limit",
+        "no_price_dollars": 0.41,
+        "note": "Kalshi is read-only for PositionForge; simulated against the public book"
+      },
+      "submission": "simulated",
+      "venue_response": null
+    },
+    {
+      "client_order_id": "pf-ba5-bca43f-02-poly_btc_46k_sat",
+      "instrument_id": "poly_btc_46k_sat",
+      "venue": "polymarket",
+      "venue_symbol": "bitcoin-above-46k-on-december-19-2026",
+      "side": "no",
+      "action": "buy",
+      "order_type": "limit",
+      "limit_price": 0.85,
+      "size": 434.0,
+      "time_in_force": "IOC",
+      "reduce_only": false,
+      "execution_mode": "paper",
+      "status": "filled",
+      "reject_reason": null,
+      "venue_order_id": null,
+      "created_at": "2026-12-18T14:58:54Z",
+      "wire_payload": {
+        "simulated": true,
+        "market": "bitcoin-above-46k-on-december-19-2026",
+        "outcome": "no",
+        "size": 434.0,
+        "price": 0.85,
+        "note": "read-only venue; simulated against the public book"
+      },
+      "submission": "simulated",
+      "venue_response": null
+    },
+    {
+      "client_order_id": "pf-ba5-bca43f-03-satoshi_moves_2026",
+      "instrument_id": "satoshi_moves_2026",
+      "venue": "1024ex_testnet",
+      "venue_symbol": "990160426",
+      "side": "yes",
+      "action": "buy",
+      "order_type": "limit",
+      "limit_price": 0.014,
+      "size": 1360.0,
+      "time_in_force": "IOC",
+      "reduce_only": false,
+      "execution_mode": "paper",
+      "status": "filled",
+      "reject_reason": null,
+      "venue_order_id": null,
+      "created_at": "2026-12-18T14:58:54Z",
+      "wire_payload": {
+        "marketId": 990160426,
+        "side": 0,
+        "outcomeIndex": 0,
+        "priceE6": 14000,
+        "amount": 1360,
+        "orderType": 2,
+        "execType": "limit",
+        "clientOrderId": "pf-ba5-bca43f-03-satoshi_moves_2026"
+      },
+      "submission": "simulated",
+      "venue_response": null
+    }
+  ],
+  "fills": [
+    {
+      "fill_id": "pf-ba5-bca43f-01-kalshi_btc_44500_5pm-f1",
+      "client_order_id": "pf-ba5-bca43f-01-kalshi_btc_44500_5pm",
+      "instrument_id": "kalshi_btc_44500_5pm",
+      "venue": "kalshi",
+      "side": "no",
+      "price": 0.4,
+      "size": 93.0,
+      "notional": 37.2,
+      "fee": 1.57,
+      "slippage_cost": 0.465,
+      "liquidity": "taker",
+      "execution_mode": "paper",
+      "filled_at": "2026-12-18T14:58:54Z",
+      "book_status": "fixture",
+      "book_retrieved_at": "2026-12-18T14:59:41.982362Z"
+    },
+    {
+      "fill_id": "pf-ba5-bca43f-02-poly_btc_46k_sat-f1",
+      "client_order_id": "pf-ba5-bca43f-02-poly_btc_46k_sat",
+      "instrument_id": "poly_btc_46k_sat",
+      "venue": "polymarket",
+      "side": "no",
+      "price": 0.84,
+      "size": 434.0,
+      "notional": 364.56,
+      "fee": 0.583296,
+      "slippage_cost": 4.34,
+      "liquidity": "taker",
+      "execution_mode": "paper",
+      "filled_at": "2026-12-18T14:58:54Z",
+      "book_status": "fixture",
+      "book_retrieved_at": "2026-12-18T14:58:55.140871Z"
+    },
+    {
+      "fill_id": "pf-ba5-bca43f-03-satoshi_moves_2026-f1",
+      "client_order_id": "pf-ba5-bca43f-03-satoshi_moves_2026",
+      "instrument_id": "satoshi_moves_2026",
+      "venue": "1024ex_testnet",
+      "side": "yes",
+      "price": 0.013,
+      "size": 1360.0,
+      "notional": 17.68,
+      "fee": 0.0,
+      "slippage_cost": 1.36,
+      "liquidity": "taker",
+      "execution_mode": "paper",
+      "filled_at": "2026-12-18T14:58:54Z",
+      "book_status": "fixture",
+      "book_retrieved_at": "2026-12-18T14:58:55.475116Z"
+    }
+  ],
+  "settlements": [
+    {
+      "instrument_id": "kalshi_btc_44500_5pm",
+      "status": "pending",
+      "settlement_time": "2026-12-18T22:00:00Z",
+      "outcome": null,
+      "payout_per_contract": 1.0,
+      "contracts": 93.0,
+      "amount": null,
+      "source": "CF Benchmarks' Bitcoin Real-Time Index (BRTI)",
+      "execution_mode": "paper"
+    },
+    {
+      "instrument_id": "poly_btc_46k_sat",
+      "status": "pending",
+      "settlement_time": "2026-12-19T17:00:00Z",
+      "outcome": null,
+      "payout_per_contract": 1.0,
+      "contracts": 434.0,
+      "amount": null,
+      "source": "BTC/USDT 1 minute candle Close price",
+      "execution_mode": "paper"
+    },
+    {
+      "instrument_id": "satoshi_moves_2026",
+      "status": "pending",
+      "settlement_time": "2027-01-01T23:59:59Z",
+      "outcome": null,
+      "payout_per_contract": 1.0,
+      "contracts": 1360.0,
+      "amount": null,
+      "source": "Arkham's Intel Explorer - Satoshi Nakamoto entity page",
+      "execution_mode": "paper"
+    }
+  ],
+  "positions": [
+    {
+      "instrument_id": "kalshi_btc_44500_5pm",
+      "side": "no",
+      "size": 93.0,
+      "avg_entry_price": 0.4,
+      "mark_price": 0.395,
+      "unrealized_pnl": -0.4650000000000004,
+      "realized_pnl": -1.5700000000000034,
+      "fees_paid": 1.57,
+      "funding_paid": 0.0,
+      "execution_mode": "paper"
+    },
+    {
+      "instrument_id": "poly_btc_46k_sat",
+      "side": "no",
+      "size": 434.0,
+      "avg_entry_price": 0.84,
+      "mark_price": 0.83,
+      "unrealized_pnl": -4.340000000000003,
+      "realized_pnl": -0.5832960000000282,
+      "fees_paid": 0.583296,
+      "funding_paid": 0.0,
+      "execution_mode": "paper"
+    },
+    {
+      "instrument_id": "satoshi_moves_2026",
+      "side": "yes",
+      "size": 1360.0,
+      "avg_entry_price": 0.013,
+      "mark_price": 0.012,
+      "unrealized_pnl": -1.3599999999999988,
+      "realized_pnl": -6.661338147750939e-16,
+      "fees_paid": 0.0,
+      "funding_paid": 0.0,
+      "execution_mode": "paper"
+    }
+  ],
+  "results": {
+    "as_of": "2026-12-18T14:58:54Z",
+    "realized_pnl": -2.153296000000033,
+    "unrealized_pnl": -6.165000000000003,
+    "fees_paid": 2.153296,
+    "funding_paid": 0.0,
+    "cash": 4578.406704,
+    "equity": 4991.681704,
+    "note": "replayed from the event ledger at decision time: spread, slippage and entry fees are realised immediately"
+  },
+  "attribution": [
+    {
+      "instrument_id": "kalshi_btc_44500_5pm",
+      "price_pnl": 0.0,
+      "funding_pnl": -0.0,
+      "fees": 1.5700000000000003,
+      "slippage": 0.4650000000000004,
+      "settlement_pnl": 4.185000000000465,
+      "total": 2.150000000000464,
+      "basis": "expected_at_horizon"
+    },
+    {
+      "instrument_id": "poly_btc_46k_sat",
+      "price_pnl": 0.0,
+      "funding_pnl": -0.0,
+      "fees": 0.583296,
+      "slippage": 4.340000000000003,
+      "settlement_pnl": 26.03999999999977,
+      "total": 21.116703999999768,
+      "basis": "expected_at_horizon"
+    },
+    {
+      "instrument_id": "satoshi_moves_2026",
+      "price_pnl": 0.0,
+      "funding_pnl": -0.0,
+      "fees": 0.0,
+      "slippage": 1.3599999999999988,
+      "settlement_pnl": 22.96854600828938,
+      "total": 21.60854600828938,
+      "basis": "expected_at_horizon"
+    },
+    {
+      "instrument_id": "kalshi_btc_44500_5pm",
+      "price_pnl": 0.0,
+      "funding_pnl": -0.0,
+      "fees": 1.57,
+      "slippage": 0.465,
+      "settlement_pnl": 0.0,
+      "total": -2.035,
+      "basis": "realized_to_date"
+    },
+    {
+      "instrument_id": "poly_btc_46k_sat",
+      "price_pnl": 0.0,
+      "funding_pnl": -0.0,
+      "fees": 0.583296,
+      "slippage": 4.34,
+      "settlement_pnl": 0.0,
+      "total": -4.923296,
+      "basis": "realized_to_date"
+    },
+    {
+      "instrument_id": "satoshi_moves_2026",
+      "price_pnl": 0.0,
+      "funding_pnl": -0.0,
+      "fees": 0.0,
+      "slippage": 1.36,
+      "settlement_pnl": 0.0,
+      "total": -1.36,
+      "basis": "realized_to_date"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "entry-kalshi_btc_44500_5pm",
+      "kind": "entry",
+      "instrument_id": "kalshi_btc_44500_5pm",
+      "condition": "fill no 93 at or better than 0.4 (IOC remainder cancelled)",
+      "level": 0.4,
+      "at_time": null,
+      "action": "enter position"
+    },
+    {
+      "id": "settle-kalshi_btc_44500_5pm",
+      "kind": "settlement",
+      "instrument_id": "kalshi_btc_44500_5pm",
+      "condition": "settlement observed at 2026-12-18T22:00:00+00:00",
+      "level": null,
+      "at_time": "2026-12-18T22:00:00Z",
+      "action": "record the venue result in the settlement ledger (positionforge ledger mark)"
+    },
+    {
+      "id": "entry-poly_btc_46k_sat",
+      "kind": "entry",
+      "instrument_id": "poly_btc_46k_sat",
+      "condition": "fill no 434 at or better than 0.84 (IOC remainder cancelled)",
+      "level": 0.84,
+      "at_time": null,
+      "action": "enter position"
+    },
+    {
+      "id": "settle-poly_btc_46k_sat",
+      "kind": "settlement",
+      "instrument_id": "poly_btc_46k_sat",
+      "condition": "settlement observed at 2026-12-19T17:00:00+00:00",
+      "level": null,
+      "at_time": "2026-12-19T17:00:00Z",
+      "action": "record the venue result in the settlement ledger (positionforge ledger mark)"
+    },
+    {
+      "id": "entry-satoshi_moves_2026",
+      "kind": "entry",
+      "instrument_id": "satoshi_moves_2026",
+      "condition": "fill yes 1360 at or better than 0.013 (IOC remainder cancelled)",
+      "level": 0.013,
+      "at_time": null,
+      "action": "enter position"
+    },
+    {
+      "id": "settle-satoshi_moves_2026",
+      "kind": "settlement",
+      "instrument_id": "satoshi_moves_2026",
+      "condition": "settlement observed at 2027-01-01T23:59:59+00:00",
+      "level": null,
+      "at_time": "2027-01-01T23:59:59Z",
+      "action": "record the venue result in the settlement ledger (positionforge ledger mark)"
+    },
+    {
+      "id": "time-stop",
+      "kind": "time_stop",
+      "instrument_id": null,
+      "condition": "time >= 2027-01-02T00:00:00+00:00",
+      "level": null,
+      "at_time": "2027-01-02T00:00:00Z",
+      "action": "close every open position that has not settled"
+    },
+    {
+      "id": "terms-change",
+      "kind": "rebalance",
+      "instrument_id": null,
+      "condition": "any contract's settlement terms hash differs from the ledger record",
+      "level": null,
+      "at_time": null,
+      "action": "stop adding risk; re-run hedge validation"
+    },
+    {
+      "id": "deadline",
+      "kind": "deadline",
+      "instrument_id": null,
+      "condition": "time > 2026-12-18T21:00:00+00:00",
+      "level": null,
+      "at_time": "2026-12-18T21:00:00Z",
+      "action": "cancel unfilled orders; place no new ones"
+    }
+  ],
+  "assumptions": [
+    {
+      "name": "BTC scenario anchor",
+      "value": "44818.6",
+      "source": "observed",
+      "detail": "binance BTCUSDT best bid/ask mid"
+    },
+    {
+      "name": "BTC volatility (annualised)",
+      "value": "0.6022",
+      "source": "observed",
+      "detail": "BTCUSDT 1h closes 2026-12-11T16:00:00+00:00 to 2026-12-18T15:59:59.999000+00:00 (168 candles)"
+    },
+    {
+      "name": "correlation",
+      "value": "single underlying",
+      "source": "derived",
+      "detail": null
+    },
+    {
+      "name": "satoshi_moves_2026 event probability",
+      "value": "0.0300",
+      "source": "request",
+      "detail": "buyer view (buyer's own estimate)"
+    },
+    {
+      "name": "kalshi_btc_44500_5pm fee model",
+      "value": "kalshi_quadratic",
+      "source": "default_assumption",
+      "detail": "Kalshi published taker fee: ceil_to_cent(0.07 x contracts x P x (1 - P)); not exposed by the API"
+    },
+    {
+      "name": "poly_btc_44k_sat fee model",
+      "value": "polymarket_schedule",
+      "source": "observed",
+      "detail": "Polymarket taker fee = C x rate x (p x (1 - p))^exponent from the market feeSchedule; makers pay 0"
+    },
+    {
+      "name": "poly_btc_46k_sat fee model",
+      "value": "polymarket_schedule",
+      "source": "observed",
+      "detail": "Polymarket taker fee = C x rate x (p x (1 - p))^exponent from the market feeSchedule; makers pay 0"
+    },
+    {
+      "name": "satoshi_moves_2026 fee model",
+      "value": "bps_of_notional",
+      "source": "default_assumption",
+      "detail": "1024EX prediction fees are not exposed by the public API; 0 bps assumed (creator fee reported separately)"
+    },
+    {
+      "name": "index basis at settlement",
+      "value": "6 bps std-dev",
+      "source": "request",
+      "detail": "different settlement indices diverge by this much at the settlement instant"
+    },
+    {
+      "name": "stops",
+      "value": "evaluated on a 51-point grid",
+      "source": "derived",
+      "detail": "intra-step gaps beyond a stop are captured as gap losses"
+    },
+    {
+      "name": "exit costs",
+      "value": "observed half-spread plus taker fee",
+      "source": "observed",
+      "detail": null
+    }
+  ],
+  "rejection_reasons": [],
+  "not_traded": [
+    {
+      "key": "poly_btc_44k_sat",
+      "reason": "no positive edge after costs on any allowed side (best yes: -166.4 bps of notional)"
+    }
+  ],
+  "ledger": {
+    "portfolio_id": "pf-20261218T1458-0e6ba5-bca43f",
+    "path": "positionforge/ledgers/pf-20261218T1458-0e6ba5-bca43f.jsonl",
+    "events_written": 11,
+    "head_hash": "a0989d41a49f041865266f72ed706c02b3fb67a6ac66cef49f42308a2bb83033"
+  },
+  "narrative": {
+    "text": "This paper-traded portfolio takes three standalone positions on Bitcoin-related prediction markets against a capital base of 5000.0 USD. It sells 93 contracts of kalshi_btc_44500_5pm at a notional of 38.77, sells 434 contracts of poly_btc_46k_sat at a notional of 365.14, and buys 1360 contracts of satoshi_moves_2026 at a notional of 17.68. The combined expected P&L is 44.88 with a worst-case loss of -421.59 and a probability of loss of 0.106. One instrument, poly_btc_44k_sat, was not traded because there was \"no positive edge after costs on any allowed side (best yes: -166.4 bps of notional)\".\n\nNo hedges were requested or placed for this portfolio. All three positions are classified as standalone positions, and the hedges list is empty.\n\nThe 95th-percentile drawdown is 421.59, approaching the drawdown limit of 500.0, leaving limited room for adverse moves before the portfolio breaches its risk ceiling.\n\nThe poly_btc_46k_sat leg alone carries a max loss bound of 365.14, representing the dominant share of portfolio risk and creating concentration in a single settlement outcome.\n\nAll three positions settle within a narrow window — the earliest at 2026-12-18T22:00:00+00:00 and the latest at 2027-01-01T23:59:59+00:00 — so adverse Bitcoin price action in the near term could trigger losses across all legs simultaneously.\n\nIf any contract's settlement terms hash differs from the ledger record, a rebalance is triggered, which could force repositioning under unfavorable conditions.\n\nThe portfolio would change if the entry fill for kalshi_btc_44500_5pm cannot be achieved at or better than 0.4, if poly_btc_46k_sat cannot fill at or better than 0.84, or if satoshi_moves_2026 cannot fill at or better than 0.013, since all entries are IOC with remainder cancelled. A rebalance is triggered if any contract's settlement terms hash differs from the ledger record. A deadline condition applies at time > 2026-12-18T21:00:00+00:00, and a time stop fires at time >= 2027-01-02T00:00:00+00:00, either of which would alter the plan.",
+    "source": "fixture",
+    "grounding": "verified",
+    "ungrounded_numbers": [],
+    "note": null
+  },
+  "notices": [
+    {
+      "level": "info",
+      "code": "instrument_not_live",
+      "message": "kalshi_btc_44500_5pm: market data is fixture, not live",
+      "related": [
+        "kalshi_btc_44500_5pm"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "terms_ambiguities",
+      "message": "kalshi_btc_44500_5pm: model: The subtitle says '$44,500 or above' but the rule text uses 'above 44499.99', which is equivalent but could cause confusion if the exact boundary value of 44500.00 were observed—technically 44500.00 > 44499.99 so it resolves Yes, matching the subtitle.; model: The rule text says 'before 5 PM EST' for the averaging window and 'at 5 PM EST' for the settlement moment, but the close time is given as 2026-12-18T22:00:00Z which corresponds to 5 PM EST (UTC-5). It is slightly ambiguous whether the final observation is at exactly 5 PM EST or one second before.; model: Expected expiration (22:05:00Z) differs from close time (22:00:00Z) by 5 minutes; it is unclear whether settlement value is locked at close time or at expected expiration.",
+      "related": [
+        "kalshi_btc_44500_5pm"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "instrument_not_live",
+      "message": "poly_btc_44k_sat: market data is fixture, not live",
+      "related": [
+        "poly_btc_44k_sat"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "terms_ambiguities",
+      "message": "poly_btc_44k_sat: model: The rule text specifies the closing price of the 1m candle at 12:00 ET noon, which on December 19 (EST, UTC-5) would be 2026-12-19T17:00:00Z. This matches the structured end date, but the year is not stated in the question title ('December 19') — the year 2026 is only inferred from the end date and symbol.; model: The comparator is 'higher than' (strictly above), but the question title says 'above' — these are consistent but 'above' could sometimes be interpreted as >=. The description clarifies 'higher than'.; model: No explicit mention of whether the market can close early before the settlement date.; model: USDT is a stablecoin pegged to USD but not identical to USD; the strike of $44,000 uses a dollar sign while the actual pair is BTC/USDT.",
+      "related": [
+        "poly_btc_44k_sat"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "instrument_not_live",
+      "message": "poly_btc_46k_sat: market data is fixture, not live",
+      "related": [
+        "poly_btc_46k_sat"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "terms_ambiguities",
+      "message": "poly_btc_46k_sat: model: The rule text specifies resolution at 12:00 ET noon on December 19, which in December (EST, UTC-5) would be 2026-12-19T17:00:00Z. The structured_fields settlement_time matches this, but the year is not explicitly stated in the question title ('December 19') — only the symbol and end_date suggest 2026.; model: The description says the 1m candle 'closing at 12:00' ET — it is ambiguous whether this means the candle that opens at 11:59 and closes at 12:00, or the candle that opens at 12:00 and closes at 12:01.; model: No explicit mention of whether the market can close early before the resolution date.; model: BTC/USDT is a USDT-denominated pair; the question says '$46,000' using a dollar sign, implicitly treating USDT as equivalent to USD, which may not always hold.",
+      "related": [
+        "poly_btc_46k_sat"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "instrument_not_live",
+      "message": "satoshi_moves_2026: market data is fixture, not live",
+      "related": [
+        "satoshi_moves_2026"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "terms_ambiguities",
+      "message": "satoshi_moves_2026: model: The observation window spans nearly a full year (Jan 9, 2026 1:00 PM ET to Dec 31, 2026 11:59 PM ET), but the formal settlement/resolution time is 2027-01-01T23:59:59Z — the market could resolve 'Yes' early if an outflow is detected at any point during the window; model: The rule text says 'any wallet labeled as belonging to Satoshi Nakamoto on Arkham's Intel Explorer' — the set of labeled wallets could change over time and is at Arkham's discretion; model: Fallback resolution ('consensus of credible sources') if Arkham becomes permanently unavailable is vague and undefined; model: No explicit definition of what constitutes an 'Outflow' or 'Swaps' transaction (e.g., dust transactions, consolidation, or coinjoin artifacts)",
+      "related": [
+        "satoshi_moves_2026"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "instrument_not_live",
+      "message": "btc_reference: market data is fixture, not live",
+      "related": [
+        "btc_reference"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "1024ex_testnet",
+      "resource": "prediction:990160426:detail",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990160426",
+      "retrieved_at": "2026-12-18T14:58:54.956609Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex_testnet/prediction_990160426_detail.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex_testnet",
+      "resource": "prediction:990160426:orderbook:0",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990160426/orderbook?outcomeIndex=0",
+      "retrieved_at": "2026-12-18T14:58:55.475116Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex_testnet/prediction_990160426_orderbook_0.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex_testnet",
+      "resource": "prediction:990160426:orderbook:1",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990160426/orderbook?outcomeIndex=1",
+      "retrieved_at": "2026-12-18T14:58:55.763938Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex_testnet/prediction_990160426_orderbook_1.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "bookTicker:BTCUSDT",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+      "retrieved_at": "2026-12-18T15:02:19.542177Z",
+      "latency_ms": null,
+      "fixture_id": "binance/bookTicker_BTCUSDT.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "bookTicker:BTCUSDT",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+      "retrieved_at": "2026-12-18T15:02:19.542177Z",
+      "latency_ms": null,
+      "fixture_id": "binance/bookTicker_BTCUSDT.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "klines:BTCUSDT:1h:168",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=168",
+      "retrieved_at": "2026-12-18T15:02:19.673256Z",
+      "latency_ms": null,
+      "fixture_id": "binance/klines_BTCUSDT_1h_168.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "kalshi",
+      "resource": "market:KXBTCD-26DEC1817-T44499.99",
+      "status": "fixture",
+      "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXBTCD-26DEC1817-T44499.99",
+      "retrieved_at": "2026-12-18T14:59:41.910047Z",
+      "latency_ms": null,
+      "fixture_id": "kalshi/market_KXBTCD-26DEC1817-T44499.99.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "kalshi",
+      "resource": "orderbook:KXBTCD-26DEC1817-T44499.99",
+      "status": "fixture",
+      "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXBTCD-26DEC1817-T44499.99/orderbook",
+      "retrieved_at": "2026-12-18T14:59:41.982362Z",
+      "latency_ms": null,
+      "fixture_id": "kalshi/orderbook_KXBTCD-26DEC1817-T44499.99.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "kalshi",
+      "resource": "series:KXBTCD",
+      "status": "fixture",
+      "endpoint": "https://api.elections.kalshi.com/trade-api/v2/series/KXBTCD",
+      "retrieved_at": "2026-12-18T14:59:42.068453Z",
+      "latency_ms": null,
+      "fixture_id": "kalshi/series_KXBTCD.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "polymarket",
+      "resource": "book:563560148952658309325922657671352202769142260973791674001257860872726904832",
+      "status": "fixture",
+      "endpoint": "https://clob.polymarket.com/book?token_id=563560148952658309325922657671352202769142260973791674001257860872726904832",
+      "retrieved_at": "2026-12-18T14:58:54.962853Z",
+      "latency_ms": null,
+      "fixture_id": "polymarket/book_563560148952658309325922657671352202769142260973791674001257860872726904832.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "polymarket",
+      "resource": "book:563560148952658309325922657671352202769142260973791674001257860872726904833",
+      "status": "fixture",
+      "endpoint": "https://clob.polymarket.com/book?token_id=563560148952658309325922657671352202769142260973791674001257860872726904833",
+      "retrieved_at": "2026-12-18T14:58:55.147614Z",
+      "latency_ms": null,
+      "fixture_id": "polymarket/book_563560148952658309325922657671352202769142260973791674001257860872726904833.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "polymarket",
+      "resource": "book:792317291715857945154508108866708154890870486342069224929778135575639883776",
+      "status": "fixture",
+      "endpoint": "https://clob.polymarket.com/book?token_id=792317291715857945154508108866708154890870486342069224929778135575639883776",
+      "retrieved_at": "2026-12-18T14:58:54.955660Z",
+      "latency_ms": null,
+      "fixture_id": "polymarket/book_792317291715857945154508108866708154890870486342069224929778135575639883776.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "polymarket",
+      "resource": "book:792317291715857945154508108866708154890870486342069224929778135575639883777",
+      "status": "fixture",
+      "endpoint": "https://clob.polymarket.com/book?token_id=792317291715857945154508108866708154890870486342069224929778135575639883777",
+      "retrieved_at": "2026-12-18T14:58:55.140871Z",
+      "latency_ms": null,
+      "fixture_id": "polymarket/book_792317291715857945154508108866708154890870486342069224929778135575639883777.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "polymarket",
+      "resource": "market:bitcoin-above-44k-on-december-19-2026",
+      "status": "fixture",
+      "endpoint": "https://gamma-api.polymarket.com/markets?slug=bitcoin-above-44k-on-december-19-2026",
+      "retrieved_at": "2026-12-18T14:58:54.699060Z",
+      "latency_ms": null,
+      "fixture_id": "polymarket/market_bitcoin-above-44k-on-december-19-2026.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "polymarket",
+      "resource": "market:bitcoin-above-46k-on-december-19-2026",
+      "status": "fixture",
+      "endpoint": "https://gamma-api.polymarket.com/markets?slug=bitcoin-above-46k-on-december-19-2026",
+      "retrieved_at": "2026-12-18T14:58:54.711757Z",
+      "latency_ms": null,
+      "fixture_id": "polymarket/market_bitcoin-above-46k-on-december-19-2026.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    }
+  ],
+  "metadata": {
+    "request_id": "pos-401b0e753af641bca43f",
+    "product": "positionforge",
+    "product_version": "0.1.0",
+    "schema_version": "positionforge.v1",
+    "started_at": "2026-12-18T15:05:45.990733Z",
+    "finished_at": "2026-12-18T15:05:46.035102Z",
+    "duration_ms": 44.4,
+    "as_of": "2026-12-18T14:58:54Z",
+    "data_mode": "fixture",
+    "inference": {
+      "configured_mode": "fixture",
+      "model_id": "us.anthropic.claude-opus-4-6-v1",
+      "calls": [
+        {
+          "task": "positionforge.extract_terms",
+          "prompt_version": "2026-12-18.3",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "23f880f826f72b7e8775d7a04ea3d759417ef2c5327734d7356dd745bc7c0e87",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T14:59:51.250760Z",
+          "latency_ms": null,
+          "input_tokens": 1986,
+          "output_tokens": 585,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "positionforge.extract_terms",
+          "prompt_version": "2026-12-18.3",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "472a73f835c32a5c0fef216fc07da4a071d7591acff2b659a8fbddea64f300ec",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T14:59:03.580147Z",
+          "latency_ms": null,
+          "input_tokens": 1887,
+          "output_tokens": 525,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "positionforge.extract_terms",
+          "prompt_version": "2026-12-18.3",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "db11a2991d3e007a89ee95fe798bfc86b3e347c0688791341d07b63e57274924",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T14:59:03.243371Z",
+          "latency_ms": null,
+          "input_tokens": 1887,
+          "output_tokens": 581,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "positionforge.extract_terms",
+          "prompt_version": "2026-12-18.3",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "ab336da9a8fd1d7551ddc71e5e3ca11f6c15dfd1a3ee15cb32ec26ea4772d2a4",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T14:59:04.612456Z",
+          "latency_ms": null,
+          "input_tokens": 1870,
+          "output_tokens": 617,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "positionforge.narrative",
+          "prompt_version": "2026-12-18.3",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "06b32e92af7192184cabea4a8847960e23494a063e84489e579c7964a26ef4fd",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T15:03:13.173943Z",
+          "latency_ms": null,
+          "input_tokens": 2242,
+          "output_tokens": 590,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        }
+      ]
+    },
+    "code_version": "eba10ef56b2f-dirty",
+    "config_fingerprint": "175e17ca3ba9e793",
+    "input_sha256": "0e6ba5fc54a9b4bf88b3881fc3a3b50a12680afd9ef9733164e9fb63bb16bd2b",
+    "rng_seed": 241935868
+  }
+}
