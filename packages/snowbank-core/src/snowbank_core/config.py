@@ -215,6 +215,11 @@ class Settings(BaseModel):
     # When set in mailbox mode, the agent registers this endpoint on the Almanac instead of its
     # Agentverse mailbox, so delivery does not depend on the mailbox transfer quota.
     public_endpoint: str | None = None
+    # With a public endpoint, keep the Agentverse mailbox as a low-weight second endpoint (and keep
+    # polling it), so ASI:One, which delivers to agents Agentverse lists as mailbox agents, still
+    # reaches the agent while direct senders use the public URL. Turn off once Agentverse lists the
+    # agent as a custom agent (snowbank agents connect).
+    mailbox_fallback: bool = True
     # Per-sender admission limits for public chat and typed requests: (max messages, window seconds).
     sender_limits: tuple[tuple[int, int], ...] = ((20, 300), (60, 3600))
     # Sender addresses whose messages are dropped without a reply.
@@ -426,6 +431,8 @@ def load_settings(**overrides: Any) -> Settings:
         "env_files": tuple(env_files),
         "agent_mode": (get("SNOWBANK_AGENT_MODE") or "local").strip().lower(),
         "public_endpoint": (get("SNOWBANK_PUBLIC_ENDPOINT") or "").strip() or None,
+        "mailbox_fallback": (get("SNOWBANK_MAILBOX_FALLBACK") or "on").strip().lower()
+        not in {"off", "0", "false", "no"},
         "sender_limits": _sender_limits(get("SNOWBANK_SENDER_LIMITS")),
         "blocked_senders": tuple(
             a.strip() for a in (get("SNOWBANK_BLOCKED_SENDERS") or "").replace(";", ",").split(",") if a.strip()

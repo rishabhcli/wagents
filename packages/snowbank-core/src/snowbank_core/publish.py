@@ -241,7 +241,18 @@ def agent_options(
     # own public URL instead, and delivery no longer depends on the Agentverse mailbox quota.
     # "{product}" in the URL is replaced, so one setting serves every agent on a host.
     public = settings.public_endpoint.replace("{product}", service.product) if settings.public_endpoint else None
-    transport: dict[str, Any] = {"endpoint": [public], "mailbox": False} if public else {"mailbox": True}
+    transport: dict[str, Any]
+    if public is None:
+        transport = {"mailbox": True}
+    elif settings.mailbox_fallback:
+        # Senders pick endpoints by weight and fall back on failure: the public URL takes almost all
+        # traffic, and the mailbox (still polled, because its URL is listed) catches the rest.
+        from uagents.config import AgentverseConfig
+
+        mailbox_url = AgentverseConfig().mailbox_endpoint
+        transport = {"endpoint": {public: {"weight": 99}, mailbox_url: {"weight": 1}}, "mailbox": False}
+    else:
+        transport = {"endpoint": [public], "mailbox": False}
     return {
         **common,
         "name": listing.agent_name,

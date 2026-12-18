@@ -208,7 +208,10 @@ def test_public_endpoint_replaces_the_mailbox(tmp_path: Path, monkeypatch: pytes
 
     url = "https://agents.example.org/marketgrid/submit"
     settings = make_settings(
-        tmp_path, agent_mode="mailbox", public_endpoint="https://agents.example.org/{product}/submit"
+        tmp_path,
+        agent_mode="mailbox",
+        public_endpoint="https://agents.example.org/{product}/submit",
+        mailbox_fallback=False,
     )
     opts = agent_options(settings, _service("marketgrid")(settings), name="marketgrid", host="127.0.0.1", port=8001)
     assert opts["endpoint"] == [url] and opts["mailbox"] is False and opts["proxy"] is False
@@ -647,3 +650,20 @@ def test_chat_handler_stops_answering_a_sender_over_its_limit(tmp_path: Path, mo
     assert deliver("agent1bot") == []  # later rejections are silent
     assert deliver("agent1blocked") == []  # blocked senders never get a reply
     assert len(deliver("agent1human")) >= 2  # other senders are unaffected
+
+
+def test_public_endpoint_keeps_a_low_weight_mailbox_fallback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from snowbank_core.agent import build_agent
+
+    url = "https://agents.example.org/thesislab/submit"
+    settings = make_settings(
+        tmp_path, agent_mode="mailbox", public_endpoint="https://agents.example.org/{product}/submit"
+    )
+    opts = agent_options(settings, _service("thesislab")(settings), name="thesislab", host="127.0.0.1", port=8002)
+    mailbox = "https://agentverse.ai/v2/agents/mailbox/submit"
+    assert opts["endpoint"] == {url: {"weight": 99}, mailbox: {"weight": 1}}
+    _stub_network(monkeypatch)
+    agent = build_agent(_service("thesislab")(settings), port=8002)
+    agent._loop.run_until_complete(asyncio.sleep(0))
+    assert {e.url: e.weight for e in agent._endpoints} == {url: 99, mailbox: 1}
+    assert agent.agent_type == "mailbox"  # still polls the mailbox, so ASI:One keeps reaching it
