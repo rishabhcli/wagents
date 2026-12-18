@@ -1,0 +1,47 @@
+{
+ "input_sha256": "6ee3e07d5e9ec93684c9de47b820a64897e8b32578dc088b89a737aa819bbbe3",
+ "input_tokens": 2250,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "assets": [
+   "BTC"
+  ],
+  "comparison": "cross_venue",
+  "deadline_phrase": "5pm ET today",
+  "decision_deadline_iso": "2026-12-18T22:00:00Z",
+  "fields": [
+   "odds",
+   "settlement_rules"
+  ],
+  "instruments": [
+   {
+    "asset": "BTC",
+    "kind": "event_contract",
+    "network": null,
+    "phrase": "Bitcoin prediction markets on 1024EX (mainnet or testnet) settle before 5pm ET today",
+    "venue": "1024ex"
+   },
+   {
+    "asset": "BTC",
+    "kind": "event_contract",
+    "network": null,
+    "phrase": "Kalshi's BTC ladder for the same afternoon",
+    "venue": "kalshi"
+   }
+  ],
+  "notes": "The question asks about both mainnet and testnet on 1024EX; two network variants may be needed. No specific strike prices were mentioned. The deadline of 5pm ET today converts to 2026-12-18T22:00:00Z UTC.",
+  "strike_hints": [],
+  "unsupported": [],
+  "venues": [
+   "1024ex",
+   "kalshi"
+  ],
+  "window_hours": null
+ },
+ "output_tokens": 233,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:33:13.232776+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.parse_request"
+}

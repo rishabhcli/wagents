@@ -1,0 +1,23 @@
+{
+ "_stored_at": "2026-12-18T10:35:59.104500+00:00",
+ "input_sha256": "37b7178d0ef260efaec6fbf5ccd0cb1ceb8a1ad9ec4f334886ae64d53205c250",
+ "input_tokens": 8200,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "OKX BTC mark price deviates +195.4 bps from consensus (45,142.75 vs 44,277.53); treat OKX mark with caution until the discrepancy resolves.",
+   "Kalshi and Polymarket contracts with similar strikes (~44,000) settle on different sources (CF Benchmarks BRTI vs Binance BTC/USDT), different times (19 hours apart), and different averaging windows (60s vs single prints)—they are not directly comparable.",
+   "1024ex uses a self-referential internal index ('1024_internal') as its sole price component and has thin order books that cannot fill a 25,000 USD order on either side; the event contract book (28357) cannot fill even 1,000 USD.",
+   "Polymarket liquidity feeds for contracts 7775521, 7775524, and 7775526 are flagged as stale (worst liquidity 126–247 s vs 120 s tolerance), though pricing quotes remain fresh. Binance futures data is entirely unavailable."
+  ],
+  "headline": "BTC consensus ~44,277 USD; OKX mark conflict at +195 bps; event contracts split across different settlement terms",
+  "summary": "As of 2026-12-18T10:34:19Z, the BTC cross-venue price consensus is 44,277.53 USD with a dispersion of 24.54 bps. Mainnet feeds from Chainlink (44,170.58), 1024ex (mark and index both 44,277.85), OKX index (44,277.2), and Binance book mid (44,279.215) broadly agree, but the OKX mark price at 45,142.75 is flagged as a conflict at +195.4 bps from consensus. Annualised funding rates on mainnet are 5.475% APR on 1024ex and 3.41% APR on OKX, with the mainnet consensus at 4.442% APR. Kalshi event contracts settle against CF Benchmarks BRTI at 2026-12-18T22:00:00Z with a 60-second averaging window, while Polymarket contracts settle against Binance BTC/USDT at 2026-12-19T17:00:00Z using single prints—a 19-hour observation-time gap and different sources. The decision deadline is 2026-12-18T21:00:00Z, and Binance futures data is unavailable.",
+  "what_changed": null
+ },
+ "output_tokens": 593,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:35:59.104261+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}

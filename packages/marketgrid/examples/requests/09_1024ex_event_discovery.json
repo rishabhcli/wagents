@@ -1,0 +1,16 @@
+{
+  "question": "Which Bitcoin prediction markets on 1024EX (mainnet or testnet) settle before 5pm ET today, and how do their odds compare with Kalshi's BTC ladder for the same afternoon?",
+  "assets": [
+    "BTC"
+  ],
+  "fields": [
+    "odds",
+    "settlement_rules",
+    "order_book"
+  ],
+  "decision_deadline": "2026-12-18T22:00:00Z",
+  "max_event_contracts_per_venue": 2,
+  "event_notional_usd": 500,
+  "detail": "standard",
+  "as_of": "2026-12-18T10:34:19Z"
+}

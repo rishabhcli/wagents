@@ -1,0 +1,313 @@
+{
+ "fixture_version": 1,
+ "source": "glasser",
+ "resource": "endpoints:inspect:anyapi/google_finance.quote",
+ "endpoint": "POST https://api.glasser.ai/v1/endpoints/inspect {\"endpoint\":\"/google_finance.quote\",\"provider\":\"anyapi\"}",
+ "captured_at": "2026-12-18T10:34:05.019110Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "4a3df9f9279f592c0e19acff734c9b0a1af7cdf0826fe5768e30c1fda71ec2b3",
+ "data": {
+  "provider": "anyapi",
+  "provider_label": "AnyAPI",
+  "endpoint": "/google_finance.quote",
+  "endpoint_version": 1,
+  "name": "Google Finance Quote",
+  "description": "Quote for a stock, index, ETF, mutual fund or currency pair from Google Finance: name, last price, day change and percent change, quote currency, exchange and market state, open, day high and low, previous close, volume, market cap and the 52-week range.",
+  "tags": [
+   "finance",
+   "google finance"
+  ],
+  "price": {
+   "rule": {
+    "type": "metered",
+    "base_usd": "0.00126",
+    "cap_usd": "0.00126",
+    "base_kind": "starting"
+   },
+   "display": {
+    "amount_usd": "0.00126",
+    "unit": "call starting price, metered by Provider usage",
+    "cap_usd": "0.00126"
+   },
+   "charges": {
+    "NO_RESULT": "0.00",
+    "PROVIDER_ERROR": "0.00",
+    "TIMED_OUT": "0.00",
+    "INTERNAL": "0.00"
+   }
+  },
+  "run_mode": "sync",
+  "timeout_ms": 70000,
+  "method": "POST",
+  "input_schema": {
+   "type": "object",
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "required": [
+    "symbol"
+   ],
+   "properties": {
+    "jq": {
+     "type": "string",
+     "description": "Optional. A jq expression applied to the result envelope; its output replaces `output` (multiple outputs collect into an array). Reshape freely, e.g. `jq=.data | {title, description, md: .markdown[:3500]}`. Runs sandboxed with a 250ms / 2MB budget; on failure the full result is returned with a `jqError`. Does not change cost."
+    },
+    "fields": {
+     "type": "string",
+     "description": "Optional. Comma-separated keys (dotted paths like `author.name` descend into nested objects) to keep on each result item: each row of the API's result list, or the `data` object itself for an API that returns one record. Keys are matched relative to that item, not against the top-level response envelope, so use `jq` to reshape the whole envelope. Shrinks the response without changing cost."
+    },
+    "source": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "Optional and experimental: its behavior may change. We recommend leaving it out and letting automatic routing choose: routing serves the cheapest source, uses cheaper sources as they are added, and fails over to another source when one fails, so your requests are not tied to the uptime of one source. To control cost, set a price ceiling instead: on requests paid from your AnyAPI wallet, the `max_cost_usd` REST query parameter or MCP `run_api` argument skips any source that would charge more, and refuses the request with no charge if none is left. Avoid pinning a single source, especially with `allowFallbacks` false: when that source has an outage your requests fail while others are served. If you send it, list source ids from this endpoint's `lanes[].source.id` in /catalog or /apis; they are tried first in the order given, then the others, unless `allowFallbacks` is false. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the sources that may serve. An id that does not serve this endpoint is rejected as invalid input with no charge; a listed source that is not serving right now is refused with no charge, so omit `source` to be served by another. On a paginated walk, later pages must include the source that served page one, or omit `source`."
+    },
+    "symbol": {
+     "type": "string",
+     "description": "The symbol to quote. US stocks use a plain ticker (e.g. AAPL, TSLA); non-US stocks add a market suffix (e.g. VOW3.DE, BABA.HK, BARC.L); indices use a caret (e.g. ^GSPC, ^DJI); crypto and currencies use pair form (e.g. BTC-USD, EURUSD=X); mutual funds and futures use their symbol (e.g. VFIAX, ES=F). Common alternate forms are accepted and normalized (e.g. AAPL:NASDAQ, .DJI, BTC/USD). Exact symbols only, not a company-name search."
+    },
+    "summary": {
+     "type": "boolean",
+     "description": "Optional. Return only a structural outline (top-level keys, item counts, and per-field byte sizes) instead of the full data. Does not change cost."
+    },
+    "max_items": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. Cap the number of result rows returned; a `_truncated` note reports how many were withheld so you can page via the API's own `limit`. An API that returns one record is not trimmed. Does not change cost."
+    },
+    "ignoreSources": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "Optional. Source ids to skip for this request, taken from this endpoint's `lanes[].source.id`. The cheapest remaining source serves. You are charged for the source that serves, plus any source tried before it that charged for its attempt, and never more than the most this endpoint can cost with the remaining sources. An id that does not serve this endpoint, or that is also in `source`, is rejected as invalid input with no charge; skipping every source is rejected the same way."
+    },
+    "allowFallbacks": {
+     "type": "boolean",
+     "description": "Optional, default true. We recommend leaving it out. Setting it to false is experimental (its behavior may change) and ties the request to the sources listed in `source`: only they may serve, the request is refused with no charge if none of them can, and no other source rescues it when they fail. To control cost, set `max_cost_usd` instead: the REST query parameter or MCP `run_api` argument, on requests paid from your AnyAPI wallet. When true, the listed sources are tried first and any other source may serve after them, at the normal price."
+    },
+    "preferLatencyUnderMs": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Optional; omit it and routing is unchanged, with the cheapest source serving. Prefer sources whose typical response time (median over the trailing 30 days, as published on this endpoint's lane health) is under this many milliseconds; among those, the cheapest serves. This can raise your price: when the cheapest source misses the target, a faster and dearer one serves, and you are quoted and charged its price. If no source is that fast the request is still served, by whichever source offers the best speed for its price - it is never refused for being slow. Sources we have not timed are tried last. This is a preference, not a guarantee: the median describes past requests and is not a ceiling on this one, and it excludes any wait this request itself asks for. On a paginated walk it applies to the first page only: later pages stay with the source that page chose, at the price it was quoted."
+    }
+   },
+   "additionalProperties": false
+  },
+  "output_schema": {
+   "type": "object",
+   "required": [
+    "output",
+    "provider",
+    "items"
+   ],
+   "properties": {
+    "hint": {
+     "type": "string",
+     "description": "Optional one-line nudge, absent when there is nothing to say. `large_result:` suggests the fields/max_items/summary/jq controls for a big response. `paging_unavailable:` means this result came from a source that cannot return a `nextCursor`, so it may be INCOMPLETE and cannot be continued - re-run with `requireFields: [\"nextCursor\"]` to be served only by a source that can page, which may cost more per request. `malformed_query:` means X read your search query differently than it looks (adjacent bare words are ANDed and OR binds tighter, so a multi-word alternative is not a phrase, and an operator after an unbracketed OR list applies to its last alternative only); the run was served and billed as X read it, and the hint carries the corrected query to send instead. `date_adjusted:` means a date you sent was outside the range the platform accepts, so the run used the nearest accepted date the hint names."
+    },
+    "items": {
+     "type": "integer",
+     "description": "Number of result rows returned; an API that returns one record counts it as one row. For per-result APIs the per-item cost is charged against this count; for input-priced APIs the charge is per submitted input, independent of this count."
+    },
+    "output": {
+     "anyOf": [
+      {
+       "type": "object",
+       "title": "Google Finance quote output",
+       "required": [
+        "found",
+        "data"
+       ],
+       "properties": {
+        "data": {
+         "oneOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "object",
+           "required": [
+            "items"
+           ],
+           "properties": {
+            "items": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "required": [
+               "symbol",
+               "price"
+              ],
+              "properties": {
+               "ask": {
+                "type": "number",
+                "description": "Current ask price."
+               },
+               "bid": {
+                "type": "number",
+                "description": "Current bid price."
+               },
+               "name": {
+                "type": "string",
+                "description": "Instrument or company name. Populated whenever the provider has data for the entity.",
+                "x-anyapi-must-populate": true
+               },
+               "open": {
+                "type": "number",
+                "description": "Opening price for the current session."
+               },
+               "price": {
+                "type": "number",
+                "description": "Current price in the quote currency."
+               },
+               "change": {
+                "type": "number",
+                "description": "Absolute price change on the day, in the quote currency."
+               },
+               "dayLow": {
+                "type": "number",
+                "description": "Lowest price so far in the current session."
+               },
+               "symbol": {
+                "type": "string",
+                "description": "Resolved ticker symbol for the quote. Populated whenever the provider has data for the entity.",
+                "x-anyapi-must-populate": true
+               },
+               "volume": {
+                "type": "number",
+                "description": "Traded volume for the current session."
+               },
+               "asOfUtc": {
+                "type": "number",
+                "description": "UTC epoch timestamp in seconds (Unix time). Multiply by 1000 for a JS Date in milliseconds."
+               },
+               "dayHigh": {
+                "type": "number",
+                "description": "Highest price so far in the current session."
+               },
+               "currency": {
+                "type": "string",
+                "description": "ISO currency the quote is priced in (e.g. USD). Populated whenever the provider has data for the entity.",
+                "x-anyapi-must-populate": true
+               },
+               "exchange": {
+                "type": "string",
+                "description": "Exchange the instrument trades on (e.g. NasdaqGS). Populated whenever the provider has data for the entity.",
+                "x-anyapi-must-populate": true
+               },
+               "assetType": {
+                "type": "string",
+                "description": "Instrument class (e.g. EQUITY, ETF, CRYPTOCURRENCY, CURRENCY, INDEX, MUTUALFUND, FUTURE)."
+               },
+               "marketCap": {
+                "type": "number",
+                "description": "Market capitalization in the quote currency."
+               },
+               "marketState": {
+                "type": "string",
+                "description": "Current market state (e.g. REGULAR, PRE, POST, CLOSED)."
+               },
+               "averageVolume": {
+                "type": "number",
+                "description": "Average daily trading volume."
+               },
+               "changePercent": {
+                "type": "number",
+                "description": "Percent price change on the day."
+               },
+               "previousClose": {
+                "type": "number",
+                "description": "Previous session close price."
+               },
+               "fiftyTwoWeekLow": {
+                "type": "number",
+                "description": "Lowest price over the trailing 52 weeks."
+               },
+               "fiftyTwoWeekHigh": {
+                "type": "number",
+                "description": "Highest price over the trailing 52 weeks."
+               }
+              }
+             },
+             "description": "The quote for the requested symbol: name, current price, day change (absolute and percent), quote currency, exchange and market state, plus intraday and reference figures. Up to one element (empty when the symbol did not resolve). Populated whenever the provider has data for the entity.",
+             "x-anyapi-must-populate": true
+            }
+           },
+           "additionalProperties": false
+          }
+         ],
+         "description": "Result payload, or null when the symbol did not resolve."
+        },
+        "found": {
+         "type": "boolean",
+         "description": "True when the symbol resolved to a quote."
+        },
+        "reason": {
+         "enum": [
+          "not_found"
+         ],
+         "type": "string",
+         "description": "Present only when `found` is false, and says why there is no result. `not_found`: the source states the target does not exist, or returned nothing for it. A `found: false` answer is a successful call, not an error, and `costUsd` is what it actually cost."
+        }
+       },
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Normalized output, or null when the replay payload was not retained."
+    },
+    "source": {
+     "type": "object",
+     "required": [
+      "id",
+      "name",
+      "kind",
+      "artworkKey"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "description": "Stable identifier for this source."
+      },
+      "kind": {
+       "enum": [
+        "anonymous",
+        "brand"
+       ],
+       "type": "string",
+       "description": "anonymous is a stable identity for an unattributed source; brand names the dataset that supplies the data."
+      },
+      "name": {
+       "type": "string",
+       "description": "Display name for this source."
+      },
+      "artworkKey": {
+       "type": "string",
+       "description": "Key for this source's artwork."
+      }
+     },
+     "description": "The source that served this run. Its `id` is the value `source` and `ignoreSources` accept; leave `source` out to keep automatic routing and failover. Absent when no source identity applies to the run."
+    },
+    "jqError": {
+     "type": "string",
+     "description": "Present only when a `jq` expression failed; `output` then carries the full unshaped result and this explains why the reshape did not apply."
+    },
+    "provider": {
+     "type": "string",
+     "description": "Always \"AnyAPI\"."
+    }
+   }
+  },
+  "output_schema_source": "glasser",
+  "sample_input": {
+   "symbol": "AAPL:NASDAQ"
+  },
+  "doc_url": "https://getanyapi.com/docs/api-reference/google-finance/quote"
+ },
+ "notes": []
+}

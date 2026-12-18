@@ -1,0 +1,22 @@
+{
+ "fixture_version": 1,
+ "source": "okx",
+ "resource": "mark:ETH-USDT-SWAP",
+ "endpoint": "https://www.okx.com/api/v5/public/mark-price?instType=SWAP&instId=ETH-USDT-SWAP",
+ "captured_at": "2026-12-18T10:34:04.413580+00:00",
+ "capture_method": "synthetic",
+ "synthetic_reason": "scenario 'conflict-okx': a real OKX swap recording with prices raised 2% to demonstrate conflicting-feed detection; it is not an observation of the market",
+ "data": {
+  "code": "0",
+  "data": [
+   {
+    "instId": "ETH-USDT-SWAP",
+    "instType": "SWAP",
+    "markPx": "1452.89",
+    "ts": "1797590044350"
+   }
+  ],
+  "msg": ""
+ },
+ "notes": []
+}

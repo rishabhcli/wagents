@@ -1,0 +1,27 @@
+{
+ "fixture_version": 1,
+ "source": "okx",
+ "resource": "index:BTC-USDT",
+ "endpoint": "https://www.okx.com/api/v5/market/index-tickers?instId=BTC-USDT",
+ "captured_at": "2026-12-18T10:34:04.635934Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "083201c93ba42bcf5a7746ed27247b0de48c3830935f51f7d97cb2b88271a10e",
+ "data": {
+  "code": "0",
+  "data": [
+   {
+    "instId": "BTC-USDT",
+    "idxPx": "44277.2",
+    "high24h": "46492",
+    "low24h": "44212.2",
+    "open24h": "45611.2",
+    "sodUtc0": "44843.3",
+    "sodUtc8": "45534.2",
+    "ts": "1797590043542"
+   }
+  ],
+  "msg": ""
+ },
+ "notes": []
+}

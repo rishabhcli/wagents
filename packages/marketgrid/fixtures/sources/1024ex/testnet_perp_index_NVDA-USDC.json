@@ -1,0 +1,30 @@
+{
+ "fixture_version": 1,
+ "source": "1024ex",
+ "resource": "testnet:perp:index:NVDA-USDC",
+ "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/NVDA-USDC/index-price",
+ "captured_at": "2026-12-18T10:34:04.498389Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "5507c3b8d7514a3603b92cd75ed876814be727374e6ac19374761f5ce6dae759",
+ "data": {
+  "success": true,
+  "data": {
+   "market": "NVDA-USDC",
+   "indexPrice": "135.61",
+   "components": [
+    {
+     "exchange": "1024_internal",
+     "price": "135.61",
+     "weight": 1.0
+    }
+   ],
+   "timestamp": 1797590044454
+  },
+  "meta": {
+   "requestId": "req_150e576fd4964f9ca973a877f0f1faa8",
+   "timestamp": 1797590044454
+  }
+ },
+ "notes": []
+}

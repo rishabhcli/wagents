@@ -1,0 +1,18 @@
+{
+ "fixture_version": 1,
+ "source": "binance",
+ "resource": "spot:bookTicker:ETHUSDT",
+ "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=ETHUSDT",
+ "captured_at": "2026-12-18T10:34:04.795358Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "e68d84ada4deeb791b3785c99307c7f8e155e978e21b878d33ba082123ace724",
+ "data": {
+  "symbol": "ETHUSDT",
+  "bidPrice": "1425.18000000",
+  "bidQty": "113.69070000",
+  "askPrice": "1425.19000000",
+  "askQty": "0.98440000"
+ },
+ "notes": []
+}

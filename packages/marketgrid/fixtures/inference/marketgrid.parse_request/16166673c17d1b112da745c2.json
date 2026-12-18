@@ -1,0 +1,68 @@
+{
+ "input_sha256": "16166673c17d1b112da745c27b0ab1ac5a0b20d22f4502db3ca86d26b7de1caa",
+ "input_tokens": 2266,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "assets": [
+   "BTC"
+  ],
+  "comparison": "cross_venue",
+  "deadline_phrase": null,
+  "decision_deadline_iso": "2026-12-18T21:00:00Z",
+  "fields": [
+   "oracle",
+   "price",
+   "odds",
+   "settlement_rules"
+  ],
+  "instruments": [
+   {
+    "asset": "BTC",
+    "kind": "spot",
+    "network": null,
+    "phrase": "BTC spot across Riverbit, Binance, 1024EX",
+    "venue": null
+   },
+   {
+    "asset": "BTC",
+    "kind": "event_contract",
+    "network": null,
+    "phrase": "BTC event pricing on Kalshi",
+    "venue": "kalshi"
+   },
+   {
+    "asset": "BTC",
+    "kind": "event_contract",
+    "network": null,
+    "phrase": "BTC event pricing on Polymarket",
+    "venue": "polymarket"
+   },
+   {
+    "asset": "BTC",
+    "kind": "oracle",
+    "network": null,
+    "phrase": "BTC oracle prints",
+    "venue": null
+   }
+  ],
+  "notes": "User requests oracle data fresher than 60 seconds and prices fresher than 1 minute. These staleness filters (60s for oracle, 60s for price) should be applied by the consuming agent. The question also asks whether event contract pricing is consistent with spot, which requires cross-venue comparison between event contract odds (Kalshi, Polymarket) and spot prices (Riverbit, Binance, 1024EX). The stated_decision_deadline was provided explicitly as 2026-12-18T21:00:00Z.",
+  "strike_hints": [],
+  "unsupported": [
+   "Which feeds survive — filtering/recommending specific feeds based on freshness thresholds is a qualitative judgment beyond raw market data retrieval"
+  ],
+  "venues": [
+   "riverbit",
+   "binance",
+   "kalshi",
+   "polymarket",
+   "1024ex"
+  ],
+  "window_hours": null
+ },
+ "output_tokens": 379,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:32:36.321823+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.parse_request"
+}

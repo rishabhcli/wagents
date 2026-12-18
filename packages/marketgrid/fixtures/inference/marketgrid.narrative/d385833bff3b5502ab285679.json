@@ -1,0 +1,22 @@
+{
+ "input_sha256": "d385833bff3b5502ab285679f8a1452d03e0b6acb8e8e446d49ae5751a62cb4e",
+ "input_tokens": 2242,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "All three agents are either unresponsive or inactive — no live Bitcoin price feed is available from these sources",
+   "Average response time is missing for all three agents (treated as missing, not zero)",
+   "Recent uptime is missing for Price BTC Data Request Agent (treated as missing, not zero)",
+   "Ratings are low across the board: 2.7 for crypto-price-agent, 2.6 for Crypto Pricer 2.0, and 0.3 for Price BTC Data Request Agent"
+  ],
+  "headline": "All three Bitcoin-price agents on Agentverse are currently unresponsive or inactive",
+  "summary": "As of 2026-12-18T10:34:19Z, three Agentverse agents were identified for Bitcoin price data: crypto-price-agent, Crypto Pricer 2.0, and Price BTC Data Request Agent. Both crypto-price-agent (rating 2.7, listing_total_interactions 106070) and Crypto Pricer 2.0 (rating 2.6, listing_total_interactions 448) are listed as active but flagged unresponsive. Price BTC Data Request Agent is inactive with a rating of 0.3 and was last updated 2025-10-25T11:10:23Z. None of the three agents show any recent successful ASI1 interactions (all at 0.0), and all three are missing average response time data. The evidence is marked as sufficient to answer the reliability question, but no live price data is obtainable from any of these agents right now.",
+  "what_changed": null
+ },
+ "output_tokens": 364,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:35:25.814639+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}

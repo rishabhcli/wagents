@@ -1,0 +1,39 @@
+{
+  "question": "Same BTC exposure picture across Riverbit, Binance, Kalshi, Polymarket and 1024EX, but I only trust oracle prints younger than 60 seconds and prices younger than a minute. Which feeds survive, and is event pricing still consistent with spot?",
+  "assets": [
+    "BTC"
+  ],
+  "instruments": [
+    {
+      "venue": "1024ex",
+      "symbol": "28357",
+      "network": "mainnet",
+      "text": "1024EX 'Bitcoin all time high by Dec 31 2026' contract"
+    }
+  ],
+  "fields": [
+    "price",
+    "mark",
+    "oracle",
+    "funding",
+    "open_interest",
+    "order_book",
+    "liquidity",
+    "volatility",
+    "odds",
+    "settlement_rules"
+  ],
+  "decision_deadline": "2026-12-18T21:00:00Z",
+  "comparison": "cross_venue",
+  "reference_notional_usd": 25000,
+  "event_notional_usd": 1000,
+  "max_event_contracts_per_venue": 3,
+  "detail": "standard",
+  "freshness": {
+    "per_field": {
+      "oracle": 60,
+      "price": 60
+    }
+  },
+  "as_of": "2026-12-18T10:34:19Z"
+}

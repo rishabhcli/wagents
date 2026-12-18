@@ -1,0 +1,36 @@
+{
+ "fixture_version": 1,
+ "source": "okx",
+ "resource": "funding:ETH-USDT-SWAP",
+ "endpoint": "https://www.okx.com/api/v5/public/funding-rate?instId=ETH-USDT-SWAP",
+ "captured_at": "2026-12-18T10:34:04.560569Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "aed83a7ac5c6e42d0a5af6a5310d259919a2c15c5a557f64495a60944d7e37cf",
+ "data": {
+  "code": "0",
+  "data": [
+   {
+    "formulaType": "withRate",
+    "fundingRate": "-0.0000384464487059",
+    "fundingTime": "1797609600000",
+    "impactValue": "20000.0000000000000000",
+    "instId": "ETH-USDT-SWAP",
+    "instType": "SWAP",
+    "interestRate": "0.0001000000000000",
+    "maxFundingRate": "0.0075",
+    "method": "current_period",
+    "minFundingRate": "-0.0075",
+    "nextFundingRate": "",
+    "nextFundingTime": "1797638400000",
+    "premium": "-0.0005053092562830",
+    "prevFundingTime": "1797580800000",
+    "settFundingRate": "-0.0000584178526154",
+    "settState": "settled",
+    "ts": "1797589990822"
+   }
+  ],
+  "msg": ""
+ },
+ "notes": []
+}

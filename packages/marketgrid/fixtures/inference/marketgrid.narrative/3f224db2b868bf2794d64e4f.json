@@ -1,0 +1,23 @@
+{
+ "_stored_at": "2026-12-18T10:34:47.631640+00:00",
+ "input_sha256": "3f224db2b868bf2794d64e4fb31c78f92b0b7599db7878a92276993757c69212",
+ "input_tokens": 8242,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "Chainlink mainnet oracle is stale (1640s vs 60s tolerance) and deviates -24.2 bps from consensus; it should not be treated as a live reference.",
+   "Kalshi and Polymarket contracts with similar strikes (~44000–44500) settle on different sources (CF Benchmarks BRTI vs Binance BTC/USDT), different times (2026-12-18T22:00:00Z vs 2026-12-19T17:00:00Z), and different averaging windows (60s vs single prints)—cross-venue probability comparisons are not apples-to-apples.",
+   "1024ex BTC-USDC perp books on both mainnet and testnet are thin, unable to fill a 25000 USD order on either side; the event contract book for 28357 cannot fill a 1000 USD order.",
+   "1024ex mainnet and testnet indices are self-referential (single internal component), not independent external reference prices."
+  ],
+  "headline": "BTC consensus ~44277.53 USD; Chainlink oracle stale, event contracts split across different settlement terms",
+  "summary": "As of 2026-12-18T10:34:19Z, the BTC cross-venue consensus price is 44277.53 USD with tight mainnet dispersion of 4.88 bps. The Chainlink oracle on mainnet is stale at 1640 seconds old (well above the 60-second tolerance), showing a deviation of -24.2 bps from consensus at 44170.5822. Mainnet feeds that agree with consensus include 1024ex (mark and index at 44277.85), OKX (index at 44277.2, mark at 44257.6), and Binance book mid at 44279.215. Annualised funding rates across mainnet venues are 5.475% APR on 1024ex and 3.41% APR on OKX, with a consensus of 4.442% APR. Event contracts on Kalshi settle via CF Benchmarks BRTI at 2026-12-18T22:00:00Z with a 60-second averaging window, while Polymarket contracts settle via Binance BTC/USDT at 2026-12-19T17:00:00Z using single prints—a 19-hour observation-time gap, different sources, and different averaging methods. Evidence is flagged as sufficient, though Binance futures data is unavailable and several Polymarket liquidity feeds exceed staleness tolerance.",
+  "what_changed": null
+ },
+ "output_tokens": 597,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:34:47.631505+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}

@@ -1,0 +1,4596 @@
+{
+  "schema_version": "marketgrid.v1",
+  "status": "complete",
+  "detail": "standard",
+  "question": "Which Bitcoin prediction markets on 1024EX (mainnet or testnet) settle before 5pm ET today, and how do their odds compare with Kalshi's BTC ladder for the same afternoon?",
+  "intent": {
+    "assets": [
+      "BTC"
+    ],
+    "venues": [
+      "1024ex",
+      "kalshi"
+    ],
+    "fields": [
+      "odds",
+      "settlement_rules",
+      "order_book",
+      "volatility"
+    ],
+    "comparison": "cross_venue",
+    "decision_deadline": "2026-12-18T22:00:00Z",
+    "window_start": null,
+    "window_end": null,
+    "strike_hints": [],
+    "instrument_hints": [
+      "Bitcoin prediction markets on 1024EX (mainnet or testnet) settle before 5pm ET today",
+      "Kalshi's BTC ladder for the same afternoon"
+    ],
+    "unsupported": [],
+    "parsed_by": "model",
+    "inference_source": "fixture",
+    "notes": [
+      "added 'volatility' because 'odds' analysis depends on it"
+    ]
+  },
+  "instruments": [
+    {
+      "id": "BTC-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "asset": "BTC",
+      "venue_symbol": "BTC",
+      "title": "BTC perpetual (Riverbit testnet, max leverage 40x)",
+      "status": "resolved",
+      "resolution": "registry",
+      "requested_by": "asset BTC",
+      "note": null
+    },
+    {
+      "id": "BTC-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "asset": "BTC",
+      "venue_symbol": "BTC-USDC",
+      "title": "BTC-USDC perpetual (1024EX mainnet)",
+      "status": "resolved",
+      "resolution": "registry",
+      "requested_by": "asset BTC",
+      "note": null
+    },
+    {
+      "id": "BTC-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "asset": "BTC",
+      "venue_symbol": "BTC-USDC",
+      "title": "BTC-USDC perpetual (1024EX testnet)",
+      "status": "resolved",
+      "resolution": "registry",
+      "requested_by": "asset BTC",
+      "note": null
+    },
+    {
+      "id": "BTC-USDT:index:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "index",
+      "asset": "BTC",
+      "venue_symbol": "BTC-USDT",
+      "title": "BTC-USDT index (OKX)",
+      "status": "resolved",
+      "resolution": "registry",
+      "requested_by": "asset BTC",
+      "note": null
+    },
+    {
+      "id": "BTC-USDT:perp:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "asset": "BTC",
+      "venue_symbol": "BTC-USDT-SWAP",
+      "title": "BTC-USDT-SWAP perpetual swap (OKX)",
+      "status": "resolved",
+      "resolution": "registry",
+      "requested_by": "asset BTC",
+      "note": null
+    },
+    {
+      "id": "BTC-USDT:spot:binance",
+      "venue": "binance",
+      "network": "mainnet",
+      "kind": "spot",
+      "asset": "BTC",
+      "venue_symbol": "BTCUSDT",
+      "title": "BTCUSDT spot (Binance, via data-api.binance.vision)",
+      "status": "resolved",
+      "resolution": "registry",
+      "requested_by": "asset BTC",
+      "note": null
+    },
+    {
+      "id": "event:1024ex-testnet:990276065",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "event_contract",
+      "asset": "BTC",
+      "venue_symbol": "990276065",
+      "title": "Bitcoin Up or Down - December 18, 5:30AM-5:35AM ET (1024EX testnet)",
+      "status": "resolved",
+      "resolution": "model_validated",
+      "requested_by": "asset BTC (event discovery)",
+      "note": null
+    },
+    {
+      "id": "event:1024ex-testnet:990276066",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "event_contract",
+      "asset": "BTC",
+      "venue_symbol": "990276066",
+      "title": "Bitcoin Up or Down - December 18, 5:35AM-5:40AM ET (1024EX testnet)",
+      "status": "resolved",
+      "resolution": "model_validated",
+      "requested_by": "asset BTC (event discovery)",
+      "note": null
+    },
+    {
+      "id": "event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "venue": "kalshi",
+      "network": "mainnet",
+      "kind": "event_contract",
+      "asset": "BTC",
+      "venue_symbol": "KXBTCD-26DEC1817-T43999.99",
+      "title": "Bitcoin price on Dec 18, 2026? — $44,000 or above",
+      "status": "resolved",
+      "resolution": "discovery",
+      "requested_by": "asset BTC (event discovery)",
+      "note": null
+    },
+    {
+      "id": "event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "venue": "kalshi",
+      "network": "mainnet",
+      "kind": "event_contract",
+      "asset": "BTC",
+      "venue_symbol": "KXBTCD-26DEC1817-T44499.99",
+      "title": "Bitcoin price on Dec 18, 2026? — $44,500 or above",
+      "status": "resolved",
+      "resolution": "discovery",
+      "requested_by": "asset BTC (event discovery)",
+      "note": null
+    }
+  ],
+  "snapshot": [
+    {
+      "id": "obs:BTC-USD:perp:riverbit-testnet:best_ask",
+      "instrument_id": "BTC-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "best_ask",
+      "value": 44350.0,
+      "units": "USD (testnet collateral)",
+      "symbol": {
+        "venue_symbol": "BTC",
+        "canonical_id": "BTC-USD:perp:riverbit-testnet",
+        "asset": "BTC",
+        "quote": "USD",
+        "method": "registry",
+        "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
+      },
+      "source_timestamp": "2026-12-18T10:34:04.433000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.567,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "riverbit",
+        "endpoint": "POST https://pre-api.riverbit.io/info {\"coin\":\"BTC\",\"type\":\"l2Book\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.917942Z",
+        "source_timestamp": "2026-12-18T10:34:04.433000Z",
+        "data_status": "fixture",
+        "fixture_id": "riverbit/testnet_l2Book_BTC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "levels[1][0].px",
+        "raw_value": "44350.0",
+        "content_sha256": "a33bc9869e4d18d25eaee7aa1b4f7ecdf34158f5cba8ca5f92383da202c0c18d",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:BTC-USD:perp:riverbit-testnet:best_bid",
+      "instrument_id": "BTC-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "best_bid",
+      "value": 44349.0,
+      "units": "USD (testnet collateral)",
+      "symbol": {
+        "venue_symbol": "BTC",
+        "canonical_id": "BTC-USD:perp:riverbit-testnet",
+        "asset": "BTC",
+        "quote": "USD",
+        "method": "registry",
+        "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
+      },
+      "source_timestamp": "2026-12-18T10:34:04.433000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.567,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "riverbit",
+        "endpoint": "POST https://pre-api.riverbit.io/info {\"coin\":\"BTC\",\"type\":\"l2Book\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.917942Z",
+        "source_timestamp": "2026-12-18T10:34:04.433000Z",
+        "data_status": "fixture",
+        "fixture_id": "riverbit/testnet_l2Book_BTC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "levels[0][0].px",
+        "raw_value": "44349.0",
+        "content_sha256": "a33bc9869e4d18d25eaee7aa1b4f7ecdf34158f5cba8ca5f92383da202c0c18d",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:BTC-USD:perp:riverbit-testnet:candle_last_close_1h",
+      "instrument_id": "BTC-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "candle_last_close_1h",
+      "value": 44449.0,
+      "units": "USD",
+      "symbol": {
+        "venue_symbol": "BTC",
+        "canonical_id": "BTC-USD:perp:riverbit-testnet",
+        "asset": "BTC",
+        "quote": "USD",
+        "method": "registry",
+        "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
+      },
+      "source_timestamp": "2026-12-18T09:59:59.999000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 2059.001,
+      "freshness": "fresh",
+      "tolerance_seconds": 7200.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "riverbit",
+        "endpoint": "POST https://pre-api.riverbit.io/info {\"req\":{\"coin\":\"BTC\",\"endTime\":1797590059000,\"interval\":\"1h\",\"startTime\":1797417259000},\"type\":\"candleSnapshot\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:05.123087Z",
+        "source_timestamp": "2026-12-18T09:59:59.999000Z",
+        "data_status": "fixture",
+        "fixture_id": "riverbit/testnet_candles_BTC_1h_48h.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "[47].c",
+        "raw_value": "44449.0",
+        "content_sha256": "688f34500759eacdd59e23cb54b9708abfd7149a4933d67855cd923f8bcd386a",
+        "note": "last completed 1h candle; the in-progress candle is excluded"
+      }
+    },
+    {
+      "id": "obs:BTC-USD:perp:riverbit-testnet:mark_price",
+      "instrument_id": "BTC-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "mark_price",
+      "value": 44305.7,
+      "units": "USD (testnet collateral)",
+      "symbol": {
+        "venue_symbol": "BTC",
+        "canonical_id": "BTC-USD:perp:riverbit-testnet",
+        "asset": "BTC",
+        "quote": "USD",
+        "method": "registry",
+        "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.322,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.408,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "riverbit",
+        "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.677541Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "[1][1].markPx",
+        "raw_value": "44305.7",
+        "content_sha256": "5a4ed6c0d701c1c6197667be34e3cba53dab7e7eadf1898bdfbceac4097939cd",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:BTC-USD:perp:riverbit-testnet:mid_price",
+      "instrument_id": "BTC-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "mid_price",
+      "value": 44349.5,
+      "units": "USD (testnet collateral)",
+      "symbol": {
+        "venue_symbol": "BTC",
+        "canonical_id": "BTC-USD:perp:riverbit-testnet",
+        "asset": "BTC",
+        "quote": "USD",
+        "method": "registry",
+        "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.322,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.408,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "riverbit",
+        "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.677541Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "[1][1].midPx",
+        "raw_value": "44349.5",
+        "content_sha256": "5a4ed6c0d701c1c6197667be34e3cba53dab7e7eadf1898bdfbceac4097939cd",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:BTC-USD:perp:riverbit-testnet:oracle_price",
+      "instrument_id": "BTC-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "oracle_price",
+      "value": 44277.0,
+      "units": "USD (testnet collateral)",
+      "symbol": {
+        "venue_symbol": "BTC",
+        "canonical_id": "BTC-USD:perp:riverbit-testnet",
+        "asset": "BTC",
+        "quote": "USD",
+        "method": "registry",
+        "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.322,
+      "freshness": "fresh",
+      "tolerance_seconds": 3900.0,
+      "confidence": 0.408,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "riverbit",
+        "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.677541Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "[1][1].oraclePx",
+        "raw_value": "44277.0",
+        "content_sha256": "5a4ed6c0d701c1c6197667be34e3cba53dab7e7eadf1898bdfbceac4097939cd",
+        "note": "Riverbit's oracle/index price for the perp"
+      }
+    },
+    {
+      "id": "obs:BTC-USDC:perp:1024ex-mainnet:best_ask",
+      "instrument_id": "BTC-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "best_ask",
+      "value": 44267.8,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "BTC-USDC",
+        "canonical_id": "BTC-USDC:perp:1024ex-mainnet",
+        "asset": "BTC",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.316000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.684,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.360691Z",
+        "source_timestamp": "2026-12-18T10:34:04.316000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/mainnet_perp_ticker_BTC-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.ask",
+        "raw_value": "44267.8",
+        "content_sha256": "a8d82d25f283e22110bb6378c3760d368586e13d3c983f0539c03e696926118c",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:BTC-USDC:perp:1024ex-mainnet:best_bid",
+      "instrument_id": "BTC-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "best_bid",
+      "value": 44249.2,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "BTC-USDC",
+        "canonical_id": "BTC-USDC:perp:1024ex-mainnet",
+        "asset": "BTC",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.316000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.684,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.360691Z",
+        "source_timestamp": "2026-12-18T10:34:04.316000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/mainnet_perp_ticker_BTC-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.bid",
+        "raw_value": "44249.2",
+        "content_sha256": "a8d82d25f283e22110bb6378c3760d368586e13d3c983f0539c03e696926118c",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:BTC-USDC:perp:1024ex-mainnet:index_price",
+      "instrument_id": "BTC-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "index_price",
+      "value": 44277.85,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "BTC-USDC",
+        "canonical_id": "BTC-USDC:perp:1024ex-mainnet",
+        "asset": "BTC",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.316000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.684,
+      "freshness": "fresh",
+      "tolerance_seconds": 3900.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.360691Z",
+        "source_timestamp": "2026-12-18T10:34:04.316000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/mainnet_perp_ticker_BTC-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.indexPrice",
+        "raw_value": "44277.85",
+        "content_sha256": "a8d82d25f283e22110bb6378c3760d368586e13d3c983f0539c03e696926118c",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:BTC-USDC:perp:1024ex-mainnet:last_price",
+      "instrument_id": "BTC-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "last_price",
+      "value": 44263.85,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "BTC-USDC",
+        "canonical_id": "BTC-USDC:perp:1024ex-mainnet",
+        "asset": "BTC",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.316000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.684,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.360691Z",
+        "source_timestamp": "2026-12-18T10:34:04.316000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/mainnet_perp_ticker_BTC-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.lastPrice",
+        "raw_value": "44263.85",
+        "content_sha256": "a8d82d25f283e22110bb6378c3760d368586e13d3c983f0539c03e696926118c",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:BTC-USDC:perp:1024ex-mainnet:mark_price",
+      "instrument_id": "BTC-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "mark_price",
+      "value": 44277.85,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "BTC-USDC",
+        "canonical_id": "BTC-USDC:perp:1024ex-mainnet",
+        "asset": "BTC",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.316000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.684,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.360691Z",
+        "source_timestamp": "2026-12-18T10:34:04.316000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/mainnet_perp_ticker_BTC-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.markPrice",
+        "raw_value": "44277.85",
+        "content_sha256": "a8d82d25f283e22110bb6378c3760d368586e13d3c983f0539c03e696926118c",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:BTC-USDC:perp:1024ex-testnet:best_ask",
+      "instrument_id": "BTC-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "best_ask",
+      "value": 44274.581,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "BTC-USDC",
+        "canonical_id": "BTC-USDC:perp:1024ex-testnet",
+        "asset": "BTC",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.376000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.624,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.421242Z",
+        "source_timestamp": "2026-12-18T10:34:04.376000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_perp_ticker_BTC-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.ask",
+        "raw_value": "44274.581",
+        "content_sha256": "efff3a972d7d715ee57bb19e6ac7346ca778bd4f3d2049e482ccf8716dee8b2e",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:BTC-USDC:perp:1024ex-testnet:best_bid",
+      "instrument_id": "BTC-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "best_bid",
+      "value": 44254.861,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "BTC-USDC",
+        "canonical_id": "BTC-USDC:perp:1024ex-testnet",
+        "asset": "BTC",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.376000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.624,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.421242Z",
+        "source_timestamp": "2026-12-18T10:34:04.376000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_perp_ticker_BTC-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.bid",
+        "raw_value": "44254.861",
+        "content_sha256": "efff3a972d7d715ee57bb19e6ac7346ca778bd4f3d2049e482ccf8716dee8b2e",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:BTC-USDC:perp:1024ex-testnet:index_price",
+      "instrument_id": "BTC-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "index_price",
+      "value": 44277.85,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "BTC-USDC",
+        "canonical_id": "BTC-USDC:perp:1024ex-testnet",
+        "asset": "BTC",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.376000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.624,
+      "freshness": "fresh",
+      "tolerance_seconds": 3900.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.421242Z",
+        "source_timestamp": "2026-12-18T10:34:04.376000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_perp_ticker_BTC-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.indexPrice",
+        "raw_value": "44277.85",
+        "content_sha256": "efff3a972d7d715ee57bb19e6ac7346ca778bd4f3d2049e482ccf8716dee8b2e",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:BTC-USDC:perp:1024ex-testnet:last_price",
+      "instrument_id": "BTC-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "last_price",
+      "value": 44276.65,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "BTC-USDC",
+        "canonical_id": "BTC-USDC:perp:1024ex-testnet",
+        "asset": "BTC",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.376000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.624,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.421242Z",
+        "source_timestamp": "2026-12-18T10:34:04.376000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_perp_ticker_BTC-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.lastPrice",
+        "raw_value": "44276.65",
+        "content_sha256": "efff3a972d7d715ee57bb19e6ac7346ca778bd4f3d2049e482ccf8716dee8b2e",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:BTC-USDC:perp:1024ex-testnet:mark_price",
+      "instrument_id": "BTC-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "mark_price",
+      "value": 44277.85,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "BTC-USDC",
+        "canonical_id": "BTC-USDC:perp:1024ex-testnet",
+        "asset": "BTC",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.376000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.624,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.421242Z",
+        "source_timestamp": "2026-12-18T10:34:04.376000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_perp_ticker_BTC-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.markPrice",
+        "raw_value": "44277.85",
+        "content_sha256": "efff3a972d7d715ee57bb19e6ac7346ca778bd4f3d2049e482ccf8716dee8b2e",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:BTC-USDT:index:okx:index_price",
+      "instrument_id": "BTC-USDT:index:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "index",
+      "field": "index_price",
+      "value": 44277.2,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "BTC-USDT",
+        "canonical_id": "BTC-USDT:index:okx",
+        "asset": "BTC",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:03.542000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 15.458,
+      "freshness": "fresh",
+      "tolerance_seconds": 3900.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "okx",
+        "endpoint": "https://www.okx.com/api/v5/market/index-tickers?instId=BTC-USDT",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.635934Z",
+        "source_timestamp": "2026-12-18T10:34:03.542000Z",
+        "data_status": "fixture",
+        "fixture_id": "okx/index_BTC-USDT.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[0].idxPx",
+        "raw_value": "44277.2",
+        "content_sha256": "083201c93ba42bcf5a7746ed27247b0de48c3830935f51f7d97cb2b88271a10e",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:BTC-USDT:perp:okx:best_ask",
+      "instrument_id": "BTC-USDT:perp:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "best_ask",
+      "value": 44259.2,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "BTC-USDT-SWAP",
+        "canonical_id": "BTC-USDT:perp:okx",
+        "asset": "BTC",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:03.568000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 15.432,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "okx",
+        "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT-SWAP",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.260494Z",
+        "source_timestamp": "2026-12-18T10:34:03.568000Z",
+        "data_status": "fixture",
+        "fixture_id": "okx/ticker_BTC-USDT-SWAP.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[0].askPx",
+        "raw_value": "44259.2",
+        "content_sha256": "bc21906192a23bee515ffce93280f6a021ac9e29602e50a80fde589a1c329030",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:BTC-USDT:perp:okx:best_bid",
+      "instrument_id": "BTC-USDT:perp:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "best_bid",
+      "value": 44259.1,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "BTC-USDT-SWAP",
+        "canonical_id": "BTC-USDT:perp:okx",
+        "asset": "BTC",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:03.568000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 15.432,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "okx",
+        "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT-SWAP",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.260494Z",
+        "source_timestamp": "2026-12-18T10:34:03.568000Z",
+        "data_status": "fixture",
+        "fixture_id": "okx/ticker_BTC-USDT-SWAP.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[0].bidPx",
+        "raw_value": "44259.1",
+        "content_sha256": "bc21906192a23bee515ffce93280f6a021ac9e29602e50a80fde589a1c329030",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:BTC-USDT:perp:okx:last_price",
+      "instrument_id": "BTC-USDT:perp:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "last_price",
+      "value": 44259.1,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "BTC-USDT-SWAP",
+        "canonical_id": "BTC-USDT:perp:okx",
+        "asset": "BTC",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:03.568000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 15.432,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "okx",
+        "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT-SWAP",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.260494Z",
+        "source_timestamp": "2026-12-18T10:34:03.568000Z",
+        "data_status": "fixture",
+        "fixture_id": "okx/ticker_BTC-USDT-SWAP.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[0].last",
+        "raw_value": "44259.1",
+        "content_sha256": "bc21906192a23bee515ffce93280f6a021ac9e29602e50a80fde589a1c329030",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:BTC-USDT:perp:okx:mark_price",
+      "instrument_id": "BTC-USDT:perp:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "mark_price",
+      "value": 44257.6,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "BTC-USDT-SWAP",
+        "canonical_id": "BTC-USDT:perp:okx",
+        "asset": "BTC",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.357000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.643,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "okx",
+        "endpoint": "https://www.okx.com/api/v5/public/mark-price?instType=SWAP&instId=BTC-USDT-SWAP",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.422976Z",
+        "source_timestamp": "2026-12-18T10:34:04.357000Z",
+        "data_status": "fixture",
+        "fixture_id": "okx/mark_BTC-USDT-SWAP.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[0].markPx",
+        "raw_value": "44257.6",
+        "content_sha256": "9a21341afad8a22e4086598b05904c84af09b0007794e6866e074d784c2c76fe",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:BTC-USDT:spot:binance:best_ask",
+      "instrument_id": "BTC-USDT:spot:binance",
+      "venue": "binance",
+      "network": "mainnet",
+      "kind": "spot",
+      "field": "best_ask",
+      "value": 44279.22,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "BTCUSDT",
+        "canonical_id": "BTC-USDT:spot:binance",
+        "asset": "BTC",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.197,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "binance",
+        "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.802681Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "binance/spot_bookTicker_BTCUSDT.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "askPrice",
+        "raw_value": "44279.22000000",
+        "content_sha256": "f1032bcd05f5a5555832c3b2f3443027a0b3c05c228a5e3eced59d6e121c2570",
+        "note": "bookTicker carries no timestamp"
+      }
+    },
+    {
+      "id": "obs:BTC-USDT:spot:binance:best_bid",
+      "instrument_id": "BTC-USDT:spot:binance",
+      "venue": "binance",
+      "network": "mainnet",
+      "kind": "spot",
+      "field": "best_bid",
+      "value": 44279.21,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "BTCUSDT",
+        "canonical_id": "BTC-USDT:spot:binance",
+        "asset": "BTC",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.197,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "binance",
+        "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.802681Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "binance/spot_bookTicker_BTCUSDT.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "bidPrice",
+        "raw_value": "44279.21000000",
+        "content_sha256": "f1032bcd05f5a5555832c3b2f3443027a0b3c05c228a5e3eced59d6e121c2570",
+        "note": "bookTicker carries no timestamp"
+      }
+    },
+    {
+      "id": "obs:BTC-USDT:spot:binance:candle_last_close_1h",
+      "instrument_id": "BTC-USDT:spot:binance",
+      "venue": "binance",
+      "network": "mainnet",
+      "kind": "spot",
+      "field": "candle_last_close_1h",
+      "value": 44414.95,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "BTCUSDT",
+        "canonical_id": "BTC-USDT:spot:binance",
+        "asset": "BTC",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T09:59:59.999000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 2059.001,
+      "freshness": "fresh",
+      "tolerance_seconds": 7200.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "binance",
+        "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=49&endTime=1797590059000",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:05.366267Z",
+        "source_timestamp": "2026-12-18T09:59:59.999000Z",
+        "data_status": "fixture",
+        "fixture_id": "binance/spot_klines_BTCUSDT_1h_49.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "[47].4",
+        "raw_value": "44414.95",
+        "content_sha256": "f1a3f61b89a48e0c70d17b05284dbb250ae6444f83f2836205394c9875672f3e",
+        "note": "last completed 1h candle; the in-progress candle is excluded"
+      }
+    },
+    {
+      "id": "obs:BTC-USDT:spot:binance:last_price",
+      "instrument_id": "BTC-USDT:spot:binance",
+      "venue": "binance",
+      "network": "mainnet",
+      "kind": "spot",
+      "field": "last_price",
+      "value": 44279.22,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "BTCUSDT",
+        "canonical_id": "BTC-USDT:spot:binance",
+        "asset": "BTC",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.004000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.996,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "binance",
+        "endpoint": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.664478Z",
+        "source_timestamp": "2026-12-18T10:34:04.004000Z",
+        "data_status": "fixture",
+        "fixture_id": "binance/spot_24hr_BTCUSDT.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "lastPrice",
+        "raw_value": "44279.22000000",
+        "content_sha256": "46b9f927d9057971d869ab0797df296374d57dab8494ec11aa3ac31547bb5033",
+        "note": "24h ticker; closeTime used as source timestamp"
+      }
+    },
+    {
+      "id": "obs:event:1024ex-testnet:990276065:outcome_price:Down",
+      "instrument_id": "event:1024ex-testnet:990276065",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "event_contract",
+      "field": "outcome_price:Down",
+      "value": 0.503,
+      "units": "probability",
+      "symbol": {
+        "venue_symbol": "990276065",
+        "canonical_id": "event:1024ex-testnet:990276065",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:11.292000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 7.708,
+      "freshness": "fresh",
+      "tolerance_seconds": 300.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276065/outcomes",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:11.336759Z",
+        "source_timestamp": "2026-12-18T10:34:11.292000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_prediction_outcomes_990276065.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[outcomeIndex=1].priceE6",
+        "raw_value": "503000",
+        "content_sha256": "c197e709fe7247c54862a9cc0d541caeb5aa8bcb67120ee000f126e5b4099069",
+        "note": "priceE6 / 1e6; response time used as timestamp"
+      }
+    },
+    {
+      "id": "obs:event:1024ex-testnet:990276065:outcome_price:Up",
+      "instrument_id": "event:1024ex-testnet:990276065",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "event_contract",
+      "field": "outcome_price:Up",
+      "value": 0.502,
+      "units": "probability",
+      "symbol": {
+        "venue_symbol": "990276065",
+        "canonical_id": "event:1024ex-testnet:990276065",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:11.292000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 7.708,
+      "freshness": "fresh",
+      "tolerance_seconds": 300.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276065/outcomes",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:11.336759Z",
+        "source_timestamp": "2026-12-18T10:34:11.292000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_prediction_outcomes_990276065.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[outcomeIndex=0].priceE6",
+        "raw_value": "502000",
+        "content_sha256": "c197e709fe7247c54862a9cc0d541caeb5aa8bcb67120ee000f126e5b4099069",
+        "note": "priceE6 / 1e6; response time used as timestamp"
+      }
+    },
+    {
+      "id": "obs:event:1024ex-testnet:990276065:total_volume",
+      "instrument_id": "event:1024ex-testnet:990276065",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "event_contract",
+      "field": "total_volume",
+      "value": 2.008,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "990276065",
+        "canonical_id": "event:1024ex-testnet:990276065",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:12.440000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 6.56,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276065/stats",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:12.484581Z",
+        "source_timestamp": "2026-12-18T10:34:12.440000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_prediction_stats_990276065.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.totalVolumeE6",
+        "raw_value": "2008000",
+        "content_sha256": "a8921398c666947404997badba9fd7b2d673e2d52d55fcaa6996149ad5859260",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:event:1024ex-testnet:990276065:volume_24h",
+      "instrument_id": "event:1024ex-testnet:990276065",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "event_contract",
+      "field": "volume_24h",
+      "value": 2.008,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "990276065",
+        "canonical_id": "event:1024ex-testnet:990276065",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:12.440000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 6.56,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276065/stats",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:12.484581Z",
+        "source_timestamp": "2026-12-18T10:34:12.440000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_prediction_stats_990276065.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.volume24hE6",
+        "raw_value": "2008000",
+        "content_sha256": "a8921398c666947404997badba9fd7b2d673e2d52d55fcaa6996149ad5859260",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:event:1024ex-testnet:990276065:yes_ask",
+      "instrument_id": "event:1024ex-testnet:990276065",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "event_contract",
+      "field": "yes_ask",
+      "value": null,
+      "units": "probability (Up)",
+      "symbol": {
+        "venue_symbol": "990276065",
+        "canonical_id": "event:1024ex-testnet:990276065",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:11.811636Z",
+      "timestamp_basis": "source",
+      "age_seconds": 7.188,
+      "freshness": "unknown",
+      "tolerance_seconds": 300.0,
+      "confidence": 0.0,
+      "confidence_factors": [
+        "value missing in source payload"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276065/orderbook?outcomeIndex=0",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:11.856604Z",
+        "source_timestamp": "2026-12-18T10:34:11.811636Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_prediction_orderbook_990276065_0.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.asks[0].price",
+        "raw_value": null,
+        "content_sha256": "5402686de66ea09e0619afdb487b224a9dbeec9bd3e1583308985eb29a5d6fc1",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:event:1024ex-testnet:990276065:yes_bid",
+      "instrument_id": "event:1024ex-testnet:990276065",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "event_contract",
+      "field": "yes_bid",
+      "value": null,
+      "units": "probability (Up)",
+      "symbol": {
+        "venue_symbol": "990276065",
+        "canonical_id": "event:1024ex-testnet:990276065",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:11.811636Z",
+      "timestamp_basis": "source",
+      "age_seconds": 7.188,
+      "freshness": "unknown",
+      "tolerance_seconds": 300.0,
+      "confidence": 0.0,
+      "confidence_factors": [
+        "value missing in source payload"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276065/orderbook?outcomeIndex=0",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:11.856604Z",
+        "source_timestamp": "2026-12-18T10:34:11.811636Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_prediction_orderbook_990276065_0.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.bids[0].price",
+        "raw_value": null,
+        "content_sha256": "5402686de66ea09e0619afdb487b224a9dbeec9bd3e1583308985eb29a5d6fc1",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:event:1024ex-testnet:990276066:outcome_price:Down",
+      "instrument_id": "event:1024ex-testnet:990276066",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "event_contract",
+      "field": "outcome_price:Down",
+      "value": 0.5,
+      "units": "probability",
+      "symbol": {
+        "venue_symbol": "990276066",
+        "canonical_id": "event:1024ex-testnet:990276066",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:11.124000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 7.876,
+      "freshness": "fresh",
+      "tolerance_seconds": 300.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276066/outcomes",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:11.168152Z",
+        "source_timestamp": "2026-12-18T10:34:11.124000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_prediction_outcomes_990276066.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[outcomeIndex=1].priceE6",
+        "raw_value": "500000",
+        "content_sha256": "45d15f81ecb7ab92925c4e442d885ed4c9cc8c66ecc7654e56eef42093e4a127",
+        "note": "priceE6 / 1e6; response time used as timestamp"
+      }
+    },
+    {
+      "id": "obs:event:1024ex-testnet:990276066:outcome_price:Up",
+      "instrument_id": "event:1024ex-testnet:990276066",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "event_contract",
+      "field": "outcome_price:Up",
+      "value": 0.5,
+      "units": "probability",
+      "symbol": {
+        "venue_symbol": "990276066",
+        "canonical_id": "event:1024ex-testnet:990276066",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:11.124000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 7.876,
+      "freshness": "fresh",
+      "tolerance_seconds": 300.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276066/outcomes",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:11.168152Z",
+        "source_timestamp": "2026-12-18T10:34:11.124000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_prediction_outcomes_990276066.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[outcomeIndex=0].priceE6",
+        "raw_value": "500000",
+        "content_sha256": "45d15f81ecb7ab92925c4e442d885ed4c9cc8c66ecc7654e56eef42093e4a127",
+        "note": "priceE6 / 1e6; response time used as timestamp"
+      }
+    },
+    {
+      "id": "obs:event:1024ex-testnet:990276066:total_volume",
+      "instrument_id": "event:1024ex-testnet:990276066",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "event_contract",
+      "field": "total_volume",
+      "value": 0.0,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "990276066",
+        "canonical_id": "event:1024ex-testnet:990276066",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:12.212000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 6.788,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276066/stats",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:12.257086Z",
+        "source_timestamp": "2026-12-18T10:34:12.212000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_prediction_stats_990276066.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.totalVolumeE6",
+        "raw_value": "0",
+        "content_sha256": "f8c788d9f032b6c26879db7e777b59cea767f634f9ee42d890125d1bf0a982a5",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:event:1024ex-testnet:990276066:volume_24h",
+      "instrument_id": "event:1024ex-testnet:990276066",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "event_contract",
+      "field": "volume_24h",
+      "value": 0.0,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "990276066",
+        "canonical_id": "event:1024ex-testnet:990276066",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:12.212000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 6.788,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276066/stats",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:12.257086Z",
+        "source_timestamp": "2026-12-18T10:34:12.212000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_prediction_stats_990276066.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.volume24hE6",
+        "raw_value": "0",
+        "content_sha256": "f8c788d9f032b6c26879db7e777b59cea767f634f9ee42d890125d1bf0a982a5",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:event:1024ex-testnet:990276066:yes_ask",
+      "instrument_id": "event:1024ex-testnet:990276066",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "event_contract",
+      "field": "yes_ask",
+      "value": 0.502,
+      "units": "probability (Up)",
+      "symbol": {
+        "venue_symbol": "990276066",
+        "canonical_id": "event:1024ex-testnet:990276066",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:11.501078Z",
+      "timestamp_basis": "source",
+      "age_seconds": 7.499,
+      "freshness": "fresh",
+      "tolerance_seconds": 300.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276066/orderbook?outcomeIndex=0",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:11.594788Z",
+        "source_timestamp": "2026-12-18T10:34:11.501078Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_prediction_orderbook_990276066_0.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.asks[0].price",
+        "raw_value": "0.502",
+        "content_sha256": "47e2db9b20af3af67849d86a543e24facbf76f8f7cff022d4eb852b224d788ea",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:event:1024ex-testnet:990276066:yes_bid",
+      "instrument_id": "event:1024ex-testnet:990276066",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "event_contract",
+      "field": "yes_bid",
+      "value": 0.497,
+      "units": "probability (Up)",
+      "symbol": {
+        "venue_symbol": "990276066",
+        "canonical_id": "event:1024ex-testnet:990276066",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:11.501078Z",
+      "timestamp_basis": "source",
+      "age_seconds": 7.499,
+      "freshness": "fresh",
+      "tolerance_seconds": 300.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276066/orderbook?outcomeIndex=0",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:11.594788Z",
+        "source_timestamp": "2026-12-18T10:34:11.501078Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_prediction_orderbook_990276066_0.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.bids[0].price",
+        "raw_value": "0.497",
+        "content_sha256": "47e2db9b20af3af67849d86a543e24facbf76f8f7cff022d4eb852b224d788ea",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:last_price",
+      "instrument_id": "event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "venue": "kalshi",
+      "network": "mainnet",
+      "kind": "event_contract",
+      "field": "last_price",
+      "value": 0.6,
+      "units": "probability (USD per $1 contract)",
+      "symbol": {
+        "venue_symbol": "KXBTCD-26DEC1817-T43999.99",
+        "canonical_id": "event:kalshi:KXBTCD-26DEC1817-T43999.99",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 13.449,
+      "freshness": "fresh",
+      "tolerance_seconds": 300.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "kalshi",
+        "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:05.551094Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "kalshi/markets_KXBTCD_open.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "markets[ticker=KXBTCD-26DEC1817-T43999.99].last_price_dollars",
+        "raw_value": "0.6000",
+        "content_sha256": "48d9ecbeb6528b78d63946e098f75ae8aed5f7202020da8e7bee964834934b08",
+        "note": "no quote timestamp in Kalshi market object (updated_time 2026-12-11T21:00:00.905272Z tracks metadata changes)"
+      }
+    },
+    {
+      "id": "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:open_interest",
+      "instrument_id": "event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "venue": "kalshi",
+      "network": "mainnet",
+      "kind": "event_contract",
+      "field": "open_interest",
+      "value": 45877.81,
+      "units": "contracts",
+      "symbol": {
+        "venue_symbol": "KXBTCD-26DEC1817-T43999.99",
+        "canonical_id": "event:kalshi:KXBTCD-26DEC1817-T43999.99",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 13.449,
+      "freshness": "fresh",
+      "tolerance_seconds": 900.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "kalshi",
+        "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:05.551094Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "kalshi/markets_KXBTCD_open.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "markets[ticker=KXBTCD-26DEC1817-T43999.99].open_interest_fp",
+        "raw_value": "45877.81",
+        "content_sha256": "48d9ecbeb6528b78d63946e098f75ae8aed5f7202020da8e7bee964834934b08",
+        "note": "no quote timestamp in Kalshi market object (updated_time 2026-12-11T21:00:00.905272Z tracks metadata changes)"
+      }
+    },
+    {
+      "id": "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:volume_24h",
+      "instrument_id": "event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "venue": "kalshi",
+      "network": "mainnet",
+      "kind": "event_contract",
+      "field": "volume_24h",
+      "value": 40875.56,
+      "units": "contracts",
+      "symbol": {
+        "venue_symbol": "KXBTCD-26DEC1817-T43999.99",
+        "canonical_id": "event:kalshi:KXBTCD-26DEC1817-T43999.99",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 13.449,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "kalshi",
+        "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:05.551094Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "kalshi/markets_KXBTCD_open.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "markets[ticker=KXBTCD-26DEC1817-T43999.99].volume_24h_fp",
+        "raw_value": "40875.56",
+        "content_sha256": "48d9ecbeb6528b78d63946e098f75ae8aed5f7202020da8e7bee964834934b08",
+        "note": "no quote timestamp in Kalshi market object (updated_time 2026-12-11T21:00:00.905272Z tracks metadata changes)"
+      }
+    },
+    {
+      "id": "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:yes_ask",
+      "instrument_id": "event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "venue": "kalshi",
+      "network": "mainnet",
+      "kind": "event_contract",
+      "field": "yes_ask",
+      "value": 0.58,
+      "units": "probability (USD per $1 contract)",
+      "symbol": {
+        "venue_symbol": "KXBTCD-26DEC1817-T43999.99",
+        "canonical_id": "event:kalshi:KXBTCD-26DEC1817-T43999.99",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 13.449,
+      "freshness": "fresh",
+      "tolerance_seconds": 300.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "kalshi",
+        "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:05.551094Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "kalshi/markets_KXBTCD_open.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "markets[ticker=KXBTCD-26DEC1817-T43999.99].yes_ask_dollars",
+        "raw_value": "0.5800",
+        "content_sha256": "48d9ecbeb6528b78d63946e098f75ae8aed5f7202020da8e7bee964834934b08",
+        "note": "no quote timestamp in Kalshi market object (updated_time 2026-12-11T21:00:00.905272Z tracks metadata changes)"
+      }
+    },
+    {
+      "id": "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:yes_bid",
+      "instrument_id": "event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "venue": "kalshi",
+      "network": "mainnet",
+      "kind": "event_contract",
+      "field": "yes_bid",
+      "value": 0.57,
+      "units": "probability (USD per $1 contract)",
+      "symbol": {
+        "venue_symbol": "KXBTCD-26DEC1817-T43999.99",
+        "canonical_id": "event:kalshi:KXBTCD-26DEC1817-T43999.99",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 13.449,
+      "freshness": "fresh",
+      "tolerance_seconds": 300.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "kalshi",
+        "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:05.551094Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "kalshi/markets_KXBTCD_open.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "markets[ticker=KXBTCD-26DEC1817-T43999.99].yes_bid_dollars",
+        "raw_value": "0.5700",
+        "content_sha256": "48d9ecbeb6528b78d63946e098f75ae8aed5f7202020da8e7bee964834934b08",
+        "note": "no quote timestamp in Kalshi market object (updated_time 2026-12-11T21:00:00.905272Z tracks metadata changes)"
+      }
+    },
+    {
+      "id": "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:last_price",
+      "instrument_id": "event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "venue": "kalshi",
+      "network": "mainnet",
+      "kind": "event_contract",
+      "field": "last_price",
+      "value": 0.43,
+      "units": "probability (USD per $1 contract)",
+      "symbol": {
+        "venue_symbol": "KXBTCD-26DEC1817-T44499.99",
+        "canonical_id": "event:kalshi:KXBTCD-26DEC1817-T44499.99",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 13.449,
+      "freshness": "fresh",
+      "tolerance_seconds": 300.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "kalshi",
+        "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:05.551094Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "kalshi/markets_KXBTCD_open.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "markets[ticker=KXBTCD-26DEC1817-T44499.99].last_price_dollars",
+        "raw_value": "0.4300",
+        "content_sha256": "48d9ecbeb6528b78d63946e098f75ae8aed5f7202020da8e7bee964834934b08",
+        "note": "no quote timestamp in Kalshi market object (updated_time 2026-12-11T21:00:00.905272Z tracks metadata changes)"
+      }
+    },
+    {
+      "id": "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:open_interest",
+      "instrument_id": "event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "venue": "kalshi",
+      "network": "mainnet",
+      "kind": "event_contract",
+      "field": "open_interest",
+      "value": 54410.43,
+      "units": "contracts",
+      "symbol": {
+        "venue_symbol": "KXBTCD-26DEC1817-T44499.99",
+        "canonical_id": "event:kalshi:KXBTCD-26DEC1817-T44499.99",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 13.449,
+      "freshness": "fresh",
+      "tolerance_seconds": 900.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "kalshi",
+        "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:05.551094Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "kalshi/markets_KXBTCD_open.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "markets[ticker=KXBTCD-26DEC1817-T44499.99].open_interest_fp",
+        "raw_value": "54410.43",
+        "content_sha256": "48d9ecbeb6528b78d63946e098f75ae8aed5f7202020da8e7bee964834934b08",
+        "note": "no quote timestamp in Kalshi market object (updated_time 2026-12-11T21:00:00.905272Z tracks metadata changes)"
+      }
+    },
+    {
+      "id": "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:volume_24h",
+      "instrument_id": "event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "venue": "kalshi",
+      "network": "mainnet",
+      "kind": "event_contract",
+      "field": "volume_24h",
+      "value": 106590.97,
+      "units": "contracts",
+      "symbol": {
+        "venue_symbol": "KXBTCD-26DEC1817-T44499.99",
+        "canonical_id": "event:kalshi:KXBTCD-26DEC1817-T44499.99",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 13.449,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "kalshi",
+        "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:05.551094Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "kalshi/markets_KXBTCD_open.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "markets[ticker=KXBTCD-26DEC1817-T44499.99].volume_24h_fp",
+        "raw_value": "106590.97",
+        "content_sha256": "48d9ecbeb6528b78d63946e098f75ae8aed5f7202020da8e7bee964834934b08",
+        "note": "no quote timestamp in Kalshi market object (updated_time 2026-12-11T21:00:00.905272Z tracks metadata changes)"
+      }
+    },
+    {
+      "id": "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:yes_ask",
+      "instrument_id": "event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "venue": "kalshi",
+      "network": "mainnet",
+      "kind": "event_contract",
+      "field": "yes_ask",
+      "value": 0.44,
+      "units": "probability (USD per $1 contract)",
+      "symbol": {
+        "venue_symbol": "KXBTCD-26DEC1817-T44499.99",
+        "canonical_id": "event:kalshi:KXBTCD-26DEC1817-T44499.99",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 13.449,
+      "freshness": "fresh",
+      "tolerance_seconds": 300.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "kalshi",
+        "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:05.551094Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "kalshi/markets_KXBTCD_open.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "markets[ticker=KXBTCD-26DEC1817-T44499.99].yes_ask_dollars",
+        "raw_value": "0.4400",
+        "content_sha256": "48d9ecbeb6528b78d63946e098f75ae8aed5f7202020da8e7bee964834934b08",
+        "note": "no quote timestamp in Kalshi market object (updated_time 2026-12-11T21:00:00.905272Z tracks metadata changes)"
+      }
+    },
+    {
+      "id": "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:yes_bid",
+      "instrument_id": "event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "venue": "kalshi",
+      "network": "mainnet",
+      "kind": "event_contract",
+      "field": "yes_bid",
+      "value": 0.43,
+      "units": "probability (USD per $1 contract)",
+      "symbol": {
+        "venue_symbol": "KXBTCD-26DEC1817-T44499.99",
+        "canonical_id": "event:kalshi:KXBTCD-26DEC1817-T44499.99",
+        "asset": "BTC",
+        "quote": "probability",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 13.449,
+      "freshness": "fresh",
+      "tolerance_seconds": 300.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "kalshi",
+        "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:05.551094Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "kalshi/markets_KXBTCD_open.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "markets[ticker=KXBTCD-26DEC1817-T44499.99].yes_bid_dollars",
+        "raw_value": "0.4300",
+        "content_sha256": "48d9ecbeb6528b78d63946e098f75ae8aed5f7202020da8e7bee964834934b08",
+        "note": "no quote timestamp in Kalshi market object (updated_time 2026-12-11T21:00:00.905272Z tracks metadata changes)"
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "cmp:BTC:price_usd",
+      "asset": "BTC",
+      "measure": "price (USD-equivalent)",
+      "units": "USD/USDT/USDC",
+      "deviation_basis": "relative",
+      "consensus": 44277.525,
+      "consensus_method": "median of 4 fresh mainnet instruments (one value each)",
+      "dispersion_bps": 4.882,
+      "tolerance_bps": 50.0,
+      "entries": [
+        {
+          "observation_id": "obs:BTC-USD:perp:riverbit-testnet:mark_price",
+          "venue": "riverbit",
+          "network": "testnet",
+          "instrument_id": "BTC-USD:perp:riverbit-testnet",
+          "field": "mark_price",
+          "value": 44305.7,
+          "deviation_bps": 6.363,
+          "robust_z": 18.862,
+          "included_in_consensus": false,
+          "status": "non_comparable",
+          "age_seconds": 14.322,
+          "data_status": "fixture",
+          "note": "testnet venue: shown for reference, excluded from consensus"
+        },
+        {
+          "observation_id": "obs:BTC-USD:perp:riverbit-testnet:oracle_price",
+          "venue": "riverbit",
+          "network": "testnet",
+          "instrument_id": "BTC-USD:perp:riverbit-testnet",
+          "field": "oracle_price",
+          "value": 44277.0,
+          "deviation_bps": -0.119,
+          "robust_z": -0.351,
+          "included_in_consensus": false,
+          "status": "non_comparable",
+          "age_seconds": 14.322,
+          "data_status": "fixture",
+          "note": "testnet venue: shown for reference, excluded from consensus"
+        },
+        {
+          "observation_id": "obs:BTC-USDC:perp:1024ex-mainnet:mark_price",
+          "venue": "1024ex",
+          "network": "mainnet",
+          "instrument_id": "BTC-USDC:perp:1024ex-mainnet",
+          "field": "mark_price",
+          "value": 44277.85,
+          "deviation_bps": 0.073,
+          "robust_z": 0.218,
+          "included_in_consensus": true,
+          "status": "agrees",
+          "age_seconds": 14.684,
+          "data_status": "fixture",
+          "note": null
+        },
+        {
+          "observation_id": "obs:BTC-USDC:perp:1024ex-mainnet:index_price",
+          "venue": "1024ex",
+          "network": "mainnet",
+          "instrument_id": "BTC-USDC:perp:1024ex-mainnet",
+          "field": "index_price",
+          "value": 44277.85,
+          "deviation_bps": 0.073,
+          "robust_z": 0.218,
+          "included_in_consensus": false,
+          "status": "agrees",
+          "age_seconds": 14.684,
+          "data_status": "fixture",
+          "note": "venue's own index shown for comparison; the instrument votes once (mark price)"
+        },
+        {
+          "observation_id": "obs:BTC-USDC:perp:1024ex-testnet:mark_price",
+          "venue": "1024ex",
+          "network": "testnet",
+          "instrument_id": "BTC-USDC:perp:1024ex-testnet",
+          "field": "mark_price",
+          "value": 44277.85,
+          "deviation_bps": 0.073,
+          "robust_z": 0.218,
+          "included_in_consensus": false,
+          "status": "non_comparable",
+          "age_seconds": 14.624,
+          "data_status": "fixture",
+          "note": "testnet venue: shown for reference, excluded from consensus"
+        },
+        {
+          "observation_id": "obs:BTC-USDC:perp:1024ex-testnet:index_price",
+          "venue": "1024ex",
+          "network": "testnet",
+          "instrument_id": "BTC-USDC:perp:1024ex-testnet",
+          "field": "index_price",
+          "value": 44277.85,
+          "deviation_bps": 0.073,
+          "robust_z": 0.218,
+          "included_in_consensus": false,
+          "status": "non_comparable",
+          "age_seconds": 14.624,
+          "data_status": "fixture",
+          "note": "testnet venue: shown for reference, excluded from consensus"
+        },
+        {
+          "observation_id": "obs:BTC-USDT:index:okx:index_price",
+          "venue": "okx",
+          "network": "mainnet",
+          "instrument_id": "BTC-USDT:index:okx",
+          "field": "index_price",
+          "value": 44277.2,
+          "deviation_bps": -0.073,
+          "robust_z": -0.218,
+          "included_in_consensus": true,
+          "status": "agrees",
+          "age_seconds": 15.458,
+          "data_status": "fixture",
+          "note": null
+        },
+        {
+          "observation_id": "obs:BTC-USDT:perp:okx:mark_price",
+          "venue": "okx",
+          "network": "mainnet",
+          "instrument_id": "BTC-USDT:perp:okx",
+          "field": "mark_price",
+          "value": 44257.6,
+          "deviation_bps": -4.5,
+          "robust_z": -13.339,
+          "included_in_consensus": true,
+          "status": "agrees",
+          "age_seconds": 14.643,
+          "data_status": "fixture",
+          "note": null
+        },
+        {
+          "observation_id": "mid:BTC-USDT:spot:binance",
+          "venue": "binance",
+          "network": "mainnet",
+          "instrument_id": "BTC-USDT:spot:binance",
+          "field": "book_mid",
+          "value": 44279.215,
+          "deviation_bps": 0.382,
+          "robust_z": 1.131,
+          "included_in_consensus": true,
+          "status": "agrees",
+          "age_seconds": 14.197,
+          "data_status": "fixture",
+          "note": null
+        }
+      ]
+    }
+  ],
+  "derived": [
+    {
+      "id": "basis_vs_consensus:BTC-USD:perp:riverbit-testnet",
+      "name": "mark basis to cross-venue consensus",
+      "value": 6.363,
+      "units": "bps",
+      "formula": "(mark / consensus - 1) * 1e4",
+      "inputs": [
+        "obs:BTC-USD:perp:riverbit-testnet:mark_price",
+        "consensus:BTC:price_usd"
+      ],
+      "instrument_ids": [
+        "BTC-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [
+        "perpetuals have no expiry, so this basis is not annualised"
+      ],
+      "note": null
+    },
+    {
+      "id": "basis_vs_consensus:BTC-USDC:perp:1024ex-mainnet",
+      "name": "mark basis to cross-venue consensus",
+      "value": 0.073,
+      "units": "bps",
+      "formula": "(mark / consensus - 1) * 1e4",
+      "inputs": [
+        "obs:BTC-USDC:perp:1024ex-mainnet:mark_price",
+        "consensus:BTC:price_usd"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-mainnet"
+      ],
+      "assumptions": [
+        "perpetuals have no expiry, so this basis is not annualised"
+      ],
+      "note": null
+    },
+    {
+      "id": "basis_vs_consensus:BTC-USDC:perp:1024ex-testnet",
+      "name": "mark basis to cross-venue consensus",
+      "value": 0.073,
+      "units": "bps",
+      "formula": "(mark / consensus - 1) * 1e4",
+      "inputs": [
+        "obs:BTC-USDC:perp:1024ex-testnet:mark_price",
+        "consensus:BTC:price_usd"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-testnet"
+      ],
+      "assumptions": [
+        "perpetuals have no expiry, so this basis is not annualised"
+      ],
+      "note": null
+    },
+    {
+      "id": "basis_vs_consensus:BTC-USDT:perp:okx",
+      "name": "mark basis to cross-venue consensus",
+      "value": -4.5,
+      "units": "bps",
+      "formula": "(mark / consensus - 1) * 1e4",
+      "inputs": [
+        "obs:BTC-USDT:perp:okx:mark_price",
+        "consensus:BTC:price_usd"
+      ],
+      "instrument_ids": [
+        "BTC-USDT:perp:okx"
+      ],
+      "assumptions": [
+        "perpetuals have no expiry, so this basis is not annualised"
+      ],
+      "note": null
+    },
+    {
+      "id": "breakeven_buy_yes:event:1024ex-testnet:990276066",
+      "name": "fee-adjusted break-even probability to buy YES",
+      "value": 0.502,
+      "units": "probability",
+      "formula": "yes_ask + taker fee per contract",
+      "inputs": [
+        "obs:event:1024ex-testnet:990276066:yes_bid",
+        "obs:event:1024ex-testnet:990276066:yes_ask"
+      ],
+      "instrument_ids": [
+        "event:1024ex-testnet:990276066"
+      ],
+      "assumptions": [
+        "0 bps of notional (request + creatorFeeBps)"
+      ],
+      "note": null
+    },
+    {
+      "id": "breakeven_buy_yes:event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "name": "fee-adjusted break-even probability to buy YES",
+      "value": 0.5971,
+      "units": "probability",
+      "formula": "yes_ask + taker fee per contract",
+      "inputs": [
+        "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:yes_bid",
+        "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:yes_ask",
+        "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:last_price"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T43999.99"
+      ],
+      "assumptions": [
+        "Kalshi taker fee ceil(0.07*C*P*(1-P)) per 100 contracts"
+      ],
+      "note": null
+    },
+    {
+      "id": "breakeven_buy_yes:event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "name": "fee-adjusted break-even probability to buy YES",
+      "value": 0.4573,
+      "units": "probability",
+      "formula": "yes_ask + taker fee per contract",
+      "inputs": [
+        "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:yes_bid",
+        "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:yes_ask",
+        "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:last_price"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "assumptions": [
+        "Kalshi taker fee ceil(0.07*C*P*(1-P)) per 100 contracts"
+      ],
+      "note": null
+    },
+    {
+      "id": "breakeven_sell_yes:event:1024ex-testnet:990276066",
+      "name": "fee-adjusted break-even probability to sell YES",
+      "value": 0.497,
+      "units": "probability",
+      "formula": "yes_bid - taker fee per contract",
+      "inputs": [
+        "obs:event:1024ex-testnet:990276066:yes_bid",
+        "obs:event:1024ex-testnet:990276066:yes_ask"
+      ],
+      "instrument_ids": [
+        "event:1024ex-testnet:990276066"
+      ],
+      "assumptions": [
+        "0 bps of notional (request + creatorFeeBps)"
+      ],
+      "note": null
+    },
+    {
+      "id": "breakeven_sell_yes:event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "name": "fee-adjusted break-even probability to sell YES",
+      "value": 0.5528,
+      "units": "probability",
+      "formula": "yes_bid - taker fee per contract",
+      "inputs": [
+        "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:yes_bid",
+        "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:yes_ask",
+        "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:last_price"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T43999.99"
+      ],
+      "assumptions": [
+        "Kalshi taker fee ceil(0.07*C*P*(1-P)) per 100 contracts"
+      ],
+      "note": null
+    },
+    {
+      "id": "breakeven_sell_yes:event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "name": "fee-adjusted break-even probability to sell YES",
+      "value": 0.4128,
+      "units": "probability",
+      "formula": "yes_bid - taker fee per contract",
+      "inputs": [
+        "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:yes_bid",
+        "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:yes_ask",
+        "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:last_price"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "assumptions": [
+        "Kalshi taker fee ceil(0.07*C*P*(1-P)) per 100 contracts"
+      ],
+      "note": null
+    },
+    {
+      "id": "consensus:BTC:price_usd",
+      "name": "BTC consensus price",
+      "value": 44277.525,
+      "units": "USD-equivalent",
+      "formula": "median(included comparison entries)",
+      "inputs": [
+        "obs:BTC-USDC:perp:1024ex-mainnet:mark_price",
+        "obs:BTC-USDT:index:okx:index_price",
+        "obs:BTC-USDT:perp:okx:mark_price",
+        "mid:BTC-USDT:spot:binance"
+      ],
+      "instrument_ids": [],
+      "assumptions": [
+        "USD, USDT and USDC quotes are treated as equivalent; stablecoin basis is ignored"
+      ],
+      "note": null
+    },
+    {
+      "id": "depth_10bps:BTC-USD:perp:riverbit-testnet",
+      "name": "two-sided depth within 10 bps of mid",
+      "value": 1877.33,
+      "units": "USD (testnet collateral) notional",
+      "formula": "sum(price*size) for levels within mid*(1±10/1e4)",
+      "inputs": [
+        "obs:BTC-USD:perp:riverbit-testnet:best_bid",
+        "obs:BTC-USD:perp:riverbit-testnet:best_ask"
+      ],
+      "instrument_ids": [
+        "BTC-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "depth_10bps:BTC-USDC:perp:1024ex-mainnet",
+      "name": "two-sided depth within 10 bps of mid",
+      "value": 6357.77,
+      "units": "USDC notional",
+      "formula": "sum(price*size) for levels within mid*(1±10/1e4)",
+      "inputs": [
+        "book:BTC-USDC:perp:1024ex-mainnet"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-mainnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "depth_10bps:BTC-USDC:perp:1024ex-testnet",
+      "name": "two-sided depth within 10 bps of mid",
+      "value": 6227.47,
+      "units": "USDC notional",
+      "formula": "sum(price*size) for levels within mid*(1±10/1e4)",
+      "inputs": [
+        "book:BTC-USDC:perp:1024ex-testnet"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "depth_10bps:BTC-USDT:spot:binance",
+      "name": "two-sided depth within 10 bps of mid",
+      "value": 1456712.28,
+      "units": "USDT notional",
+      "formula": "sum(price*size) for levels within mid*(1±10/1e4)",
+      "inputs": [
+        "book:BTC-USDT:spot:binance"
+      ],
+      "instrument_ids": [
+        "BTC-USDT:spot:binance"
+      ],
+      "assumptions": [],
+      "note": "lower bound: the visible snapshot (100x100 levels) reaches only 3.0 bps from mid"
+    },
+    {
+      "id": "depth_50bps:BTC-USD:perp:riverbit-testnet",
+      "name": "two-sided depth within 50 bps of mid",
+      "value": 75713.14,
+      "units": "USD (testnet collateral) notional",
+      "formula": "sum(price*size) for levels within mid*(1±50/1e4)",
+      "inputs": [
+        "obs:BTC-USD:perp:riverbit-testnet:best_bid",
+        "obs:BTC-USD:perp:riverbit-testnet:best_ask"
+      ],
+      "instrument_ids": [
+        "BTC-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "depth_50bps:BTC-USDC:perp:1024ex-mainnet",
+      "name": "two-sided depth within 50 bps of mid",
+      "value": 30384.16,
+      "units": "USDC notional",
+      "formula": "sum(price*size) for levels within mid*(1±50/1e4)",
+      "inputs": [
+        "book:BTC-USDC:perp:1024ex-mainnet"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-mainnet"
+      ],
+      "assumptions": [],
+      "note": "lower bound: the visible snapshot (20x20 levels) reaches only 21.2 bps from mid"
+    },
+    {
+      "id": "depth_50bps:BTC-USDC:perp:1024ex-testnet",
+      "name": "two-sided depth within 50 bps of mid",
+      "value": 30757.7,
+      "units": "USDC notional",
+      "formula": "sum(price*size) for levels within mid*(1±50/1e4)",
+      "inputs": [
+        "book:BTC-USDC:perp:1024ex-testnet"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-testnet"
+      ],
+      "assumptions": [],
+      "note": "lower bound: the visible snapshot (20x20 levels) reaches only 21.4 bps from mid"
+    },
+    {
+      "id": "depth_50bps:BTC-USDT:spot:binance",
+      "name": "two-sided depth within 50 bps of mid",
+      "value": 1456712.28,
+      "units": "USDT notional",
+      "formula": "sum(price*size) for levels within mid*(1±50/1e4)",
+      "inputs": [
+        "book:BTC-USDT:spot:binance"
+      ],
+      "instrument_ids": [
+        "BTC-USDT:spot:binance"
+      ],
+      "assumptions": [],
+      "note": "lower bound: the visible snapshot (100x100 levels) reaches only 3.0 bps from mid"
+    },
+    {
+      "id": "implied_prob_mid:event:1024ex-testnet:990276065",
+      "name": "implied probability (mid)",
+      "value": null,
+      "units": "probability",
+      "formula": "(yes_bid + yes_ask) / 2; last trade only if one side is missing",
+      "inputs": [
+        "obs:event:1024ex-testnet:990276065:yes_bid",
+        "obs:event:1024ex-testnet:990276065:yes_ask"
+      ],
+      "instrument_ids": [
+        "event:1024ex-testnet:990276065"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "implied_prob_mid:event:1024ex-testnet:990276066",
+      "name": "implied probability (mid)",
+      "value": 0.4995,
+      "units": "probability",
+      "formula": "(yes_bid + yes_ask) / 2; last trade only if one side is missing",
+      "inputs": [
+        "obs:event:1024ex-testnet:990276066:yes_bid",
+        "obs:event:1024ex-testnet:990276066:yes_ask"
+      ],
+      "instrument_ids": [
+        "event:1024ex-testnet:990276066"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "implied_prob_mid:event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "name": "implied probability (mid)",
+      "value": 0.575,
+      "units": "probability",
+      "formula": "(yes_bid + yes_ask) / 2; last trade only if one side is missing",
+      "inputs": [
+        "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:yes_bid",
+        "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:yes_ask",
+        "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:last_price"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T43999.99"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "implied_prob_mid:event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "name": "implied probability (mid)",
+      "value": 0.435,
+      "units": "probability",
+      "formula": "(yes_bid + yes_ask) / 2; last trade only if one side is missing",
+      "inputs": [
+        "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:yes_bid",
+        "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:yes_ask",
+        "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:last_price"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "market_minus_reference:event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "name": "market mid minus lognormal reference",
+      "value": -0.017538,
+      "units": "probability points",
+      "formula": "implied_prob_mid - reference_prob_lognormal",
+      "inputs": [
+        "implied_prob_mid:event:kalshi:KXBTCD-26DEC1817-T43999.99",
+        "reference_prob_lognormal:event:kalshi:KXBTCD-26DEC1817-T43999.99"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T43999.99"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "market_minus_reference:event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "name": "market mid minus lognormal reference",
+      "value": 0.017957,
+      "units": "probability points",
+      "formula": "implied_prob_mid - reference_prob_lognormal",
+      "inputs": [
+        "implied_prob_mid:event:kalshi:KXBTCD-26DEC1817-T44499.99",
+        "reference_prob_lognormal:event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "mid:BTC-USD:perp:riverbit-testnet",
+      "name": "book mid price",
+      "value": 44349.5,
+      "units": "USD (testnet collateral)",
+      "formula": "(best_bid + best_ask) / 2",
+      "inputs": [
+        "obs:BTC-USD:perp:riverbit-testnet:best_bid",
+        "obs:BTC-USD:perp:riverbit-testnet:best_ask"
+      ],
+      "instrument_ids": [
+        "BTC-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "mid:BTC-USDC:perp:1024ex-mainnet",
+      "name": "book mid price",
+      "value": 44258.0,
+      "units": "USDC",
+      "formula": "(best_bid + best_ask) / 2",
+      "inputs": [
+        "book:BTC-USDC:perp:1024ex-mainnet"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-mainnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "mid:BTC-USDC:perp:1024ex-testnet",
+      "name": "book mid price",
+      "value": 44262.8,
+      "units": "USDC",
+      "formula": "(best_bid + best_ask) / 2",
+      "inputs": [
+        "book:BTC-USDC:perp:1024ex-testnet"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "mid:BTC-USDT:perp:okx",
+      "name": "quote mid price",
+      "value": 44259.15,
+      "units": "USDT",
+      "formula": "(best_bid + best_ask) / 2",
+      "inputs": [
+        "obs:BTC-USDT:perp:okx:best_bid",
+        "obs:BTC-USDT:perp:okx:best_ask"
+      ],
+      "instrument_ids": [
+        "BTC-USDT:perp:okx"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "mid:BTC-USDT:spot:binance",
+      "name": "book mid price",
+      "value": 44279.215,
+      "units": "USDT",
+      "formula": "(best_bid + best_ask) / 2",
+      "inputs": [
+        "book:BTC-USDT:spot:binance"
+      ],
+      "instrument_ids": [
+        "BTC-USDT:spot:binance"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "mid:event:1024ex-testnet:990276066",
+      "name": "book mid price",
+      "value": 0.4995,
+      "units": "probability",
+      "formula": "(best_bid + best_ask) / 2",
+      "inputs": [
+        "book:event:1024ex-testnet:990276066"
+      ],
+      "instrument_ids": [
+        "event:1024ex-testnet:990276066"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "mid:event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "name": "book mid price",
+      "value": 0.585,
+      "units": "probability",
+      "formula": "(best_bid + best_ask) / 2",
+      "inputs": [
+        "book:event:kalshi:KXBTCD-26DEC1817-T43999.99"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T43999.99"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "mid:event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "name": "book mid price",
+      "value": 0.435,
+      "units": "probability",
+      "formula": "(best_bid + best_ask) / 2",
+      "inputs": [
+        "book:event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "premium_mark_vs_index:BTC-USD:perp:riverbit-testnet",
+      "name": "mark premium to own index/oracle",
+      "value": 6.482,
+      "units": "bps",
+      "formula": "(mark / index - 1) * 1e4",
+      "inputs": [
+        "obs:BTC-USD:perp:riverbit-testnet:mark_price",
+        "obs:BTC-USD:perp:riverbit-testnet:oracle_price"
+      ],
+      "instrument_ids": [
+        "BTC-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "premium_mark_vs_index:BTC-USDC:perp:1024ex-mainnet",
+      "name": "mark premium to own index/oracle",
+      "value": 0.0,
+      "units": "bps",
+      "formula": "(mark / index - 1) * 1e4",
+      "inputs": [
+        "obs:BTC-USDC:perp:1024ex-mainnet:mark_price",
+        "obs:BTC-USDC:perp:1024ex-mainnet:index_price"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-mainnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "premium_mark_vs_index:BTC-USDC:perp:1024ex-testnet",
+      "name": "mark premium to own index/oracle",
+      "value": 0.0,
+      "units": "bps",
+      "formula": "(mark / index - 1) * 1e4",
+      "inputs": [
+        "obs:BTC-USDC:perp:1024ex-testnet:mark_price",
+        "obs:BTC-USDC:perp:1024ex-testnet:index_price"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "realized_vol:BTC-USD:perp:riverbit-testnet",
+      "name": "48-candle realized volatility",
+      "value": 0.698788,
+      "units": "annualised fraction",
+      "formula": "stdev(ln(c_t / c_{t-1})) * sqrt(periods per year)",
+      "inputs": [
+        "obs:BTC-USD:perp:riverbit-testnet:candle_last_close_1h"
+      ],
+      "instrument_ids": [
+        "BTC-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [
+        "1h candles",
+        "sample standard deviation"
+      ],
+      "note": null
+    },
+    {
+      "id": "realized_vol:BTC-USDT:spot:binance",
+      "name": "48-candle realized volatility",
+      "value": 0.705328,
+      "units": "annualised fraction",
+      "formula": "stdev(ln(c_t / c_{t-1})) * sqrt(periods per year)",
+      "inputs": [
+        "obs:BTC-USDT:spot:binance:candle_last_close_1h"
+      ],
+      "instrument_ids": [
+        "BTC-USDT:spot:binance"
+      ],
+      "assumptions": [
+        "1h candles",
+        "sample standard deviation"
+      ],
+      "note": null
+    },
+    {
+      "id": "reference_prob_lognormal:event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "name": "driftless lognormal reference probability",
+      "value": 0.592538,
+      "units": "probability",
+      "formula": "N(d2), d2 = (ln(S/K) - 0.5 σ² τ) / (σ √τ)",
+      "inputs": [
+        "consensus:BTC:price_usd",
+        "realized_vol:BTC-USDT:spot:binance"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T43999.99"
+      ],
+      "assumptions": [
+        "S = consensus 44,277.52",
+        "K = 43,999.99",
+        "σ = realized 0.7053",
+        "τ = 11.43 h to 2026-12-18T22:00:00Z",
+        "zero drift; ignores settlement-source basis and averaging windows; not a market observation"
+      ],
+      "note": null
+    },
+    {
+      "id": "reference_prob_lognormal:event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "name": "driftless lognormal reference probability",
+      "value": 0.417043,
+      "units": "probability",
+      "formula": "N(d2), d2 = (ln(S/K) - 0.5 σ² τ) / (σ √τ)",
+      "inputs": [
+        "consensus:BTC:price_usd",
+        "realized_vol:BTC-USDT:spot:binance"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "assumptions": [
+        "S = consensus 44,277.52",
+        "K = 44,499.99",
+        "σ = realized 0.7053",
+        "τ = 11.43 h to 2026-12-18T22:00:00Z",
+        "zero drift; ignores settlement-source basis and averaging windows; not a market observation"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_buy:BTC-USD:perp:riverbit-testnet",
+      "name": "market buy slippage for 10,000 USD",
+      "value": 22.903,
+      "units": "bps vs mid",
+      "formula": "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
+      "inputs": [
+        "obs:BTC-USD:perp:riverbit-testnet:best_bid",
+        "obs:BTC-USD:perp:riverbit-testnet:best_ask"
+      ],
+      "instrument_ids": [
+        "BTC-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [
+        "reference notional 10,000.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_buy:BTC-USDC:perp:1024ex-mainnet",
+      "name": "market buy slippage for 10,000 USD",
+      "value": 11.776,
+      "units": "bps vs mid",
+      "formula": "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
+      "inputs": [
+        "book:BTC-USDC:perp:1024ex-mainnet"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-mainnet"
+      ],
+      "assumptions": [
+        "reference notional 10,000.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_buy:BTC-USDC:perp:1024ex-testnet",
+      "name": "market buy slippage for 10,000 USD",
+      "value": 11.974,
+      "units": "bps vs mid",
+      "formula": "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
+      "inputs": [
+        "book:BTC-USDC:perp:1024ex-testnet"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-testnet"
+      ],
+      "assumptions": [
+        "reference notional 10,000.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_buy:BTC-USDT:spot:binance",
+      "name": "market buy slippage for 10,000 USD",
+      "value": 0.597,
+      "units": "bps vs mid",
+      "formula": "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
+      "inputs": [
+        "book:BTC-USDT:spot:binance"
+      ],
+      "instrument_ids": [
+        "BTC-USDT:spot:binance"
+      ],
+      "assumptions": [
+        "reference notional 10,000.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_buy:event:1024ex-testnet:990276066",
+      "name": "market buy cost for 500 USD (shares × price)",
+      "value": 0.0116,
+      "units": "probability points vs mid",
+      "formula": "walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap",
+      "inputs": [
+        "book:event:1024ex-testnet:990276066"
+      ],
+      "instrument_ids": [
+        "event:1024ex-testnet:990276066"
+      ],
+      "assumptions": [
+        "order size 500.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_buy:event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "name": "market buy cost for 500 USD (shares × price)",
+      "value": 0.005,
+      "units": "probability points vs mid",
+      "formula": "walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap",
+      "inputs": [
+        "book:event:kalshi:KXBTCD-26DEC1817-T43999.99"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T43999.99"
+      ],
+      "assumptions": [
+        "order size 500.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_buy:event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "name": "market buy cost for 500 USD (shares × price)",
+      "value": 0.0089,
+      "units": "probability points vs mid",
+      "formula": "walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap",
+      "inputs": [
+        "book:event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "assumptions": [
+        "order size 500.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_sell:BTC-USD:perp:riverbit-testnet",
+      "name": "market sell slippage for 10,000 USD",
+      "value": 18.184,
+      "units": "bps vs mid",
+      "formula": "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
+      "inputs": [
+        "obs:BTC-USD:perp:riverbit-testnet:best_bid",
+        "obs:BTC-USD:perp:riverbit-testnet:best_ask"
+      ],
+      "instrument_ids": [
+        "BTC-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [
+        "reference notional 10,000.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_sell:BTC-USDC:perp:1024ex-mainnet",
+      "name": "market sell slippage for 10,000 USD",
+      "value": 11.466,
+      "units": "bps vs mid",
+      "formula": "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
+      "inputs": [
+        "book:BTC-USDC:perp:1024ex-mainnet"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-mainnet"
+      ],
+      "assumptions": [
+        "reference notional 10,000.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_sell:BTC-USDC:perp:1024ex-testnet",
+      "name": "market sell slippage for 10,000 USD",
+      "value": 11.31,
+      "units": "bps vs mid",
+      "formula": "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
+      "inputs": [
+        "book:BTC-USDC:perp:1024ex-testnet"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-testnet"
+      ],
+      "assumptions": [
+        "reference notional 10,000.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_sell:BTC-USDT:spot:binance",
+      "name": "market sell slippage for 10,000 USD",
+      "value": 0.001,
+      "units": "bps vs mid",
+      "formula": "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
+      "inputs": [
+        "book:BTC-USDT:spot:binance"
+      ],
+      "instrument_ids": [
+        "BTC-USDT:spot:binance"
+      ],
+      "assumptions": [
+        "reference notional 10,000.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_sell:event:1024ex-testnet:990276066",
+      "name": "market sell cost for 500 USD (shares × price)",
+      "value": 0.0156,
+      "units": "probability points vs mid",
+      "formula": "walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap",
+      "inputs": [
+        "book:event:1024ex-testnet:990276066"
+      ],
+      "instrument_ids": [
+        "event:1024ex-testnet:990276066"
+      ],
+      "assumptions": [
+        "order size 500.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_sell:event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "name": "market sell cost for 500 USD (shares × price)",
+      "value": 0.0132,
+      "units": "probability points vs mid",
+      "formula": "walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap",
+      "inputs": [
+        "book:event:kalshi:KXBTCD-26DEC1817-T43999.99"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T43999.99"
+      ],
+      "assumptions": [
+        "order size 500.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_sell:event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "name": "market sell cost for 500 USD (shares × price)",
+      "value": 0.0061,
+      "units": "probability points vs mid",
+      "formula": "walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap",
+      "inputs": [
+        "book:event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "assumptions": [
+        "order size 500.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "spread:event:1024ex-testnet:990276066",
+      "name": "bid/ask spread",
+      "value": 0.005,
+      "units": "probability points",
+      "formula": "best_ask - best_bid",
+      "inputs": [
+        "book:event:1024ex-testnet:990276066"
+      ],
+      "instrument_ids": [
+        "event:1024ex-testnet:990276066"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "spread:event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "name": "bid/ask spread",
+      "value": 0.01,
+      "units": "probability points",
+      "formula": "best_ask - best_bid",
+      "inputs": [
+        "book:event:kalshi:KXBTCD-26DEC1817-T43999.99"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T43999.99"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "spread:event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "name": "bid/ask spread",
+      "value": 0.01,
+      "units": "probability points",
+      "formula": "best_ask - best_bid",
+      "inputs": [
+        "book:event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "instrument_ids": [
+        "event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "spread_bps:BTC-USD:perp:riverbit-testnet",
+      "name": "bid/ask spread",
+      "value": 0.225,
+      "units": "bps",
+      "formula": "(best_ask - best_bid) / mid * 1e4",
+      "inputs": [
+        "obs:BTC-USD:perp:riverbit-testnet:best_bid",
+        "obs:BTC-USD:perp:riverbit-testnet:best_ask"
+      ],
+      "instrument_ids": [
+        "BTC-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "spread_bps:BTC-USDC:perp:1024ex-mainnet",
+      "name": "bid/ask spread",
+      "value": 4.564,
+      "units": "bps",
+      "formula": "(best_ask - best_bid) / mid * 1e4",
+      "inputs": [
+        "book:BTC-USDC:perp:1024ex-mainnet"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-mainnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "spread_bps:BTC-USDC:perp:1024ex-testnet",
+      "name": "bid/ask spread",
+      "value": 4.587,
+      "units": "bps",
+      "formula": "(best_ask - best_bid) / mid * 1e4",
+      "inputs": [
+        "book:BTC-USDC:perp:1024ex-testnet"
+      ],
+      "instrument_ids": [
+        "BTC-USDC:perp:1024ex-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "spread_bps:BTC-USDT:perp:okx",
+      "name": "bid/ask spread",
+      "value": 0.023,
+      "units": "bps",
+      "formula": "(best_ask - best_bid) / mid * 1e4",
+      "inputs": [
+        "obs:BTC-USDT:perp:okx:best_bid",
+        "obs:BTC-USDT:perp:okx:best_ask"
+      ],
+      "instrument_ids": [
+        "BTC-USDT:perp:okx"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "spread_bps:BTC-USDT:spot:binance",
+      "name": "bid/ask spread",
+      "value": 0.002,
+      "units": "bps",
+      "formula": "(best_ask - best_bid) / mid * 1e4",
+      "inputs": [
+        "book:BTC-USDT:spot:binance"
+      ],
+      "instrument_ids": [
+        "BTC-USDT:spot:binance"
+      ],
+      "assumptions": [],
+      "note": null
+    }
+  ],
+  "flags": [
+    {
+      "id": "flag:one_sided:event:1024ex-testnet:990276065",
+      "kind": "thin_book",
+      "severity": "warning",
+      "subject_ids": [
+        "event:1024ex-testnet:990276065"
+      ],
+      "message": "1024ex book for event:1024ex-testnet:990276065 is one-sided or empty (0 bids, 0 asks)",
+      "threshold": null,
+      "observed": null,
+      "units": null
+    },
+    {
+      "id": "flag:self_index:BTC-USDC:perp:1024ex-mainnet",
+      "kind": "self_referential_index",
+      "severity": "warning",
+      "subject_ids": [
+        "obs:BTC-USDC:perp:1024ex-mainnet:index_price"
+      ],
+      "message": "1024EX mainnet BTC-USDC index has a single component ['1024_internal']; it is not an external reference price",
+      "threshold": null,
+      "observed": null,
+      "units": null
+    },
+    {
+      "id": "flag:self_index:BTC-USDC:perp:1024ex-testnet",
+      "kind": "self_referential_index",
+      "severity": "warning",
+      "subject_ids": [
+        "obs:BTC-USDC:perp:1024ex-testnet:index_price"
+      ],
+      "message": "1024EX testnet BTC-USDC index has a single component ['1024_internal']; it is not an external reference price",
+      "threshold": null,
+      "observed": null,
+      "units": null
+    },
+    {
+      "id": "flag:missing:obs:event:1024ex-testnet:990276065:yes_ask",
+      "kind": "missing_value",
+      "severity": "info",
+      "subject_ids": [
+        "obs:event:1024ex-testnet:990276065:yes_ask"
+      ],
+      "message": "1024ex returned no usable value for yes_ask of event:1024ex-testnet:990276065 (data.asks[0].price=None); treated as missing, not zero",
+      "threshold": null,
+      "observed": null,
+      "units": null
+    },
+    {
+      "id": "flag:missing:obs:event:1024ex-testnet:990276065:yes_bid",
+      "kind": "missing_value",
+      "severity": "info",
+      "subject_ids": [
+        "obs:event:1024ex-testnet:990276065:yes_bid"
+      ],
+      "message": "1024ex returned no usable value for yes_bid of event:1024ex-testnet:990276065 (data.bids[0].price=None); treated as missing, not zero",
+      "threshold": null,
+      "observed": null,
+      "units": null
+    },
+    {
+      "id": "flag:testnet:obs:BTC-USD:perp:riverbit-testnet:mark_price",
+      "kind": "non_comparable",
+      "severity": "info",
+      "subject_ids": [
+        "obs:BTC-USD:perp:riverbit-testnet:mark_price"
+      ],
+      "message": "riverbit testnet mark_price for BTC is +6.4 bps from the mainnet consensus; testnet prices are not mainnet evidence",
+      "threshold": null,
+      "observed": 6.36,
+      "units": "bps"
+    },
+    {
+      "id": "flag:testnet:obs:BTC-USD:perp:riverbit-testnet:oracle_price",
+      "kind": "non_comparable",
+      "severity": "info",
+      "subject_ids": [
+        "obs:BTC-USD:perp:riverbit-testnet:oracle_price"
+      ],
+      "message": "riverbit testnet oracle_price for BTC is -0.1 bps from the mainnet consensus; testnet prices are not mainnet evidence",
+      "threshold": null,
+      "observed": -0.12,
+      "units": "bps"
+    },
+    {
+      "id": "flag:testnet:obs:BTC-USDC:perp:1024ex-testnet:index_price",
+      "kind": "non_comparable",
+      "severity": "info",
+      "subject_ids": [
+        "obs:BTC-USDC:perp:1024ex-testnet:index_price"
+      ],
+      "message": "1024ex testnet index_price for BTC is +0.1 bps from the mainnet consensus; testnet prices are not mainnet evidence",
+      "threshold": null,
+      "observed": 0.07,
+      "units": "bps"
+    },
+    {
+      "id": "flag:testnet:obs:BTC-USDC:perp:1024ex-testnet:mark_price",
+      "kind": "non_comparable",
+      "severity": "info",
+      "subject_ids": [
+        "obs:BTC-USDC:perp:1024ex-testnet:mark_price"
+      ],
+      "message": "1024ex testnet mark_price for BTC is +0.1 bps from the mainnet consensus; testnet prices are not mainnet evidence",
+      "threshold": null,
+      "observed": 0.07,
+      "units": "bps"
+    }
+  ],
+  "settlement": [
+    {
+      "contract_id": "990276065",
+      "instrument_id": "event:1024ex-testnet:990276065",
+      "venue": "1024ex",
+      "network": "testnet",
+      "title": "Bitcoin Up or Down - December 18, 5:30AM-5:35AM ET",
+      "underlying": "BTC",
+      "comparison": "up_or_down",
+      "strike": null,
+      "strike_upper": null,
+      "outcome_condition": "The contract resolves to \"Up\" (YES for Up) if the 60-second TWAP of Bitcoin (BTC/USD) from Chainlink at the end of the specified time range (5:35AM ET) is greater than or equal to the 60-second TWAP at the beginning of that range (5:30AM ET); otherwise it resolves to \"Down\".",
+      "settlement_source": "Chainlink",
+      "settlement_source_url": "https://testnet.1024ex.com/prediction/event/bitcoin-up-or-down-december-18-990276065",
+      "settlement_time": "2026-12-18T10:35:00Z",
+      "averaging_window_seconds": 60,
+      "close_time": "2026-12-18T10:35:00Z",
+      "can_close_early": null,
+      "rules_text": "This market will resolve to \"Up\" if the 60-second time-weighted average price (TWAP) of Bitcoin, generated by Chainlink, at the end of the specified time range is greater than or equal to the 60-second TWAP at the beginning of that range. Otherwise, it will resolve to \"Down\".\nThe resolution source for this market is information from Chainlink, specifically the BTC/USD TWAP data stream available at https://data.chain.link/streams/btc-usd-twap-60s-streams.\nPlease note that this market is about the price according to the TWAP Chainlink data stream for the asset pair BTC/USD, not according to any other sources or spot markets.",
+      "rules_sha256": "86af274cb992872e7ca0c74288fdada598dd18918a88a65d8baa80399e9f5b5c",
+      "quotes": [
+        {
+          "field": "settlement_source",
+          "text": "The resolution source for this market is information from Chainlink, specifically the BTC/USD TWAP data stream available at https://data.chain.link/streams/btc-usd-twap-60s-streams.",
+          "verified": true
+        },
+        {
+          "field": "averaging_window",
+          "text": "the 60-second time-weighted average price (TWAP) of Bitcoin, generated by Chainlink",
+          "verified": true
+        },
+        {
+          "field": "outcome_condition",
+          "text": "This market will resolve to \"Up\" if the 60-second time-weighted average price (TWAP) of Bitcoin, generated by Chainlink, at the end of the specified time range is greater than or equal to the 60-second TWAP at the beginning of that range. Otherwise, it will resolve to \"Down\".",
+          "verified": true
+        },
+        {
+          "field": "settlement_time",
+          "text": "Bitcoin Up or Down - December 18, 5:30AM-5:35AM ET",
+          "verified": false
+        },
+        {
+          "field": "strike",
+          "text": "Please note that this market is about the price according to the TWAP Chainlink data stream for the asset pair BTC/USD, not according to any other sources or spot markets.",
+          "verified": true
+        }
+      ],
+      "ambiguities": [
+        "No explicit strike price exists; the contract compares the TWAP at two different times rather than against a fixed level.",
+        "No provisions are stated for Chainlink data-source outages, delayed feeds, or data revisions.",
+        "The rules do not specify what happens if the beginning and ending TWAPs are exactly equal beyond stating '>= resolves Up', but edge-case behavior for data unavailability is not addressed.",
+        "The rules_text does not explicitly define the exact timestamps for 'beginning' and 'end' of the specified time range; this is inferred from the description (5:30AM and 5:35AM ET on December 18).",
+        "model passages for settlement_time were not found verbatim in the rules; those model readings are not used"
+      ],
+      "consistency_checks": [],
+      "extraction": "structured+model",
+      "inference_source": "fixture",
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276065",
+        "document": "https://testnet.1024ex.com/prediction/event/bitcoin-up-or-down-december-18-990276065",
+        "retrieved_at": "2026-12-18T10:34:11.070404Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_prediction_market_990276065.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "rules",
+        "raw_value": null,
+        "content_sha256": "037eeb4dedd00350d440732653337c0add5abab626661e4457f2dfbf6f1301ab",
+        "note": "contract rule text and fields"
+      }
+    },
+    {
+      "contract_id": "990276066",
+      "instrument_id": "event:1024ex-testnet:990276066",
+      "venue": "1024ex",
+      "network": "testnet",
+      "title": "Bitcoin Up or Down - December 18, 5:35AM-5:40AM ET",
+      "underlying": "BTC",
+      "comparison": "up_or_down",
+      "strike": null,
+      "strike_upper": null,
+      "outcome_condition": "The contract resolves to \"Up\" (YES) if the 60-second TWAP of Bitcoin (BTC/USD) from Chainlink at the end of the specified time range (5:40 AM ET) is greater than or equal to the 60-second TWAP at the beginning of that range (5:35 AM ET); otherwise it resolves to \"Down\".",
+      "settlement_source": "Chainlink",
+      "settlement_source_url": "https://testnet.1024ex.com/prediction/event/bitcoin-up-or-down-december-18-990276066",
+      "settlement_time": "2026-12-18T10:40:00Z",
+      "averaging_window_seconds": 60,
+      "close_time": "2026-12-18T10:40:00Z",
+      "can_close_early": null,
+      "rules_text": "This market will resolve to \"Up\" if the 60-second time-weighted average price (TWAP) of Bitcoin, generated by Chainlink, at the end of the specified time range is greater than or equal to the 60-second TWAP at the beginning of that range. Otherwise, it will resolve to \"Down\".\nThe resolution source for this market is information from Chainlink, specifically the BTC/USD TWAP data stream available at https://data.chain.link/streams/btc-usd-twap-60s-streams.\nPlease note that this market is about the price according to the TWAP Chainlink data stream for the asset pair BTC/USD, not according to any other sources or spot markets.",
+      "rules_sha256": "86af274cb992872e7ca0c74288fdada598dd18918a88a65d8baa80399e9f5b5c",
+      "quotes": [
+        {
+          "field": "settlement_source",
+          "text": "The resolution source for this market is information from Chainlink, specifically the BTC/USD TWAP data stream available at https://data.chain.link/streams/btc-usd-twap-60s-streams.",
+          "verified": true
+        },
+        {
+          "field": "averaging_window",
+          "text": "the 60-second time-weighted average price (TWAP) of Bitcoin, generated by Chainlink",
+          "verified": true
+        },
+        {
+          "field": "outcome_condition",
+          "text": "This market will resolve to \"Up\" if the 60-second time-weighted average price (TWAP) of Bitcoin, generated by Chainlink, at the end of the specified time range is greater than or equal to the 60-second TWAP at the beginning of that range. Otherwise, it will resolve to \"Down\".",
+          "verified": true
+        },
+        {
+          "field": "settlement_time",
+          "text": "Bitcoin Up or Down - December 18, 5:35AM-5:40AM ET",
+          "verified": false
+        },
+        {
+          "field": "strike",
+          "text": "This market will resolve to \"Up\" if the 60-second time-weighted average price (TWAP) of Bitcoin, generated by Chainlink, at the end of the specified time range is greater than or equal to the 60-second TWAP at the beginning of that range.",
+          "verified": true
+        }
+      ],
+      "ambiguities": [
+        "No explicit strike price; resolution depends on comparing two TWAP readings (beginning vs end of range) rather than a fixed level.",
+        "Rules do not specify exact behavior if Chainlink data stream is unavailable, delayed, or revised during or after the observation window.",
+        "Rules do not specify whether the 60-second TWAP windows are centered on, ending at, or beginning at 5:35 AM and 5:40 AM ET respectively.",
+        "The 'specified time range' is not explicitly defined in the rules_text itself; it must be inferred from the description/title (5:35AM-5:40AM ET on December 18).",
+        "model passages for settlement_time were not found verbatim in the rules; those model readings are not used"
+      ],
+      "consistency_checks": [],
+      "extraction": "structured+model",
+      "inference_source": "fixture",
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276066",
+        "document": "https://testnet.1024ex.com/prediction/event/bitcoin-up-or-down-december-18-990276066",
+        "retrieved_at": "2026-12-18T10:34:10.861279Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_prediction_market_990276066.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "rules",
+        "raw_value": null,
+        "content_sha256": "03e2ee538938ed7cf3f370bf82bca92b429f541bfd438a3f1a166bd221a94444",
+        "note": "contract rule text and fields"
+      }
+    },
+    {
+      "contract_id": "KXBTCD-26DEC1817-T43999.99",
+      "instrument_id": "event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "venue": "kalshi",
+      "network": "mainnet",
+      "title": "Bitcoin price on Dec 18, 2026? — $44,000 or above",
+      "underlying": "BTC",
+      "comparison": "above",
+      "strike": 43999.99,
+      "strike_upper": null,
+      "outcome_condition": "The contract pays YES if the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST on Dec 18, 2026 is above 43999.99.",
+      "settlement_source": "CF Benchmarks BRTI",
+      "settlement_source_url": "https://www.cfbenchmarks.com/data/indices/BRTI?ref=blog.cfbenchmarks.com",
+      "settlement_time": "2026-12-18T22:00:00Z",
+      "averaging_window_seconds": 60,
+      "close_time": "2026-12-18T22:00:00Z",
+      "can_close_early": true,
+      "rules_text": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 43999.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes.\n\nNot all cryptocurrency price data is the same. While checking a source like Google or Coinbase may help guide your decision, the price used to determine this market is based on CF Benchmarks' corresponding Real Time Index (RTI). At the last minute before expiration, 60 RTI prices are collected. The official and final value is the average of these prices.",
+      "rules_sha256": "fba41e8b27ce096278e787f2a0889bd77d6bc24402e6f13178917fcd08f36ca9",
+      "quotes": [
+        {
+          "field": "settlement_source",
+          "text": "CF Benchmarks' Bitcoin Real-Time Index (BRTI)",
+          "verified": true
+        },
+        {
+          "field": "settlement_time",
+          "text": "5 PM EST on Dec 18, 2026",
+          "verified": true
+        },
+        {
+          "field": "averaging_window",
+          "text": "the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST",
+          "verified": true
+        },
+        {
+          "field": "averaging_window",
+          "text": "At the last minute before expiration, 60 RTI prices are collected. The official and final value is the average of these prices.",
+          "verified": true
+        },
+        {
+          "field": "strike",
+          "text": "above 43999.99",
+          "verified": true
+        },
+        {
+          "field": "outcome_condition",
+          "text": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 43999.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes.",
+          "verified": true
+        }
+      ],
+      "ambiguities": [
+        "The contract indicates can_close_early is true with a latest_expiration_time of 2026-12-25T22:00:00Z, but the rules_text does not specify the conditions or consequences of early close.",
+        "The rules_text does not specify a fallback or procedure in the event of a CF Benchmarks BRTI data-source outage or data revision.",
+        "The rules_text notes that sources like Google or Coinbase may differ from BRTI, but does not specify an alternative source if BRTI is unavailable.",
+        "the venue allows this market to close early"
+      ],
+      "consistency_checks": [
+        "strike 43999.99 confirmed by rule text",
+        "settlement source 'CF Benchmarks BRTI' confirmed by rule text",
+        "observation time 2026-12-18T22:00:00Z matches venue close/end time"
+      ],
+      "extraction": "structured+model",
+      "inference_source": "fixture",
+      "provenance": {
+        "source": "kalshi",
+        "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000",
+        "document": "https://www.cfbenchmarks.com/data/indices/BRTI?ref=blog.cfbenchmarks.com",
+        "retrieved_at": "2026-12-18T10:34:05.551094Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "kalshi/markets_KXBTCD_open.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "rules",
+        "raw_value": null,
+        "content_sha256": "48d9ecbeb6528b78d63946e098f75ae8aed5f7202020da8e7bee964834934b08",
+        "note": "contract rule text and fields"
+      }
+    },
+    {
+      "contract_id": "KXBTCD-26DEC1817-T44499.99",
+      "instrument_id": "event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "venue": "kalshi",
+      "network": "mainnet",
+      "title": "Bitcoin price on Dec 18, 2026? — $44,500 or above",
+      "underlying": "BTC",
+      "comparison": "above",
+      "strike": 44499.99,
+      "strike_upper": null,
+      "outcome_condition": "Pays YES if the 60-second average of CF Benchmarks BRTI at 2026-12-18T22:00:00Z is above 44,499.99 (assembled from venue fields; not model text)",
+      "settlement_source": "CF Benchmarks BRTI",
+      "settlement_source_url": "https://www.cfbenchmarks.com/data/indices/BRTI?ref=blog.cfbenchmarks.com",
+      "settlement_time": "2026-12-18T22:00:00Z",
+      "averaging_window_seconds": 60,
+      "close_time": "2026-12-18T22:00:00Z",
+      "can_close_early": true,
+      "rules_text": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 44499.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes.\n\nNot all cryptocurrency price data is the same. While checking a source like Google or Coinbase may help guide your decision, the price used to determine this market is based on CF Benchmarks' corresponding Real Time Index (RTI). At the last minute before expiration, 60 RTI prices are collected. The official and final value is the average of these prices.",
+      "rules_sha256": "4a20b876605570d03c2b3f7a9dda1d8ac4e802f4614a47765758a03140d8698e",
+      "quotes": [
+        {
+          "field": "settlement_source",
+          "text": "CF Benchmarks' Bitcoin Real-Time Index (BRTI)",
+          "verified": true
+        },
+        {
+          "field": "settlement_time",
+          "text": "5 PM EST on Dec 18, 2026",
+          "verified": true
+        },
+        {
+          "field": "averaging_window",
+          "text": "the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST",
+          "verified": true
+        },
+        {
+          "field": "averaging_window",
+          "text": "At the last minute before expiration, 60 RTI prices are collected. The official and final value is the average of these prices.",
+          "verified": true
+        }
+      ],
+      "ambiguities": [
+        "The contract indicates can_close_early is true with a latest_expiration_time of 2026-12-25T22:00:00Z, but the rules_text does not specify the conditions or consequences of early close.",
+        "The rules_text does not specify a fallback or procedure in the event of a CF Benchmarks BRTI data-source outage or data revision.",
+        "The rules_text notes that sources like Google or Coinbase may differ from BRTI, but does not specify an alternative source if BRTI is unavailable.",
+        "the venue allows this market to close early"
+      ],
+      "consistency_checks": [
+        "settlement source 'CF Benchmarks BRTI' confirmed by rule text",
+        "observation time 2026-12-18T22:00:00Z matches venue close/end time",
+        "settlement terms read from sibling KXBTCD-26DEC1817-T43999.99; strike from venue fields"
+      ],
+      "extraction": "structured+model",
+      "inference_source": "fixture",
+      "provenance": {
+        "source": "kalshi",
+        "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000",
+        "document": "https://www.cfbenchmarks.com/data/indices/BRTI?ref=blog.cfbenchmarks.com",
+        "retrieved_at": "2026-12-18T10:34:05.551094Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "kalshi/markets_KXBTCD_open.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "rules",
+        "raw_value": null,
+        "content_sha256": "48d9ecbeb6528b78d63946e098f75ae8aed5f7202020da8e7bee964834934b08",
+        "note": "contract rule text and fields"
+      }
+    }
+  ],
+  "settlement_comparisons": [
+    {
+      "contract_ids": [
+        "event:1024ex-testnet:990276065",
+        "event:kalshi:KXBTCD-26DEC1817-T44499.99"
+      ],
+      "same_underlying": true,
+      "same_source": false,
+      "sources": [
+        "Chainlink",
+        "CF Benchmarks BRTI"
+      ],
+      "settlement_time_gap_seconds": 41100.0,
+      "same_averaging_window": true,
+      "strike_gap": null,
+      "verdict": "not_comparable",
+      "differences": [
+        "settlement sources differ: Chainlink vs CF Benchmarks BRTI",
+        "observation times differ by 11.42 h (2026-12-18T10:35:00Z vs 2026-12-18T22:00:00Z)",
+        "payoff conditions differ (up_or_down vs above)"
+      ]
+    }
+  ],
+  "anomalies": [],
+  "invalidation": [
+    {
+      "id": "inv:BTC:consensus_band",
+      "description": "BTC consensus leaves [43,610.18, 44,944.87] (±2σ of a 60-minute move at realized vol 0.7053)",
+      "subject_id": "consensus:BTC:price_usd",
+      "metric": "consensus price",
+      "operator": "outside",
+      "threshold": null,
+      "lower": 43610.1772,
+      "upper": 44944.8728,
+      "current": 44277.525,
+      "units": "USD-equivalent",
+      "deadline": null
+    },
+    {
+      "id": "inv:BTC-USD:perp:riverbit-testnet:age",
+      "description": "BTC-USD:perp:riverbit-testnet best_bid becomes stale at 2026-12-18T10:36:04Z (tolerance 120s)",
+      "subject_id": "obs:BTC-USD:perp:riverbit-testnet:best_bid",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 120.0,
+      "lower": null,
+      "upper": null,
+      "current": 14.567,
+      "units": "seconds",
+      "deadline": "2026-12-18T10:36:04Z"
+    },
+    {
+      "id": "inv:BTC-USDC:perp:1024ex-mainnet:age",
+      "description": "BTC-USDC:perp:1024ex-mainnet last_price becomes stale at 2026-12-18T10:36:04Z (tolerance 120s)",
+      "subject_id": "obs:BTC-USDC:perp:1024ex-mainnet:last_price",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 120.0,
+      "lower": null,
+      "upper": null,
+      "current": 14.684,
+      "units": "seconds",
+      "deadline": "2026-12-18T10:36:04Z"
+    },
+    {
+      "id": "inv:BTC-USDC:perp:1024ex-testnet:age",
+      "description": "BTC-USDC:perp:1024ex-testnet last_price becomes stale at 2026-12-18T10:36:04Z (tolerance 120s)",
+      "subject_id": "obs:BTC-USDC:perp:1024ex-testnet:last_price",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 120.0,
+      "lower": null,
+      "upper": null,
+      "current": 14.624,
+      "units": "seconds",
+      "deadline": "2026-12-18T10:36:04Z"
+    },
+    {
+      "id": "inv:BTC-USDT:index:okx:age",
+      "description": "BTC-USDT:index:okx index_price becomes stale at 2026-12-18T11:39:03Z (tolerance 3900s)",
+      "subject_id": "obs:BTC-USDT:index:okx:index_price",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 3900.0,
+      "lower": null,
+      "upper": null,
+      "current": 15.458,
+      "units": "seconds",
+      "deadline": "2026-12-18T11:39:03Z"
+    },
+    {
+      "id": "inv:BTC-USDT:perp:okx:age",
+      "description": "BTC-USDT:perp:okx last_price becomes stale at 2026-12-18T10:36:03Z (tolerance 120s)",
+      "subject_id": "obs:BTC-USDT:perp:okx:last_price",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 120.0,
+      "lower": null,
+      "upper": null,
+      "current": 15.432,
+      "units": "seconds",
+      "deadline": "2026-12-18T10:36:03Z"
+    },
+    {
+      "id": "inv:BTC-USDT:spot:binance:age",
+      "description": "BTC-USDT:spot:binance last_price becomes stale at 2026-12-18T10:36:04Z (tolerance 120s)",
+      "subject_id": "obs:BTC-USDT:spot:binance:last_price",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 120.0,
+      "lower": null,
+      "upper": null,
+      "current": 14.996,
+      "units": "seconds",
+      "deadline": "2026-12-18T10:36:04Z"
+    },
+    {
+      "id": "inv:event:1024ex-testnet:990276065:age",
+      "description": "event:1024ex-testnet:990276065 outcome_price:Up becomes stale at 2026-12-18T10:39:11Z (tolerance 300s)",
+      "subject_id": "obs:event:1024ex-testnet:990276065:outcome_price:Up",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 300.0,
+      "lower": null,
+      "upper": null,
+      "current": 7.708,
+      "units": "seconds",
+      "deadline": "2026-12-18T10:39:11Z"
+    },
+    {
+      "id": "inv:event:1024ex-testnet:990276066:age",
+      "description": "event:1024ex-testnet:990276066 outcome_price:Up becomes stale at 2026-12-18T10:39:11Z (tolerance 300s)",
+      "subject_id": "obs:event:1024ex-testnet:990276066:outcome_price:Up",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 300.0,
+      "lower": null,
+      "upper": null,
+      "current": 7.876,
+      "units": "seconds",
+      "deadline": "2026-12-18T10:39:11Z"
+    },
+    {
+      "id": "inv:event:kalshi:KXBTCD-26DEC1817-T43999.99:age",
+      "description": "event:kalshi:KXBTCD-26DEC1817-T43999.99 yes_bid becomes stale at 2026-12-18T10:39:05Z (tolerance 300s)",
+      "subject_id": "obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:yes_bid",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 300.0,
+      "lower": null,
+      "upper": null,
+      "current": 13.449,
+      "units": "seconds",
+      "deadline": "2026-12-18T10:39:05Z"
+    },
+    {
+      "id": "inv:event:kalshi:KXBTCD-26DEC1817-T44499.99:age",
+      "description": "event:kalshi:KXBTCD-26DEC1817-T44499.99 yes_bid becomes stale at 2026-12-18T10:39:05Z (tolerance 300s)",
+      "subject_id": "obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:yes_bid",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 300.0,
+      "lower": null,
+      "upper": null,
+      "current": 13.449,
+      "units": "seconds",
+      "deadline": "2026-12-18T10:39:05Z"
+    },
+    {
+      "id": "inv:event:1024ex-testnet:990276065:rules",
+      "description": "event:1024ex-testnet:990276065 published rules change (sha256 86af274cb992…)",
+      "subject_id": "event:1024ex-testnet:990276065",
+      "metric": "rules_sha256",
+      "operator": "changes",
+      "threshold": null,
+      "lower": null,
+      "upper": null,
+      "current": null,
+      "units": null,
+      "deadline": null
+    },
+    {
+      "id": "inv:event:1024ex-testnet:990276066:mid_band",
+      "description": "event:1024ex-testnet:990276066 implied probability moves outside [0.450, 0.549]",
+      "subject_id": "implied_prob_mid:event:1024ex-testnet:990276066",
+      "metric": "implied probability",
+      "operator": "outside",
+      "threshold": null,
+      "lower": 0.4495,
+      "upper": 0.5495,
+      "current": 0.4995,
+      "units": "probability",
+      "deadline": null
+    },
+    {
+      "id": "inv:event:1024ex-testnet:990276066:rules",
+      "description": "event:1024ex-testnet:990276066 published rules change (sha256 86af274cb992…)",
+      "subject_id": "event:1024ex-testnet:990276066",
+      "metric": "rules_sha256",
+      "operator": "changes",
+      "threshold": null,
+      "lower": null,
+      "upper": null,
+      "current": null,
+      "units": null,
+      "deadline": null
+    },
+    {
+      "id": "inv:event:kalshi:KXBTCD-26DEC1817-T43999.99:mid_band",
+      "description": "event:kalshi:KXBTCD-26DEC1817-T43999.99 implied probability moves outside [0.525, 0.625]",
+      "subject_id": "implied_prob_mid:event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "metric": "implied probability",
+      "operator": "outside",
+      "threshold": null,
+      "lower": 0.525,
+      "upper": 0.625,
+      "current": 0.575,
+      "units": "probability",
+      "deadline": null
+    },
+    {
+      "id": "inv:event:kalshi:KXBTCD-26DEC1817-T43999.99:rules",
+      "description": "event:kalshi:KXBTCD-26DEC1817-T43999.99 published rules change (sha256 fba41e8b27ce…)",
+      "subject_id": "event:kalshi:KXBTCD-26DEC1817-T43999.99",
+      "metric": "rules_sha256",
+      "operator": "changes",
+      "threshold": null,
+      "lower": null,
+      "upper": null,
+      "current": null,
+      "units": null,
+      "deadline": null
+    },
+    {
+      "id": "inv:event:kalshi:KXBTCD-26DEC1817-T44499.99:mid_band",
+      "description": "event:kalshi:KXBTCD-26DEC1817-T44499.99 implied probability moves outside [0.385, 0.485]",
+      "subject_id": "implied_prob_mid:event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "metric": "implied probability",
+      "operator": "outside",
+      "threshold": null,
+      "lower": 0.385,
+      "upper": 0.485,
+      "current": 0.435,
+      "units": "probability",
+      "deadline": null
+    },
+    {
+      "id": "inv:event:kalshi:KXBTCD-26DEC1817-T44499.99:rules",
+      "description": "event:kalshi:KXBTCD-26DEC1817-T44499.99 published rules change (sha256 4a20b8766055…)",
+      "subject_id": "event:kalshi:KXBTCD-26DEC1817-T44499.99",
+      "metric": "rules_sha256",
+      "operator": "changes",
+      "threshold": null,
+      "lower": null,
+      "upper": null,
+      "current": null,
+      "units": null,
+      "deadline": null
+    },
+    {
+      "id": "inv:decision_deadline",
+      "description": "decision deadline 2026-12-18T22:00:00Z passes",
+      "subject_id": "request",
+      "metric": "time",
+      "operator": "at_or_after",
+      "threshold": null,
+      "lower": null,
+      "upper": null,
+      "current": null,
+      "units": null,
+      "deadline": "2026-12-18T22:00:00Z"
+    }
+  ],
+  "valid_until": "2026-12-18T10:36:03Z",
+  "evidence": {
+    "sufficient": true,
+    "summary": "Sufficient evidence: 4 requirement(s) met, 0 weak, 0 missing",
+    "satisfied": [
+      "BTC: realized volatility computed",
+      "BTC: 4 two-sided order book(s)",
+      "3 event contract(s) with fresh quotes",
+      "settlement source and time established for all 4 contracts"
+    ],
+    "missing": [],
+    "weak": []
+  },
+  "changes": [],
+  "compared_to": null,
+  "narrative": {
+    "text": "BTC near $44,277 with 1024EX short-term contracts settling imminently; Kalshi ladder settles hours later\n\nAs of 2026-12-18T10:34:19Z, the cross-venue BTC consensus price is 44277.53 USD with a dispersion of 4.88 bps. Two 1024EX (testnet) up-or-down contracts settle via Chainlink at 2026-12-18T10:35:00Z and 2026-12-18T10:40:00Z respectively; the first has an empty order book (no bids or asks) and no implied mid, while the second shows a yes_mid of 0.4995 with a spread of 0.005 probability points. Two Kalshi contracts settle much later at 2026-12-18T22:00:00Z via CF Benchmarks BRTI: the $44,000-or-above strike trades at a yes_mid of 0.575 (reference probability 0.5925), and the $44,500-or-above strike trades at 0.435 (reference probability 0.417). The settlement comparison deems the 1024EX and Kalshi contracts not comparable due to different sources (Chainlink vs BRTI), an 11.42-hour observation-time gap, and different payoff conditions (up_or_down vs above).\n\nThe 1024EX contracts are on testnet, not mainnet; testnet prices are flagged as non-comparable to mainnet evidence.\n\nContract 990276065 has a completely empty book (0 bids, 0 asks) and no yes_mid, making it untradeable at snapshot time.\n\n1024EX's mainnet and testnet BTC-USDC index each rely on a single internal component ('1024_internal'), meaning the index is self-referential rather than an external reference price.\n\nRiverbit testnet mark_price deviates 6.4 bps from consensus, the widest outlier; all Kalshi contracts note no fallback if CF Benchmarks BRTI is unavailable.",
+    "source": "fixture",
+    "grounding": "verified",
+    "ungrounded_numbers": [],
+    "note": null
+  },
+  "sources": [
+    {
+      "source": "1024ex",
+      "resource": "mainnet:perp:index:BTC-USDC",
+      "status": "fixture",
+      "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/index-price",
+      "retrieved_at": "2026-12-18T10:34:04.449450Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/mainnet_perp_index_BTC-USDC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "mainnet:perp:orderbook:BTC-USDC",
+      "status": "fixture",
+      "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/orderbook",
+      "retrieved_at": "2026-12-18T10:34:04.780042Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/mainnet_perp_orderbook_BTC-USDC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "mainnet:perp:ticker:BTC-USDC",
+      "status": "fixture",
+      "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+      "retrieved_at": "2026-12-18T10:34:04.360691Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/mainnet_perp_ticker_BTC-USDC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "mainnet:prediction:search:bitcoin",
+      "status": "fixture",
+      "endpoint": "https://api-mainnet.1024ex.com/api/v1/prediction/search?q=Bitcoin&limit=50",
+      "retrieved_at": "2026-12-18T10:34:05.893348Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/mainnet_prediction_search_bitcoin.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:perp:index:BTC-USDC",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/index-price",
+      "retrieved_at": "2026-12-18T10:34:04.516036Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_perp_index_BTC-USDC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:perp:orderbook:BTC-USDC",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/orderbook",
+      "retrieved_at": "2026-12-18T10:34:04.918068Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_perp_orderbook_BTC-USDC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:perp:ticker:BTC-USDC",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+      "retrieved_at": "2026-12-18T10:34:04.421242Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_perp_ticker_BTC-USDC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:prediction:market:990276065",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276065",
+      "retrieved_at": "2026-12-18T10:34:11.070404Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_prediction_market_990276065.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:prediction:market:990276066",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276066",
+      "retrieved_at": "2026-12-18T10:34:10.861279Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_prediction_market_990276066.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:prediction:orderbook:990276065:0",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276065/orderbook?outcomeIndex=0",
+      "retrieved_at": "2026-12-18T10:34:11.856604Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_prediction_orderbook_990276065_0.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:prediction:orderbook:990276066:0",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276066/orderbook?outcomeIndex=0",
+      "retrieved_at": "2026-12-18T10:34:11.594788Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_prediction_orderbook_990276066_0.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:prediction:outcomes:990276065",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276065/outcomes",
+      "retrieved_at": "2026-12-18T10:34:11.336759Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_prediction_outcomes_990276065.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:prediction:outcomes:990276066",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276066/outcomes",
+      "retrieved_at": "2026-12-18T10:34:11.168152Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_prediction_outcomes_990276066.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:prediction:search:bitcoin",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/search?q=Bitcoin&limit=50",
+      "retrieved_at": "2026-12-18T10:34:06.707762Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_prediction_search_bitcoin.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:prediction:stats:990276065",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276065/stats",
+      "retrieved_at": "2026-12-18T10:34:12.484581Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_prediction_stats_990276065.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:prediction:stats:990276066",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276066/stats",
+      "retrieved_at": "2026-12-18T10:34:12.257086Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_prediction_stats_990276066.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "spot:24hr:BTCUSDT",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT",
+      "retrieved_at": "2026-12-18T10:34:04.664478Z",
+      "latency_ms": null,
+      "fixture_id": "binance/spot_24hr_BTCUSDT.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "spot:bookTicker:BTCUSDT",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+      "retrieved_at": "2026-12-18T10:34:04.802681Z",
+      "latency_ms": null,
+      "fixture_id": "binance/spot_bookTicker_BTCUSDT.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "spot:depth:BTCUSDT:100",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/depth?symbol=BTCUSDT&limit=100",
+      "retrieved_at": "2026-12-18T10:34:04.943314Z",
+      "latency_ms": null,
+      "fixture_id": "binance/spot_depth_BTCUSDT_100.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "spot:klines:BTCUSDT:1h:49",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=49&endTime=1797590059000",
+      "retrieved_at": "2026-12-18T10:34:05.366267Z",
+      "latency_ms": null,
+      "fixture_id": "binance/spot_klines_BTCUSDT_1h_49.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "kalshi",
+      "resource": "event:KXBTCD-26DEC1817",
+      "status": "fixture",
+      "endpoint": "https://api.elections.kalshi.com/trade-api/v2/events/KXBTCD-26DEC1817",
+      "retrieved_at": "2026-12-18T10:34:05.729223Z",
+      "latency_ms": null,
+      "fixture_id": "kalshi/event_KXBTCD-26DEC1817.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "kalshi",
+      "resource": "markets:KXBTCD:open",
+      "status": "fixture",
+      "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000",
+      "retrieved_at": "2026-12-18T10:34:05.551094Z",
+      "latency_ms": null,
+      "fixture_id": "kalshi/markets_KXBTCD_open.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "kalshi",
+      "resource": "orderbook:KXBTCD-26DEC1817-T43999.99",
+      "status": "fixture",
+      "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXBTCD-26DEC1817-T43999.99/orderbook",
+      "retrieved_at": "2026-12-18T10:34:05.909725Z",
+      "latency_ms": null,
+      "fixture_id": "kalshi/orderbook_KXBTCD-26DEC1817-T43999.99.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "kalshi",
+      "resource": "orderbook:KXBTCD-26DEC1817-T44499.99",
+      "status": "fixture",
+      "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXBTCD-26DEC1817-T44499.99/orderbook",
+      "retrieved_at": "2026-12-18T10:34:05.714807Z",
+      "latency_ms": null,
+      "fixture_id": "kalshi/orderbook_KXBTCD-26DEC1817-T44499.99.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "okx",
+      "resource": "index:BTC-USDT",
+      "status": "fixture",
+      "endpoint": "https://www.okx.com/api/v5/market/index-tickers?instId=BTC-USDT",
+      "retrieved_at": "2026-12-18T10:34:04.635934Z",
+      "latency_ms": null,
+      "fixture_id": "okx/index_BTC-USDT.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "okx",
+      "resource": "mark:BTC-USDT-SWAP",
+      "status": "fixture",
+      "endpoint": "https://www.okx.com/api/v5/public/mark-price?instType=SWAP&instId=BTC-USDT-SWAP",
+      "retrieved_at": "2026-12-18T10:34:04.422976Z",
+      "latency_ms": null,
+      "fixture_id": "okx/mark_BTC-USDT-SWAP.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "okx",
+      "resource": "ticker:BTC-USDT-SWAP",
+      "status": "fixture",
+      "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT-SWAP",
+      "retrieved_at": "2026-12-18T10:34:04.260494Z",
+      "latency_ms": null,
+      "fixture_id": "okx/ticker_BTC-USDT-SWAP.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "riverbit",
+      "resource": "testnet:candles:BTC:1h:48h",
+      "status": "fixture",
+      "endpoint": "POST https://pre-api.riverbit.io/info {\"req\":{\"coin\":\"BTC\",\"endTime\":1797590059000,\"interval\":\"1h\",\"startTime\":1797417259000},\"type\":\"candleSnapshot\"}",
+      "retrieved_at": "2026-12-18T10:34:05.123087Z",
+      "latency_ms": null,
+      "fixture_id": "riverbit/testnet_candles_BTC_1h_48h.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "riverbit",
+      "resource": "testnet:l2Book:BTC",
+      "status": "fixture",
+      "endpoint": "POST https://pre-api.riverbit.io/info {\"coin\":\"BTC\",\"type\":\"l2Book\"}",
+      "retrieved_at": "2026-12-18T10:34:04.917942Z",
+      "latency_ms": null,
+      "fixture_id": "riverbit/testnet_l2Book_BTC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "riverbit",
+      "resource": "testnet:metaAndAssetCtxs",
+      "status": "fixture",
+      "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
+      "retrieved_at": "2026-12-18T10:34:04.677541Z",
+      "latency_ms": null,
+      "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    }
+  ],
+  "notices": [
+    {
+      "level": "info",
+      "code": "discovery_scope",
+      "message": "event discovery limited to the venues named in the request; not searched: polymarket",
+      "related": []
+    },
+    {
+      "level": "info",
+      "code": "fixture_data",
+      "message": "data mode 'fixture': every value was replayed from recorded fixtures captured 2026-12-18T10:34:04.260494Z … 2026-12-18T10:34:12.484581Z; nothing here is live",
+      "related": []
+    },
+    {
+      "level": "info",
+      "code": "intent_note",
+      "message": "added 'volatility' because 'odds' analysis depends on it",
+      "related": []
+    },
+    {
+      "level": "info",
+      "code": "testnet_venues",
+      "message": "testnet venues (Riverbit, 1024EX testnet) are shown for reference and excluded from mainnet consensus",
+      "related": []
+    }
+  ],
+  "metadata": {
+    "request_id": "mar-03152c8636db4cbbbdcc",
+    "product": "marketgrid",
+    "product_version": "0.1.0",
+    "schema_version": "marketgrid.v1",
+    "started_at": "2026-12-18T10:37:22.332862Z",
+    "finished_at": "2026-12-18T10:37:22.344480Z",
+    "duration_ms": 11.6,
+    "as_of": "2026-12-18T10:34:19Z",
+    "data_mode": "fixture",
+    "inference": {
+      "configured_mode": "fixture",
+      "model_id": "us.anthropic.claude-opus-4-6-v1",
+      "calls": [
+        {
+          "task": "marketgrid.parse_request",
+          "prompt_version": "2026-12-18.1",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "6ee3e07d5e9ec93684c9de47b820a64897e8b32578dc088b89a737aa819bbbe3",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:33:13.232776Z",
+          "latency_ms": null,
+          "input_tokens": 2250,
+          "output_tokens": 233,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "marketgrid.match_contracts",
+          "prompt_version": "2026-12-18.1",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "58c0504200eae8fcaf5439158f2e8c4ffc673d5dc9cda3a9f061ce02c09e3980",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:34:10.605440Z",
+          "latency_ms": null,
+          "input_tokens": 1773,
+          "output_tokens": 216,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "marketgrid.extract_settlement",
+          "prompt_version": "2026-12-18.1",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "4c60849d91e8c018fbd46db5aebfe98df81db8952b6d6982673b2c6bfe1e5ebd",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:35:39.934533Z",
+          "latency_ms": null,
+          "input_tokens": 1874,
+          "output_tokens": 639,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "marketgrid.extract_settlement",
+          "prompt_version": "2026-12-18.1",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "5f150f20a86f71978487b088fdaae0e1818ef457ce9831e0d6b3d198a6c7c959",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:35:33.187402Z",
+          "latency_ms": null,
+          "input_tokens": 1874,
+          "output_tokens": 616,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "marketgrid.extract_settlement",
+          "prompt_version": "2026-12-18.1",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "f9c1f6219999bc1b0f572c133b4b7bb73c955a5850dd8d61bd1b975f2c4122b6",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:07:27.179637Z",
+          "latency_ms": null,
+          "input_tokens": 1880,
+          "output_tokens": 490,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "marketgrid.narrative",
+          "prompt_version": "2026-12-18.2",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "15cc44d73b516b1fb22551850cbb17357dfc0237ae2bf3e632eacc330039c4fb",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:35:47.752235Z",
+          "latency_ms": null,
+          "input_tokens": 4939,
+          "output_tokens": 508,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        }
+      ]
+    },
+    "code_version": "a77a844ae6ce-dirty",
+    "config_fingerprint": "502be25d844af9e2",
+    "input_sha256": "b92a3dee158cb39c871ded269b3bc40d56c9716c11328ac270aa234e4ee6ee1f",
+    "rng_seed": null
+  }
+}

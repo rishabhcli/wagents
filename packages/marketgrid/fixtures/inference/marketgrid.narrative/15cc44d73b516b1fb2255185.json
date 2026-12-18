@@ -1,0 +1,23 @@
+{
+ "_stored_at": "2026-12-18T10:35:47.752518+00:00",
+ "input_sha256": "15cc44d73b516b1fb22551850cbb17357dfc0237ae2bf3e632eacc330039c4fb",
+ "input_tokens": 4939,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "The 1024EX contracts are on testnet, not mainnet; testnet prices are flagged as non-comparable to mainnet evidence.",
+   "Contract 990276065 has a completely empty book (0 bids, 0 asks) and no yes_mid, making it untradeable at snapshot time.",
+   "1024EX's mainnet and testnet BTC-USDC index each rely on a single internal component ('1024_internal'), meaning the index is self-referential rather than an external reference price.",
+   "Riverbit testnet mark_price deviates 6.4 bps from consensus, the widest outlier; all Kalshi contracts note no fallback if CF Benchmarks BRTI is unavailable."
+  ],
+  "headline": "BTC near $44,277 with 1024EX short-term contracts settling imminently; Kalshi ladder settles hours later",
+  "summary": "As of 2026-12-18T10:34:19Z, the cross-venue BTC consensus price is 44277.53 USD with a dispersion of 4.88 bps. Two 1024EX (testnet) up-or-down contracts settle via Chainlink at 2026-12-18T10:35:00Z and 2026-12-18T10:40:00Z respectively; the first has an empty order book (no bids or asks) and no implied mid, while the second shows a yes_mid of 0.4995 with a spread of 0.005 probability points. Two Kalshi contracts settle much later at 2026-12-18T22:00:00Z via CF Benchmarks BRTI: the $44,000-or-above strike trades at a yes_mid of 0.575 (reference probability 0.5925), and the $44,500-or-above strike trades at 0.435 (reference probability 0.417). The settlement comparison deems the 1024EX and Kalshi contracts not comparable due to different sources (Chainlink vs BRTI), an 11.42-hour observation-time gap, and different payoff conditions (up_or_down vs above).",
+  "what_changed": null
+ },
+ "output_tokens": 508,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:35:47.752235+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}
