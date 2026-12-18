@@ -69,7 +69,7 @@ _DATE_PATTERNS = [
     re.compile(r"\bq[1-4]\s*\d{4}\b", re.I),
 ]
 _NUMBER_RE = re.compile(
-    r"(?<![A-Za-z_])(?P<sign>[-+])?\$?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
+    r"(?<![A-Za-z_])(?P<sign>[-+])?\$?(?P<num>(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:e[+-]?\d+)?)"
     r"(?P<suffix>\s?(?:%|bps|bp|k|m|bn|b|x)\b|%)?",
     re.I,
 )
@@ -99,8 +99,15 @@ def find_numbers(text: str) -> list[tuple[str, float, str]]:
 
 
 def _decimals(literal: str) -> int:
-    digits = re.sub(r"[^0-9.]", "", literal)
-    return len(digits.split(".", 1)[1]) if "." in digits else 0
+    # A displayed 2.5e-05 rounds to six decimal places, not one.
+    mantissa, _, exponent = literal.lower().partition("e")
+    digits = re.sub(r"[^0-9.]", "", mantissa)
+    decimals = len(digits.partition(".")[2])
+    if exponent:
+        power = re.match(r"[+-]?\d+", exponent)
+        if power:
+            decimals -= int(max(-324, min(308, float(power[0]))))
+    return max(0, decimals)
 
 
 def _candidates(value: float, suffix: str) -> list[float]:
@@ -129,6 +136,9 @@ def ungrounded_numbers(
     fact_list = [float(f) for f in facts if f is not None and math.isfinite(float(f))]
     problems: list[str] = []
     for literal, value, suffix in find_numbers(text):
+        if not math.isfinite(value):
+            problems.append(literal)
+            continue
         magnitude = abs(value)
         if not suffix and value.is_integer() and magnitude <= small_int_limit:
             continue

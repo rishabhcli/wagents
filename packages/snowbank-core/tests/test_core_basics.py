@@ -190,6 +190,13 @@ def test_ungrounded_numbers() -> None:
     assert ungrounded_numbers("We used 3 venues and 2 windows in 2026.", facts) == []
 
 
+def test_scientific_notation_preserves_the_exponent_and_precision() -> None:
+    assert find_numbers("Funding 2.5e-05 or -8.9E-05.") == [("2.5e-05", 2.5e-05, ""), ("-8.9E-05", -8.9e-05, "")]
+    assert ungrounded_numbers("2.5e-05 and 8.9e-05", [2.546e-05, 8.877e-05]) == []
+    assert ungrounded_numbers("2.5e-05", [2.5, 2.6e-05]) == ["2.5e-05"]
+    assert ungrounded_numbers("1e9999", [1]) == ["1e9999"]
+
+
 def test_no_secret_files_tracked() -> None:
     root = Path(__file__).resolve().parents[3]
     assert not (root / ".env").exists() or ".env" in (root / ".gitignore").read_text()

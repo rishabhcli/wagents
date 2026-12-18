@@ -1242,6 +1242,11 @@ def embedded_numbers(obj: Any) -> list[float]:
     """Numbers written inside fact strings (flag messages, differences), which the model may quote."""
     out: list[float] = []
     if isinstance(obj, dict):
+        # Observation identifiers encode the windows quoted in prose, e.g. dvol_30d
+        # and market_cap_change_24h. Only use windows present in the supplied facts.
+        if isinstance(obj.get("id"), str) and obj["id"].startswith("obs:"):
+            field = obj["id"].rsplit(":", 1)[-1]
+            out.extend(float(n) for n in re.findall(r"_(\d+)[hd](?=_|$)", field))
         for v in obj.values():
             out.extend(embedded_numbers(v))
     elif isinstance(obj, list):

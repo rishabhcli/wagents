@@ -3,6 +3,7 @@
 from datetime import UTC, datetime
 
 import pytest
+from marketgrid.pipeline import embedded_numbers
 from marketgrid.registry import parse_explicit_symbol
 from marketgrid.schemas import Venue
 from marketgrid.service import MarketGridService
@@ -157,3 +158,13 @@ def test_date_only_edgar_facts_wait_until_next_new_york_day(app, example):
 
     assert "2026-12-09" not in quarter("2026-12-10T04:59:59Z").provenance.note
     assert "2026-12-09" in quarter("2026-12-10T05:00:00Z").provenance.note
+
+
+def test_only_reported_observation_windows_ground_the_narrative():
+    observations = [
+        {"id": "obs:ETH-USD:index:deribit:dvol_30d"},
+        {"id": "obs:dataset:coingecko:global:market_cap_change_24h"},
+    ]
+    assert {24, 30} <= set(embedded_numbers(observations))
+    assert 30 not in embedded_numbers(observations[1:])
+    assert 24 not in embedded_numbers(observations[:1])
