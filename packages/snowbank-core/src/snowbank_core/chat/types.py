@@ -84,7 +84,12 @@ class FormFieldSpec(StrictModel):
 
 
 class WatchCondition(StrictModel):
-    """One machine-checkable condition taken from a response (never invented by the chat layer)."""
+    """One machine-checkable condition taken from a response (never invented by the chat layer).
+
+    Semantics: the alert fires when ``current <comparator> threshold`` becomes true on a re-check.
+    ``id`` must be stable across runs of the same request so the chat layer can match a re-check's
+    conditions (from ``watch_spec`` on the new response) to the stored ones.
+    """
 
     id: str
     description: str = Field(max_length=240)
