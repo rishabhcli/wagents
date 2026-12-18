@@ -200,7 +200,8 @@ def narrative_task(facts: dict[str, Any], feedback: list[str]) -> InferenceTask[
         instructions=(
             "Write the portfolio explanation for a trader. Use only numbers that appear in the facts, written the "
             "same way or as a percentage of the same value; do not compute new numbers (no sums, differences or "
-            "ratios). Say plainly when the decision is no position or a rejection. Name the execution mode."
+            "ratios). Say plainly when the decision is no position or a rejection. Name the execution mode. Describe "
+            "each leg by its stated role: hedge legs are protection bought at an expected cost, not bets on their own."
             + extra
         ),
         input={"facts": facts},

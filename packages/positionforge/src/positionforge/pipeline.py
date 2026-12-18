@@ -67,6 +67,28 @@ class Plan:
     rejection: list[str] = field(default_factory=list)
 
 
+def fact_numbers(facts: Any) -> list[float]:
+    """Every number in the facts, including numbers written inside strings (trigger levels, reasons)."""
+    from snowbank_core.inference.grounding import find_numbers
+    from snowbank_core.runtime import collect_numbers
+
+    numbers = collect_numbers(facts)
+
+    def walk(obj: Any) -> None:
+        if isinstance(obj, str):
+            numbers.extend(v for _, v, _ in find_numbers(obj))
+        elif isinstance(obj, dict):
+            for v in obj.values():
+                walk(v)
+        elif isinstance(obj, list | tuple):
+            for v in obj:
+                walk(v)
+
+    walk(facts)
+    numbers += [n * 100 for n in numbers if abs(n) <= 1.5]
+    return numbers
+
+
 def _side_mid(snap: InstrumentSnapshot, side: Side) -> float | None:
     label = "perp" if side in PERP_SIDES else side.value
     book = next((b for b in snap.books if b.side_label == label), None)
@@ -945,7 +967,11 @@ class Pipeline:
             "currency": self.req.currency,
             "as_of": self.as_of.isoformat(),
             "allocation": [
-                {"instrument": a.instrument_id, "side": a.side.value if a.side else None, "size": r(a.size, 6),
+                {"instrument": a.instrument_id,
+                 "role": next((("hedge leg (protection; may cost expected value)" if a.instrument_id == g.key.split("+")[1]
+                                else "primary leg of a hedged pair") for g in plan.groups
+                               if "+" in g.key and a.instrument_id in g.key.split("+")), "standalone position"),
+                 "side": a.side.value if a.side else None, "size": r(a.size, 6),
                  "notional": r(a.notional), "expected_pnl": r(a.expected_pnl), "worst_case_pnl": r(a.worst_case_pnl),
                  "max_loss_bound": r(a.max_loss_bound)}
                 for a in allocation
@@ -965,10 +991,8 @@ class Pipeline:
             "not_traded": plan.no_edge,
             "rejection_reasons": rejection,
         }
-        from snowbank_core.runtime import collect_numbers
-
-        numbers = collect_numbers(facts)
-        numbers += [n * 100 for n in numbers if abs(n) <= 1.5]
+        facts["reporting_conventions"] = {"percentiles": [5, 50, 95], "cvar_confidence": self.req.limits.cvar_confidence}
+        numbers = fact_numbers(facts)
         grounded = run_grounded(
             self.ctx.engine,
             lambda fb: narrative_task(facts, fb),
