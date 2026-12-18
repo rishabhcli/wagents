@@ -140,6 +140,15 @@ def build_cli(
         p_chat.add_argument("text")
         p_chat.add_argument("--target", default=product)
         p_chat.add_argument("--port", type=int, default=8009, help="client agent port")
+        p_chat.add_argument("--timeout", type=float, default=600, help="seconds to wait for the final reply")
+        p_chat.add_argument(
+            "--select",
+            type=int,
+            action="append",
+            default=[],
+            metavar="N",
+            help="press button N on the reply's card (repeat for later turns)",
+        )
 
         p_schema = sub.add_parser("schema", help="print a JSON Schema")
         p_schema.add_argument("which", choices=["request", "response"])
@@ -253,7 +262,15 @@ def build_cli(
             if args.command == "chat":
                 from snowbank_core.agent import chat_with_agent
 
-                print(chat_with_agent(settings, target=args.target, text=args.text, port=args.port))
+                chat_with_agent(
+                    settings,
+                    target=args.target,
+                    text=args.text,
+                    port=args.port,
+                    timeout=args.timeout,
+                    select=args.select,
+                    on_message=lambda reply: print(reply + "\n", flush=True),
+                )
                 return EXIT_OK
         except RequestValidationError as exc:
             _print_validation(exc)
