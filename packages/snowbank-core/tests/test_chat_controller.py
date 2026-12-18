@@ -476,6 +476,14 @@ def test_help_lists_capabilities_and_starter_prompt_carousel(tmp_path: Path) -> 
     assert "Toy sizing agent" in again.text()
 
 
+def test_discovery_question_replies_without_running_a_job(tmp_path: Path) -> None:
+    service, controller = make(tmp_path)
+    for question in ("Briefly describe what you do and give an example.", "Hi! What can you do? Show a sample."):
+        (msg,) = say(controller, question)
+        assert ends(msg) and service.description in msg.text() and service.starter_prompts[0] in msg.text()
+    assert not service.runs
+
+
 def test_full_report_is_split_into_chunks(tmp_path: Path) -> None:
     service, controller = make(tmp_path)
     service.report_size = 2_000  # ~70 kB report

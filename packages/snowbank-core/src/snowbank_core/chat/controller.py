@@ -71,6 +71,13 @@ _HELP = re.compile(
     r"how does (this|it) work|how do i use (this|you))\s*[?.!]*\s*$",
     re.I,
 )
+# Discovery clients often ask for a short introduction and example in one turn.
+_INTRO = re.compile(
+    r"\b(?:what (?:can you do|do you do|are your (?:capabilities|skills|services))|"
+    r"introduce yourself|(?:describe|explain|summarize|list) (?:briefly )?"
+    r"(?:yourself|your (?:purpose|capabilities|services|skills)|what you (?:can )?do))\b",
+    re.I,
+)
 _GREETING = re.compile(
     r"^\s*(hi|hello|hey|hiya|yo|gm|good (morning|afternoon|evening)|greetings)(\s+[\w.-]+)?\s*[!.,?]*\s*$", re.I
 )
@@ -383,6 +390,11 @@ class ChatController:
         words = len(text.split())
         if _HELP.match(text) or _GREETING.match(text):
             yield self._help(sender)
+            return
+        if words <= 80 and _INTRO.search(text):
+            prompts = self.service.starter_prompts
+            example = f'\n\nTry “{prompts[0]}”' if prompts else ""
+            yield self._final(sender, f"{self.service.description}{example}")
             return
         if _ALERTS.match(text):
             yield self._final(sender, self.watches.alerts_text(sender))
