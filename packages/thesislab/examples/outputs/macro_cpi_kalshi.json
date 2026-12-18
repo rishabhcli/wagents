@@ -1,0 +1,1327 @@
+{
+  "schema_version": "thesislab.v1",
+  "status": "partial",
+  "metadata": {
+    "request_id": "the-0a9e7eb84605493caace",
+    "product": "thesislab",
+    "product_version": "0.1.0",
+    "schema_version": "thesislab.v1",
+    "started_at": "2026-12-18T14:55:32.179754Z",
+    "finished_at": "2026-12-18T14:55:32.227899Z",
+    "duration_ms": 48.1,
+    "as_of": "2026-12-18T10:46:42Z",
+    "data_mode": "fixture",
+    "inference": {
+      "configured_mode": "fixture",
+      "model_id": "us.anthropic.claude-opus-4-6-v1",
+      "calls": [
+        {
+          "task": "thesislab.dossier_narrative",
+          "prompt_version": "thesislab.narrative.2026-12-18.2",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "305c7443c6ef99aaaabe804be012a27930ec71d5342545d7356eb125f217f31e",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T11:11:46.088906Z",
+          "latency_ms": null,
+          "input_tokens": 4590,
+          "output_tokens": 1109,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "thesislab.extract_evidence",
+          "prompt_version": "thesislab.extract.2026-12-18.3",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "5931753c25a34f00ab377023f3416a4eeb1f2f64c769fb38bb5215d2225fcceb",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T11:11:13.655538Z",
+          "latency_ms": null,
+          "input_tokens": 2361,
+          "output_tokens": 699,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "thesislab.extract_evidence",
+          "prompt_version": "thesislab.extract.2026-12-18.3",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "66faad7093c546c71b6e25ad1f515dc2c36f97705b2215e8e18c9079d5b4093c",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T11:11:09.752193Z",
+          "latency_ms": null,
+          "input_tokens": 2229,
+          "output_tokens": 428,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "thesislab.extract_evidence",
+          "prompt_version": "thesislab.extract.2026-12-18.3",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "db536bdbf27d62b9bae6a6ed99d2e90f8d6c3f7e34a5170d155fc1c576a55546",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T11:11:24.671527Z",
+          "latency_ms": null,
+          "input_tokens": 2398,
+          "output_tokens": 764,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "thesislab.frame_question",
+          "prompt_version": "thesislab.frame.2026-12-18.1",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "455f4c873828879e4e463c74bde589413f8538150fd5958c0be91b7d4e0a6577",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:50:19.019593Z",
+          "latency_ms": null,
+          "input_tokens": 2601,
+          "output_tokens": 879,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        }
+      ]
+    },
+    "code_version": "22f022812041",
+    "config_fingerprint": "175e17ca3ba9e793",
+    "input_sha256": "39c36c3ebaeeebb1320adda40daedc74784cf5d8be412aeb94fd6d0740a4b7a9",
+    "rng_seed": 969108542
+  },
+  "question": "Will US CPI-U (seasonally adjusted) rise by more than -0.1% month over month in December 2026, as Kalshi market KXCPI-26DEC-T-0.1 resolves?",
+  "hypothesis": "After a negative November print, energy-led disinflation keeps December CPI at or below -0.1% month over month.",
+  "target": {
+    "kind": "threshold",
+    "description": "BLS CPI-U all items, seasonally adjusted (series CUSR0000SA0), December 2026 month-over-month percent change, as reported to one decimal place, is greater than -0.1%.",
+    "observable": {
+      "source": "bls",
+      "series": "CUSR0000SA0",
+      "transform": "pct_change_mom",
+      "frequency": "monthly",
+      "reference_period": "2026-12"
+    },
+    "comparator": ">",
+    "threshold": -0.1,
+    "effective_threshold": -0.05,
+    "unit": "percent",
+    "resolution_time": "2027-01-13T13:30:00Z",
+    "resolution_source": "BLS CPI news release, seasonally adjusted all-items CPI-U, as referenced by Kalshi KXCPI",
+    "horizon_hours": 626.72,
+    "filled_by_model": [],
+    "ambiguities": [
+      "Whether 'increases by more than -0.1%' means strictly greater than -0.1% or greater than or equal to -0.1% (the market text says 'more than', implying strict inequality)",
+      "Seasonal-factor revisions could change the reported value after initial publication; resolution appears to use the first-published figure",
+      "A federal government shutdown could delay publication and extend the expiration date, shifting the resolution timeline",
+      "The target description specifies series CUSR0000SA0 but the Kalshi rules text does not explicitly name the series; it references the BLS CPI broadly"
+    ]
+  },
+  "competing_hypotheses": [
+    "Shelter and core services inflation offset the energy decline in December",
+    "Seasonal-factor revisions move the reported December print",
+    "(model-suggested) Shelter and core services inflation offset the energy decline in December, pushing MoM CPI above -0.1%",
+    "(model-suggested) Seasonal-factor revisions move the reported December print relative to expectations",
+    "(model-suggested) Energy-led disinflation keeps December CPI at or below -0.1% month over month",
+    "(model-suggested) A broad-based demand slowdown reinforces the energy decline, pulling CPI further negative"
+  ],
+  "probability": {
+    "lower": 0.5031,
+    "median": 0.5706,
+    "upper": 0.6483,
+    "level": 0.9,
+    "width": 0.1451,
+    "method": "log-pool + Bayesian LR update; Monte Carlo credible interval",
+    "within_acceptable_uncertainty": true
+  },
+  "combination_method": "Weighted logarithmic pooling of estimator families (weights = declared base × walk-forward skill, Dirichlet-perturbed), then Bayesian log-likelihood-ratio updates from adjustment families; 20000 seeded Monte Carlo draws (seed 969108542).",
+  "model_averaging_alternative": {
+    "lower": 0.4783,
+    "median": 0.5312,
+    "upper": 0.587,
+    "level": 0.9,
+    "width": 0.1087,
+    "method": "linear pool (model averaging) + same LR updates",
+    "within_acceptable_uncertainty": true
+  },
+  "signal_families": [
+    {
+      "family": "market_model",
+      "role": "estimator",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "target is not a price level observed on Binance or FRED"
+    },
+    {
+      "family": "macro_model",
+      "role": "estimator",
+      "status": "used",
+      "probability": {
+        "lower": 0.3153,
+        "median": 0.3919,
+        "upper": 0.4742,
+        "level": 0.9,
+        "width": 0.1589,
+        "method": "family logit-normal 90% interval",
+        "within_acceptable_uncertainty": true
+      },
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.3407,
+      "method": "nowcast regression: target change = a + b × driver change (same month, first 2 driver observation(s) of each month), last 60 months; prediction-interval and parameter uncertainty sampled",
+      "inputs": [
+        {
+          "name": "latest pct_change_mom",
+          "value": -0.083,
+          "unit": "percent",
+          "provenance": {
+            "source": "bls",
+            "endpoint": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:47:01.783044Z",
+            "source_timestamp": "2026-11-01T00:00:00Z",
+            "data_status": "fixture",
+            "fixture_id": "bls/series_CUSR0000SA0_2017-2026.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "CUSR0000SA0.value",
+            "raw_value": "-0.08296886297098904",
+            "content_sha256": "4916c22f8c3a94a9f22d2513e069aaf1d121d15f1f5aad9704b220b107073572",
+            "note": "pct_change_mom computed from CUSR0000SA0"
+          }
+        },
+        {
+          "name": "GASREGW change in 2026-12 (first 2 observation(s))",
+          "value": -10.2487,
+          "unit": "percent",
+          "provenance": {
+            "source": "fred",
+            "endpoint": "https://api.stlouisfed.org/fred/series/observations?series_id=GASREGW&api_key=[REDACTED]&file_type=json",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:47:01.786629Z",
+            "source_timestamp": "2026-12-14T00:00:00Z",
+            "data_status": "fixture",
+            "fixture_id": "fred/series_GASREGW.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "GASREGW.value",
+            "raw_value": "3.393",
+            "content_sha256": "ff6ce93fe944fe5bebc1cef368266fa28f1607415466590ceba370c14ef8ada7",
+            "note": "average of the month's first 2 observation(s) vs prior month average"
+          }
+        }
+      ],
+      "rationale": "driver change -10.25% in 2026-12 (first 2 obs) → nowcast -0.106 (slope 0.0408, residual sd 0.197) vs effective threshold -0.050",
+      "walk_forward": {
+        "family": "macro_model",
+        "n_cases": 81,
+        "window": "2020-02 → 2026-11 (monthly prints; rolling 60-month refit; driver GASREGW limited to the first 2 observation(s) of each month, as at as_of)",
+        "brier": 0.0622,
+        "log_loss": 0.2126,
+        "baseline": "expanding-window base rate",
+        "baseline_brier": 0.0593,
+        "baseline_log_loss": 0.2399,
+        "brier_skill": -0.0493,
+        "positives": 76,
+        "effective_cases": 81.0,
+        "brier_difference": 0.0029,
+        "brier_difference_se": 0.0146,
+        "skill_significant": false
+      },
+      "reason": null
+    },
+    {
+      "family": "prediction_market",
+      "role": "estimator",
+      "status": "used",
+      "probability": {
+        "lower": 0.4244,
+        "median": 0.465,
+        "upper": 0.5061,
+        "level": 0.9,
+        "width": 0.0817,
+        "method": "family logit-normal 90% interval",
+        "within_acceptable_uncertainty": true
+      },
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.4703,
+      "method": "market-implied probability (mid); spread mapped to logit uncertainty; treated as one prior, not truth",
+      "inputs": [
+        {
+          "name": "kalshi KXCPI-26DEC-T-0.1 mid",
+          "value": 0.46499999999999997,
+          "unit": "probability",
+          "provenance": {
+            "source": "kalshi",
+            "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXCPI-26DEC-T-0.1",
+            "document": "KXCPI-26DEC-T-0.1",
+            "retrieved_at": "2026-12-18T10:47:01.862889Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "kalshi/market_KXCPI-26DEC-T-0.1.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "yes_bid/yes_ask",
+            "raw_value": "0.46/0.47",
+            "content_sha256": "52fe4c2d43f5ca28b512a9caf90359dc4198f37469a29447ac6ca61f15f544a2",
+            "note": null
+          }
+        }
+      ],
+      "rationale": "mid of bid 0.460 / ask 0.470 [kalshi KXCPI-26DEC-T-0.1; same event: True — strike, comparator, close time and rules text match the target]",
+      "walk_forward": null,
+      "reason": null
+    },
+    {
+      "family": "historical_analogues",
+      "role": "estimator",
+      "status": "used",
+      "probability": {
+        "lower": 0.8821,
+        "median": 0.9319,
+        "upper": 0.9616,
+        "level": 0.9,
+        "width": 0.0796,
+        "method": "family logit-normal 90% interval",
+        "within_acceptable_uncertainty": true
+      },
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.189,
+      "method": "Beta-Jeffreys posterior on the historical frequency of prints meeting the condition",
+      "inputs": [
+        {
+          "name": "history_prints",
+          "value": 117.0,
+          "unit": "prints",
+          "provenance": {
+            "source": "bls",
+            "endpoint": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:47:01.783044Z",
+            "source_timestamp": "2026-11-01T00:00:00Z",
+            "data_status": "fixture",
+            "fixture_id": "bls/series_CUSR0000SA0_2017-2026.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "CUSR0000SA0.value",
+            "raw_value": "-0.08296886297098904",
+            "content_sha256": "4916c22f8c3a94a9f22d2513e069aaf1d121d15f1f5aad9704b220b107073572",
+            "note": null
+          }
+        }
+      ],
+      "rationale": "109 of 117 historical prints met the condition",
+      "walk_forward": null,
+      "reason": null
+    },
+    {
+      "family": "funding_liquidity",
+      "role": "adjustment",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "no perpetual venues supplied"
+    },
+    {
+      "family": "physical_constraints",
+      "role": "adjustment",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "physical family not allowed"
+    },
+    {
+      "family": "literature",
+      "role": "adjustment",
+      "status": "used",
+      "probability": null,
+      "log_likelihood_ratio": 0.015,
+      "log_lr_range": [
+        0.0075,
+        0.0225
+      ],
+      "weight": 0.0,
+      "method": "Σ graded log LRs with geometric discount 0.5^rank for correlated studies, capped at ±0.5",
+      "inputs": [],
+      "rationale": "1 directional evidence item(s) from E2",
+      "walk_forward": null,
+      "reason": null
+    },
+    {
+      "family": "company_industry",
+      "role": "adjustment",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "company family not allowed"
+    },
+    {
+      "family": "prior",
+      "role": "estimator",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "no prior supplied"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "family": "literature",
+      "citation": {
+        "source_id": "nyfed_lse:https://libertystreeteconomics.newyorkfed.org/2026/02/seeing-through-the-shutdowns-missing-inflation-data/",
+        "title": "Seeing Through the Shutdown’s Missing Inflation Data",
+        "authors": [],
+        "year": 2026,
+        "venue": "NY Fed Liberty Street Economics",
+        "url": "https://libertystreeteconomics.newyorkfed.org/2026/02/seeing-through-the-shutdowns-missing-inflation-data/",
+        "doi": null,
+        "arxiv_id": null,
+        "text_basis": "summary"
+      },
+      "claim": "The MCT model estimates that the aggregate inflation trend for December 2025 stands at 2.83 percent, up from 2.55 percent in September 2025, indicating persistent underlying inflation pressures.",
+      "passage": "Once the full data set is used, the aggregate trend for December stands at 2.83 percent, an increase from 2.55 percent in September.",
+      "passage_verified": true,
+      "evidence_type": "descriptive",
+      "identification": "structural_model",
+      "direction": "supports",
+      "grade": "D",
+      "log_likelihood_ratio": 0.0,
+      "sample": "U.S. PCE/CPI sectoral inflation data through December (period affected by government shutdown, with missing October/November entries)",
+      "assumptions": [
+        "The MCT model correctly decomposes inflation into persistent trend and transitory components",
+        "Missing data are handled appropriately by the model's framework"
+      ],
+      "limitations": [
+        "The trend estimate is for PCE-based inflation, not CPI-U month-over-month change which is the target",
+        "The document discusses a period affected by a government shutdown (likely late 2025), not December 2026",
+        "Annualized trend rate does not directly translate to a single month-over-month CPI reading"
+      ],
+      "interpretation": "An underlying inflation trend of 2.83% annualized suggests monthly inflation readings are more likely to be positive (roughly +0.2% per month), making it very likely that any given month's CPI m/m change exceeds -0.1%. However, this pertains to a different period than the December 2026 target.",
+      "caveat": "the claim states 2025, which the quoted passage does not; graded D (no weight) because the period it describes is not established by the source text",
+      "provenance": {
+        "source": "central_bank_research",
+        "endpoint": "https://libertystreeteconomics.newyorkfed.org/feed/",
+        "document": "https://libertystreeteconomics.newyorkfed.org/2026/02/seeing-through-the-shutdowns-missing-inflation-data/",
+        "retrieved_at": "2026-12-18T10:47:02.480897Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "central_bank_research/feed_nyfed_lse.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "12673000cb60f8667e547604a2dc3ccbc5b7a4f757cb73339b85c18f4367a2d7",
+        "note": "claim 1 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E2",
+      "family": "literature",
+      "citation": {
+        "source_id": "nyfed_lse:https://libertystreeteconomics.newyorkfed.org/2026/02/seeing-through-the-shutdowns-missing-inflation-data/",
+        "title": "Seeing Through the Shutdown’s Missing Inflation Data",
+        "authors": [],
+        "year": 2026,
+        "venue": "NY Fed Liberty Street Economics",
+        "url": "https://libertystreeteconomics.newyorkfed.org/2026/02/seeing-through-the-shutdowns-missing-inflation-data/",
+        "doi": null,
+        "arxiv_id": null,
+        "text_basis": "summary"
+      },
+      "claim": "The apparent deceleration in price pressures seen in November's fragmented data was largely transitory and reversed when December data were integrated.",
+      "passage": "while the fragmented data from November initially signaled a deceleration in price pressures, the integration of December data indicates that these reductions were largely transitory.",
+      "passage_verified": true,
+      "evidence_type": "descriptive",
+      "identification": "structural_model",
+      "direction": "supports",
+      "grade": "C",
+      "log_likelihood_ratio": 0.015,
+      "sample": "U.S. inflation data, November-December period during government shutdown",
+      "assumptions": [
+        "MCT model's decomposition into trend and transitory components is reliable"
+      ],
+      "limitations": [
+        "This finding is about a specific historical episode (government shutdown period), not a general forecast for December 2026",
+        "The transitory nature of a past deceleration does not necessarily predict future behavior"
+      ],
+      "interpretation": "The finding that apparent disinflation was transitory rather than persistent suggests underlying inflation remains firm, which contextually supports the view that monthly CPI readings are unlikely to fall below -0.1%. However, this is about a different time period than the target.",
+      "caveat": null,
+      "provenance": {
+        "source": "central_bank_research",
+        "endpoint": "https://libertystreeteconomics.newyorkfed.org/feed/",
+        "document": "https://libertystreeteconomics.newyorkfed.org/2026/02/seeing-through-the-shutdowns-missing-inflation-data/",
+        "retrieved_at": "2026-12-18T10:47:02.480897Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "central_bank_research/feed_nyfed_lse.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "12673000cb60f8667e547604a2dc3ccbc5b7a4f757cb73339b85c18f4367a2d7",
+        "note": "claim 2 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E3",
+      "family": "literature",
+      "citation": {
+        "source_id": "fed_notes:https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html",
+        "title": "FEDS Note: Residual Seasonality in Core Consumer Price Inflation: An Update",
+        "authors": [],
+        "year": 2026,
+        "venue": "Federal Reserve FEDS Notes",
+        "url": "https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html",
+        "doi": null,
+        "arxiv_id": null,
+        "text_basis": "summary"
+      },
+      "claim": "The monthly index for core PCE prices shows suspected residual seasonality after seasonal adjustment, which is relevant to understanding potential seasonal distortions in related consumer price indices like CPI-U.",
+      "passage": "The monthly index for core PCE prices, which is only available on a seasonally-adjusted basis, is one macroeconomic time series suspected of showing residual seasonality.",
+      "passage_verified": true,
+      "evidence_type": "descriptive",
+      "identification": "descriptive_statistics",
+      "direction": "neutral",
+      "grade": "C",
+      "log_likelihood_ratio": 0.0,
+      "sample": null,
+      "assumptions": [
+        "Residual seasonality in core PCE prices may imply analogous issues in other seasonally adjusted price indices"
+      ],
+      "limitations": [
+        "Document is about core PCE prices, not CPI-U all items",
+        "Only a summary is available, not the full analysis",
+        "No quantitative findings are presented in the available text"
+      ],
+      "interpretation": "The document addresses residual seasonality in seasonally adjusted consumer price data. While it focuses on core PCE rather than CPI-U, the concept of residual seasonality in price indices is methodologically relevant to understanding potential seasonal patterns in the CPI-U series that is the target. However, the available text provides no directional evidence on whether December 2026 CPI-U MoM change will exceed -0.1%.",
+      "caveat": null,
+      "provenance": {
+        "source": "central_bank_research",
+        "endpoint": "https://www.federalreserve.gov/feeds/feds_notes.xml",
+        "document": "https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html",
+        "retrieved_at": "2026-12-18T10:47:02.177879Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "central_bank_research/feed_fed_notes.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "bbf68def45677c81618e01dbe4ab1aebfa8ed2ce86ade0f084bf98f90220a719",
+        "note": "claim 1 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E4",
+      "family": "literature",
+      "citation": {
+        "source_id": "fed_ifdp:https://www.federalreserve.gov/econres/ifdp/attention-allocation-and-belief-distortions.htm",
+        "title": "IFDP Paper: Attention Allocation and Belief Distortions",
+        "authors": [],
+        "year": 2026,
+        "venue": "Federal Reserve IFDP",
+        "url": "https://www.federalreserve.gov/econres/ifdp/attention-allocation-and-belief-distortions.htm",
+        "doi": null,
+        "arxiv_id": null,
+        "text_basis": "summary"
+      },
+      "claim": "Attention allocation to unfavorable news increases household inflation expectation bias, while attention to favorable news decreases it, with past and present attention accounting for up to 70% of observed forecast bias.",
+      "passage": "Shifting attention toward unfavorable (favorable) economic news increases (decreases) forecast bias substantially, while dropping attention to an unfavorable topic has little effect. ... We find that past and present attention to news together account for up to 70 percent of observed forecast bias, with the current attention component rising sharply during recessions and large negative news events.",
+      "passage_verified": true,
+      "evidence_type": "causal",
+      "identification": "quasi_experimental",
+      "direction": "neutral",
+      "grade": "A",
+      "log_likelihood_ratio": 0.0,
+      "sample": "Michigan Survey of Consumers microdata, households, period not specified in summary",
+      "assumptions": [
+        "Inflation expectation bias is measured relative to a real-time machine-learning full-information benchmark",
+        "Attention allocation is self-reported by households"
+      ],
+      "limitations": [
+        "Paper studies expectation bias formation, not actual inflation outcomes",
+        "Summary does not specify sample period or frequency",
+        "No direct link to CPI-U realized values"
+      ],
+      "interpretation": "This finding describes how consumer inflation expectations diverge from a rational benchmark due to attention allocation. It informs the mechanism of inflation expectation formation but does not directly bear on whether December 2026 CPI-U MoM will exceed -0.1%. It is relevant only as context for understanding survey-based inflation expectations, not realized inflation.",
+      "caveat": null,
+      "provenance": {
+        "source": "central_bank_research",
+        "endpoint": "https://www.federalreserve.gov/feeds/ifdp.xml",
+        "document": "https://www.federalreserve.gov/econres/ifdp/attention-allocation-and-belief-distortions.htm",
+        "retrieved_at": "2026-12-18T10:47:02.303952Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "central_bank_research/feed_fed_ifdp.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "aa93192c5e30708d03c50255d21da154346506a89214e17c03cb92d98f26175b",
+        "note": "claim 1 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E5",
+      "family": "literature",
+      "citation": {
+        "source_id": "fed_ifdp:https://www.federalreserve.gov/econres/ifdp/attention-allocation-and-belief-distortions.htm",
+        "title": "IFDP Paper: Attention Allocation and Belief Distortions",
+        "authors": [],
+        "year": 2026,
+        "venue": "Federal Reserve IFDP",
+        "url": "https://www.federalreserve.gov/econres/ifdp/attention-allocation-and-belief-distortions.htm",
+        "doi": null,
+        "arxiv_id": null,
+        "text_basis": "summary"
+      },
+      "claim": "The largest increases in inflation forecast bias come not from inflation news itself but from attention to unfavorable social, political, and geopolitical narratives.",
+      "passage": "The largest bias increases come not from inflation news itself, but from attention to unfavorable social, political, and geopolitical narratives.",
+      "passage_verified": true,
+      "evidence_type": "descriptive",
+      "identification": "quasi_experimental",
+      "direction": "neutral",
+      "grade": "C",
+      "log_likelihood_ratio": 0.0,
+      "sample": "Michigan Survey of Consumers microdata",
+      "assumptions": [
+        "News topics are classifiable into inflation vs. social/political/geopolitical categories"
+      ],
+      "limitations": [
+        "Describes expectation bias drivers, not actual inflation dynamics",
+        "No quantitative link to CPI-U outcomes"
+      ],
+      "interpretation": "This suggests that inflation expectation bias is driven more by non-economic sentiment than by inflation-specific news. This is relevant to understanding why consumer inflation expectations may diverge from actual CPI outcomes but does not inform the direction of actual December 2026 CPI-U.",
+      "caveat": null,
+      "provenance": {
+        "source": "central_bank_research",
+        "endpoint": "https://www.federalreserve.gov/feeds/ifdp.xml",
+        "document": "https://www.federalreserve.gov/econres/ifdp/attention-allocation-and-belief-distortions.htm",
+        "retrieved_at": "2026-12-18T10:47:02.303952Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "central_bank_research/feed_fed_ifdp.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "aa93192c5e30708d03c50255d21da154346506a89214e17c03cb92d98f26175b",
+        "note": "claim 2 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    }
+  ],
+  "strongest_opposing_evidence": [
+    "macro_model",
+    "prediction_market"
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "A1",
+      "text": "Signal families are conditionally independent given the target after declared weighting; correlated literature is discounted geometrically.",
+      "kind": "model",
+      "source_id": null
+    },
+    {
+      "assumption_id": "A2",
+      "text": "Prediction markets are one prior among several, never ground truth; a market that resolves at a different time is context only, and one that settles on a different definition at the same time gets half weight and wider uncertainty; neither is ever traded.",
+      "kind": "model",
+      "source_id": null
+    },
+    {
+      "assumption_id": "A3",
+      "text": "The probability range is the central credible interval of the Monte Carlo posterior, not a frequentist confidence interval.",
+      "kind": "model",
+      "source_id": null
+    },
+    {
+      "assumption_id": "A4",
+      "text": "The resolution source reports 1 decimal(s); the threshold is applied to the unrounded value accordingly.",
+      "kind": "data",
+      "source_id": null
+    },
+    {
+      "assumption_id": "A5",
+      "text": "The MCT model correctly decomposes inflation into persistent trend and transitory components",
+      "kind": "extracted",
+      "source_id": "nyfed_lse:https://libertystreeteconomics.newyorkfed.org/2026/02/seeing-through-the-shutdowns-missing-inflation-data/"
+    },
+    {
+      "assumption_id": "A6",
+      "text": "Missing data are handled appropriately by the model's framework",
+      "kind": "extracted",
+      "source_id": "nyfed_lse:https://libertystreeteconomics.newyorkfed.org/2026/02/seeing-through-the-shutdowns-missing-inflation-data/"
+    },
+    {
+      "assumption_id": "A7",
+      "text": "MCT model's decomposition into trend and transitory components is reliable",
+      "kind": "extracted",
+      "source_id": "nyfed_lse:https://libertystreeteconomics.newyorkfed.org/2026/02/seeing-through-the-shutdowns-missing-inflation-data/"
+    },
+    {
+      "assumption_id": "A8",
+      "text": "Residual seasonality in core PCE prices may imply analogous issues in other seasonally adjusted price indices",
+      "kind": "extracted",
+      "source_id": "fed_notes:https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html"
+    },
+    {
+      "assumption_id": "A9",
+      "text": "Inflation expectation bias is measured relative to a real-time machine-learning full-information benchmark",
+      "kind": "extracted",
+      "source_id": "fed_ifdp:https://www.federalreserve.gov/econres/ifdp/attention-allocation-and-belief-distortions.htm"
+    },
+    {
+      "assumption_id": "A10",
+      "text": "Attention allocation is self-reported by households",
+      "kind": "extracted",
+      "source_id": "fed_ifdp:https://www.federalreserve.gov/econres/ifdp/attention-allocation-and-belief-distortions.htm"
+    },
+    {
+      "assumption_id": "A11",
+      "text": "News topics are classifiable into inflation vs. social/political/geopolitical categories",
+      "kind": "extracted",
+      "source_id": "fed_ifdp:https://www.federalreserve.gov/econres/ifdp/attention-allocation-and-belief-distortions.htm"
+    }
+  ],
+  "equations": [
+    {
+      "equation_id": "M1",
+      "expression": "logit P = Σᵢ wᵢ·logit pᵢ + Σⱼ ℓⱼ",
+      "meaning": "posterior log-odds: weighted log pool of estimator families plus log likelihood ratios of adjustment families",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M2",
+      "expression": "wᵢ ∝ w₀ᵢ·clip(1 + 2·BSSᵢ, 0.1, 2)·sᵢ, w ~ Dirichlet(60·w)",
+      "meaning": "declared base weight × walk-forward Brier-skill multiplier (losses penalised twice as hard as gains are rewarded) × market scale sᵢ (prediction markets only: same-event factor × liquidity clip(log₁₀(volume+1)/4, 0.5, 1.5)), with Dirichlet weight uncertainty",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M3",
+      "expression": "Δy_m = a + b·Δx_m + ε, ε ~ N(0, s²)",
+      "meaning": "nowcast: the target's change regressed on the same-month change of a higher-frequency driver; prediction-interval and parameter uncertainty sampled",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M4",
+      "expression": "p ~ Beta(k_eff + ½, n_eff − k_eff + ½), n_eff = n / h",
+      "meaning": "base rate of the same relative move over the same horizon",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M5",
+      "expression": "ℓ_lit = Σ_r 0.5^r·sign·g(grade)·rel, |ℓ_lit| ≤ 0.5",
+      "meaning": "graded evidence: A 0.20, B 0.12, C 0.05, D 0; relevance weights 1/0.6/0.3",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M6",
+      "expression": "f* = (p − c)/(1 − c), f = min(k·f*, f_max)",
+      "meaning": "fractional Kelly at the conservative probability bound",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M7",
+      "expression": "CE = u⁻¹(p·u(W + n(1−c)) + (1−p)·u(W − n·c)) − W, u CRRA(γ)",
+      "meaning": "expected-utility check",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    }
+  ],
+  "scenario_tree": [
+    {
+      "node_id": "S1",
+      "label": "all simulated states",
+      "condition": "unconditional posterior",
+      "branch_probability": 1.0,
+      "event_probability": {
+        "lower": 0.5031,
+        "median": 0.5706,
+        "upper": 0.6483,
+        "level": 0.9,
+        "width": 0.1451,
+        "method": "posterior",
+        "within_acceptable_uncertainty": true
+      },
+      "driver": "macro_model",
+      "children": [
+        {
+          "node_id": "S1.1",
+          "label": "low macro model",
+          "condition": "macro_model draw in its lowest tercile",
+          "branch_probability": 0.3333,
+          "event_probability": {
+            "lower": 0.4862,
+            "median": 0.5515,
+            "upper": 0.6273,
+            "level": 0.9,
+            "width": 0.1411,
+            "method": "posterior draws within the branch",
+            "within_acceptable_uncertainty": true
+          },
+          "driver": "macro_model",
+          "children": []
+        },
+        {
+          "node_id": "S1.2",
+          "label": "base macro model",
+          "condition": "macro_model draw in its middle tercile",
+          "branch_probability": 0.3333,
+          "event_probability": {
+            "lower": 0.5101,
+            "median": 0.5693,
+            "upper": 0.6442,
+            "level": 0.9,
+            "width": 0.1341,
+            "method": "posterior draws within the branch",
+            "within_acceptable_uncertainty": true
+          },
+          "driver": "macro_model",
+          "children": []
+        },
+        {
+          "node_id": "S1.3",
+          "label": "high macro model",
+          "condition": "macro_model draw in its highest tercile",
+          "branch_probability": 0.3333,
+          "event_probability": {
+            "lower": 0.5288,
+            "median": 0.5891,
+            "upper": 0.6633,
+            "level": 0.9,
+            "width": 0.1345,
+            "method": "posterior draws within the branch",
+            "within_acceptable_uncertainty": true
+          },
+          "driver": "macro_model",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "ablation": [
+    {
+      "removed_family": "historical_analogues",
+      "median": 0.4377,
+      "lower": 0.3944,
+      "upper": 0.4799,
+      "width": 0.0855,
+      "width_change": -0.0597,
+      "decision": "no_position",
+      "decision_changed": false
+    },
+    {
+      "removed_family": "macro_model",
+      "median": 0.6582,
+      "lower": 0.5853,
+      "upper": 0.7353,
+      "width": 0.15,
+      "width_change": 0.0049,
+      "decision": "no_position",
+      "decision_changed": false
+    },
+    {
+      "removed_family": "prediction_market",
+      "median": 0.6596,
+      "lower": 0.5611,
+      "upper": 0.7515,
+      "width": 0.1903,
+      "width_change": 0.0452,
+      "decision": "no_position",
+      "decision_changed": false
+    },
+    {
+      "removed_family": "literature",
+      "median": 0.5677,
+      "lower": 0.4994,
+      "upper": 0.6445,
+      "width": 0.1451,
+      "width_change": -0.0001,
+      "decision": "no_position",
+      "decision_changed": false
+    }
+  ],
+  "sensitivity": [
+    {
+      "parameter": "weight[historical_analogues]",
+      "change": "×0.5",
+      "median": 0.5106,
+      "lower": 0.4532,
+      "upper": 0.5767
+    },
+    {
+      "parameter": "weight[historical_analogues]",
+      "change": "×2",
+      "median": 0.6583,
+      "lower": 0.5796,
+      "upper": 0.7405
+    },
+    {
+      "parameter": "weight[macro_model]",
+      "change": "×0.5",
+      "median": 0.606,
+      "lower": 0.5365,
+      "upper": 0.683
+    },
+    {
+      "parameter": "weight[macro_model]",
+      "change": "×2",
+      "median": 0.5261,
+      "lower": 0.4571,
+      "upper": 0.6032
+    },
+    {
+      "parameter": "weight[prediction_market]",
+      "change": "×0.5",
+      "median": 0.6023,
+      "lower": 0.5224,
+      "upper": 0.6873
+    },
+    {
+      "parameter": "weight[prediction_market]",
+      "change": "×2",
+      "median": 0.5381,
+      "lower": 0.4808,
+      "upper": 0.6049
+    },
+    {
+      "parameter": "log_lr[literature]",
+      "change": "×0",
+      "median": 0.5677,
+      "lower": 0.4994,
+      "upper": 0.6445
+    },
+    {
+      "parameter": "log_lr[literature]",
+      "change": "×2",
+      "median": 0.5749,
+      "lower": 0.5066,
+      "upper": 0.6511
+    }
+  ],
+  "walk_forward": [
+    {
+      "family": "macro_model",
+      "n_cases": 81,
+      "window": "2020-02 → 2026-11 (monthly prints; rolling 60-month refit; driver GASREGW limited to the first 2 observation(s) of each month, as at as_of)",
+      "brier": 0.0622,
+      "log_loss": 0.2126,
+      "baseline": "expanding-window base rate",
+      "baseline_brier": 0.0593,
+      "baseline_log_loss": 0.2399,
+      "brier_skill": -0.0493,
+      "positives": 76,
+      "effective_cases": 81.0,
+      "brier_difference": 0.0029,
+      "brier_difference_se": 0.0146,
+      "skill_significant": false
+    }
+  ],
+  "market_comparison": {
+    "market": {
+      "venue": "kalshi",
+      "market_id": "KXCPI-26DEC-T-0.1",
+      "title": "Will CPI rise more than -0.1% in December 2026?",
+      "settlement_text": "If the Consumer Price Index (CPI) increases by more than -0.1% in December 2026, as reported to one decimal place, then the market resolves to Yes. Please note: the Expiration Value is the single-decimal value published at the Source Agency. In the case of a delay in data caused by a federal government shutdown impacting the reliability of the Source Agency, the market’s latest Expiration Date will be extended to the sooner of the release of the Underlying or six months after the end of the government shutdown.",
+      "same_event": true,
+      "same_event_reason": "strike, comparator, close time and rules text match the target",
+      "yes_bid": 0.46,
+      "yes_ask": 0.47,
+      "mid": 0.46499999999999997,
+      "last": 0.45,
+      "volume": 94943.34,
+      "depth_at_ask": 11.56,
+      "close_time": "2027-01-13T13:29:00Z",
+      "provenance": {
+        "source": "kalshi",
+        "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXCPI-26DEC-T-0.1",
+        "document": "KXCPI-26DEC-T-0.1",
+        "retrieved_at": "2026-12-18T10:47:01.862889Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "kalshi/market_KXCPI-26DEC-T-0.1.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "yes_bid/yes_ask",
+        "raw_value": "0.46/0.47",
+        "content_sha256": "52fe4c2d43f5ca28b512a9caf90359dc4198f37469a29447ac6ca61f15f544a2",
+        "note": null
+      }
+    },
+    "model_lower": 0.5031,
+    "model_median": 0.5706,
+    "model_upper": 0.6483,
+    "fee_per_contract_yes": 0.0174,
+    "fee_per_contract_no": 0.0174,
+    "slippage": 0.01,
+    "cost_yes": 0.4974,
+    "cost_no": 0.5674,
+    "edge_yes_conservative": 0.0057,
+    "edge_no_conservative": -0.2157
+  },
+  "decision": {
+    "action": "no_position",
+    "execution": "paper",
+    "venue": "kalshi",
+    "market_id": "KXCPI-26DEC-T-0.1",
+    "contracts": 0,
+    "limit_price": null,
+    "cost": 0.0,
+    "max_loss": 0.0,
+    "expected_value": 0.0,
+    "expected_value_per_contract": null,
+    "certainty_equivalent_gain": null,
+    "kelly_fraction_full": null,
+    "kelly_fraction_applied": null,
+    "probability_used": null,
+    "reasons": [
+      "edge_after_costs: best conservative edge 0.0057 vs required 0.03",
+      "demonstrated_skill: no non-market estimator beats the base rate out of sample beyond noise (one-sided Diebold–Mariano test at ~95%); ThesisLab does not trade against a market on unproven models: macro_model BSS -0.049 (Brier 0.0622 vs 0.0593, difference +0.0029 ± 0.0146 SE over ~81 effective cases; not significant)"
+    ],
+    "checks": [
+      {
+        "name": "interval_width",
+        "passed": true,
+        "detail": "width 0.145 vs acceptable 0.350"
+      },
+      {
+        "name": "decision_deadline",
+        "passed": true,
+        "detail": "as_of 2026-12-18T10:46:42+00:00 vs deadline 2027-01-12T21:00:00+00:00"
+      },
+      {
+        "name": "same_event",
+        "passed": true,
+        "detail": "strike, comparator, close time and rules text match the target"
+      },
+      {
+        "name": "market_open",
+        "passed": true,
+        "detail": "closes 2027-01-13T13:29:00+00:00"
+      },
+      {
+        "name": "edge_after_costs",
+        "passed": false,
+        "detail": "best conservative edge 0.0057 vs required 0.03"
+      },
+      {
+        "name": "demonstrated_skill",
+        "passed": false,
+        "detail": "no non-market estimator beats the base rate out of sample beyond noise (one-sided Diebold–Mariano test at ~95%); ThesisLab does not trade against a market on unproven models: macro_model BSS -0.049 (Brier 0.0622 vs 0.0593, difference +0.0029 ± 0.0146 SE over ~81 effective cases; not significant)"
+      }
+    ]
+  },
+  "limitations": [
+    "5 document(s) had metadata only (no abstract or text) and were not used as evidence: Automobile Prices and Quality: Did the Gasoline Price Increase Change Consumer T; The Anatomy of Tariff Pass-through into Consumer Prices; The Consumer Price Index as a Measure of Inflation"
+  ],
+  "invalidation_conditions": [
+    {
+      "condition_id": "I1",
+      "description": "A YES edge after costs opens: the ask falls far enough below the model's lower bound. (current fees and slippage, required edge included)",
+      "metric": "kalshi KXCPI-26DEC-T-0.1 yes_ask",
+      "comparator": "<",
+      "threshold": 0.4457,
+      "current_value": 0.47
+    },
+    {
+      "condition_id": "I2",
+      "description": "A NO edge after costs opens: the bid rises far enough above the model's upper bound. (current fees and slippage, required edge included)",
+      "metric": "kalshi KXCPI-26DEC-T-0.1 yes_bid",
+      "comparator": ">",
+      "threshold": 0.7057,
+      "current_value": 0.46
+    },
+    {
+      "condition_id": "I3",
+      "description": "A revision or nowcast moves the trend across the effective threshold.",
+      "metric": "trend of the target series",
+      "comparator": ">",
+      "threshold": -0.05,
+      "current_value": null
+    }
+  ],
+  "monitoring_triggers": [
+    {
+      "trigger_id": "T1",
+      "description": "Re-run when the decision market quote moves materially.",
+      "source": "kalshi KXCPI-26DEC-T-0.1",
+      "metric": "yes mid",
+      "condition": "|Δ mid| ≥ 0.05 since this dossier",
+      "action": "re-run ThesisLab; re-check edge after costs"
+    },
+    {
+      "trigger_id": "T2",
+      "description": "Scheduled data release or revision of the target series.",
+      "source": "BLS CUSR0000SA0",
+      "metric": "pct_change_mom",
+      "condition": "next release",
+      "action": "score the forecast record if it resolves; otherwise re-run"
+    },
+    {
+      "trigger_id": "T3",
+      "description": "Decision deadline approaching.",
+      "source": "clock",
+      "metric": "hours to decision deadline",
+      "condition": "≤ 24 h",
+      "action": "final re-run before the deadline"
+    }
+  ],
+  "forecast_record": {
+    "forecast_id": "tl-50d997d410dbd8962897",
+    "issued_at": "2026-12-18T10:46:42Z",
+    "question": "Will US CPI-U (seasonally adjusted) rise by more than -0.1% month over month in December 2026, as Kalshi market KXCPI-26DEC-T-0.1 resolves?",
+    "resolution_definition": "BLS CPI-U all items, seasonally adjusted (series CUSR0000SA0), December 2026 month-over-month percent change, as reported to one decimal place, is greater than -0.1%.",
+    "resolution_time": "2027-01-13T13:30:00Z",
+    "resolution_source": "BLS CPI news release, seasonally adjusted all-items CPI-U, as referenced by Kalshi KXCPI",
+    "lower": 0.5031,
+    "median": 0.5706,
+    "upper": 0.6483,
+    "level": 0.9,
+    "scoring_probability": 0.5706,
+    "market_probability_at_issue": 0.46499999999999997,
+    "model_version": "thesislab-model-2026.12.18",
+    "evidence_sha256": "6e8f706b6c75b0f98b99b38ce0612a06c3ae5e1a04aead55d7c9212480eb2b63",
+    "status": "open"
+  },
+  "narrative": {
+    "text": "The model estimates a 50–65% probability (median ~57%) that US CPI-U will rise more than -0.1% MoM in December 2026, leaning YES. However, the forecast lean conflicts with the macro model (39.2%) and the prediction market mid (46.5%), which both sit well below 50%. Historical analogues strongly support YES (93.2%), but the blended estimate's edge over the Kalshi ask (0.6%) falls far short of the 3% required threshold, and the macro model shows no demonstrated out-of-sample skill (BSS -0.049, not significant over ~81 cases). Decision: no position. The 90% probability range width of 0.145 is well within the 0.35 acceptable width, indicating adequate precision.\n\nThe root node encompasses all simulated states and produces a 90% credible range of 50.3%–64.8% (median 57.1%). This blends three active families: prediction market (weight 0.47, median 46.5%), macro model (weight 0.341, median 39.2%), and historical analogues (weight 0.189, median 93.2%). The wide dispersion across families drives the moderate median.\n\nThe low macro-model branch (probability 1/3) captures adverse macro conditions. The range narrows slightly to 48.6%–62.7% (median 55.2%), reflecting a scenario where the macro driver's decline pulls the probability lower. Even in this branch, historical analogues' strong base rate keeps the median above 50%.\n\nThe base macro-model branch (probability 1/3) produces a 51.0%–64.4% range (median 56.9%), closely matching the overall root node. This represents the central macro scenario where the driver change of -10.25% yields a nowcast of -0.106 against an effective threshold of -0.050.\n\nThe high macro-model branch (probability 1/3) reflects favorable macro conditions with a range of 52.9%–66.3% (median 58.9%). This is the most supportive scenario for YES resolution, though even here the median remains well below the 93.2% implied by historical analogues alone.\n\nThe two strongest sources of evidence against the YES lean are the macro model and the prediction market. The macro model (family weight 0.341) estimates only a 39.2% probability of YES, driven by a -10.25% driver change in the first 2 observations of the December 2026 reference period, producing a nowcast of -0.106 against an effective threshold of -0.050 (family detail: slope 0.041, residual SD 0.197). Critically, walk-forward testing shows the macro model has negative Brier skill of -0.049 (Brier 0.0622 vs baseline 0.0593, difference +0.0029 ± 0.0146 SE over ~81 effective cases), meaning it has not demonstrated out-of-sample skill against an expanding-window base rate. The prediction market (weight 0.47, the highest-weighted family) prices YES at a mid of 46.5% (bid 0.46 / ask 0.47 on Kalshi KXCPI-26DEC-T-0.1), substantially below the blended median of 57.1%. Since the macro model lacks proven skill and the market price anchors nearly half the blend's weight below 50%, the case for a confident YES lean is substantially weakened.\n\nThree invalidation conditions (I1, I2, I3) could change the view. Per I1, if the Kalshi YES ask falls below 0.4457 (currently 0.47), a YES edge after costs would open. Per I2, if the YES bid rises above 0.7057 (currently 0.46), a NO edge after costs would open. Per I3, if a data revision or nowcast moves the trend of the target series above -0.05 (current value not available), it would shift the macro model's signal. Additionally, if the macro model demonstrated statistically significant out-of-sample skill (currently BSS is -0.049 and not significant), or if additional directional evidence beyond E2 emerged altering the literature family's log-likelihood ratio (currently 0.015 from 1 item), the blend could shift materially. A substantial move in the prediction market mid away from 46.5% would also re-weight the overall estimate given its dominant 0.47 weight.",
+    "source": "fixture",
+    "grounding": "verified",
+    "ungrounded_numbers": [],
+    "note": null
+  },
+  "sources": [
+    {
+      "source": "arxiv",
+      "resource": "search:(all:inflation AND all:nowcasting AND all:gasoline) OR (all:consumer AND all:index AND all:forecast AND all:energy):max=6",
+      "status": "fixture",
+      "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:inflation+AND+all:nowcasting+AND+all:gasoline%29+OR+%28all:consumer+AND+all:index+AND+all:forecast+AND+all:energy%29&start=0&max_results=6&sortBy=relevance",
+      "retrieved_at": "2026-12-18T10:47:02.302646Z",
+      "latency_ms": null,
+      "fixture_id": "arxiv/search_all_inflation_AND_all_nowcasting_AND_all_gasoline_OR_all_consumer_AND_all_index_AND_all_forecast_AND_all_energy_max=6.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "bls",
+      "resource": "series:CUSR0000SA0:2017-2026",
+      "status": "fixture",
+      "endpoint": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+      "retrieved_at": "2026-12-18T10:47:01.783044Z",
+      "latency_ms": null,
+      "fixture_id": "bls/series_CUSR0000SA0_2017-2026.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "central_bank_research",
+      "resource": "feed:bis_wp",
+      "status": "fixture",
+      "endpoint": "https://www.bis.org/doclist/wppubls.rss",
+      "retrieved_at": "2026-12-18T10:47:03.907909Z",
+      "latency_ms": null,
+      "fixture_id": "central_bank_research/feed_bis_wp.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "central_bank_research",
+      "resource": "feed:ecb_wp",
+      "status": "fixture",
+      "endpoint": "https://www.ecb.europa.eu/rss/wppub.html",
+      "retrieved_at": "2026-12-18T10:47:03.095434Z",
+      "latency_ms": null,
+      "fixture_id": "central_bank_research/feed_ecb_wp.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "central_bank_research",
+      "resource": "feed:fed_feds",
+      "status": "fixture",
+      "endpoint": "https://www.federalreserve.gov/feeds/feds.xml",
+      "retrieved_at": "2026-12-18T10:47:02.053076Z",
+      "latency_ms": null,
+      "fixture_id": "central_bank_research/feed_fed_feds.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "central_bank_research",
+      "resource": "feed:fed_ifdp",
+      "status": "fixture",
+      "endpoint": "https://www.federalreserve.gov/feeds/ifdp.xml",
+      "retrieved_at": "2026-12-18T10:47:02.303952Z",
+      "latency_ms": null,
+      "fixture_id": "central_bank_research/feed_fed_ifdp.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "central_bank_research",
+      "resource": "feed:fed_notes",
+      "status": "fixture",
+      "endpoint": "https://www.federalreserve.gov/feeds/feds_notes.xml",
+      "retrieved_at": "2026-12-18T10:47:02.177879Z",
+      "latency_ms": null,
+      "fixture_id": "central_bank_research/feed_fed_notes.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "central_bank_research",
+      "resource": "feed:nyfed_lse",
+      "status": "fixture",
+      "endpoint": "https://libertystreeteconomics.newyorkfed.org/feed/",
+      "retrieved_at": "2026-12-18T10:47:02.480897Z",
+      "latency_ms": null,
+      "fixture_id": "central_bank_research/feed_nyfed_lse.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "fred",
+      "resource": "series:GASREGW",
+      "status": "fixture",
+      "endpoint": "https://api.stlouisfed.org/fred/series/observations?series_id=GASREGW&api_key=[REDACTED]&file_type=json",
+      "retrieved_at": "2026-12-18T10:47:01.786629Z",
+      "latency_ms": null,
+      "fixture_id": "fred/series_GASREGW.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "kalshi",
+      "resource": "market:KXCPI-26DEC-T-0.1",
+      "status": "fixture",
+      "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXCPI-26DEC-T-0.1",
+      "retrieved_at": "2026-12-18T10:47:01.862889Z",
+      "latency_ms": null,
+      "fixture_id": "kalshi/market_KXCPI-26DEC-T-0.1.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "nber",
+      "resource": "search:inflation nowcasting gasoline prices consumer price index forecast energy pass-through:rows=5",
+      "status": "fixture",
+      "endpoint": "https://api.crossref.org/works?filter=prefix:10.3386&query=inflation+nowcasting+gasoline+prices+consumer+price+index+forecast+energy+pass-through&rows=5&select=DOI,title,abstract,published,issued,author,URL",
+      "retrieved_at": "2026-12-18T10:47:03.495949Z",
+      "latency_ms": null,
+      "fixture_id": "nber/search_inflation_nowcasting_gasoline_prices_consumer_price_index_forecast_energy_pass-through_rows=5.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "semantic_scholar",
+      "resource": "search:inflation nowcasting gasoline prices consumer price index forecast energy pass-through:limit=6",
+      "status": "unavailable",
+      "endpoint": null,
+      "retrieved_at": null,
+      "latency_ms": null,
+      "fixture_id": null,
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": "no fixture recorded for this resource (data mode: fixture)",
+      "fallback_from": null
+    }
+  ],
+  "notices": [
+    {
+      "level": "warning",
+      "code": "feed_unparseable",
+      "message": "ECB working papers: ECB working papers feed is not valid XML: not well-formed (invalid token): line 7, column 299",
+      "related": [
+        "ecb_wp"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "claim_period_unsupported",
+      "message": "E1: the claim states 2025, which the quoted passage does not; graded D (no weight) because the period it describes is not established by the source text",
+      "related": [
+        "E1"
+      ]
+    }
+  ]
+}

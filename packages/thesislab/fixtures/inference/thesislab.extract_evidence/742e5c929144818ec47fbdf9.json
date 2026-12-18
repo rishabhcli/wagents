@@ -1,0 +1,73 @@
+{
+ "input_sha256": "742e5c929144818ec47fbdf96083a5a3cd77af5f9eca735bdc3cbc3083caccba",
+ "input_tokens": 2383,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "claims": [
+   {
+    "assumptions": [
+     "Prediction market prices can be interpreted as probabilities after recalibration",
+     "Cell-level logistic recalibration is an appropriate framework"
+    ],
+    "claim": "Prediction market prices on Kalshi exhibit persistent underconfidence in political markets, where prices compress toward 50%, but calibration varies systematically by event domain, time-to-resolution, and trade size.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "descriptive_statistics",
+    "interpretation": "The target is a Kalshi binary contract on Bitcoin price. The finding that calibration varies by event domain means Kalshi prices on crypto contracts may not be well-calibrated probabilities. However, the specific underconfidence result is about political markets, not crypto, so the direction of any miscalibration for the target contract is unknown.",
+    "limitations": [
+     "The underconfidence result is specific to political markets; the crypto/financial domain calibration is not separately reported in the abstract",
+     "Large-trade calibration-slope gap is not robust on Polymarket"
+    ],
+    "out_of_sample": true,
+    "passage": "The most robust pattern is persistent underconfidence in political markets, where prices compress toward 50\\%; it replicates on Polymarket.",
+    "relevance": "medium",
+    "sample": "353 million trades across 429,000 binary contracts on Kalshi and Polymarket"
+   },
+   {
+    "assumptions": [
+     "Logistic recalibration is an appropriate model for capturing miscalibration"
+    ],
+    "claim": "A descriptive decomposition of cell-level logistic recalibration slopes explains 87.3% of in-sample variance on Kalshi and 71.5% out-of-sample.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "descriptive_statistics",
+    "interpretation": "Demonstrates that systematic miscalibration patterns on Kalshi are predictable and decomposable, which is relevant for interpreting any Kalshi contract price (including the target KXBTCD contract) as a probability. However, the specific adjustment needed for Bitcoin contracts is not stated.",
+    "limitations": [
+     "Abstract does not report domain-specific decomposition results for crypto/financial contracts"
+    ],
+    "out_of_sample": true,
+    "passage": "A descriptive decomposition of cell-level logistic recalibration slopes explains 87.3\\% of in-sample variance on Kalshi (71.5\\% out-of-sample).",
+    "relevance": "medium",
+    "sample": "353 million trades across 429,000 binary contracts on Kalshi and Polymarket"
+   },
+   {
+    "assumptions": [
+     "Market microstructure factors systematically affect price informativeness"
+    ],
+    "claim": "Calibration is conditional: a price's meaning depends on what, when and how much is traded.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "descriptive_statistics",
+    "interpretation": "This general finding implies that the Kalshi KXBTCD contract price should not be naively read as a probability without domain-specific calibration adjustment, but the paper does not provide the specific adjustment for Bitcoin threshold contracts.",
+    "limitations": [
+     "No specific calibration adjustment is provided for Bitcoin or crypto contracts",
+     "Only the abstract is available; domain-specific results for financial/crypto contracts are not detailed"
+    ],
+    "out_of_sample": null,
+    "passage": "Calibration is therefore conditional: a price's meaning depends on what, when and how much is traded.",
+    "relevance": "medium",
+    "sample": "353 million trades across 429,000 binary contracts on Kalshi and Polymarket"
+   }
+  ],
+  "document_relevant": true,
+  "equations": [],
+  "notes": "The document is an abstract-only text about prediction market calibration. It is relevant to the target because the target is a Kalshi binary contract and the paper studies systematic miscalibration on Kalshi. However, the abstract reports the main underconfidence finding only for political markets. No Bitcoin- or crypto-specific calibration results are reported in the available text, so no directional claim about whether the target resolves YES can be extracted. The findings are useful for understanding how to interpret Kalshi contract prices as probabilities (modeling methodology relevance) but do not inform the direction of Bitcoin price movement.",
+  "sample_definition": "353 million trades across 429,000 binary contracts on Kalshi and Polymarket (no specific date range stated in abstract)"
+ },
+ "output_tokens": 933,
+ "prompt_version": "thesislab.extract.2026-12-18.3",
+ "recorded_at": "2026-12-18T11:08:11.963467+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.extract_evidence"
+}

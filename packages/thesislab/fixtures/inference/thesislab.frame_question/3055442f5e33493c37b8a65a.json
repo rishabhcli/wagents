@@ -1,0 +1,64 @@
+{
+ "input_sha256": "3055442f5e33493c37b8a65a0e242f460a74ab6adb692d91d56fc81406389573",
+ "input_tokens": 2616,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "ambiguities": [
+   "The observable proxy is Binance BTCUSDT while actual resolution uses CF Benchmarks BRTI — these can diverge due to exchange-specific liquidity, latency, and index construction methodology",
+   "The question text asks about an ablation removing the prediction-market family and whether the paper position survives, which is an analytical/meta question layered on top of the threshold resolution — it is unclear whether the question resolves purely on the BRTI threshold or on the analytical conclusion about the position",
+   "Whether 'above 44499.99' is strictly greater than (>) or greater-than-or-equal (>=) — the rules say 'above' which typically means strictly greater",
+   "CF Benchmarks index methodology (which exchanges feed the BRTI, weighting, handling of outliers) could affect the final value vs. Binance spot price"
+  ],
+  "comparator": ">",
+  "competing_hypotheses": [
+   "A scheduled macro release (e.g., FOMC decision, CPI) moves BTC beyond diffusion-implied ranges before 5 PM EST",
+   "BTC is trading far above 44,499.99 by Dec 18 2026 making the threshold trivially resolved Yes with near-certainty",
+   "BTC has experienced a significant drawdown and is trading well below 44,499.99 making resolution No near-certain regardless of short-horizon volatility",
+   "Short-horizon realized volatility around the strike is low enough that the implied probability is mispriced relative to the actual probability, making the paper position profitable even without the prediction-market signal family"
+  ],
+  "market_alignment": [
+   {
+    "market_id": "KXBTCD-26DEC1817-T44499.99",
+    "mismatch_notes": [
+     "The target's observable field lists Binance BTCUSDT as a proxy, whereas both the market rules and the target description correctly identify CF Benchmarks BRTI as the actual resolution source",
+     "The target description and market rules are fully aligned on variable, source, threshold, and time"
+    ],
+    "rule_quote": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 44499.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes.",
+    "same_resolution_source": true,
+    "same_time": true,
+    "same_variable": true
+   }
+  ],
+  "notes": "The question is framed as an ablation study: it asks what happens to a paper trading position when the prediction-market signal family is removed, and whether the implied-probability range widens. The underlying resolution target is well-defined via the Kalshi market rules (CF Benchmarks BRTI 60-second average vs. 44,499.99 USD at 5 PM EST on Dec 18, 2026). The main uncertainty is the BTC price level on that date — with ~1 year until resolution the threshold could be deeply in- or out-of-the-money. No physical mechanism applies. The Binance BTCUSDT observable is a proxy and may diverge slightly from the CF Benchmarks BRTI settlement value.",
+  "physical_mechanism": {
+   "applies": false,
+   "mechanism_chain": [],
+   "rationale": "Bitcoin is a digital asset whose price is driven by market supply/demand dynamics, speculation, macro sentiment, and liquidity — not by any physical mechanism such as weather or commodity fundamentals. No physical causal chain applies to this target.",
+   "required_data": []
+  },
+  "relevant_signal_families": [
+   "BTC spot price across major exchanges",
+   "Crypto implied volatility (Deribit options)",
+   "Kalshi KXBTCD contract prices and order book",
+   "Macro event calendar (FOMC, CPI, etc.)",
+   "On-chain metrics (exchange flows, whale activity)"
+  ],
+  "search_terms": [
+   "CF Benchmarks BRTI Bitcoin Real-Time Index methodology",
+   "BTC short-horizon intraday volatility implied probability",
+   "Kalshi daily bitcoin contracts settlement",
+   "Bitcoin price December 2026 forecast",
+   "BRTI vs Binance BTCUSDT price divergence"
+  ],
+  "target_variable": "Simple average of the 60 seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5:00 PM EST on December 18, 2026",
+  "threshold": 44499.99,
+  "threshold_quote": "above 44499.99 at 5 PM EST on Dec 18, 2026",
+  "unit": "USD"
+ },
+ "output_tokens": 990,
+ "prompt_version": "thesislab.frame.2026-12-18.1",
+ "recorded_at": "2026-12-18T11:07:57.468278+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.frame_question"
+}

@@ -1,0 +1,344 @@
+{
+ "fixture_version": 1,
+ "source": "nber",
+ "resource": "search:bitcoin realized volatility forecasting prediction market calibration:rows=5",
+ "endpoint": "https://api.crossref.org/works?filter=prefix:10.3386&query=bitcoin+realized+volatility+forecasting+prediction+market+calibration&rows=5&select=DOI,title,abstract,published,issued,author,URL",
+ "captured_at": "2026-12-18T11:07:38.284046Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "be1ae11b1689e8ca5343e23f41b3ed54642457fe6c7d7f9599a22bc95634b205",
+ "data": {
+  "status": "ok",
+  "message-type": "work-list",
+  "message-version": "1.0.0",
+  "message": {
+   "facets": {},
+   "total-results": 2205,
+   "items": [
+    {
+     "DOI": "10.3386/w8160",
+     "title": [
+      "Modeling and Forecasting Realized Volatility"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2001,
+        3
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2001,
+        3
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Torben",
+       "family": "Andersen",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Tim",
+       "family": "Bollerslev",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Francis",
+       "family": "Diebold",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Paul",
+       "family": "Labys",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w8160"
+    },
+    {
+     "DOI": "10.3386/t0319",
+     "title": [
+      "Edgeworth Expansions for Realized Volatility and Related Estimators"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2005,
+        10
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2005,
+        10
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Lan",
+       "family": "Zhang",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Per",
+       "family": "Mykland",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Yacine",
+       "family": "Ait-Sahalia",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/t0319"
+    },
+    {
+     "DOI": "10.3386/w35443",
+     "title": [
+      "Unruly by Design: Fee Volatility and Strategic Attacks in Bitcoin Mining"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2026,
+        7
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2026,
+        7
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Fabian",
+       "family": "Schär",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Dario",
+       "family": "Thürkauf",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "David",
+       "family": "Yermack",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w35443"
+    },
+    {
+     "DOI": "10.3386/w7488",
+     "title": [
+      "Exchange Rate Returns Standardized by Realized Volatility are (Nearly) Gaussian"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2000,
+        1
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2000,
+        1
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Torben",
+       "family": "Andersen",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Tim",
+       "family": "Bollerslev",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Francis",
+       "family": "Diebold",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Paul",
+       "family": "Labys",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w7488"
+    },
+    {
+     "DOI": "10.3386/w14269",
+     "title": [
+      "Macroeconomic Volatility and Stock Market Volatility, Worldwide"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2008,
+        8
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2008,
+        8
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Francis",
+       "family": "Diebold",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Kamil",
+       "family": "Yilmaz",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w14269"
+    }
+   ],
+   "items-per-page": 5,
+   "query": {
+    "start-index": 0,
+    "search-terms": "bitcoin realized volatility forecasting prediction market calibration"
+   }
+  }
+ },
+ "notes": []
+}

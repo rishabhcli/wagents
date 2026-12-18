@@ -1,0 +1,57 @@
+{
+ "input_sha256": "5931753c25a34f00ab377023f3416a4eeb1f2f64c769fb38bb5215d2225fcceb",
+ "input_tokens": 2361,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "claims": [
+   {
+    "assumptions": [
+     "Inflation expectation bias is measured relative to a real-time machine-learning full-information benchmark",
+     "Attention allocation is self-reported by households"
+    ],
+    "claim": "Attention allocation to unfavorable news increases household inflation expectation bias, while attention to favorable news decreases it, with past and present attention accounting for up to 70% of observed forecast bias.",
+    "direction": "neutral",
+    "evidence_type": "causal",
+    "identification": "quasi_experimental",
+    "interpretation": "This finding describes how consumer inflation expectations diverge from a rational benchmark due to attention allocation. It informs the mechanism of inflation expectation formation but does not directly bear on whether December 2026 CPI-U MoM will exceed -0.1%. It is relevant only as context for understanding survey-based inflation expectations, not realized inflation.",
+    "limitations": [
+     "Paper studies expectation bias formation, not actual inflation outcomes",
+     "Summary does not specify sample period or frequency",
+     "No direct link to CPI-U realized values"
+    ],
+    "out_of_sample": null,
+    "passage": "Shifting attention toward unfavorable (favorable) economic news increases (decreases) forecast bias substantially, while dropping attention to an unfavorable topic has little effect. ... We find that past and present attention to news together account for up to 70 percent of observed forecast bias, with the current attention component rising sharply during recessions and large negative news events.",
+    "relevance": "low",
+    "sample": "Michigan Survey of Consumers microdata, households, period not specified in summary"
+   },
+   {
+    "assumptions": [
+     "News topics are classifiable into inflation vs. social/political/geopolitical categories"
+    ],
+    "claim": "The largest increases in inflation forecast bias come not from inflation news itself but from attention to unfavorable social, political, and geopolitical narratives.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "quasi_experimental",
+    "interpretation": "This suggests that inflation expectation bias is driven more by non-economic sentiment than by inflation-specific news. This is relevant to understanding why consumer inflation expectations may diverge from actual CPI outcomes but does not inform the direction of actual December 2026 CPI-U.",
+    "limitations": [
+     "Describes expectation bias drivers, not actual inflation dynamics",
+     "No quantitative link to CPI-U outcomes"
+    ],
+    "out_of_sample": null,
+    "passage": "The largest bias increases come not from inflation news itself, but from attention to unfavorable social, political, and geopolitical narratives.",
+    "relevance": "low",
+    "sample": "Michigan Survey of Consumers microdata"
+   }
+  ],
+  "document_relevant": true,
+  "equations": [],
+  "notes": "This paper studies how attention allocation affects inflation expectation bias in survey data, not actual CPI outcomes. It is marginally relevant to the target because it informs the mechanism by which inflation expectations form (and may eventually feed into actual inflation through expectations channels), but it provides no direct evidence about December 2026 CPI-U month-over-month changes. The document is a summary only, with no equations or detailed sample definitions provided. Marked as relevant because it informs the broader inflation expectations mechanism, but all claims are directionally neutral with respect to the specific target threshold.",
+  "sample_definition": "Michigan Survey of Consumers microdata (household-level); specific time period not stated in summary"
+ },
+ "output_tokens": 699,
+ "prompt_version": "thesislab.extract.2026-12-18.3",
+ "recorded_at": "2026-12-18T11:11:13.655538+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.extract_evidence"
+}
