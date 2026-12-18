@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import OrderedDict
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -110,12 +110,25 @@ class ThesisLabService(ProductService[ThesisRequest, ThesisResponse]):
                 if obs.frequency != "daily":
                     issues.append(issue("target.observable.frequency", "Yahoo stock targets use daily closes"))
                 try:
-                    day = calendar.session(t.resolution_time.astimezone(calendar.NEW_YORK).date())
-                    if not day or t.resolution_time != day.close:
+                    local_date = t.resolution_time.astimezone(calendar.NEW_YORK).date()
+                    day = calendar.session(local_date)
+                    if day is None:
                         issues.append(
                             issue(
                                 "target.resolution_time",
-                                "Use a regular US session close on a trading day, including early closes",
+                                f"US equity markets are closed on {local_date.isoformat()} (weekend or exchange "
+                                "holiday); use a regular trading session close",
+                            )
+                        )
+                    elif t.resolution_time != day.close:
+                        close_et = day.close.astimezone(calendar.NEW_YORK).strftime("%H:%M ET")
+                        close_utc = day.close.astimezone(UTC).strftime("%H:%M UTC")
+                        kind = " (early close)" if day.early_close else ""
+                        issues.append(
+                            issue(
+                                "target.resolution_time",
+                                f"US equity target on {local_date.isoformat()} must resolve at session close "
+                                f"{close_et} / {close_utc}{kind}",
                             )
                         )
                 except calendar.CalendarRangeError as exc:
@@ -290,6 +303,9 @@ class ThesisLabService(ProductService[ThesisRequest, ThesisResponse]):
     def estimate_seconds(self, request: ThesisRequest) -> int:
         return tchat.estimate_seconds(request, self.settings)
 
+    def estimate_chat_seconds(self, request: ThesisRequest) -> int:
+        return tchat.estimate_seconds(request, self.settings, chat=True)
+
     def chat_defaults(self, request: ThesisRequest) -> ThesisRequest:
         return tchat.chat_defaults(request)
 
@@ -321,14 +337,14 @@ _PRICE_RE = re.compile(
     r"\b(" + "|".join(map(re.escape, _ASSETS)) + r")\b.*?\b(above|below|over|under)\b\s*\$?([\d,]+(?:\.\d+)?)\s*(k)?",
     re.I,
 )
-_DATE_RE = re.compile(r"\b(?:by|on|at)\s+(\d{4}-\d{2}-\d{2})(?:(?:t|\s+(?:at\s+)?)(\d{2}:\d{2}))?", re.I)
+_TIME_RE = re.compile(r"(?:\bt\s*|@|\bat\s+|\s)(\d{1,2}(?::\d{2})?)\s*(am|pm)?\b", re.I)
 
 
 def _template_from_text(text: str) -> dict[str, Any]:
     """Offline fallback for a dated price threshold, e.g. 'Will BTC be above $X by YYYY-MM-DD[ HH:MM]?' Anything else needs a JSON request."""
     m = _PRICE_RE.search(text)
-    d = _DATE_RE.search(text)
-    if not m or not d:
+    dates = tchat.dates_in_text(text)
+    if not m or not dates:
         raise RequestValidationError(
             [
                 ValidationIssue(
@@ -344,12 +360,24 @@ def _template_from_text(text: str) -> dict[str, Any]:
         )
     level = float(m.group(3).replace(",", "")) * (1000 if m.group(4) else 1)
     comparator = ">" if m.group(2).lower() in ("above", "over") else "<"
-    when = f"{d.group(1)}T{d.group(2) or '00:00'}:00Z"
+    target_date = dates[0]
+    time_match = _TIME_RE.search(text)
+    hm: str | None = None
+    if time_match and (":" in time_match.group(1) or time_match.group(2)):
+        parts = time_match.group(1).split(":")
+        hour = int(parts[0])
+        minute = int(parts[1]) if len(parts) > 1 else 0
+        mer = (time_match.group(2) or "").lower()
+        if mer in ("am", "pm") and 1 <= hour <= 12:
+            hour = hour % 12 + (12 if mer == "pm" else 0)
+        if 0 <= hour <= 23 and 0 <= minute <= 59:
+            hm = f"{hour:02d}:{minute:02d}"
+    when = f"{target_date.isoformat()}T{hm or '00:00'}:00Z"
     asset = _ASSETS[m.group(1).upper()]
     if asset in yahoo.US_SYMBOLS:
-        if not d.group(2):
+        if not hm:
             try:
-                hours = calendar.session(datetime.fromisoformat(d.group(1)).date())
+                hours = calendar.session(target_date)
             except (ValueError, calendar.CalendarRangeError):
                 hours = None
             if hours:

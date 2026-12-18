@@ -109,7 +109,14 @@ KEYWORD_FIELDS: list[tuple[str, tuple[MarketField, ...]]] = [
     (r"\bvolume\b", (F.VOLUME,)),
     (r"\bmark( price)?\b", (F.MARK,)),
     (r"\b(agents?|agentverse|uptime|response time)\b", (F.AGENT_INSIGHTS,)),
+    (
+        r"\b(prices?|quotes?|spot|24h|changes?|returns?|ranges?|52[- ]?week|week high|week low|day high|day low|"
+        r"sources?|endpoints?|timestamps?)\b",
+        (F.PRICE,),
+    ),
 ]
+_EQUITY_TOKEN_RE = re.compile(r"\^?[A-Z]{1,10}(?:[.-][A-Z])?")
+_NON_TICKER_WORDS = frozenset({"USD", "USDT", "USDC", "EUR", "GBP", "UTC", "ET", "EST", "EDT", "API", "SEC", "ETF"})
 # Fields that other fields need in order to be analysed.
 FIELD_DEPENDENCIES: dict[MarketField, tuple[MarketField, ...]] = {
     F.ODDS: (F.VOLATILITY, F.SETTLEMENT_RULES),  # reference probability needs realized volatility
@@ -143,7 +150,9 @@ class Pipeline:
         comparisons = representative_pairs(terms, spot)
         analysis = Analyzer(self.col, terms, comparisons, self.ctx.gateway.reports, fields).run()
         changes, compared_to = self._changes(analysis, terms)
-        narrative = self._narrative(intent, analysis, terms, comparisons, changes)
+        narrative = (
+            Narrative.for_chat() if self.ctx.chat else self._narrative(intent, analysis, terms, comparisons, changes)
+        )
         return self._assemble(intent, analysis, terms, comparisons, narrative, changes, compared_to)
 
     # =========================================================================================
@@ -222,6 +231,10 @@ class Pipeline:
                         if re.search(pattern, lowered):
                             fields.extend(f for f in flds if f not in fields)
                 strikes.extend(strike_hints_from_text(question))
+                for sym in re.findall(r"\$([A-Z]{1,10}(?:[.-][A-Z])?)\b", question):
+                    canon = canonical_asset(sym) or sym
+                    if canon not in _NON_TICKER_WORDS and canon not in assets:
+                        assets.append(canon)
                 if deadline is None:
                     found = deadline_from_text(question, self.as_of)
                     if found is not None:
@@ -266,6 +279,10 @@ class Pipeline:
                 fields = [F.PRICE, F.VOLUME, F.VOLATILITY, F.HISTORY]
                 if any(a in yahoo.US_STOCKS for a in assets):
                     fields.append(F.FUNDAMENTALS)
+            elif req.question or text_specs:
+                # Conversational questions with no matching derivative/event keyword run focused quote/market checks
+                # rather than pulling all 11 event/book/oracle fields unasked.
+                fields = [F.PRICE, F.VOLUME, F.VOLATILITY]
             else:
                 fields = list(DEFAULT_FIELDS)
         elif not req.fields and F.PRICE not in fields and set(fields) - {F.MARKET_CONTEXT, F.FUNDAMENTALS}:
@@ -310,7 +327,12 @@ class Pipeline:
             if sym and sym not in assets:
                 assets.append(sym)
             elif sym is None:
-                notes.append(f"model proposed unknown asset '{a}'; ignored")
+                tok = a.strip().upper()
+                if self.ctx.chat and _EQUITY_TOKEN_RE.fullmatch(tok) and tok not in _NON_TICKER_WORDS:
+                    if tok not in assets:
+                        assets.append(tok)
+                else:
+                    notes.append(f"model proposed unknown asset '{a}'; ignored")
         for v in out.venues:
             try:
                 venue = Venue(v.lower())
@@ -384,6 +406,21 @@ class Pipeline:
         for asset in intent.assets:
             info = ASSETS.get(asset)
             if info is None:
+                if (
+                    Venue.YAHOO in allowed
+                    and (Venue.YAHOO in named or (self.ctx.chat and not named))
+                    and _EQUITY_TOKEN_RE.fullmatch(asset)
+                    and ref_fields - {F.FUNDAMENTALS}
+                ):
+                    jobs.append((f"Yahoo {asset}", partial(depth.equity, self.col, asset, fields)))
+                    continue
+                self.col.register(
+                    VenueSymbol(Venue.YAHOO, InstrumentKind.DATASET, None, asset, asset, "USD", f"unknown:{asset}"),
+                    status="unresolved",
+                    resolution="deterministic_rule",
+                    requested_by=f"asset {asset}",
+                    note=f"{asset} is not in MarketGrid's instrument registry",
+                )
                 self.ctx.notice("warning", "unknown_asset", f"{asset} is not in MarketGrid's instrument registry")
                 continue
             why = f"asset {asset}"

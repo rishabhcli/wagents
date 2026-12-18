@@ -219,7 +219,9 @@ def build_agent(
         try:
             # A request JSON, or {"text": "..."} for the product's natural-language entry.
             request, _ = await asyncio.to_thread(controller.typed_request, msg.payload_json)
-            response = await asyncio.to_thread(service.run, request)
+            # Siblings consume structured facts only. Keep full narratives for external typed clients.
+            sibling = controller.peers is not None and controller.peers.product_for_address(sender) is not None
+            response = await asyncio.to_thread(service.run, request, chat=sibling and msg.response_format == "json")
             dumped = response.model_dump(mode="json")
             report = (
                 await asyncio.to_thread(service.render_markdown, response)

@@ -382,3 +382,146 @@ def test_chat_defaults_only_trim_the_provenance_listing(service: MarketGridServi
     summary = service.parse_request({"question": "BTC?", "detail": "summary"})
     assert service.chat_defaults(summary) == summary
     assert service.plan_consultations(summary) == []
+
+
+def test_mixed_equity_and_crypto_quote_query_resolves_crcl_fet_sol_in_chat(tmp_path: Path) -> None:
+    import asyncio
+
+    from marketgrid.schemas import Venue
+    from snowbank_core.chat.controller import ChatController
+    from snowbank_core.chat.session import MemorySessionStore
+    from snowbank_core.config import DataMode, InferenceMode
+    from snowbank_core.testing import fixed_clock, mock_transport
+    from uagents_core.contrib.protocols.chat import ChatMessage, TextContent
+
+    yahoo_crcl = {
+        "chart": {
+            "result": [
+                {
+                    "meta": {
+                        "currency": "USD",
+                        "symbol": "CRCL",
+                        "exchangeName": "NYQ",
+                        "instrumentType": "EQUITY",
+                        "exchangeTimezoneName": "America/New_York",
+                        "shortName": "Circle Internet Group",
+                        "regularMarketPrice": 45.56,
+                        "regularMarketTime": 1797627600,  # 2026-12-18T21:00:00Z (Fri close)
+                        "regularMarketDayHigh": 46.10,
+                        "regularMarketDayLow": 44.20,
+                        "regularMarketVolume": 1850000,
+                        "fiftyTwoWeekHigh": 82.00,
+                        "fiftyTwoWeekLow": 29.00,
+                    },
+                    "timestamp": [1797517800, 1797604200],  # Thu & Fri opens
+                    "indicators": {
+                        "quote": [
+                            {
+                                "open": [44.0, 44.9],
+                                "high": [45.0, 46.1],
+                                "low": [43.5, 44.2],
+                                "close": [44.86, 45.56],
+                                "volume": [1500000, 1850000],
+                            }
+                        ]
+                    },
+                }
+            ]
+        }
+    }
+    routes = {
+        "https://query1.finance.yahoo.com/v8/finance/chart/CRCL": yahoo_crcl,
+        "https://api.exchange.coinbase.com/products/FET-USD/ticker": {
+            "price": "0.08948",
+            "bid": "0.0894",
+            "ask": "0.0895",
+            "volume": "12602313.4",
+            "time": "2026-12-18T21:59:30Z",
+        },
+        "https://api.exchange.coinbase.com/products/FET-USD/stats": {
+            "open": "0.09241",
+            "high": "0.0933",
+            "low": "0.08781",
+            "last": "0.08948",
+            "volume": "12602313.4",
+        },
+        "https://api.exchange.coinbase.com/products/SOL-USD/ticker": {
+            "price": "57.68",
+            "bid": "57.67",
+            "ask": "57.69",
+            "volume": "1525217.85",
+            "time": "2026-12-18T21:59:45Z",
+        },
+        "https://api.exchange.coinbase.com/products/SOL-USD/stats": {
+            "open": "57.66",
+            "high": "58.09",
+            "low": "54.61",
+            "last": "57.68",
+            "volume": "1525217.85",
+        },
+        "https://api.exchange.coinbase.com/": RuntimeError("unexpected endpoint"),
+        "": (404, {"error": "not found"}),
+    }
+    clock = fixed_clock("2026-12-18T22:00:00Z")  # US equity closed, Coinbase live
+    service = MarketGridService(
+        make_settings(tmp_path, data_mode=DataMode.LIVE, inference_mode=InferenceMode.OFF),
+        clock=clock,
+        transport=mock_transport(routes),
+        audit=False,
+    )
+    controller = ChatController(service, MemorySessionStore(), clock=clock)
+    q = (
+        "Compare CRCL, FET, and SOL: latest prices, 24h changes, day ranges, 52-week ranges, "
+        "and volume from Coinbase and Yahoo with sources and timestamps"
+    )
+
+    async def ask() -> list[ChatMessage]:
+        return [m async for m in controller.handle("u1", ChatMessage(content=[TextContent(text=q)]))]
+
+    loop = asyncio.new_event_loop()
+    try:
+        replies = loop.run_until_complete(ask())
+    finally:
+        loop.close()
+    text = replies[-1].text()
+    assert "{" not in text and "}" not in text
+    assert "CRCL" in text and "FET" in text and "SOL" in text
+    assert "**Sources**" in text
+    assert "query1.finance.yahoo.com/v8/finance/chart/CRCL" in text
+    assert "api.exchange.coinbase.com/products/FET-USD" in text
+    assert "1,850,000" in text and "29.00" in text and "82.00" in text
+    assert "0.08945" in text and "57.68" in text
+    # Direct run in chat mode confirms closed equity doesn't cause INSUFFICIENT_EVIDENCE or event bloat.
+    resp = service.run(service.chat_defaults(service.request_from_text(q)), chat=True)
+    assert resp.intent.assets == ["CRCL", "FET", "SOL"]
+    assert resp.evidence.sufficient is True
+    assert {s.source for s in resp.sources} == {Venue.COINBASE.value, Venue.YAHOO.value}
+    summary = service.chat_summary(resp)
+    pool = response_numbers(resp.model_dump(mode="json"))
+    for chunk in [summary.headline, *(f"{r.label}: {r.value}" for r in summary.rows)]:
+        assert unsupported_numbers(chunk, pool) == [], chunk
+    assert summary.references and any("CRCL" in ref for ref in summary.references)
+
+
+def test_unknown_ticker_is_reported_not_silently_ignored(tmp_path: Path) -> None:
+    from snowbank_core.config import DataMode, InferenceMode
+    from snowbank_core.testing import fixed_clock, mock_transport
+
+    routes = {
+        "https://query1.finance.yahoo.com/v8/finance/chart/ZZZNOPE": (
+            404,
+            {"chart": {"result": None, "error": {"code": "Not Found"}}},
+        ),
+    }
+    clock = fixed_clock("2026-12-18T16:00:00Z")
+    service = MarketGridService(
+        make_settings(tmp_path, data_mode=DataMode.LIVE, inference_mode=InferenceMode.OFF),
+        clock=clock,
+        transport=mock_transport(routes),
+        audit=False,
+    )
+    resp = service.run({"question": "Quote $ZZZNOPE from Yahoo"}, chat=True)
+    assert "ZZZNOPE" in resp.intent.assets
+    assert not resp.evidence.sufficient
+    assert any("ZZZNOPE" in m for m in resp.evidence.missing)
+    assert any("ZZZNOPE" in ref for ref in service.chat_summary(resp).references)

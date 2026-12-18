@@ -49,6 +49,7 @@ class ChatSummary(StrictModel):
 
     headline: str = Field(description="At most 3 short lines: the answer first", max_length=600)
     rows: list[SummaryRow] = Field(default_factory=list, max_length=12)
+    references: list[str] = Field(default_factory=list, max_length=30)
     verification: str | None = Field(
         default=None,
         description="One line on what was machine-checked, e.g. '14 numbers checked against computed results'",

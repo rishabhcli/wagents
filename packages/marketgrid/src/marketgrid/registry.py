@@ -77,6 +77,11 @@ ASSETS: dict[str, Asset] = {
 # The base vocabulary stays stable for recorded requests. Supply the more specialized
 # vocabulary to the language parser when the question or structured fields call for it.
 BASE_ASSETS = frozenset(ASSETS)
+ASSETS["FET"] = Asset(
+    "FET",
+    "Artificial Superintelligence Alliance",
+    frozenset({"fet", "fetch.ai", "artificial superintelligence alliance"}),
+)
 ASSETS["HYPE"] = Asset("HYPE", "Hyperliquid token", frozenset({"hype"}))
 for _ticker, _name in yahoo.US_SYMBOLS.items():
     ASSETS.setdefault(_ticker, Asset(_ticker, _name, frozenset({_name.lower()}), asset_class="equity"))
@@ -292,7 +297,12 @@ def parse_explicit_symbol(venue: Venue, symbol: str) -> tuple[InstrumentKind, st
         return InstrumentKind.PERPETUAL, asset
     if venue is Venue.DERIBIT:
         return InstrumentKind.INDEX, canonical_asset(s)
-    if venue in (Venue.YAHOO, Venue.EDGAR):
+    if venue is Venue.YAHOO:
+        asset = canonical_asset(s)
+        if asset is None and re.fullmatch(r"\^?[A-Z]{1,6}(?:[.-][A-Z])?", s.upper()):
+            asset = s.upper()
+        return InstrumentKind.DATASET, asset
+    if venue is Venue.EDGAR:
         return InstrumentKind.DATASET, canonical_asset(s)
     if venue is Venue.OKX:
         kind = InstrumentKind.PERPETUAL if s.upper().endswith("-SWAP") else InstrumentKind.INDEX

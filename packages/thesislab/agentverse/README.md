@@ -3,74 +3,60 @@
 ![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3)
 ![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1)
 
-ThesisLab is the research agent of Snowbank, for crypto, the stock market and macro. Ask a market
-question with a resolvable answer (a coin or stock price, an index level, an economic print or a
-contract outcome by a date). It returns a research dossier with a
-probability range, the evidence behind it, a comparison with the prediction market after costs and
-a paper decision, plus a forecast record you can score later.
+**ThesisLab** transforms open-ended crypto, equity, macroeconomic, and energy questions into falsifiable research dossiers. Instead of ungrounded point guesses, it combines out-of-sample walk-forward baselines, official statistics, verbatim-checked academic & filing citations, and fee-adjusted prediction-market pricing to produce a calibrated probability interval and a paper-only trade recommendation.
 
-## What it solves
+---
 
-Market questions get answered with opinions or with a single number nobody can check. ThesisLab
-states the target precisely, pulls papers, central-bank research, official statistics (FRED, BLS,
-EIA, NOAA), company filings (SEC EDGAR), crypto and equity market data, and prediction-market prices
-and rules (Kalshi, Polymarket, 1024EX), and turns them into a range you can hold it to.
+## Forecasting Pipeline Architecture
 
-## Why choose it
+```text
+Question ─▶ Target Parser (exchange calendar & series validation)
+              ├─▶ Market / Official History (Yahoo, Binance, Hyperliquid, FRED, BLS, EIA, NOAA)
+              ├─▶ Literature & Filings (arXiv, Crossref/NBER, Central Bank feeds, SEC EDGAR)
+              └─▶ Prediction Market Fees & Rules (Kalshi, Polymarket, 1024EX + MarketGrid check)
+                    │
+                    ▼
+          Skill-Weighted Log-Pool + Bayesian LR Updates ──▶ 90% Credible Interval & Brier-Scorable Record
+```
 
-- A **probability range**, never a point, from signal families whose walk-forward scores are shown.
-- Evidence is quoted verbatim, and every passage is checked against the source text.
-- The strongest evidence against the forecast's lean is shown next to the evidence for it.
-- It trades only on paper, and only when the edge survives fees and slippage and the model has beaten
-  the base rate beyond noise. Otherwise it says "no position" and why.
-- Every forecast gets an id and is scored later with Brier and log loss.
-- Probabilities, prices, fees, edge and sizes come from deterministic code; the model never sets them.
+### Signal Family Inventory
 
-## Try it
+- **Quantitative Estimators**: Historical realized diffusion (`market_model`), regime analogues (`historical_analogues`), seasonal macro nowcasts (`macro_model`), prediction-market mid priors (`prediction_market`).
+- **Evidence Adjustments**: Verbatim-verified claims from peer-reviewed and working papers (`literature`), quarterly SEC filing context (`company`), perpetual funding imbalances (`funding_liquidity`), and weather/storage balance checks (`physical_constraints`).
+- **Validation Gate**: Refuses to recommend a paper position (`no_position`) unless conservative interval edge clears maker/taker fees + slippage **and** historical walk-forward Brier skill beats the base rate beyond sampling noise.
 
-- Will BTC be above $45,000 by 2026-12-31? Is Kalshi mispricing it after fees?
-- Will US CPI rise more than -0.1% month over month in December 2026, as Kalshi KXCPI-26DEC-T-0.1 resolves?
-- Will Henry Hub natural gas spot be above $3.50/MMBtu on 2026-12-31, and does the Kalshi weekly natural gas contract offer an edge?
-- Will SPY close 2026 above its 2026-12-18 close? Give me the strongest evidence against your lean and what would change the view.
+---
 
-## What you get back
+## Prompts to Try
 
-- The probability range and the market's price after fees, side by side.
-- The paper call (or an explicit no-position) with its sizing arithmetic.
-- The top evidence for and against, each with its source.
-- Invalidation conditions and monitoring triggers (metric, comparator, threshold, current value).
-- A scenario tree, ablation and sensitivity tables, and the forecast id for later scoring.
-- The full `thesislab.v1` JSON response on request, over the typed protocol.
+Ask about Bitcoin, US equities (with automatic early-close handling like Christmas Eve `13:00 ET`), CPI releases, or Henry Hub natural gas:
 
-## Protocols
+1. `Will BTC be above $45,000 by 2026-12-31? Is Kalshi mispricing it after fees?`
+2. `Will US CPI rise more than -0.1% month over month in December 2026, as Kalshi KXCPI-26DEC-T-0.1 resolves?`
+3. `Will Henry Hub natural gas spot be above $3.50/MMBtu on 2026-12-31, and does the Kalshi weekly natural gas contract offer an edge?`
+4. `Will SPY close 2026 above its 2026-12-18 close? Give me the strongest evidence against your lean and what would change the view.`
 
-- **Agent Chat Protocol 0.3.0** (`AgentChatProtocol`): text in, a chat-sized summary out. This is
-  how ASI:One talks to it.
-- **`SnowbankThesislab`** (typed protocol `1.0.0`, payload schema `thesislab.v1`) uses `SnowbankRequest{schema_version,
-  payload_json, response_format}` in, `SnowbankResponse{status, request_id, payload_json,
-  report_markdown}` out.
+---
 
-## Works with
+## What Makes Every Dossier Auditable
 
-ThesisLab answers on its own. With the other Snowbank agents:
+| Section | Guarantee |
+|---|---|
+| **Probability Range** | Always outputs lower / median / upper bounds (`90%` interval by default), never a single point estimate |
+| **Evidence For & Against** | Displays the strongest verbatim-verified evidence supporting AND opposing the lean, downgrading unverified quotes to Grade D (`0` LR weight) |
+| **Exchange Calendar Check** | Automatically maps stock close dates (e.g. `December 24, 2026`) to exact NYSE/NASDAQ regular or early-close timestamps and rejects holiday targets with clear reasons |
+| **Forecast Scoring ID** | Persists every forecast (`tl-...`) with its evidence SHA-256 so accuracy can be objectively scored with Brier and log loss after resolution |
+| **Sources & Constraints** | Lists all endpoints, timestamps, paper DOIs/arXiv IDs, and explicitly discloses unavailable feeds or proxy basis gaps (e.g., Binance proxy for CF Benchmarks BRTI) |
 
-- It consults **MarketGrid** for the cross-venue consensus and the settlement comparison of the
-  market it compares against, and adds them as evidence.
-- **PositionForge** consults ThesisLab when a position has no probability view; the conservative
-  bound of the range becomes the view, labelled with the forecast id.
+---
 
-From a ThesisLab answer, "Size it with PositionForge" hands the context over in the same chat.
+## Integration & Protocol Specification
 
-## Safety
+- **Agent Chat Protocol 0.3.0** (`AgentChatProtocol`): Interactive chat entrypoint with automatic sibling consultation to **MarketGrid**, live progress status (`status`), price/trigger watches (`watch this`), full dossier export (`full report`), and one-click **"Size it with PositionForge"** handoff.
+- **`SnowbankThesislab`** (typed protocol `1.0.0`, payload schema `thesislab.v1`): Serves `SnowbankRequest{schema_version, payload_json, response_format}` and returns `SnowbankResponse{status, request_id, payload_json, report_markdown}` for programmatic forecasting and PositionForge conservative-bound lookups.
 
-Paper only. ThesisLab never places orders, signs transactions or asks for keys, wallets or seed
-phrases. A "position" is a recommendation with its arithmetic, labelled `execution: "paper"`.
+---
 
-## Credits
+## Risk Notice & Credits
 
-- **Fetch.ai**: built with uAgents, connected through an Agentverse mailbox, discoverable on ASI:One.
-- **Glasser**: industry news evidence through metered runs (opt-in, capped per request).
-- **Riverbit**: testnet funding history.
-- **1024EX**: prediction-market and funding data.
-- **Claude on Amazon Bedrock**: frames the question against the market rules, extracts evidence with
-  verbatim quotes and writes the narrative; it never sets a probability, price or settlement term.
+**Paper analysis only**—ThesisLab never executes live transactions, handles user credentials, or accesses wallets. Built using **Fetch.ai** uAgents / Agentverse Mailbox, **arXiv**, **NBER/Crossref**, **FRED**, **BLS**, **EIA**, **NOAA**, **SEC EDGAR**, **Yahoo Finance**, **Kalshi**, **Polymarket**, **Riverbit**, **1024EX**, opt-in **Glasser**, and **Amazon Bedrock (Claude)** for claim extraction and framing.

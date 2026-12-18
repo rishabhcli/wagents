@@ -495,3 +495,171 @@ def test_chat_defaults_trim_only_defaulted_document_count(chat_service: ThesisLa
     assert trimmed.options.n_simulations == drafted.options.n_simulations
     explicit = ThesisRequest.model_validate(load_request("btc_threshold_kalshi"))
     assert chat_service.chat_defaults(explicit) is explicit
+
+
+def test_stock_month_name_date_and_early_close_and_holiday(chat_service: ThesisLabService, tmp_path: Path) -> None:
+    from datetime import date
+
+    from snowbank_core.marketdata import calendar
+
+    msg_early = "Will NVDA close above $140 on December 24, 2026?"
+    task = parse_request_task(message=msg_early, as_of_iso=CHAT["as_of"], as_of_weekday="Friday", market_links=[])
+    # Simulate parser assuming normal 21:00 UTC close when December 24 is actually an early close (18:00 UTC).
+    data = _draft(
+        threshold=140,
+        threshold_quote="$140",
+        resolution_time_utc="2026-12-24T21:00:00Z",
+        resolution_time_quote="December 24, 2026",
+        description=msg_early,
+    ).model_dump()
+    data.update(question=msg_early, decision_market=None, asset="NVDA", notes="")
+    data["target"]["observable"].update(source="yahoo", series="NVDA")
+    draft = task.output_model.model_validate(data)
+    payload, _ = tchat.draft_to_request(draft, msg_early, [], glasser_allowed=False)
+    req = chat_service.parse_request(payload)
+    assert req.target.resolution_time == calendar.session(date(2026, 12, 24)).close  # 18:00 UTC
+
+    # Offline template fallback handles month-name dates for stocks too.
+    offline = ThesisLabService(
+        make_settings(tmp_path, inference_mode=InferenceMode.OFF), clock=fixed_clock(CHAT["as_of"]), audit=False
+    )
+    off_req = offline.request_from_text(msg_early)
+    assert off_req.target.resolution_time == req.target.resolution_time
+
+    # Christmas Day 2026 gives a clear exchange-holiday error (not a generic prompt).
+    holiday_msg = "Will NVDA close above $140 on December 25, 2026?"
+    h_data = _draft(
+        threshold=140,
+        threshold_quote="$140",
+        resolution_time_utc="2026-12-25T21:00:00Z",
+        resolution_time_quote="December 25, 2026",
+        description=holiday_msg,
+    ).model_dump()
+    h_data.update(question=holiday_msg, decision_market=None, asset="NVDA", notes="")
+    h_data["target"]["observable"].update(source="yahoo", series="NVDA")
+    h_payload, _ = tchat.draft_to_request(
+        task.output_model.model_validate(h_data), holiday_msg, [], glasser_allowed=False
+    )
+    with pytest.raises(RequestValidationError) as exc:
+        chat_service.parse_request(h_payload)
+    assert "closed on 2026-12-25" in exc.value.issues[0].problem
+
+
+def test_chat_keyless_semantic_scholar_429_does_not_degrade_status_and_cools_down(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from datetime import datetime
+
+    import httpx
+    from snowbank_core.schemas import ResultStatus
+    from snowbank_core.testing import ScriptedProvider, mock_transport
+    from thesislab.adapters import papers as papers_mod
+
+    monkeypatch.delenv("SEMANTIC_SCHOLAR_API_KEY", raising=False)
+    with papers_mod._S2_LOCK:
+        papers_mod._S2_COOLDOWN_UNTIL[0] = 0.0
+
+    s2_calls = {"n": 0}
+    end_ms = int(datetime.fromisoformat("2026-12-18T00:00:00+00:00").timestamp() * 1000)
+    klines = [
+        [
+            end_ms - (39 - i) * 86_400_000,
+            "40000",
+            "41000",
+            "39000",
+            str(40500 + i * 100),
+            "10",
+            end_ms - (38 - i) * 86_400_000 - 1,
+        ]
+        for i in range(40)
+    ]
+    atom = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">'
+        "<entry><id>http://arxiv.org/abs/2501.00001</id><title>BTC Volatility</title>"
+        "<summary>Empirical study of realized volatility for BTC forecasting across cycles and regimes.</summary>"
+        "<published>2025-01-01T00:00:00Z</published></entry></feed>"
+    )
+    provider = ScriptedProvider(
+        {
+            "FrameOutput": {
+                "target_variable": "BTC price",
+                "comparator": ">",
+                "threshold": 45000.0,
+                "threshold_quote": "$45,000",
+                "unit": "USDT",
+                "ambiguities": [],
+                "search_terms": ["bitcoin volatility"],
+                "relevant_signal_families": ["market_model", "literature"],
+                "physical_mechanism": {
+                    "applies": False,
+                    "mechanism_chain": [],
+                    "required_data": [],
+                    "rationale": "none",
+                },
+                "market_alignment": [],
+                "competing_hypotheses": [],
+                "notes": "",
+            },
+            "ExtractionOutput": {"document_relevant": False, "claims": [], "equations": [], "notes": "none"},
+        }
+    )
+
+    class CountingTransport(httpx.BaseTransport):
+        def __init__(self) -> None:
+            self.inner = mock_transport(
+                {
+                    "https://data-api.binance.vision/api/v3/klines": klines,
+                    "https://export.arxiv.org/api/query": atom,
+                    "https://api.crossref.org/works": {"message": {"items": []}},
+                }
+            )
+
+        def handle_request(self, request: httpx.Request) -> httpx.Response:
+            if request.url.host == "api.semanticscholar.org":
+                s2_calls["n"] += 1
+                return httpx.Response(429, json={"error": "rate limit"})
+            if request.url.host == "export.arxiv.org":
+                return httpx.Response(200, text=atom)
+            return self.inner.handle_request(request)
+
+    try:
+        monkeypatch.setattr(papers_mod, "_arxiv_polite_wait", lambda: None)
+        service = ThesisLabService(
+            make_settings(tmp_path, data_mode=DataMode.LIVE, inference_mode=InferenceMode.LIVE),
+            clock=fixed_clock("2026-12-18T10:00:00Z"),
+            transport=CountingTransport(),
+            provider_factory=lambda _model: provider,
+            audit=False,
+        )
+        payload = {
+            "question": "Will BTC be above $45,000 by 2027-01-31?",
+            "target": {
+                "kind": "threshold",
+                "description": "BTC > $45k",
+                "observable": {"source": "binance", "series": "BTCUSDT", "transform": "level", "frequency": "daily"},
+                "comparator": ">",
+                "threshold": 45000,
+                "unit": "USDT",
+                "resolution_time": "2027-01-31T00:00:00Z",
+                "resolution_source": "Binance BTCUSDT",
+            },
+            "decision_deadline": "2027-01-31T00:00:00Z",
+            "sources": {
+                "families": ["exchange", "historical_analogues", "papers"],
+                "search_terms": ["bitcoin volatility"],
+            },
+        }
+        resp = service.run(payload, chat=True)
+        assert resp.status is ResultStatus.COMPLETE
+        assert s2_calls["n"] == 1  # max_retries=0 when keyless
+        service.run(payload, chat=True)
+        assert s2_calls["n"] == 1  # second run skipped via 429 cooldown
+        summary = service.chat_summary(resp)
+        assert summary.references and any("binance" in ref.lower() for ref in summary.references)
+        assert service.estimate_chat_seconds(service.parse_request(payload)) <= service.estimate_seconds(
+            service.parse_request(payload)
+        )
+    finally:
+        with papers_mod._S2_LOCK:
+            papers_mod._S2_COOLDOWN_UNTIL[0] = 0.0

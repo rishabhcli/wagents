@@ -30,6 +30,35 @@ def products() -> MarketRequest:
     return MarketRequest(SOURCE, "products", "GET", f"{BASE}/products", project=project_products)
 
 
+def stats(product: str) -> MarketRequest:
+    return MarketRequest(SOURCE, f"stats:{product}", "GET", f"{BASE}/products/{product}/stats")
+
+
+@dataclass(frozen=True)
+class Stats:
+    last: float
+    opening: float | None
+    volume: float | None
+    high: float | None = None
+    low: float | None = None
+
+
+def parse_stats(data: Any) -> Stats:
+    """A rolling 24-hour window. A missing open must not turn into a zero return."""
+    last = num(data.get("last")) if isinstance(data, dict) else None
+    if last is None or last <= 0:
+        raise ParseError("Coinbase stats have no valid last trade")
+    opening, volume = num(data.get("open")), num(data.get("volume"))
+    high, low = num(data.get("high")), num(data.get("low"))
+    return Stats(
+        last,
+        opening if opening and opening > 0 else None,
+        volume if volume is not None and volume >= 0 else None,
+        high if high and high > 0 else None,
+        low if low and low > 0 else None,
+    )
+
+
 def ticker(product: str) -> MarketRequest:
     return MarketRequest(SOURCE, f"ticker:{product}", "GET", f"{BASE}/products/{product}/ticker")
 

@@ -175,6 +175,7 @@ US_STOCKS = {
     "AMZN": "Amazon",
     "TSLA": "Tesla",
     "COIN": "Coinbase Global",
+    "CRCL": "Circle Internet Group",
     "MSTR": "Strategy Inc",
     "PLTR": "Palantir",
     "AVGO": "Broadcom",

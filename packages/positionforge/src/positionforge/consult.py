@@ -262,10 +262,6 @@ def marketgrid_plan(req: PositionForgeRequest) -> tuple[dict[str, Any] | None, l
     has_event = any(infer_kind(ref) is InstrumentKind.BINARY for ref in req.instruments)
     payload: dict[str, Any] = {
         "schema_version": "marketgrid.v1",
-        "question": (
-            "Pre-trade check for a PositionForge portfolio: are the feeds for these instruments fresh and consistent "
-            "across venues, and do the hedge legs settle on the same source, time and averaging window?"
-        ),
         "instruments": specs,
         "assets": assets,
         "fields": [

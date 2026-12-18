@@ -273,6 +273,9 @@ class PositionForgeService(ProductService[PositionForgeRequest, PositionForgeRes
     def estimate_seconds(self, request: PositionForgeRequest) -> int:
         return chat.estimate_seconds(request, self.settings.inference_mode)
 
+    def estimate_chat_seconds(self, request: PositionForgeRequest) -> int:
+        return chat.estimate_seconds(request, self.settings.inference_mode, chat=True)
+
     def chat_summary(self, response: PositionForgeResponse) -> ChatSummary:
         return chat.chat_summary(response, watchable=bool(chat.watch_conditions(response)))
 

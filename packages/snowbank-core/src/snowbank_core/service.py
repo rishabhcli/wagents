@@ -137,6 +137,10 @@ class ProductService(ABC, Generic[Req, Resp]):
         """Rough wall-clock estimate for a live run, shown in the progress message."""
         return 30
 
+    def estimate_chat_seconds(self, request: Req) -> int:
+        """Wall-clock estimate for a chat run (subclasses may omit full-narrative work)."""
+        return self.estimate_seconds(request)
+
     def chat_defaults(self, request: Req) -> Req:
         """Adjust a chat-originated request for a conversational setting (e.g. lighter detail)."""
         return request
@@ -183,12 +187,14 @@ class ProductService(ABC, Generic[Req, Resp]):
         payload: Req | dict[str, Any] | str | bytes,
         *,
         request_id: str | None = None,
+        chat: bool = False,
         inference_mode: InferenceMode | str | None = None,
     ) -> Resp:
         """Validate and execute. ``inference_mode`` (e.g. ``off`` for cheap watch re-checks) applies to this
         run only; ``self.settings`` is never mutated."""
         request = payload if isinstance(payload, self.request_model) else self.parse_request(payload)
         ctx = self.new_context(request_id, inference_mode=inference_mode)
+        ctx.chat = chat
         try:
             response = self.execute(request, ctx)  # type: ignore[arg-type]
         finally:

@@ -3,77 +3,60 @@
 ![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3)
 ![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1)
 
-PositionForge is the portfolio agent of Snowbank. Tell it what you believe about a coin, an index
-or an event and what you can afford to lose. It returns the exact orders across crypto perpetuals and
-binary event contracts, checks that every
-hedge really offsets the risk it is meant to, and executes on paper or on the 1024EX testnet with a
-ledger that replays to the same P&L.
+**PositionForge** converts directional views and risk budgets into mathematically constrained portfolios across crypto perpetual futures and binary event contracts. Every proposed allocation undergoes joint scenario simulation, structural hedge verification, and a mandatory review gate before any paper or testnet order is written to a hash-chained ledger.
 
-## What it solves
+---
 
-Traders state views in words ("BTC holds into the close, protect me if I'm wrong") and then size by
-feel, often with a hedge that looks right but settles on a different index, strike, time or window.
-PositionForge turns the view into joint scenarios across every instrument, validates each hedge and
-sizes under explicit limits.
+## Core Optimization & Execution Workflow
 
-## Why choose it
+```text
+Your View + Risk Budget ─▶ Pre-Trade Consults (ThesisLab probability + MarketGrid feed check)
+                              │
+                              ▼
+             Joint Scenario Grid & Hedge Validator (index, strike, timestamp & window check)
+                              │
+                              ▼
+         Capped Fractional Kelly / CVaR Optimizer ─▶ Plan-Only Review Card ("Approve" required)
+                              │
+                              ▼
+                Paper Fill Simulator OR 1024EX Testnet Route ─▶ Immutable Hash-Chained Ledger
+```
 
-- Hedges are checked for a real offset (same index, strike, instant and window) or a quantified
-  proxy; look-alike hedges are rejected with the reason.
-- Sizing is capped fractional Kelly under CVaR, drawdown, concentration, leverage and liquidity
-  limits that you set.
-- Orders are exact (venue, side, size, limit price) and fills are simulated against the observed
-  order books.
-- An append-only, hash-chained ledger records orders, fills, funding, marks and settlements.
-- Sizes, prices, fills, fees, P&L and risk come from deterministic code. The model parses your words
-  and explains the result, and its numbers are checked against the computed facts.
+### Hard Portfolio Constraints Enforced in Code
 
-## Try it
+- **Capped Fractional Kelly + Tail Control**: Sizes each leg under explicit user caps on capital allocation, per-position concentration, worst-case scenario drawdown (`max_drawdown_pct`), conditional value-at-risk (`CVaR`), leverage, and visible L2 order-book slippage.
+- **Structural Hedge Auditing**: Verifies whether a protective contract actually offsets primary leg tail risk (matching underlying, strike orientation, maturity window, and settlement source) rather than accepting cosmetic correlations.
+- **Single-Use Plan Approval**: Chat requests always run `plan_only` first; execution occurs only after explicit confirmation against the reviewed plan's SHA-256 (`approved_plan`), preventing accidental duplicate fills or stale-quote trades.
 
-- Long BTC on Riverbit testnet into the US close, hedged with a Kalshi NO at 44,500. $10,000 capital, max 8% drawdown, paper execution.
-- BTC holds 44.5k into the US close; I want protection if I'm wrong. $5,000, max 8% drawdown.
-- I put 60% on BTC finishing above $44,000 on December 19. Size the Kalshi and Polymarket contracts with $2,000 and a $200 max loss.
-- Short ETH on 1024EX testnet with $3,000 and at most 2x leverage, stop out if ETH rallies 5%. Paper first, show me the orders.
+---
 
-If something is missing (capital, a loss limit, a horizon), it asks before it builds anything, and
-it shows the orders for review before any paper or testnet execution.
+## Interactive Prompts to Try
 
-## What you get back
+Include your direction, target or hedge legs, capital, and drawdown limit—or omit any piece to complete it via an interactive form card:
 
-- The orders, with the execution route for each (paper or 1024EX testnet).
-- Worst-case loss and CVaR, and which limit is binding.
-- The hedge check for every protective leg.
-- The ledger id, so the position can be marked to market and replayed.
-- The full `positionforge.v1` JSON response on request, over the typed protocol.
+- `Long BTC on Riverbit testnet into the US close, hedged with a Kalshi NO at 44,500. $10,000 capital, max 8% drawdown, paper execution.`
+- `BTC holds 44.5k into the US close; I want protection if I'm wrong. $5,000, max 8% drawdown.`
+- `I put 60% on BTC finishing above $44,000 on December 19. Size the Kalshi and Polymarket contracts with $2,000 and a $200 max loss.`
+- `Short ETH on 1024EX testnet with $3,000 and at most 2x leverage, stop out if ETH rallies 5%. Paper first, show me the orders.`
 
-## Protocols
+---
 
-- **Agent Chat Protocol 0.3.0** (`AgentChatProtocol`): text in, a chat-sized summary out. This is
-  how ASI:One talks to it.
-- **`SnowbankPositionforge`** (typed protocol `1.0.0`, payload schema `positionforge.v1`) uses `SnowbankRequest{schema_version,
-  payload_json, response_format}` in, `SnowbankResponse{status, request_id, payload_json,
-  report_markdown}` out.
+## Portfolio Output & Post-Trade Controls
 
-## Works with
+1. **Order Schedule & Fills**: Exact venue, instrument ID, side, size, limit price, modeled fees, and expected book slippage.
+2. **Tail Risk Summary**: Expected P&L, P95 path drawdown vs limit, worst-case scenario loss, CVaR, and binding constraints.
+3. **Verifiable Sources**: Every summary lists the underlying venue order books, timestamps, ThesisLab forecast IDs, MarketGrid pre-trade flags, and resulting ledger IDs.
+4. **Follow-Up & Monitoring**: Reply `watch this` for stop-loss / drawdown / hedge alerts, `mark to market` after fills settle, `status` while jobs run, or `full report` for complete attribution tables.
 
-PositionForge answers on its own: instruments, views and limits are enough. With the other
-Snowbank agents:
+---
 
-- It consults **ThesisLab** when an event contract has no probability view; the conservative bound of
-  ThesisLab's range becomes the view, labelled with the forecast id.
-- It consults **MarketGrid** for a pre-trade check of the instruments (stale or conflicting feeds,
-  settlement mismatches between hedge legs); a blocking problem is shown before execution.
+## Protocols & Multi-Agent Collaboration
 
-## Safety
+- **Agent Chat Protocol 0.3.0** (`AgentChatProtocol`): Stateful multi-turn sizing, interactive missing-parameter forms, pre-execution review cards, and automated sibling orchestration (**ThesisLab** for binary event probabilities when omitted; **MarketGrid** for stale/conflicting feed and hedge settlement warnings).
+- **`SnowbankPositionforge`** (typed protocol `1.0.0`, payload schema `positionforge.v1`): Accepts `SnowbankRequest{schema_version, payload_json, response_format}` and responds with `SnowbankResponse{status, request_id, payload_json, report_markdown}`.
 
-Paper or 1024EX **testnet** only; there is no mainnet order route. Every authenticated request is
-refused unless it goes to the 1024EX testnet host. PositionForge never asks for or handles private
-keys, seed phrases or wallet signatures.
+---
 
-## Credits
+## Strict Safety Architecture
 
-- **Fetch.ai**: built with uAgents, connected through an Agentverse mailbox, discoverable on ASI:One.
-- **Riverbit**: live testnet perpetuals data; Riverbit orders are simulated against its testnet book.
-- **1024EX**: perpetuals and event-market data, and the testnet execution route.
-- **Claude on Amazon Bedrock**: parses views and constraints, extracts settlement terms with verbatim
-  quotes and writes the explanation; it never sets a size, price or risk number.
+PositionForge supports **paper simulation and 1024EX testnet only**. Mainnet execution modes are hard-blocked (`ExecutionForbidden`), testnet requests cannot route to non-testnet hosts, and private wallet keys or seed phrases are never requested or accepted. Built with **Fetch.ai** (uAgents + Agentverse), **Riverbit testnet**, **1024EX testnet**, **Kalshi**, **Polymarket**, **Binance**, **Hyperliquid**, and **Amazon Bedrock (Claude)** for request parsing.

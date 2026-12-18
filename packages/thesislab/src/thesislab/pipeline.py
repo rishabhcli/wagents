@@ -178,8 +178,13 @@ class Pipeline:
             "invalidation": invalidation,
             "opposing": opposing,
         }
-        narrative = self._narrative(response_core, posterior)
-        if narrative.text is None and narrative.grounding == "not_applicable" and status is ResultStatus.COMPLETE:
+        narrative = Narrative.for_chat() if self.ctx.chat else self._narrative(response_core, posterior)
+        if (
+            not self.ctx.chat
+            and narrative.text is None
+            and narrative.grounding == "not_applicable"
+            and status is ResultStatus.COMPLETE
+        ):
             status = ResultStatus.PARTIAL
         record = self._forecast_record(prob_range, comparison) if prob_range else None
         self.ctx.engine.calls.sort(key=lambda c: (c.task, c.input_sha256))
@@ -2225,7 +2230,15 @@ class Pipeline:
                 "not guess. Allow more source families or supply an observable or a market.",
             )
             return ResultStatus.INSUFFICIENT_EVIDENCE
-        degraded = any(r.status is DataStatus.UNAVAILABLE for r in self.ctx.gateway.reports)
+        has_other_papers = any(
+            r.source in {"arxiv", "nber", "crossref"} and r.status is not DataStatus.UNAVAILABLE
+            for r in self.ctx.gateway.reports
+        )
+        degraded = any(
+            r.status is DataStatus.UNAVAILABLE
+            and not (self.ctx.chat and r.source == "semantic_scholar" and has_other_papers)
+            for r in self.ctx.gateway.reports
+        )
         degraded = degraded or any(c.source is InferenceSource.UNAVAILABLE for c in self.ctx.engine.calls)
         if degraded:
             return ResultStatus.PARTIAL

@@ -165,3 +165,29 @@ def test_http_result_exposes_raw_bytes(tmp_path: Path) -> None:
     fetcher = HttpFetcher(make_settings(tmp_path), transport=httpx.MockTransport(handler))
     result = fetcher.request("GET", "https://x.test/paper.pdf", source="x")
     assert result.content == payload
+
+
+def test_http_connect_error_fails_fast_and_skips_dead_host(tmp_path: Path) -> None:
+    calls: dict[str, int] = {"dead": 0, "ok": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "dead.test":
+            calls["dead"] += 1
+            raise httpx.ConnectTimeout("simulated connect timeout", request=request)
+        calls["ok"] += 1
+        return httpx.Response(200, json={"ok": True})
+
+    fetcher = HttpFetcher(
+        make_settings(tmp_path, http_max_retries=3),
+        transport=httpx.MockTransport(handler),
+        sleep=lambda _s: (_ for _ in ()).throw(AssertionError("connect failures should not sleep/retry")),
+    )
+    with pytest.raises(SourceFetchError) as first:
+        fetcher.get_json("https://dead.test/one", source="dead")
+    assert not first.value.retryable and "1 attempt" in first.value.message
+    with pytest.raises(SourceFetchError) as second:
+        fetcher.get_json("https://dead.test/two", source="dead")
+    assert not second.value.retryable and "skipped" in second.value.message
+    assert calls["dead"] == 1
+    data, _ = fetcher.get_json("https://ok.test/live", source="ok")
+    assert data == {"ok": True} and calls["ok"] == 1

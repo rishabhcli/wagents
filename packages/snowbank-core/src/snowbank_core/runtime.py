@@ -51,6 +51,7 @@ class RunContext:
     gateway: SourceGateway
     engine: InferenceEngine
     http: HttpFetcher
+    chat: bool = False  # render computed results directly, without a second prose-writing pass
     notices: list[Notice] = field(default_factory=list)
 
     @classmethod

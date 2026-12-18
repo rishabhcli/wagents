@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 
+from snowbank_core.config import DataMode
 from snowbank_core.marketdata import OrderBook, calendar, coinbase, context, deribit, kraken, stats, yahoo
 from snowbank_core.marketdata import hyperliquid as hl
 from snowbank_core.marketdata.client import company_data, daily_chart, perp_closes, read, settled_funding
@@ -140,6 +141,47 @@ def spot(c: Collector, asset: str, fields: set[F], venue: V) -> None:
                         source_ts=ct.time,
                     )
         ok = ct is not None
+        if c.ctx.chat and c.ctx.settings.data_mode is not DataMode.FIXTURE:
+            sp, stats24 = read(c.ctx, coinbase.stats(pair), coinbase.parse_stats, fetch=c.fetch)
+            if stats24 is not None:
+                if ct is None or ct.price is None:
+                    c.observe(
+                        sp, s, field="last_price", raw=stats24.last, units="USD", market_field=F.PRICE, raw_field="last"
+                    )
+                if stats24.opening:
+                    opening = c.observe(
+                        sp,
+                        s,
+                        field="open_24h",
+                        raw=stats24.opening,
+                        units="USD",
+                        market_field=F.PRICE,
+                        raw_field="open",
+                    )
+                    _metric(
+                        c,
+                        "change_24h",
+                        f"{asset} 24h change",
+                        stats24.last / stats24.opening - 1,
+                        "fraction",
+                        "last / open - 1",
+                        [opening],
+                        "Coinbase rolling 24h stats",
+                    )
+                for key, raw, path in (("day_low", stats24.low, "low"), ("day_high", stats24.high, "high")):
+                    if raw is not None and raw > 0:
+                        c.observe(sp, s, field=key, raw=raw, units="USD", market_field=F.PRICE, raw_field=path)
+                if F.VOLUME in fields and (ct is None or ct.volume_24h is None):
+                    c.observe(
+                        sp,
+                        s,
+                        field="volume_24h",
+                        raw=stats24.volume,
+                        units=asset,
+                        market_field=F.VOLUME,
+                        raw_field="volume",
+                    )
+                ok = True
     else:
         p, kt = read(c.ctx, kraken.ticker(pair), lambda data: kraken.parse_ticker(data, asset), fetch=c.fetch)
         if kt:
@@ -171,6 +213,12 @@ def spot(c: Collector, asset: str, fields: set[F], venue: V) -> None:
                     c.observe(
                         p, s, field=f"best_{side}", raw=value, units="USD", market_field=F.PRICE, raw_field=prefix + key
                     )
+            if c.ctx.chat:
+                for key, raw, raw_fld in (("day_low", kt.low_24h, "l[1]"), ("day_high", kt.high_24h, "h[1]")):
+                    if raw is not None and raw > 0:
+                        c.observe(
+                            p, s, field=key, raw=raw, units="USD", market_field=F.PRICE, raw_field=prefix + raw_fld
+                        )
         ok = kt is not None
     _register(c, s, ok or bool(book), p.error)
 
@@ -491,6 +539,24 @@ def equity(c: Collector, asset: str, fields: set[F]) -> None:
         source_ts=chart.price_time,
         note=session,
     )
+    if c.ctx.chat:
+        for key, raw, path in (
+            ("day_low", chart.day_low, "regularMarketDayLow"),
+            ("day_high", chart.day_high, "regularMarketDayHigh"),
+            ("low_52w", chart.fifty_two_week_low, "fiftyTwoWeekLow"),
+            ("high_52w", chart.fifty_two_week_high, "fiftyTwoWeekHigh"),
+        ):
+            if raw is not None and raw > 0 and chart.price_time:
+                c.observe(
+                    p,
+                    s,
+                    field=key,
+                    raw=raw,
+                    units="USD",
+                    market_field=F.PRICE,
+                    raw_field=f"meta.{path}",
+                    source_ts=chart.price_time,
+                )
     if F.VOLUME in fields:
         c.observe(
             p,

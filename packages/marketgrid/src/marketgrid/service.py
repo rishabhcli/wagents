@@ -129,6 +129,9 @@ class MarketGridService(ProductService[MarketGridRequest, MarketGridResponse]):
     def estimate_seconds(self, request: MarketGridRequest) -> int:
         return chat.estimate_seconds(request)
 
+    def estimate_chat_seconds(self, request: MarketGridRequest) -> int:
+        return chat.estimate_seconds(request, chat=True)
+
     def chat_defaults(self, request: MarketGridRequest) -> MarketGridRequest:
         return chat.chat_defaults(request)
 

@@ -32,6 +32,7 @@ from snowbank_core.chat.types import (
 )
 from snowbank_core.inference import find_numbers
 from snowbank_core.market_links import MarketLink, find_market_links
+from snowbank_core.schemas import DataStatus
 from snowbank_core.timeutil import iso
 
 from marketgrid.pipeline import FIELD_DEPENDENCIES, KEYWORD_FIELDS, mask_names
@@ -218,7 +219,7 @@ _NARRATIVE_S = 12.0
 _FULL_DETAIL_S = 1.0
 
 
-def estimate_seconds(request: MarketGridRequest) -> int:
+def estimate_seconds(request: MarketGridRequest, *, chat: bool = False) -> int:
     """Wall-clock estimate for a live run, monotonic in the work requested."""
     text_specs = [s.text for s in request.instruments if s.text and not (s.venue and s.symbol)]
     question = " ".join(t for t in [request.question, *text_specs] if t)
@@ -238,8 +239,9 @@ def estimate_seconds(request: MarketGridRequest) -> int:
     if F.AGENT_INSIGHTS in fields and Venue.AGENTVERSE in allowed:
         agents = [s for s in request.instruments if s.venue is Venue.AGENTVERSE and s.symbol]
         seconds += (_PER_AGENT_S * len(agents)) if agents else (_AGENT_SEARCH_S + 3 * _PER_AGENT_S)
-    seconds += _NARRATIVE_S
-    if request.detail == "full":
+    if not chat:
+        seconds += _NARRATIVE_S
+    if request.detail == "full" and not chat:
         seconds += _FULL_DETAIL_S
     return round(seconds)
 
@@ -248,7 +250,7 @@ def _expected_fields(request: MarketGridRequest, question: str) -> list[MarketFi
     if request.fields:
         fields = list(request.fields)
     elif question:
-        fields = _with_keyword_fields([], question) or list(DEFAULT_FIELDS)
+        fields = _with_keyword_fields([], question) or [F.PRICE, F.VOLUME, F.VOLATILITY]
     else:
         fields = list(DEFAULT_FIELDS)
     for fld in list(fields):
@@ -467,6 +469,7 @@ def chat_summary(r: MarketGridResponse, watch: WatchSpec | None = None) -> ChatS
     return ChatSummary(
         headline=_headline(r),
         rows=rows[:12],
+        references=_references(r),
         verification=_verification(r),
         caveats=_caveats(r)[:4],
         credits=_credits(r),
@@ -475,9 +478,27 @@ def chat_summary(r: MarketGridResponse, watch: WatchSpec | None = None) -> ChatS
     )
 
 
+def _closed_equities(r: MarketGridResponse, exclude_assets: set[str]) -> list[Any]:
+    out = []
+    seen: set[str] = set()
+    for o in r.snapshot:
+        if (
+            o.venue is Venue.YAHOO
+            and o.field == "last_price"
+            and o.value is not None
+            and o.symbol.asset
+            and o.symbol.asset not in exclude_assets
+            and o.symbol.asset not in seen
+        ):
+            seen.add(o.symbol.asset)
+            out.append(o)
+    return out
+
+
 def _headline(r: MarketGridResponse) -> str:
     lines: list[str] = []
     groups = _price_groups(r)
+    closed_eq = _closed_equities(r, {g.asset for g in groups})
     derived = _derived(r)
     if _settlement_only(r):
         t = _focus_contracts(r)[0]
@@ -488,7 +509,7 @@ def _headline(r: MarketGridResponse) -> str:
         lines.append(_clip(f"Settles on {source} at {_when(t.settlement_time)}{window}", 160))
     elif groups:
         parts = []
-        for g in groups[:3]:
+        for g in groups[:4]:
             assert g.consensus is not None
             if len(_voters(g)) <= 1:
                 spread = " (single mainnet venue)"
@@ -497,7 +518,12 @@ def _headline(r: MarketGridResponse) -> str:
             else:
                 spread = ""
             parts.append(f"{g.asset} {_price(g.consensus)}{spread}")
+        for o in closed_eq[: max(0, 4 - len(parts))]:
+            parts.append(f"{o.symbol.asset} {_price(o.value)} (closed)")
         lines.append("Consensus " + " · ".join(parts))
+    elif closed_eq:
+        parts = [f"{o.symbol.asset} {_price(o.value)} (Yahoo, closed)" for o in closed_eq[:4]]
+        lines.append("Quotes " + " · ".join(parts))
     elif _agents(r):
         for inst in _agents(r)[:2]:
             lines.append(_clip(_agent_line(r, inst), 200))
@@ -553,7 +579,7 @@ def _rows(r: MarketGridResponse) -> list[SummaryRow]:
             rows.append(SummaryRow(label=_clip(label, 60), value=_clip(value, 200)))
 
     groups = _price_groups(r)
-    for g in [] if _settlement_only(r) else groups[:3]:  # a normalizer's spot anchor is not a consensus
+    for g in [] if _settlement_only(r) else groups[:4]:  # a normalizer's spot anchor is not a consensus
         assert g.consensus is not None
         voters = _voters(g)
         parts = [f"{_price(g.consensus)} USD-equivalent"]
@@ -576,6 +602,9 @@ def _rows(r: MarketGridResponse) -> list[SummaryRow]:
                 else "A single fresh price cannot establish cross-venue agreement."
             ),
         )
+    for inst in r.instruments:
+        if inst.status == "unresolved":
+            add(f"{inst.venue_symbol} (unresolved)", inst.note or "symbol not found")
     for o in r.snapshot:
         if o.value is None:
             continue
@@ -674,9 +703,91 @@ def _rows(r: MarketGridResponse) -> list[SummaryRow]:
             add(f"{g.asset} share price (Glasser)", f"{_price(e.value or 0.0)}{dev}{closed}")
     for inst in _agents(r)[:5]:
         add(inst.title or inst.venue_symbol, _agent_row(r, inst))
+    if not _settlement_only(r):
+        _append_quote_metric_rows(r, add)
     if r.narrative.text and r.narrative.grounding == "verified":
         add("Model summary (numbers verified)", r.narrative.text.split("\n\n")[0])
     return rows
+
+
+def _append_quote_metric_rows(r: MarketGridResponse, add: Any) -> None:
+    """Append compact range / 24h change / volume rows per asset when present in the snapshot."""
+    assets = list(
+        dict.fromkeys([*(g.asset for g in _price_groups(r)), *(o.symbol.asset for o in r.snapshot if o.symbol.asset)])
+    )
+    pref_order = (Venue.YAHOO, Venue.COINBASE, Venue.BINANCE, Venue.KRAKEN, Venue.HYPERLIQUID, Venue.OKX)
+    rank = {v: i for i, v in enumerate(pref_order)}
+    for asset in assets[:4]:
+        obs = [o for o in r.snapshot if o.symbol.asset == asset and o.value is not None]
+        obs.sort(key=lambda o: (rank.get(o.venue, 99), o.id))
+        by_fld: dict[str, Any] = {}
+        for o in obs:
+            by_fld.setdefault(o.field, o)
+        chg = next(
+            (
+                d.value
+                for d in r.derived
+                if d.id.startswith("change_24h:") and d.value is not None and any(o.id in d.inputs for o in obs)
+            ),
+            None,
+        )
+        if chg is None and "change_24h" in by_fld:
+            chg = by_fld["change_24h"].value
+        d_low, d_high = by_fld.get("day_low"), by_fld.get("day_high")
+        w_low, w_high = by_fld.get("low_52w"), by_fld.get("high_52w")
+        vol = by_fld.get("session_volume") or by_fld.get("volume_24h")
+        parts: list[str] = []
+        if chg is not None:
+            parts.append(f"24h {_pct(chg, 2)}")
+        if d_low and d_high and d_low.value is not None and d_high.value is not None:
+            parts.append(f"day {_price(d_low.value)}–{_price(d_high.value)}")
+        if w_low and w_high and w_low.value is not None and w_high.value is not None:
+            parts.append(f"52w {_price(w_low.value)}–{_price(w_high.value)}")
+        if vol and vol.value is not None:
+            parts.append(f"vol {_price(vol.value)} {vol.units} ({VENUE_LABEL[vol.venue]})")
+        if (
+            chg is not None
+            or d_low is not None
+            or w_low is not None
+            or (vol is not None and F.VOLUME in set(r.intent.fields))
+        ):
+            add(f"{asset} quote range & volume", " · ".join(parts))
+
+
+def _references(r: MarketGridResponse) -> list[str]:
+    """Concise source and timestamp lines grounded in ``r.snapshot`` and ``r.sources``."""
+    refs: list[str] = []
+    priority = (
+        "last_price",
+        "mark_price",
+        "oracle_price",
+        "index_price",
+        "yes_mid",
+        "yes_ask",
+        "last_session_close",
+        "recent_uptime",
+    )
+    prio = {f: i for i, f in enumerate(priority)}
+    by_inst: dict[str, Any] = {}
+    for o in sorted(r.snapshot, key=lambda x: (x.instrument_id, prio.get(x.field, 99), x.id)):
+        if o.value is not None:
+            by_inst.setdefault(o.instrument_id, o)
+    for o in sorted(by_inst.values(), key=lambda x: (x.venue.value, x.symbol.asset or "", x.id)):
+        label = VENUE_LABEL.get(o.venue, o.venue.value)
+        ts = iso(o.source_timestamp or o.provenance.retrieved_at) or "no timestamp"
+        basis = "source time" if o.source_timestamp is not None else "retrieved"
+        endpoint = o.provenance.endpoint or o.provenance.source
+        refs.append(
+            _clip(f"{label} {o.symbol.venue_symbol} ({o.provenance.data_status.value}): {basis} {ts} — {endpoint}", 220)
+        )
+    covered = {o.provenance.source for o in by_inst.values()}
+    for rep in r.sources:
+        if rep.status is DataStatus.UNAVAILABLE and rep.source not in covered:
+            label = (
+                VENUE_LABEL.get(Venue(rep.source), rep.source) if rep.source in Venue._value2member_map_ else rep.source
+            )
+            refs.append(_clip(f"{label} {rep.resource}: unavailable ({rep.error or 'no data'}) — {rep.endpoint}", 220))
+    return refs[:30]
 
 
 def _agent_row(r: MarketGridResponse, inst: ResolvedInstrument) -> str:

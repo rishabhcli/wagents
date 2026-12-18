@@ -747,3 +747,44 @@ def test_summary_and_full_report_stay_free_when_payments_are_off(tmp_path: Path)
     say(controller2, NEW)
     out = say(controller2, "full report")
     assert out[-1].text().startswith("# Toy report") and controller2.payments is None
+
+
+def test_status_check_reports_in_flight_progress_and_idle_summary(tmp_path: Path) -> None:
+    import threading
+
+    entered = threading.Event()
+    release = threading.Event()
+
+    class BlockingToyService(ToyService):
+        def execute(self, request: Any, ctx: RunContext) -> Any:
+            entered.set()
+            release.wait(timeout=5)
+            return super().execute(request, ctx)
+
+        def estimate_chat_seconds(self, request: Any) -> int:
+            return 19
+
+    clock = fixed_clock("2026-12-18T17:00:00Z")
+    service = BlockingToyService(make_settings(tmp_path), clock=clock, audit=False)
+    controller = ChatController(service, MemorySessionStore(), clock=clock)
+
+    async def scenario() -> tuple[list[ChatMessage], list[ChatMessage], list[ChatMessage]]:
+        async def collect(text: str) -> list[ChatMessage]:
+            return [m async for m in controller.handle(SENDER, ChatMessage(content=[TextContent(text=text)]))]
+
+        main_task = asyncio.create_task(collect(NEW))
+        while not entered.is_set():
+            await asyncio.sleep(0.01)
+        mid_status = await collect("status check")
+        release.set()
+        final = await main_task
+        idle_status = await collect("status")
+        return mid_status, final, idle_status
+
+    mid, final, idle = run(scenario())
+    assert "about 19 s" in final[0].text()
+    assert ends(mid[0]) and "Still working on your request (running PositionForge" in mid[0].text()
+    assert "remaining" in mid[0].text() or "elapsed" in mid[0].text()
+    assert final[-1].text().startswith("**BTC sized at 5,000 USD**")
+    assert "No request is running right now." in idle[0].text()
+    assert "BTC sized at 5,000 USD" in idle[0].text()

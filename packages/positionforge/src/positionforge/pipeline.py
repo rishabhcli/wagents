@@ -205,10 +205,12 @@ class Pipeline:
         triggers = self._triggers(plan, snaps, eff, hedges)
         self._assumptions(snaps, model, eff)
         status = self._status(decision, snaps)
-        narrative = self._narrative(
-            decision, label, allocation, metrics, hedges, triggers, views, rejection, plan, orders
+        narrative = (
+            Narrative.for_chat()
+            if self.ctx.chat
+            else self._narrative(decision, label, allocation, metrics, hedges, triggers, views, rejection, plan, orders)
         )
-        if narrative.source is InferenceSource.UNAVAILABLE and status is ResultStatus.COMPLETE:
+        if not ctx.chat and narrative.source is InferenceSource.UNAVAILABLE and status is ResultStatus.COMPLETE:
             status = ResultStatus.PARTIAL
         return PositionForgeResponse(
             status=status,

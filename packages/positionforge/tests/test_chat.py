@@ -583,3 +583,16 @@ def test_chat_view_timestamps_are_utc() -> None:
     }
     out, missing = chat.split_draft_extras(draft, datetime.fromisoformat("2026-12-18T15:00:00+00:00"))
     assert out["probability_views"][0]["probability"] == pytest.approx(0.4) and missing == []
+
+
+def test_chat_summary_includes_references_and_chat_eta_omits_narrative(
+    service: PositionForgeService, tmp_path: Path
+) -> None:
+    live = PositionForgeService(make_settings(tmp_path, inference_mode=InferenceMode.LIVE), audit=False)
+    req_obj = PositionForgeRequest.model_validate(example("btc_perp_hedged_kalshi"))
+    assert live.estimate_chat_seconds(req_obj) < live.estimate_seconds(req_obj)
+    _req, plan = plan_only(service, example("btc_perp_hedged_kalshi"))
+    summary = service.chat_summary(plan)
+    assert summary.references
+    assert any("Riverbit testnet BTC" in ref for ref in summary.references)
+    assert any("Kalshi KXBTCD-26DEC1817-T44499.99" in ref for ref in summary.references)

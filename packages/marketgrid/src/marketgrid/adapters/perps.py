@@ -529,6 +529,31 @@ def binance_spot(col: Collector, asset: str, fields: set[MarketField], requested
             source_ts=ts,
             note="24h ticker; closeTime used as source timestamp",
         )
+        if col.ctx.chat:
+            if "priceChangePercent" in t:
+                col.observe(
+                    tp,
+                    sym,
+                    field="change_24h",
+                    raw=t["priceChangePercent"],
+                    scale=0.01,
+                    units="fraction",
+                    market_field=F.PRICE,
+                    raw_field="priceChangePercent",
+                    source_ts=ts,
+                )
+            for key, raw_fld in (("day_low", "lowPrice"), ("day_high", "highPrice")):
+                if raw_fld in t:
+                    col.observe(
+                        tp,
+                        sym,
+                        field=key,
+                        raw=t[raw_fld],
+                        units="USDT",
+                        market_field=F.PRICE,
+                        raw_field=raw_fld,
+                        source_ts=ts,
+                    )
         bt = col.get_json(
             "binance", f"spot:bookTicker:{s}", f"{BINANCE_MIRROR}/ticker/bookTicker", params={"symbol": s}
         )

@@ -1342,8 +1342,16 @@ class Analyzer:
             missing.append("Issuer fundamentals require a supported corporate ticker")
         if MarketField.DERIVATIVES in fields and not set(wanted_assets).difference(yahoo.US_SYMBOLS):
             missing.append("Deribit derivatives require a supported crypto asset")
+        known_stocks = set(yahoo.US_SYMBOLS) | {
+            o.symbol.asset for o in self.obs.values() if o.venue is Venue.YAHOO and o.symbol.asset
+        }
+        unresolved_assets = {
+            i.asset: i.note or f"{i.asset}: unknown or unsupported instrument"
+            for i in self.col.instruments.values()
+            if i.asset and i.status == "unresolved"
+        }
         for asset in wanted_assets:
-            is_stock = asset in yahoo.US_SYMBOLS
+            is_stock = asset in known_stocks
             for requested, venue, label in [
                 (MarketField.FUNDAMENTALS, Venue.EDGAR, "issuer facts"),
                 (MarketField.DERIVATIVES, Venue.DERIBIT, "derivatives"),
@@ -1377,21 +1385,29 @@ class Analyzer:
             included = [e for e in (group.entries if group else []) if e.included_in_consensus and e.status == "agrees"]
             venues = {e.venue for e in included}
             if fields & {MarketField.PRICE, MarketField.MARK}:
-                if not included:
-                    missing.append(f"{asset}: no fresh mainnet price that agrees with consensus")
-                elif len(venues) < 2:
-                    weak.append(
-                        f"{asset}: only one independent mainnet price venue ({', '.join(v.value for v in venues)})"
-                    )
-                else:
-                    satisfied.append(f"{asset}: {len(included)} agreeing mainnet prices across {len(venues)} venues")
                 closed_ref = [
                     e
                     for e in (group.entries if group else [])
-                    if e.field == "equity_last_price" and not e.included_in_consensus
+                    if e.field == "equity_last_price" and e.value is not None and not e.included_in_consensus
                 ]
-                if closed_ref and not equity_session_open(self.col.as_of):
-                    weak.append(f"{asset}: the share-price reference is from a closed equity session")
+                if asset in unresolved_assets and not group:
+                    missing.append(unresolved_assets[asset])
+                elif not included:
+                    if closed_ref and not equity_session_open(self.col.as_of):
+                        weak.append(f"{asset}: the share-price reference is from a closed equity session")
+                    else:
+                        missing.append(f"{asset}: no fresh mainnet price that agrees with consensus")
+                else:
+                    if len(venues) < 2:
+                        weak.append(
+                            f"{asset}: only one independent mainnet price venue ({', '.join(v.value for v in venues)})"
+                        )
+                    else:
+                        satisfied.append(
+                            f"{asset}: {len(included)} agreeing mainnet prices across {len(venues)} venues"
+                        )
+                    if closed_ref and not equity_session_open(self.col.as_of):
+                        weak.append(f"{asset}: the share-price reference is from a closed equity session")
             if MarketField.ORACLE in fields:
                 internal = {
                     sid

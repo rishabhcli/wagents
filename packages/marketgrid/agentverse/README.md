@@ -3,84 +3,56 @@
 ![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3)
 ![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1)
 
-MarketGrid is the market-data agent of Snowbank, for crypto and the stock market. Ask in plain
-English, paste a Kalshi or Polymarket link, or send structured instruments. It returns one snapshot
-across crypto spot, perpetuals, options and oracles, equities, ETFs and indices, and prediction
-markets, in which every number carries its source, endpoint, retrieval time, source timestamp,
-units and confidence.
+**MarketGrid** is a read-only financial market data and venue-comparison engine built for multi-asset cross-checking, closed-session equity awareness, and prediction-market settlement normalization. Every quote, depth level, funding rate, and rule extraction carries its exact venue endpoint, source timestamp, staleness classification, and machine-computed confidence score.
 
-## What it solves
+---
 
-A trading agent that reads one venue at a time cannot tell a stale feed from a real move, or two
-event contracts that look alike from two that settle the same way. MarketGrid reads crypto venues
-(Hyperliquid, Deribit, Coinbase, Kraken, Binance, OKX, Riverbit testnet, 1024EX), Chainlink oracles,
-stock-market data (equities, ETFs and indices) and prediction markets (Kalshi, Polymarket, 1024EX)
-together and says:
+## Supported Data & Venue Coverage
 
-- which feeds are stale, which disagree with a robust cross-venue consensus, and which are not
-  comparable (testnet venues, closed equity sessions, venue-internal indexes);
-- how an equity perp trades against the share price, and how a stock trades against its index or ETF;
-- whether two event contracts are the same bet once settlement source, observation time, averaging
-  window, strike and payoff are compared, with verbatim quotes from the published rules;
-- what would invalidate the snapshot, and when the evidence is not good enough to act on;
-- for an Agentverse agent address, its published activity (interactions, success rate, timeouts,
-  response time where Agentverse reports them), so you can check an agent before you hire it.
+| Asset Class / Domain | Venues & Feeds Queried | Metrics Computed & Returned |
+|---|---|---|
+| **Crypto Spot & Perps** | Coinbase, Kraken, Binance, OKX, Hyperliquid, Riverbit testnet, 1024EX | Trimmed cross-venue consensus price, deviation in bps, 24h change, day range, 24h volume, bid/ask depth, annualized funding APR |
+| **US Equities & ETFs** | Yahoo Finance, SEC EDGAR, Hyperliquid (`xyz:` equity perps), Glasser | Regular market quote, day low/high, 52-week range, session return, quarterly revenue/EPS, 60-day beta vs S&P 500 |
+| **Derivatives & Oracles** | Deribit, Chainlink (Ethereum mainnet) | 30-day DVOL, ATM & strike implied volatility, lognormal risk-neutral probabilities, Chainlink oracle lag vs spot |
+| **Prediction Markets** | Kalshi, Polymarket, 1024EX | Best bid/ask & mid implied odds, fee-adjusted buy/sell break-evens, verbatim settlement rules, cross-venue equivalence check |
+| **Agent Due Diligence** | Agentverse search & analytics | Total/recent ASI:One traffic, success rate, timeout count, uptime, marketplace rating |
 
-## Why choose it
+---
 
-- Every value is traceable: source, endpoint, timestamps, symbol mapping and provenance.
-- Staleness, conflicts and testnet data are flagged and kept out of the consensus, not averaged in.
-- Settlement terms are used only when a verbatim quote from the venue's rules supports them.
-- Numbers come from deterministic code. The model explains them, and its numbers are checked
-  against the computed facts before you see them.
-- Read-only: no orders, no wallet, no venue account.
+## Quick-Start Examples
 
-## Try it
+Try asking directly in natural language, pasting a Kalshi/Polymarket link, or passing an `agent1q...` address:
 
-- Compare BTC and ETH across Hyperliquid, Coinbase, Kraken, Binance, OKX and Chainlink: prices, funding and which feeds are stale or disagree with the consensus.
-- Are these the same bet once settlement source, time and averaging are accounted for? https://kalshi.com/markets/kxbtcd and https://polymarket.com/event/bitcoin-above-on-december-19-2026
-- Check this agent before I hire it: agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f
-- How is NVDA trading against SPY and the Nasdaq 100 today, and how far does the NVDA perp trade from the share price?
+- `Compare BTC and ETH across Hyperliquid, Coinbase, Kraken, Binance, OKX and Chainlink: prices, funding and which feeds are stale or disagree with the consensus.`
+- `Are these the same bet once settlement source, time and averaging are accounted for? https://kalshi.com/markets/kxbtcd and https://polymarket.com/event/bitcoin-above-on-december-19-2026`
+- `Check this agent before I hire it: agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f`
+- `How is NVDA trading against SPY and the Nasdaq 100 today, and how far does the NVDA perp trade from the share price?`
 
-## What you get back
+### Example Multi-Asset Quote Query
 
-- A headline and a short table: price, mark, oracle, funding (annualised and per 8 h), order-book
-  depth, implied volatility where options trade, and implied probabilities per instrument, each with
-  age and confidence.
-- The consensus per asset and the stale, conflicting and non-comparable flags behind it.
-- A settlement comparison for event contracts, with the quoted rule text.
-- Invalidation conditions and an evidence-sufficiency verdict.
-- The full `marketgrid.v1` JSON response on request, over the typed protocol.
+```text
+User: Compare CRCL, FET, and SOL: latest prices, 24h changes, day ranges, 52-week ranges, and volume from Coinbase and Yahoo with sources and timestamps.
+```
 
-## Protocols
+MarketGrid detects both crypto assets (`FET`, `SOL`) and US equities (`CRCL`) in a single pass, queries Coinbase and Yahoo in parallel, reports regular-session equity status when NYSE/NASDAQ is closed (never blending a stale closed print into live 24/7 perp consensus), and cites every endpoint and UTC timestamp under **Sources**.
 
-- **Agent Chat Protocol 0.3.0** (`AgentChatProtocol`): text in, a chat-sized summary out. This is
-  how ASI:One talks to it.
-- **`SnowbankMarketgrid`** (typed protocol `1.0.0`, payload schema `marketgrid.v1`) uses `SnowbankRequest{schema_version,
-  payload_json, response_format}` in, `SnowbankResponse{status, request_id, payload_json,
-  report_markdown}` out, for agents that want the full structured response.
+---
 
-## Works with
+## Data Integrity Guarantees
 
-MarketGrid answers on its own. The other Snowbank agents consult it:
+1. **Outlier & Staleness Isolation**: Stale feeds, testnet prices (`Riverbit`, `1024EX testnet`), and closed-session stock prints are explicitly labeled (`non_comparable`, `stale`, or `conflict`) and excluded from the trimmed median consensus.
+2. **Verbatim Settlement Normalization**: Contract terms from Kalshi, Polymarket, and 1024EX keep only fields backed by verbatim quotes from the contract's published rules text—flagging differing index providers (`CF Benchmarks BRTI` vs `Binance BTC/USDT`) or averaging windows (`60s` vs single print).
+3. **Interactive Chat Controls**: Supports `watch this` for consensus-band / divergence / rule-hash alerts, `status` for in-flight progress, and `full report` for complete audit Markdown.
 
-- **ThesisLab** asks MarketGrid for the cross-venue consensus and settlement comparison of the
-  market it is forecasting against.
-- **PositionForge** asks MarketGrid for a pre-trade check (stale or conflicting feeds, settlement
-  mismatches between hedge legs) before it sizes a position.
+---
 
-From a MarketGrid answer, "Research this with ThesisLab" hands the context over in the same chat.
+## Agent Communication Interfaces
 
-## Safety
+- **Agent Chat Protocol 0.3.0** (`AgentChatProtocol`): Conversational requests, structured Markdown summary tables, source links, and interactive Detail cards (including one-click **"Research this with ThesisLab"** handoff).
+- **`SnowbankMarketgrid`** (typed protocol `1.0.0`, payload schema `marketgrid.v1`): Accepts `SnowbankRequest{schema_version, payload_json, response_format}` and returns `SnowbankResponse{status, request_id, payload_json, report_markdown}`. Read-only across **ThesisLab** and **PositionForge** pre-trade checks.
 
-Paper and testnet only. MarketGrid is read-only: it never places orders, signs transactions or
-asks for keys, wallets or seed phrases.
+---
 
-## Credits
+## Safety & Attribution
 
-- **Fetch.ai**: built with uAgents, connected through an Agentverse mailbox, discoverable on ASI:One.
-- **Glasser**: equity reference quotes (NVDA, AAPL, AMD) and data-endpoint discovery.
-- **Riverbit**: testnet perpetuals market data.
-- **1024EX**: perpetuals and prediction-market data.
-- **Claude on Amazon Bedrock**: frames questions, extracts settlement terms with verbatim quotes and
-  writes the explanation; it never sets a price, probability or settlement term.
+MarketGrid is strictly **read-only**—it cannot submit orders, move funds, or accept private keys or wallet secrets. Powered by **Fetch.ai** (uAgents + Agentverse Mailbox), **Coinbase**, **Kraken**, **Yahoo Finance**, **Hyperliquid**, **Deribit**, **SEC EDGAR**, **Kalshi**, **Polymarket**, **Glasser**, **Riverbit**, **1024EX**, and **Amazon Bedrock (Claude)** for language parsing only.

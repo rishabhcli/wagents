@@ -38,6 +38,9 @@ CENTRAL_BANK_FEEDS: dict[str, tuple[str, str]] = {
 _ARXIV_LOCK = threading.Lock()
 _ARXIV_LAST = [0.0]
 _ARXIV_ID_RE = re.compile(r"^(\d{4}\.\d{4,5}|[a-z\-]+(\.[A-Z]{2})?/\d{7})(v\d+)?$")
+_S2_LOCK = threading.Lock()
+_S2_COOLDOWN_UNTIL = [0.0]
+_S2_COOLDOWN_S = 300.0
 
 
 def _arxiv_polite_wait() -> None:
@@ -281,13 +284,31 @@ def semantic_scholar_search(ctx: RunContext, terms: list[str], limit: int = 8) -
     key = ctx.settings.secret("SEMANTIC_SCHOLAR_API_KEY")
 
     def live() -> LiveFetch:
+        if key is None:
+            with _S2_LOCK:
+                cooldown_until = _S2_COOLDOWN_UNTIL[0]
+            if time.monotonic() < cooldown_until:
+                raise SourceFetchError(
+                    "HTTP 429 cooldown (keyless Semantic Scholar rate-limited; retry later or set SEMANTIC_SCHOLAR_API_KEY)",
+                    source="semantic_scholar",
+                    endpoint=S2_API,
+                    status_code=429,
+                    retryable=False,
+                )
         headers = {"x-api-key": key.get_secret_value()} if key else None
-        data, res = ctx.http.get_json(
-            S2_API,
-            source="semantic_scholar",
-            params={"query": query, "limit": str(limit), "fields": S2_FIELDS},
-            headers=headers,
-        )
+        try:
+            data, res = ctx.http.get_json(
+                S2_API,
+                source="semantic_scholar",
+                params={"query": query, "limit": str(limit), "fields": S2_FIELDS},
+                headers=headers,
+                max_retries=0 if key is None else None,
+            )
+        except SourceFetchError as exc:
+            if key is None and (exc.status_code == 429 or "429" in exc.message):
+                with _S2_LOCK:
+                    _S2_COOLDOWN_UNTIL[0] = time.monotonic() + _S2_COOLDOWN_S
+            raise
         return LiveFetch(data=data, endpoint=res.url, latency_ms=res.latency_ms)
 
     payload = ctx.gateway.fetch("semantic_scholar", resource, live)

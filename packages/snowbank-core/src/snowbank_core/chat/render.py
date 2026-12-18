@@ -55,6 +55,8 @@ def render_summary(
     table = rows_table(summary.rows)
     if table:
         parts.append(table)
+    if summary.references:
+        parts.append("**Sources**\n" + "\n".join(f"- {ref}" for ref in summary.references))
     if notes:
         parts.append("**Asked the other agents**\n" + "\n".join(f"- {n}" for n in notes))
     if summary.caveats:

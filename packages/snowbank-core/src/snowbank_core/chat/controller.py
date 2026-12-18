@@ -25,9 +25,12 @@ import copy
 import json
 import math
 import re
+import threading
+import time
 import uuid
 from collections import defaultdict
 from collections.abc import AsyncIterator, Sequence
+from dataclasses import dataclass
 from typing import Any, Protocol
 
 from pydantic import BaseModel
@@ -93,8 +96,20 @@ _APPROVE = re.compile(
     re.I,
 )
 _REJECT = re.compile(r"^\s*(reject|no|nope|don'?t|do not|cancel|stop)\s*[.!]*\s*$", re.I)
+_STATUS_CHECK = re.compile(
+    r"^\s*(?:status(?:\s+check)?|check\s+status|update|any\s+update|progress|eta|"
+    r"how(?:'s|\s+is)\s+it\s+going|are\s+you\s+(?:done|still\s+working|there)|still\s+working)\s*[?.!]*\s*$",
+    re.I,
+)
 _DIGIT = re.compile(r"^\s*#?(\d{1,2})\s*[.)]?\s*$")
 _NUMBER_TOKEN = re.compile(r"[-+]?\$?\d[\d,]*(?:\.\d+)?\s*(?:%|k\b|m\b|bn\b)?", re.I)
+
+
+@dataclass
+class _ActiveRun:
+    stage: str
+    started_at: float
+    estimated_seconds: int | None = None
 
 
 class Peers(Protocol):
@@ -292,6 +307,47 @@ class ChatController:
         self.watches = WatchManager(service, self.sessions)
         # snowbank_core.payments.PaymentGate when SNOWBANK_PAYMENTS=testnet (set by build_agent), else None.
         self.payments: Any = None
+        self._active_lock = threading.Lock()
+        self._active: dict[str, _ActiveRun] = {}
+
+    def _begin_active(self, sender: str, stage: str, *, estimated_seconds: int | None = None) -> _ActiveRun:
+        run_state = _ActiveRun(stage=stage, started_at=time.monotonic(), estimated_seconds=estimated_seconds)
+        with self._active_lock:
+            self._active[sender] = run_state
+        return run_state
+
+    def _update_active(
+        self, sender: str, token: _ActiveRun, stage: str, *, estimated_seconds: int | None = None
+    ) -> None:
+        with self._active_lock:
+            if self._active.get(sender) is token:
+                token.stage = stage
+                if estimated_seconds is not None:
+                    token.estimated_seconds = estimated_seconds
+
+    def _end_active(self, sender: str, token: _ActiveRun) -> None:
+        with self._active_lock:
+            if self._active.get(sender) is token:
+                self._active.pop(sender, None)
+
+    def _status_reply(self, sender: str, state: SessionState) -> str:
+        with self._active_lock:
+            active = self._active.get(sender)
+        if active is not None:
+            elapsed = max(0, round(time.monotonic() - active.started_at))
+            if active.estimated_seconds is not None and active.estimated_seconds > elapsed:
+                timing = f"{elapsed} s elapsed, ~{active.estimated_seconds - elapsed} s remaining"
+            else:
+                timing = f"{elapsed} s elapsed, finishing up"
+            return f"Still working on your request ({active.stage}; {timing}). Your result will arrive here as soon as it finishes."
+        now = self.sessions.now()
+        watches = [w for w in state.watches if not w.done(now)]
+        watch_note = f" Active watches: {len(watches)}." if watches else ""
+        if state.last_summary and state.last_summary.get("headline"):
+            first_line = str(state.last_summary["headline"]).splitlines()[0].strip()
+            status = state.last_summary.get("status") or "complete"
+            return f"No request is running right now. Last {self.title} result ({status}): {first_line}.{watch_note}"
+        return f'No request is running right now.{watch_note} Send a question to run {self.title}, or say "help" for examples.'
 
     # -- entry point ------------------------------------------------------------------------------
     async def handle(self, sender: str, msg: ChatMessage, ctx: Any = None) -> AsyncIterator[ChatMessage]:
@@ -330,6 +386,9 @@ class ChatController:
             return
         if _ALERTS.match(text):
             yield self._final(sender, self.watches.alerts_text(sender))
+            return
+        if _STATUS_CHECK.match(text):
+            yield self._final(sender, self._status_reply(sender, state))
             return
         if _STOP_WATCH.match(text):
             yield self._final(sender, self.watches.stop(sender))
@@ -647,6 +706,13 @@ class ChatController:
         if not specs:
             example = self.service.starter_prompts[0] if self.service.starter_prompts else None
             return self._final(sender, prefix + render_issues(self.title, issues, example))
+        invalid_reasons = [
+            f"{i.field}: {i.problem}" if i.field not in {"<root>", ""} else i.problem
+            for i in issues
+            if i.code != "missing"
+        ]
+        if invalid_reasons and not note:
+            prefix = "; ".join(invalid_reasons[:2]) + "\n\n"
         card_id = uuid.uuid4()
         open_missing = [p for p in missing if not any(k.lower() in p.lower() for s in specs for k in s.missing_keys)]
         ref = CardRef(
@@ -746,46 +812,57 @@ class ChatController:
         *,
         pending_form: CardRef | None = None,
     ) -> AsyncIterator[ChatMessage]:
-        task = asyncio.ensure_future(asyncio.to_thread(self._revise, base, text))
-        if not await _finished_within(task, SLOW_NOTE_AFTER_S):
-            yield _progress("Reading your message…")
-        revision = await task
-        if revision is None or not revision.is_follow_up or not revision.edits:
-            if pending_form is not None:
-                self.sessions.update(sender, lambda s: setattr(s, "card", None))
-            async for out in self._new_request(sender, text, ctx, announce=False):
+        active = self._begin_active(sender, "interpreting follow-up")
+        try:
+            task = asyncio.ensure_future(asyncio.to_thread(self._revise, base, text))
+            if not await _finished_within(task, SLOW_NOTE_AFTER_S):
+                yield _progress("Reading your message…")
+            revision = await task
+            if revision is None or not revision.is_follow_up or not revision.edits:
+                if pending_form is not None:
+                    self.sessions.update(sender, lambda s: setattr(s, "card", None))
+                self._end_active(sender, active)
+                async for out in self._new_request(sender, text, ctx, announce=False):
+                    yield out
+                return
+            payload, applied, rejected = apply_edits(base, revision.edits, message=text)
+            if not applied:
+                reasons = "; ".join(rejected[:4]) or "no applicable change"
+                yield self._final(
+                    sender,
+                    f"I read that as a change to your last request but couldn't apply it ({reasons}). "
+                    "Could you restate it with the exact values?",
+                )
+                return
+            intro = "Updated your previous request (" + ", ".join(applied[:6]) + ")."
+            if rejected:
+                intro += " Skipped: " + "; ".join(rejected[:3]) + "."
+            self._end_active(sender, active)
+            async for out in self._resolve_and_run(sender, payload, ctx, chat_defaults=False, intro=intro):
                 yield out
-            return
-        payload, applied, rejected = apply_edits(base, revision.edits, message=text)
-        if not applied:
-            reasons = "; ".join(rejected[:4]) or "no applicable change"
-            yield self._final(
-                sender,
-                f"I read that as a change to your last request but couldn't apply it ({reasons}). "
-                "Could you restate it with the exact values?",
-            )
-            return
-        intro = "Updated your previous request (" + ", ".join(applied[:6]) + ")."
-        if rejected:
-            intro += " Skipped: " + "; ".join(rejected[:3]) + "."
-        async for out in self._resolve_and_run(sender, payload, ctx, chat_defaults=False, intro=intro):
-            yield out
+        finally:
+            self._end_active(sender, active)
 
     # -- new requests ----------------------------------------------------------------------------------------
     async def _new_request(
         self, sender: str, text: str, ctx: Any, *, announce: bool = True
     ) -> AsyncIterator[ChatMessage]:
-        task = asyncio.ensure_future(asyncio.to_thread(self.service.draft_from_text, text))
-        if announce and not await _finished_within(task, SLOW_NOTE_AFTER_S):
-            yield _progress("Reading your request…")
+        active = self._begin_active(sender, "parsing request")
         try:
-            draft = await task
-        except RequestValidationError as exc:
-            example = self.service.starter_prompts[0] if self.service.starter_prompts else None
-            yield self._final(sender, render_issues(self.title, exc.issues, example))
-            return
-        async for out in self._resolve_and_run(sender, draft, ctx, chat_defaults=True):
-            yield out
+            task = asyncio.ensure_future(asyncio.to_thread(self.service.draft_from_text, text))
+            if announce and not await _finished_within(task, SLOW_NOTE_AFTER_S):
+                yield _progress("Reading your request…")
+            try:
+                draft = await task
+            except RequestValidationError as exc:
+                example = self.service.starter_prompts[0] if self.service.starter_prompts else None
+                yield self._final(sender, render_issues(self.title, exc.issues, example))
+                return
+            self._end_active(sender, active)
+            async for out in self._resolve_and_run(sender, draft, ctx, chat_defaults=True):
+                yield out
+        finally:
+            self._end_active(sender, active)
 
     async def _resolve_and_run(
         self,
@@ -864,21 +941,31 @@ class ChatController:
     ) -> AsyncIterator[ChatMessage]:
         notes: list[str] = []
         lead = f"{intro}\n\n" if intro else ""
-        if consult:
-            plans = self._plans(request)
-            if plans:
-                asks = "; ".join(f"**{product_title(p.target)}** ({p.purpose})" for p in plans)
-                yield _progress(f"{lead}Checking with {asks}…")
-                lead = ""
-                results = await self.consult_all(ctx, plans)
-                request, notes = self._apply_consultations(request, results)
-        seconds = max(1, int(self.service.estimate_seconds(request)))
-        yield _progress(
-            f"{lead}Running {self.title} now: fetching the data and checking every number. "
-            f"This usually takes about {seconds} s."
-        )
-        response = await asyncio.to_thread(self.service.run, request)
-        yield self._deliver(sender, request, response, notes)
+        active = self._begin_active(sender, f"preparing {self.title}")
+        try:
+            if consult:
+                plans = self._plans(request)
+                if plans:
+                    asks = "; ".join(f"**{product_title(p.target)}** ({p.purpose})" for p in plans)
+                    self._update_active(
+                        sender,
+                        active,
+                        "consulting " + ", ".join(product_title(p.target) for p in plans),
+                    )
+                    yield _progress(f"{lead}Checking with {asks}…")
+                    lead = ""
+                    results = await self.consult_all(ctx, plans)
+                    request, notes = self._apply_consultations(request, results)
+            seconds = max(1, int(self.service.estimate_chat_seconds(request)))
+            self._update_active(sender, active, f"running {self.title}", estimated_seconds=seconds)
+            yield _progress(
+                f"{lead}Running {self.title} now: fetching the data and checking every number. "
+                f"This usually takes about {seconds} s."
+            )
+            response = await asyncio.to_thread(self.service.run, request, chat=True)
+            yield self._deliver(sender, request, response, notes)
+        finally:
+            self._end_active(sender, active)
 
     def _deliver(self, sender: str, request: Any, response: Any, notes: list[str]) -> ChatMessage:
         summary = self.service.chat_summary(response)
@@ -944,7 +1031,7 @@ class ChatController:
             notes: list[str] = []
             if plans:
                 request, notes = self._apply_consultations(request, await self.consult_all(ctx, plans))
-            response = await asyncio.to_thread(self.service.run, request)
+            response = await asyncio.to_thread(self.service.run, request, chat=True)
             summary = self.service.chat_summary(response)
             dumped = response.model_dump(mode="json")
             metadata = dumped.get("metadata") if isinstance(dumped.get("metadata"), dict) else {}

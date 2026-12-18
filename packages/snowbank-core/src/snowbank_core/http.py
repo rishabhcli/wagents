@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import random
+import threading
 import time
 from dataclasses import dataclass
 from typing import Any
@@ -51,8 +52,10 @@ class HttpFetcher:
         self.backoff_base_s = backoff_base_s
         self.max_backoff_s = max_backoff_s
         self._sleep = sleep
+        self._lock = threading.Lock()
+        self._dead_hosts: dict[tuple[str, int | None], str] = {}
         self._client = httpx.Client(
-            timeout=httpx.Timeout(settings.http_timeout_s, connect=min(6.0, settings.http_timeout_s)),
+            timeout=httpx.Timeout(settings.http_timeout_s, connect=min(2.5, settings.http_timeout_s)),
             headers={"User-Agent": USER_AGENT, "Accept": "application/json, text/plain, */*"},
             follow_redirects=True,
             transport=transport,
@@ -91,12 +94,36 @@ class HttpFetcher:
         retries = self.settings.http_max_retries if max_retries is None else max_retries
         attempt = 0
         last_error: str = "no attempt made"
-        safe_url = sanitize_url(str(httpx.URL(url, params=params or {})))
+        parsed_url = httpx.URL(url, params=params or {})
+        host_key = ((parsed_url.host or "").lower(), parsed_url.port)
+        safe_url = sanitize_url(str(parsed_url))
+        with self._lock:
+            dead_reason = self._dead_hosts.get(host_key) if host_key[0] else None
+        if dead_reason is not None:
+            log_event(_LOG, 20, "fetch skipped dead host", source=source, url=safe_url, reason=dead_reason)
+            raise SourceFetchError(
+                f"{dead_reason} (host skipped after earlier connection failure)",
+                source=source,
+                endpoint=safe_url,
+                retryable=False,
+            )
         started = time.perf_counter()
         while attempt <= retries:
             attempt += 1
             try:
                 response = self._client.request(method, url, params=params, json=json_body, data=data, headers=headers)
+            except (httpx.ConnectTimeout, httpx.ConnectError) as exc:
+                last_error = f"connection failed ({type(exc).__name__}): {redact_text(str(exc)) or 'unreachable'}"
+                if host_key[0]:
+                    with self._lock:
+                        self._dead_hosts.setdefault(host_key, last_error)
+                log_event(_LOG, 30, "fetch connect failed", source=source, url=safe_url, error=last_error)
+                raise SourceFetchError(
+                    f"{last_error} (after {attempt} attempt)",
+                    source=source,
+                    endpoint=safe_url,
+                    retryable=False,
+                ) from exc
             except httpx.TimeoutException as exc:
                 last_error = f"timeout after {self.settings.http_timeout_s}s ({type(exc).__name__})"
                 retry_after = None

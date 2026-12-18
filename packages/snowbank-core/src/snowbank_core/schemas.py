@@ -212,6 +212,14 @@ class Narrative(StrictModel):
     ungrounded_numbers: list[str] = Field(default_factory=list)
     note: str | None = None
 
+    @classmethod
+    def for_chat(cls) -> Narrative:
+        return cls(
+            source=InferenceSource.UNAVAILABLE,
+            grounding="not_applicable",
+            note="Chat uses the computed results directly. No prose generation was requested.",
+        )
+
 
 class ErrorBody(StrictModel):
     """Error payload for HTTP, CLI and agent transports."""

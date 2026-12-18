@@ -24,6 +24,7 @@ from snowbank_core.inference.grounding import find_numbers
 from snowbank_core.market_links import find_market_links
 from snowbank_core.render import money
 from snowbank_core.schemas import DataStatus, ValidationIssue
+from snowbank_core.timeutil import iso
 
 from positionforge.adapters.ex1024 import is_perp_symbol
 from positionforge.schemas import (
@@ -466,7 +467,7 @@ def _verification(resp: PositionForgeResponse) -> str:
             f"Narrative withheld: {bad} numbers did not match the computed results; every figure here comes from "
             f"the deterministic engine{q_txt}"
         )[:240]
-    return f"No narrative this run (model unavailable); every figure comes from the deterministic engine{q_txt}"[:240]
+    return f"Sizing, costs and scenario losses computed from the plan and market data{q_txt}"[:240]
 
 
 def _caveats(resp: PositionForgeResponse) -> list[str]:
@@ -551,12 +552,44 @@ def chat_summary(resp: PositionForgeResponse, watchable: bool) -> ChatSummary:
     return ChatSummary(
         headline=_headline(resp),
         rows=_rows(resp),
+        references=_references(resp),
         verification=_verification(resp),
         caveats=_caveats(resp),
         credits=_credits(resp),
         next_steps=steps[:4],
         status=resp.status.value,
     )
+
+
+def _references(resp: PositionForgeResponse) -> list[str]:
+    """Venue data, probability view, pre-trade check and ledger provenance for chat."""
+    refs: list[str] = []
+    for s in resp.instruments:
+        label = VENUE_LABEL.get(s.venue.value, s.venue.value)
+        prov = (
+            s.reference_price.provenance
+            if s.reference_price is not None
+            else (s.books[0].provenance if s.books else None)
+        )
+        if prov is not None:
+            ts = iso(prov.source_timestamp or prov.retrieved_at) or "n/a"
+            refs.append(f"{label} {s.symbol} ({s.data_status.value}): {ts} — {prov.endpoint or prov.source}"[:220])
+        elif s.data_status is DataStatus.UNAVAILABLE:
+            refs.append(f"{label} {s.symbol}: unavailable ({'; '.join(s.issues) or 'no data'})"[:220])
+    for v in resp.views:
+        if v.user_source:
+            as_of_s = iso(v.user_as_of) or "as stated"
+            refs.append(f"View ({v.instrument_id}): {v.user_source} ({as_of_s})"[:220])
+    for n in resp.notices:
+        if n.code == "pretrade_check":
+            refs.append(f"Pre-trade check: {n.message}"[:220])
+    if resp.ledger is not None:
+        refs.append(
+            f"Ledger {resp.ledger.portfolio_id}: {resp.ledger.events_written} event(s), head {(resp.ledger.head_hash or '')[:12]}"[
+                :220
+            ]
+        )
+    return list(dict.fromkeys(refs))[:30]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -669,12 +702,12 @@ NARRATIVE_SECONDS = 16.0  # 10.5 s per draft, a second draft about half the time
 TESTNET_SECONDS = 2.0
 
 
-def estimate_seconds(request: PositionForgeRequest, inference_mode: InferenceMode) -> int:
+def estimate_seconds(request: PositionForgeRequest, inference_mode: InferenceMode, *, chat: bool = False) -> int:
     model = inference_mode in (InferenceMode.LIVE, InferenceMode.AUTO)
     venues = {i.venue for i in request.instruments}
     total = DATA_SECONDS + 0.5 * max(0, len(venues) - 2)
     if model:
-        total += PARSE_SECONDS + NARRATIVE_SECONDS
+        total += PARSE_SECONDS + (0.0 if chat else NARRATIVE_SECONDS)
         if request.rules.constraints_text:
             total += CONSTRAINTS_SECONDS
         binaries = [i for i in request.instruments if _is_binary(i.model_dump(mode="json")) and i.tradable]

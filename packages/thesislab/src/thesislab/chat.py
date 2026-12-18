@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import math
 import re
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, time
 from typing import TYPE_CHECKING, Any, Literal
 
 from snowbank_core.chat.types import (
@@ -113,6 +113,60 @@ DOCUMENT_FAMILIES = {"papers", "central_bank_research", "company"}
 _NUMBER = re.compile(
     r"(?P<sign>[-+−])?\$?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(?P<suffix>k\b|m\b)?", re.I
 )
+_MONTHS = {
+    "january": 1,
+    "jan": 1,
+    "february": 2,
+    "feb": 2,
+    "march": 3,
+    "mar": 3,
+    "april": 4,
+    "apr": 4,
+    "may": 5,
+    "june": 6,
+    "jun": 6,
+    "july": 7,
+    "jul": 7,
+    "august": 8,
+    "aug": 8,
+    "september": 9,
+    "sep": 9,
+    "sept": 9,
+    "october": 10,
+    "oct": 10,
+    "november": 11,
+    "nov": 11,
+    "december": 12,
+    "dec": 12,
+}
+_MONTH_PAT = "|".join(_MONTHS)
+_DATE_TOKEN_RE = re.compile(
+    rf"(?P<iso>\b\d{{4}}-\d{{2}}-\d{{2}}\b)"
+    rf"|(?P<mdy_word>\b(?P<m1>{_MONTH_PAT})\.?\s+(?P<d1>\d{{1,2}})(?:st|nd|rd|th)?(?:\s*,?\s+|\s+of\s+)(?P<y1>\d{{4}})\b)"
+    rf"|(?P<dmy_word>\b(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?(?P<m2>{_MONTH_PAT})\.?\s*,?\s*(?P<y2>\d{{4}})\b)"
+    rf"|(?P<slash>\b(?P<sm>\d{{1,2}})/(?P<sd>\d{{1,2}})/(?P<sy>\d{{4}})\b)",
+    re.I,
+)
+
+
+def dates_in_text(text: str) -> list[date]:
+    """Extract calendar dates written as YYYY-MM-DD, 'Month DD, YYYY', 'DD Month YYYY', or MM/DD/YYYY."""
+    found: list[date] = []
+    for m in _DATE_TOKEN_RE.finditer(text or ""):
+        try:
+            if m.group("iso"):
+                parsed = date.fromisoformat(m.group("iso"))
+            elif m.group("mdy_word"):
+                parsed = date(int(m.group("y1")), _MONTHS[m.group("m1").lower()], int(m.group("d1")))
+            elif m.group("dmy_word"):
+                parsed = date(int(m.group("y2")), _MONTHS[m.group("m2").lower()], int(m.group("d2")))
+            else:
+                parsed = date(int(m.group("sy")), int(m.group("sm")), int(m.group("sd")))
+        except ValueError:
+            continue
+        if parsed not in found:
+            found.append(parsed)
+    return found
 
 
 # ----------------------------------------------------------------------------------------------
@@ -333,16 +387,23 @@ def draft_to_request(
     when = coerce_time(t.resolution_time_utc)
     stock = observable is not None and observable["source"] == "yahoo"
     if stock and not market:
-        # Resolve an explicit date-only stock question against exchange hours. Leave any
-        # stated time intact so semantic validation can reject an off-session target.
-        dates = re.findall(r"\b\d{4}-\d{2}-\d{2}\b", message)
+        # Resolve an explicit date-only stock question against exchange hours (including month-name dates and
+        # early-close days such as Dec 24). Leave any stated clock time intact for semantic validation.
+        dates = dates_in_text(message)
         if len(dates) == 1 and not re.search(r"\b\d{1,2}(:\d{2}|\s*[ap]m\b)|noon|midnight", message, re.I):
             try:
-                session = calendar.session(datetime.fromisoformat(dates[0]).date())
-            except (ValueError, calendar.CalendarRangeError):
+                session = calendar.session(dates[0])
+            except calendar.CalendarRangeError:
                 session = None
             if session:
-                target["resolution_time"] = session.close.isoformat()
+                target["resolution_time"] = session.close.astimezone(UTC).isoformat()
+                when = None
+            elif dates[0]:
+                # Holiday/weekend date without an explicit session: preserve the New York calendar date (16:00 ET)
+                # so validate_semantics names the exact holiday/weekend date rather than shifting to the prior ET day.
+                target["resolution_time"] = (
+                    datetime.combine(dates[0], time(16, 0), tzinfo=calendar.NEW_YORK).astimezone(UTC).isoformat()
+                )
                 when = None
     if when is not None:
         if _quote_in_message(t.resolution_time_quote, message):
@@ -840,7 +901,13 @@ def chat_summary(resp: ThesisResponse, *, watchable: bool) -> ChatSummary:
             "Deribit risk-neutral reference",
             "Deribit strike IV",
         ):
-            row(item.name, f"{_val(item.value)} {item.unit} · context only · {item.provenance.note or ''}")
+            if item.unit == "USD" and item.value is not None and abs(item.value) >= 1_000_000_000:
+                val_str = f"${item.value / 1e9:,.2f}B {item.unit}"
+            elif item.unit == "USD" and item.value is not None and abs(item.value) >= 1_000_000:
+                val_str = f"${item.value / 1e6:,.2f}M {item.unit}"
+            else:
+                val_str = f"{_val(item.value)} {item.unit}"
+            row(item.name, f"{val_str} · context only · {item.provenance.note or ''}")
     if mc is not None:
         q = mc.market
         row(
@@ -921,12 +988,44 @@ def chat_summary(resp: ThesisResponse, *, watchable: bool) -> ChatSummary:
     return ChatSummary(
         headline=headline[:600],
         rows=rows[:12],
+        references=_references(resp),
         verification=_verification(resp),
         caveats=_caveats(resp),
         credits=_source_credits(resp),
         next_steps=steps[:4],
         status=resp.status.value,
     )
+
+
+def _references(resp: ThesisResponse) -> list[str]:
+    """Traceable sources & verified citations for the dossier."""
+    refs: list[str] = []
+    seen_inputs: set[tuple[str, str]] = set()
+    for fam in resp.signal_families:
+        if fam.status != "used":
+            continue
+        for inp in fam.inputs[:3]:
+            src = inp.provenance.source
+            endpoint = inp.provenance.endpoint or inp.provenance.document or src
+            key = (src, str(endpoint))
+            if key in seen_inputs:
+                continue
+            seen_inputs.add(key)
+            ts = iso(inp.provenance.source_timestamp or inp.provenance.retrieved_at) or "n/a"
+            refs.append(_clip(f"{src} ({inp.name}, {inp.provenance.data_status.value}): {ts} — {endpoint}", 220))
+    if resp.market_comparison is not None:
+        p = resp.market_comparison.market.provenance
+        ts = iso(p.source_timestamp or p.retrieved_at) or "n/a"
+        refs.append(_clip(f"{_market_label(resp)} ({p.data_status.value}): {ts} — {p.endpoint or p.source}", 220))
+    seen_docs: set[str] = set()
+    for e in resp.evidence:
+        if e.citation.source_id in seen_docs or not e.passage_verified:
+            continue
+        seen_docs.add(e.citation.source_id)
+        where = e.citation.doi or e.citation.arxiv_id or e.citation.url or e.citation.source_id
+        yr = f", {e.citation.year}" if e.citation.year else ""
+        refs.append(_clip(f"[{e.evidence_id}] {e.citation.title} ({e.citation.venue or 'source'}{yr}) — {where}", 220))
+    return refs[:30]
 
 
 # ----------------------------------------------------------------------------------------------
@@ -1368,7 +1467,7 @@ def apply_marketgrid(
 FRAME_S, EXTRACT_ROUND_S, NARRATIVE_S = 18.0, 12.0, 24.0
 
 
-def estimate_seconds(request: ThesisRequest, settings: Settings) -> int:
+def estimate_seconds(request: ThesisRequest, settings: Settings, *, chat: bool = False) -> int:
     fams = set(request.sources.families)
     data_live = settings.data_mode.value in ("live", "auto")
     model_live = settings.inference_mode.value in ("live", "auto")
@@ -1384,7 +1483,7 @@ def estimate_seconds(request: ThesisRequest, settings: Settings) -> int:
         seconds += 12.0 * len(request.sources.glasser_queries)
     if model_live:
         docs = request.options.max_documents if fams & DOCUMENT_FAMILIES else 0
-        seconds += FRAME_S + EXTRACT_ROUND_S * math.ceil(docs / 2) + NARRATIVE_S
+        seconds += FRAME_S + EXTRACT_ROUND_S * math.ceil(docs / 2) + (0.0 if chat else NARRATIVE_S)
     return max(2, round(seconds * 1.1))
 
 
