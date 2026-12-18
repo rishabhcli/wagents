@@ -78,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
     if i < len(args) and args[i] == "ledger":
         passthrough: list[str] = []
         skip = False
-        for j, g in enumerate(globals_):
+        for g in globals_:
             if skip:
                 skip = False
                 continue

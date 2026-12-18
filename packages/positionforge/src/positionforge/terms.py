@@ -85,7 +85,11 @@ def merge_terms(
         if field not in supported:
             ambiguities.append(f"model value for {field} ({value}) dropped: no verbatim supporting quote")
             return None
-        if field in {"strike", "strike_upper"} and isinstance(value, int | float) and not _number_in_text(float(value), text):
+        if (
+            field in {"strike", "strike_upper"}
+            and isinstance(value, int | float)
+            and not _number_in_text(float(value), text)
+        ):
             ambiguities.append(f"model {field} {value} does not appear in the rule text; dropped")
             return None
         return value
@@ -161,7 +165,9 @@ def resolve_terms(ctx: RunContext, result: AdapterResult, user: ContractTermsInp
     draft: TermsDraft | None = None
     source: str | None = None
     if result.rule_text:
-        structured = result.structured_terms.model_dump(mode="json", exclude_none=True) if result.structured_terms else {}
+        structured = (
+            result.structured_terms.model_dump(mode="json", exclude_none=True) if result.structured_terms else {}
+        )
         structured.pop("terms_source", None)
         structured.pop("ambiguities", None)
         structured.pop("quotes", None)

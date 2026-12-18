@@ -56,20 +56,33 @@ def compare_terms(p: ContractTerms | None, h: ContractTerms | None) -> list[Hedg
     def add(attr: str, a: object, b: object, match: bool | None) -> None:
         rows.append(HedgeTermCompare(attribute=attr, primary=_fmt(a), hedge=_fmt(b), match=match))
 
-    add("underlying", p.underlying, h.underlying, None if not (p.underlying and h.underlying) else p.underlying == h.underlying)
+    add(
+        "underlying",
+        p.underlying,
+        h.underlying,
+        None if not (p.underlying and h.underlying) else p.underlying == h.underlying,
+    )
     pi = p.reference_index or p.settlement_source
     hi = h.reference_index or h.settlement_source
-    add("settlement index/source", pi, hi, None if not (pi and hi) else (source_key(p) == source_key(h) or same_source(pi, hi)))
-    add("comparator", p.comparator, h.comparator, None if not (p.comparator and h.comparator) else p.comparator == h.comparator)
+    add(
+        "settlement index/source",
+        pi,
+        hi,
+        None if not (pi and hi) else (source_key(p) == source_key(h) or same_source(pi, hi)),
+    )
+    add(
+        "comparator",
+        p.comparator,
+        h.comparator,
+        None if not (p.comparator and h.comparator) else p.comparator == h.comparator,
+    )
     strike_match = None
     if p.strike is not None and h.strike is not None:
         strike_match = abs(p.strike - h.strike) <= max(0.011, 1e-6 * p.strike)
     add("strike", p.strike, h.strike, strike_match)
     if p.strike_upper is not None or h.strike_upper is not None:
         upper_match = (
-            None
-            if p.strike_upper is None or h.strike_upper is None
-            else abs(p.strike_upper - h.strike_upper) <= 0.011
+            None if p.strike_upper is None or h.strike_upper is None else abs(p.strike_upper - h.strike_upper) <= 0.011
         )
         add("strike_upper", p.strike_upper, h.strike_upper, upper_match)
     time_match = None
@@ -103,9 +116,15 @@ def assess(
     if primary_leg is None or hedge_leg is None:
         missing = spec.primary if primary_leg is None else spec.hedge
         return HedgeAssessment(
-            primary=spec.primary, hedge=spec.hedge, relation=spec.relation, verdict=HedgeVerdict.AMBIGUOUS,
-            reasons=[f"no tradable leg for '{missing}' (missing market data or book)"], comparisons=comparisons,
-            ratio=None, ratio_method=None, accepted=False,
+            primary=spec.primary,
+            hedge=spec.hedge,
+            relation=spec.relation,
+            verdict=HedgeVerdict.AMBIGUOUS,
+            reasons=[f"no tradable leg for '{missing}' (missing market data or book)"],
+            comparisons=comparisons,
+            ratio=None,
+            ratio_method=None,
+            accepted=False,
         )
 
     cov, vp, vh = _weighted_cov(primary_leg.pnl, hedge_leg.pnl, weights)
@@ -127,7 +146,11 @@ def assess(
             reasons.append(f"both legs are {primary_leg.side.value}: an offset needs opposite sides of one event")
         else:
             mismatched = [c for c in comparisons if c.match is False]
-            unknown = [c for c in comparisons if c.match is None and c.attribute in {"settlement index/source", "settlement instant"}]
+            unknown = [
+                c
+                for c in comparisons
+                if c.match is None and c.attribute in {"settlement index/source", "settlement instant"}
+            ]
             if mirror_link and not mismatched:
                 verdict = HedgeVerdict.VALID
                 reasons.append("venue metadata links these markets as mirrors of the same event")
@@ -162,6 +185,8 @@ def assess(
             )
         else:
             h_settle = hedge.terms.settlement_time if hedge.terms else None
+            p_src = source_key(primary.terms)
+            h_src = source_key(hedge.terms)
             if hedge.kind is InstrumentKind.BINARY and h_settle is not None and h_settle < primary_exit:
                 verdict = HedgeVerdict.PARTIAL_WINDOW
                 gap_h = (primary_exit - h_settle).total_seconds() / 3600
@@ -169,9 +194,9 @@ def assess(
                     f"hedge settles at {h_settle.isoformat()}, {gap_h:.1f} h before the primary exits at "
                     f"{primary_exit.isoformat()}: unhedged after settlement"
                 )
+                if p_src != h_src:
+                    reasons.append(f"settlement indices also differ ({p_src} vs {h_src})")
             else:
-                p_src = source_key(primary.terms)
-                h_src = source_key(hedge.terms)
                 if p_src != h_src:
                     verdict = HedgeVerdict.PROXY
                     reasons.append(
@@ -189,7 +214,9 @@ def assess(
                     reasons.append("same underlying and settlement index; hedge covers the holding period")
                 reasons.append(f"scenario correlation of per-unit P&L {corr:+.2f}")
                 if hedge.kind is InstrumentKind.BINARY and h_settle is not None and h_settle > primary_exit:
-                    reasons.append("hedge settles after the primary exits; it is closed at the model value at the time stop")
+                    reasons.append(
+                        "hedge settles after the primary exits; it is closed at the model value at the time stop"
+                    )
     accepted = verdict in (HedgeVerdict.VALID, HedgeVerdict.PROXY) and ratio is not None and ratio > 0
     if verdict in (HedgeVerdict.VALID, HedgeVerdict.PROXY) and (ratio is None or ratio <= 0):
         reasons.append("no positive hedge ratio reduces the primary's variance")

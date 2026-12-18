@@ -49,19 +49,36 @@ def norm_cdf(x: np.ndarray | float) -> np.ndarray:
     t = 1.0 / (1.0 + 0.3275911 * a)
     poly = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))))
     erf = 1.0 - poly * np.exp(-a * a)
-    return 0.5 * (1.0 + sign * erf)
+    return np.asarray(0.5 * (1.0 + sign * erf))
 
 
 def norm_ppf(p: float) -> float:
     """Inverse standard normal CDF (Acklam's rational approximation, |rel error| < 1.2e-9)."""
     if not 0.0 < p < 1.0:
         raise ValueError("p must be in (0, 1)")
-    a = [-3.969683028665376e01, 2.209460984245205e02, -2.759285104469687e02, 1.383577518672690e02,
-         -3.066479806614716e01, 2.506628277459239e00]
-    b = [-5.447609879822406e01, 1.615858368580409e02, -1.556989798598866e02, 6.680131188771972e01,
-         -1.328068155288572e01]
-    c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e00, -2.549732539343734e00,
-         4.374664141464968e00, 2.938163982698783e00]
+    a = [
+        -3.969683028665376e01,
+        2.209460984245205e02,
+        -2.759285104469687e02,
+        1.383577518672690e02,
+        -3.066479806614716e01,
+        2.506628277459239e00,
+    ]
+    b = [
+        -5.447609879822406e01,
+        1.615858368580409e02,
+        -1.556989798598866e02,
+        6.680131188771972e01,
+        -1.328068155288572e01,
+    ]
+    c = [
+        -7.784894002430293e-03,
+        -3.223964580411365e-01,
+        -2.400758277161838e00,
+        -2.549732539343734e00,
+        4.374664141464968e00,
+        2.938163982698783e00,
+    ]
     d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e00, 3.754408661907416e00]
     plow, phigh = 0.02425, 1 - 0.02425
     if p < plow:
@@ -76,8 +93,10 @@ def norm_ppf(p: float) -> float:
         )
     q = p - 0.5
     r = q * q
-    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (
-        ((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1
+    return (
+        (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5])
+        * q
+        / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1)
     )
 
 
@@ -96,12 +115,12 @@ def digital_probability(
         return np.asarray(norm_cdf(d2))
 
     if comparator in ("above", "above_or_equal"):
-        return above(strike)
+        return np.asarray(above(strike))
     if comparator in ("below", "below_or_equal"):
-        return 1.0 - above(strike)
+        return np.asarray(1.0 - above(strike))
     if comparator == "between" and upper is not None:
-        return np.clip(above(strike) - above(upper), 0.0, 1.0)
-    return np.full_like(s, np.nan)
+        return np.asarray(np.clip(above(strike) - above(upper), 0.0, 1.0))
+    return np.asarray(np.full_like(s, np.nan))
 
 
 def _condition(s: np.ndarray, comparator: str, strike: float, upper: float | None) -> np.ndarray:
@@ -191,7 +210,7 @@ class ScenarioSet:
 
     def settlement_value(self, underlying: str, when: datetime, source_key: str) -> np.ndarray:
         idx = self.index_at(when)
-        return self.prices[underlying][:, idx] * np.exp(self.basis(source_key, idx))
+        return np.asarray(self.prices[underlying][:, idx] * np.exp(self.basis(source_key, idx)))
 
     def indicator(self, cond: PriceCondition) -> np.ndarray:
         values = self.settlement_value(cond.underlying, cond.when, cond.source_key)
@@ -218,8 +237,13 @@ def build_grid(as_of: datetime, end: datetime, extra: list[datetime], max_steps:
     return out
 
 
-def calibrate_drift(spec_spot: float, sigma: float, anchors: list[tuple[float, float, float]],
-                    expected_return: float | None, years_h: float) -> float:
+def calibrate_drift(
+    spec_spot: float,
+    sigma: float,
+    anchors: list[tuple[float, float, float]],
+    expected_return: float | None,
+    years_h: float,
+) -> float:
     """Annualised drift that makes the prior match the buyer's views on average.
 
     ``anchors`` are (strike, P(S_t >= strike), years to t). For an expected-return view r over the
@@ -285,13 +309,14 @@ def simulate(
     )
 
 
-def entropy_pool(prior: np.ndarray, features: np.ndarray, targets: np.ndarray,
-                 max_iter: int = 200, tol: float = 1e-10) -> tuple[np.ndarray, bool, np.ndarray]:
+def entropy_pool(
+    prior: np.ndarray, features: np.ndarray, targets: np.ndarray, max_iter: int = 200, tol: float = 1e-10
+) -> tuple[np.ndarray, bool, np.ndarray]:
     """Minimum relative-entropy posterior satisfying E_q[features] = targets (damped Newton on the dual).
 
     Returns (weights, converged, clamped targets).
     """
-    n, k = features.shape
+    _, k = features.shape
     lo = features.min(axis=0)
     hi = features.max(axis=0)
     span = np.maximum(hi - lo, 1e-12)

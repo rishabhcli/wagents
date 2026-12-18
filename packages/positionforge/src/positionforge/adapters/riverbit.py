@@ -156,7 +156,10 @@ def load(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
         ),
         fee_model=fee,
         data_status=worst_status([ctxs.status, book_payload.status]),
-        issues=issues
-        + ["tick size derived from the 5-significant-figure rule", "min notional 10 USD assumed (not published)"],
+        issues=[
+            *issues,
+            "tick size derived from the 5-significant-figure rule",
+            "min notional 10 USD assumed (not published)",
+        ],
     )
     return AdapterResult(snapshot=snap, extra={"next_funding_time": next_funding})

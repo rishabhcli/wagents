@@ -75,7 +75,9 @@ def load(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
     market_p = _fetch(ctx, f"market:{ticker}", f"/markets/{ticker}")
     if not market_p.ok or not isinstance(market_p.data, dict) or not isinstance(market_p.data.get("market"), dict):
         return AdapterResult(
-            unavailable_snapshot(ref, InstrumentKind.BINARY, f"Kalshi market {ticker} unavailable: {market_p.error}", fee)
+            unavailable_snapshot(
+                ref, InstrumentKind.BINARY, f"Kalshi market {ticker} unavailable: {market_p.error}", fee
+            )
         )
     m = market_p.data["market"]
     issues: list[str] = []
@@ -89,14 +91,26 @@ def load(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
             yes_bids = [(p / 100.0, s) for p, s in yes_bids]
             no_bids = [(p / 100.0, s) for p, s in no_bids]
         books.append(
-            book_view(book_p, side_label="yes", bids=yes_bids, asks=[(round(1 - p, 6), s) for p, s in no_bids],
-                      source_timestamp=None, raw_field="orderbook_fp.yes_dollars/no_dollars",
-                      derived_from="yes asks = 1 - no bids")
+            book_view(
+                book_p,
+                side_label="yes",
+                bids=yes_bids,
+                asks=[(round(1 - p, 6), s) for p, s in no_bids],
+                source_timestamp=None,
+                raw_field="orderbook_fp.yes_dollars/no_dollars",
+                derived_from="yes asks = 1 - no bids",
+            )
         )
         books.append(
-            book_view(book_p, side_label="no", bids=no_bids, asks=[(round(1 - p, 6), s) for p, s in yes_bids],
-                      source_timestamp=None, raw_field="orderbook_fp.no_dollars/yes_dollars",
-                      derived_from="no asks = 1 - yes bids")
+            book_view(
+                book_p,
+                side_label="no",
+                bids=no_bids,
+                asks=[(round(1 - p, 6), s) for p, s in yes_bids],
+                source_timestamp=None,
+                raw_field="orderbook_fp.no_dollars/yes_dollars",
+                derived_from="no asks = 1 - yes bids",
+            )
         )
         if not yes_bids and not no_bids:
             issues.append("order book is empty")
@@ -162,10 +176,18 @@ def load(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
         underlying=underlying,
         status=status,
         tradable=ref.tradable and status in {"active", "open"} and bool(books),
-        reference_price=observed(market_p, mid, "probability", raw_field="market.yes_bid_dollars/yes_ask_dollars",
-                                 raw_value=f"{m.get('yes_bid_dollars')}/{m.get('yes_ask_dollars')}",
-                                 source_timestamp=parse_timestamp(m.get("updated_time")), note="YES mid"),
-        open_interest=observed(market_p, to_float(m.get("open_interest_fp")), "contracts", raw_field="market.open_interest_fp"),
+        reference_price=observed(
+            market_p,
+            mid,
+            "probability",
+            raw_field="market.yes_bid_dollars/yes_ask_dollars",
+            raw_value=f"{m.get('yes_bid_dollars')}/{m.get('yes_ask_dollars')}",
+            source_timestamp=parse_timestamp(m.get("updated_time")),
+            note="YES mid",
+        ),
+        open_interest=observed(
+            market_p, to_float(m.get("open_interest_fp")), "contracts", raw_field="market.open_interest_fp"
+        ),
         volume_24h=observed(market_p, to_float(m.get("volume_24h_fp")), "contracts", raw_field="market.volume_24h_fp"),
         books=books,
         tick_size=0.01,
@@ -176,5 +198,9 @@ def load(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
         data_status=worst_status([market_p.status, book_p.status, *[p.status for p in pre]]),
         issues=issues,
     )
-    return AdapterResult(snapshot=snap, rule_text=rule_text, structured_terms=structured,
-                         extra={"result": m.get("result"), "settlement_value": m.get("expiration_value")})
+    return AdapterResult(
+        snapshot=snap,
+        rule_text=rule_text,
+        structured_terms=structured,
+        extra={"result": m.get("result"), "settlement_value": m.get("expiration_value")},
+    )

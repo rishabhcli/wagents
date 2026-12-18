@@ -15,7 +15,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field
 from snowbank_core.inference import InferenceTask
 
-PROMPT_VERSION = "2026-12-18.2"
+PROMPT_VERSION = "2026-12-18.3"
 
 SYSTEM = (
     "You are the language component of PositionForge, a paper-trading portfolio construction engine. "
@@ -200,8 +200,11 @@ def narrative_task(facts: dict[str, Any], feedback: list[str]) -> InferenceTask[
         instructions=(
             "Write the portfolio explanation for a trader. Use only numbers that appear in the facts, written the "
             "same way or as a percentage of the same value; do not compute new numbers (no sums, differences or "
-            "ratios). Say plainly when the decision is no position or a rejection. Name the execution mode. Describe "
-            "each leg by its stated role: hedge legs are protection bought at an expected cost, not bets on their own."
+            "ratios). Say plainly when the decision is no position or a rejection, and give the stated reason first. "
+            "Name the execution mode. Describe each leg by its stated role: hedge legs are protection bought at an "
+            "expected cost, not bets on their own. Write plain trading prose: never mention field names, arrays, "
+            "JSON or 'the facts'. When no hedge was requested, say so in one sentence. Keep each key risk distinct "
+            "and do not repeat the summary."
             + extra
         ),
         input={"facts": facts},

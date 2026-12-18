@@ -33,8 +33,16 @@ def summarize(state: Any) -> dict[str, Any]:
         "fees_paid": round(state.fees, 6),
         "funding_paid": round(state.funding, 6),
         "positions": [
-            {"instrument_id": iid, "side": p.side, "qty": p.qty, "avg_entry": round(p.avg_entry, 10), "mark": p.mark,
-             "settled": p.settled, "outcome": p.outcome, "total_pnl": round(p.total, 6)}
+            {
+                "instrument_id": iid,
+                "side": p.side,
+                "qty": p.qty,
+                "avg_entry": round(p.avg_entry, 10),
+                "mark": p.mark,
+                "settled": p.settled,
+                "outcome": p.outcome,
+                "total_pnl": round(p.total, 6),
+            }
             for iid, p in sorted(state.positions.items())
         ],
         "attribution": attribution(state),
@@ -47,7 +55,7 @@ def summarize(state: Any) -> dict[str, Any]:
 
 
 def list_portfolios(service: ProductService[Any, Any]) -> list[dict[str, Any]]:
-    out = []
+    out: list[dict[str, Any]] = []
     for path in list_ledgers(ledger_root(service)):
         ledger = Ledger(path.parent, path.stem)
         try:
@@ -55,8 +63,15 @@ def list_portfolios(service: ProductService[Any, Any]) -> list[dict[str, Any]]:
         except (LedgerError, ValueError, KeyError) as exc:
             out.append({"portfolio_id": path.stem, "error": str(exc)})
             continue
-        out.append({"portfolio_id": path.stem, "name": state.created.get("portfolio_name"),
-                    "mode": state.execution_mode, "equity": round(state.equity, 2), "events": len(ledger.events())})
+        out.append(
+            {
+                "portfolio_id": path.stem,
+                "name": state.created.get("portfolio_name"),
+                "mode": state.execution_mode,
+                "equity": round(state.equity, 2),
+                "events": len(ledger.events()),
+            }
+        )
     return out
 
 
@@ -81,11 +96,12 @@ def _side_value(snap: Any, side: str) -> float | None:
     label = "perp" if side in ("long", "short") else side
     book = next((b for b in snap.books if b.side_label == label), None)
     if book and book.bids and book.asks:
-        return (book.bids[0].price + book.asks[0].price) / 2
+        return float((book.bids[0].price + book.asks[0].price) / 2)
     if snap.reference_price is not None:
+        ref = float(snap.reference_price.value)
         if label == "perp":
-            return snap.reference_price.value
-        return snap.reference_price.value if side == "yes" else 1 - snap.reference_price.value
+            return ref
+        return ref if side == "yes" else 1 - ref
     return None
 
 
@@ -135,9 +151,20 @@ def mark(service: ProductService[Any, Any], portfolio_id: str, *, execute_exits:
             value = _side_value(snap, pos.side)
             values[iid] = value
             info = meta.get(iid, {})
-            if res.rule_text is not None and info.get("rule_text_sha256") and sha256_hex(res.rule_text) != info["rule_text_sha256"]:
-                ledger.append("trigger_fired", {"trigger": "terms-change", "instrument_id": iid,
-                                                "detail": "venue rule text changed since entry; re-validate hedges"}, now)
+            if (
+                res.rule_text is not None
+                and info.get("rule_text_sha256")
+                and sha256_hex(res.rule_text) != info["rule_text_sha256"]
+            ):
+                ledger.append(
+                    "trigger_fired",
+                    {
+                        "trigger": "terms-change",
+                        "instrument_id": iid,
+                        "detail": "venue rule text changed since entry; re-validate hedges",
+                    },
+                    now,
+                )
                 actions.append(f"{iid}: settlement terms text changed")
             if pos.kind == "perpetual" and snap.funding_rate is not None and last_mark is not None:
                 hours = max((now - last_mark).total_seconds() / 3600, 0.0)
@@ -145,17 +172,36 @@ def mark(service: ProductService[Any, Any], portfolio_id: str, *, execute_exits:
                 notional = pos.entry_mid_avg * pos.qty
                 amount = pos.direction * snap.funding_rate.value * notional * hours / interval
                 if hours > 0:
-                    ledger.append("funding_accrual", {"instrument_id": iid, "rate": snap.funding_rate.value,
-                                                      "interval_hours": interval, "hours": round(hours, 6),
-                                                      "notional": notional, "amount": amount,
-                                                      "source_status": snap.data_status.value}, now)
+                    ledger.append(
+                        "funding_accrual",
+                        {
+                            "instrument_id": iid,
+                            "rate": snap.funding_rate.value,
+                            "interval_hours": interval,
+                            "hours": round(hours, 6),
+                            "notional": notional,
+                            "amount": amount,
+                            "source_status": snap.data_status.value,
+                        },
+                        now,
+                    )
             settle_at = parse_timestamp(info.get("settlement_time"))
             if pos.kind == "binary" and settle_at is not None and now >= settle_at:
                 outcome, wins = _settlement_result(snap, res.extra, pos.side)
                 if outcome is not None:
-                    ledger.append("settlement", {"instrument_id": iid, "status": "settled", "outcome": outcome,
-                                                 "side_wins": bool(wins), "contracts": pos.qty,
-                                                 "payout_per_contract": pos.payout, "source": snap.venue.value}, now)
+                    ledger.append(
+                        "settlement",
+                        {
+                            "instrument_id": iid,
+                            "status": "settled",
+                            "outcome": outcome,
+                            "side_wins": bool(wins),
+                            "contracts": pos.qty,
+                            "payout_per_contract": pos.payout,
+                            "source": snap.venue.value,
+                        },
+                        now,
+                    )
                     actions.append(f"{iid}: settled {outcome} ({'win' if wins else 'loss'})")
                 else:
                     actions.append(f"{iid}: settlement time passed, venue result not final yet")
@@ -172,35 +218,65 @@ def mark(service: ProductService[Any, Any], portfolio_id: str, *, execute_exits:
                 elif abs(move) >= float(rules.get("rebalance_price_move_pct") or 1.0):
                     fired = "rebalance"
                 if fired:
-                    ledger.append("trigger_fired", {"trigger": fired, "instrument_id": iid, "move": move, "mark": value}, now)
+                    ledger.append(
+                        "trigger_fired", {"trigger": fired, "instrument_id": iid, "move": move, "mark": value}, now
+                    )
                     actions.append(f"{iid}: {fired} triggered at mark {value:.6g} (move {move:+.2%})")
                     if execute_exits and fired in ("stop_loss", "take_profit", "time_stop"):
                         exit_side = Side.SHORT if pos.side == "long" else Side.LONG
-                        dummy_req = PositionForgeRequest.model_validate({
-                            "portfolio_name": "exit", "capital": state.capital,
-                            "instruments": [refs[iid].model_dump(mode="json")],
-                            "limits": {"max_drawdown_pct": 1.0},
-                            "horizon": {"horizon_end": "2100-01-01T00:00:00Z"},
-                            "execution": {"order_style": "market", "time_in_force": "IOC"},
-                        })
-                        order = build_order(portfolio_id=portfolio_id, index=90 + len(state.orders), snapshot=snap,
-                                            side=exit_side, size=pos.qty, request=dummy_req,
-                                            mode=ExecutionModeLabel.PAPER, created_at=now, leverage=1)
+                        dummy_req = PositionForgeRequest.model_validate(
+                            {
+                                "portfolio_name": "exit",
+                                "capital": state.capital,
+                                "instruments": [refs[iid].model_dump(mode="json")],
+                                "limits": {"max_drawdown_pct": 1.0},
+                                "horizon": {"horizon_end": "2100-01-01T00:00:00Z"},
+                                "execution": {"order_style": "market", "time_in_force": "IOC"},
+                            }
+                        )
+                        order = build_order(
+                            portfolio_id=portfolio_id,
+                            index=90 + len(state.orders),
+                            snapshot=snap,
+                            side=exit_side,
+                            size=pos.qty,
+                            request=dummy_req,
+                            mode=ExecutionModeLabel.PAPER,
+                            created_at=now,
+                            leverage=1,
+                        )
                         order = order.model_copy(update={"reduce_only": True})
                         done, fills = simulate_fill(order, snap, now)
                         ledger.append("order_placed", done.model_dump(mode="json"), now)
                         for f in fills:
-                            payload = {**f.model_dump(mode="json"), "instrument_id": iid, "side": pos.side,
-                                       "mid_at_fill": _side_value(snap, pos.side), "closing": True}
+                            payload = {
+                                **f.model_dump(mode="json"),
+                                "instrument_id": iid,
+                                "side": pos.side,
+                                "mid_at_fill": _side_value(snap, pos.side),
+                                "closing": True,
+                            }
                             ledger.append("fill", payload, now)
                         actions.append(f"{iid}: paper exit {done.status}")
-            if pos.kind == "binary" and rules.get("time_stop") and now >= parse_timestamp(rules["time_stop"]) and not (  # type: ignore[operator]
-                settle_at is not None and now >= settle_at
+            time_stop_at = parse_timestamp(rules.get("time_stop"))
+            if (
+                pos.kind == "binary"
+                and time_stop_at is not None
+                and now >= time_stop_at
+                and not (settle_at is not None and now >= settle_at)
             ):
                 ledger.append("trigger_fired", {"trigger": "time_stop", "instrument_id": iid}, now)
                 actions.append(f"{iid}: time stop reached before settlement; close at the bid")
-        ledger.append("mark", {"as_of": now.isoformat(), "values": values, "source": "ledger mark",
-                               "data_mode": service.settings.data_mode.value}, now)
+        ledger.append(
+            "mark",
+            {
+                "as_of": now.isoformat(),
+                "values": values,
+                "source": "ledger mark",
+                "data_mode": service.settings.data_mode.value,
+            },
+            now,
+        )
     finally:
         ctx.close()
     result = summarize(replay(ledger.events()))

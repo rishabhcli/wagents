@@ -120,6 +120,7 @@ def perp_leg(
     fixed_slippage_bps: float | None,
     gross_leverage_for_margin: float,
     walk_size: float | None = None,
+    limit_price: float | None = None,
 ) -> Leg | None:
     book = _book(snap, "perp")
     if book is None or not book.bids or not book.asks or snap.reference_price is None or snap.underlying is None:
@@ -130,14 +131,19 @@ def perp_leg(
     buy = side is Side.LONG
     levels = book.asks if buy else book.bids
     mid = mid_price(book.bids, book.asks) or snap.reference_price.value
-    cap_units, band = liquidity_cap(levels, buy=buy, max_slippage_bps=max_slippage_bps, participation=participation,
-                                    tick=snap.tick_size)
+    cap_units, band = liquidity_cap(
+        levels,
+        buy=buy,
+        max_slippage_bps=max_slippage_bps,
+        participation=participation,
+        tick=snap.tick_size,
+        limit_price=limit_price,
+    )
     walk = walk_book(levels, walk_size or max(cap_units, snap.min_size or 0.0), buy=buy, mid=mid)
     touch = levels[0].price
-    if fixed_slippage_bps is not None:
-        entry = touch * (1 + d * fixed_slippage_bps / 10_000)
-    else:
-        entry = walk.avg_price or touch
+    entry = (
+        touch * (1 + d * fixed_slippage_bps / 10_000) if fixed_slippage_bps is not None else (walk.avg_price or touch)
+    )
     half_spread = (book.asks[0].price - book.bids[0].price) / (2 * mid)
     fee_in = fee(snap.fee_model, price=entry, size=1.0)
     k_eval = scen.eval_index
@@ -212,6 +218,12 @@ def perp_leg(
     )
 
 
+UNREALISABLE_EVENT_NOTE = (
+    "event settles after the time stop and its repricing is not modelled: exit valued at today's mid, so the "
+    "view's edge is not counted"
+)
+
+
 def binary_leg(
     snap: InstrumentSnapshot,
     side: Side,
@@ -223,6 +235,7 @@ def binary_leg(
     max_slippage_bps: float,
     participation: float,
     walk_size: float | None = None,
+    limit_price: float | None = None,
 ) -> Leg | None:
     label = "yes" if side is Side.YES else "no"
     book = _book(snap, label)
@@ -231,8 +244,14 @@ def binary_leg(
     terms = snap.terms
     payout = terms.payout_per_contract if terms else 1.0
     mid = mid_price(book.bids, book.asks) or book.asks[0].price
-    cap_units, band = liquidity_cap(book.asks, buy=True, max_slippage_bps=max_slippage_bps,
-                                    participation=participation, tick=snap.tick_size)
+    cap_units, band = liquidity_cap(
+        book.asks,
+        buy=True,
+        max_slippage_bps=max_slippage_bps,
+        participation=participation,
+        tick=snap.tick_size,
+        limit_price=limit_price,
+    )
     walk = walk_book(book.asks, walk_size or max(cap_units, snap.min_size or 1.0), buy=True, mid=mid)
     touch = book.asks[0].price
     entry = walk.avg_price or touch
@@ -258,8 +277,12 @@ def binary_leg(
             [max((cond.when - scen.stamps[i]).total_seconds(), 0.0) / 3600.0 / HOURS_PER_YEAR for i in range(k)]
         )
         prob_path = np.column_stack(
-            [digital_probability(spot_path[:, i], cond.strike, sigma, float(yrs_left[i]), cond.comparator, cond.upper)
-             for i in range(k)]
+            [
+                digital_probability(
+                    spot_path[:, i], cond.strike, sigma, float(yrs_left[i]), cond.comparator, cond.upper
+                )
+                for i in range(k)
+            ]
         )
         if holds and yes_at_settle is not None:
             s_idx = scen.index_at(cond.when)
@@ -270,7 +293,9 @@ def binary_leg(
         else:
             p_t = prob_path[:, -1]
             side_val = payout * (p_t if sign_yes else 1.0 - p_t)
-            exit_fee = np.array([fee(snap.fee_model, price=float(v), size=1.0, payout=payout) for v in np.round(side_val, 3)])
+            exit_fee = np.array(
+                [fee(snap.fee_model, price=float(v), size=1.0, payout=payout) for v in np.round(side_val, 3)]
+            )
             pnl = side_val - half_spread - exit_fee - entry - fee_in
             holds = False
             notes.append("settles after the time stop: exited at the model value at the time stop")
@@ -288,18 +313,19 @@ def binary_leg(
             win = draws.astype(float) if sign_yes else 1.0 - draws.astype(float)
             pnl = payout * win - entry - fee_in
             s_idx = scen.index_at(settle) if settle else k - 1
-            mtm = np.tile((payout * (event_probability if sign_yes else 1 - event_probability)) - entry - fee_in, (n, k))
+            mtm = np.tile(
+                (payout * (event_probability if sign_yes else 1 - event_probability)) - entry - fee_in, (n, k)
+            )
             mtm[:, s_idx:] = pnl[:, None]
             notes.append("event contract held to settlement inside the horizon")
         else:
-            value = payout * (event_probability if sign_yes else 1 - event_probability)
-            exit_fee = fee(snap.fee_model, price=value, size=1.0, payout=payout)
-            pnl = np.full(n, value - half_spread - exit_fee - entry - fee_in)
+            # Nothing models how an independent event reprices before it settles, so the exit is valued at
+            # today's mid of the side held: the buyer's edge cannot be realised inside the horizon.
+            value = mid
+            exit_fee_unit = fee(snap.fee_model, price=value, size=1.0, payout=payout)
+            pnl = np.full(n, value - half_spread - exit_fee_unit - entry - fee_in)
             mtm = np.tile(pnl, (k, 1)).T
-            notes.append(
-                "event settles after the time stop: marked at the event probability; information arriving before "
-                "the time stop is not modelled"
-            )
+            notes.append(UNREALISABLE_EVENT_NOTE)
     return Leg(
         instrument_id=snap.id,
         side=side,
