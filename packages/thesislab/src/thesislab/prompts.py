@@ -8,12 +8,13 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from snowbank_core.inference import InferenceTask
 
 FRAME_VERSION = "thesislab.frame.2026-12-18.1"
 EXTRACT_VERSION = "thesislab.extract.2026-12-18.3"
 NARRATIVE_VERSION = "thesislab.narrative.2026-12-18.2"
+PARSE_VERSION = "thesislab.parse.2026-12-18.1"
 
 SYSTEM = (
     "You are ThesisLab's research analyst. You work only from the material in the user's <input>. "
@@ -192,5 +193,161 @@ def narrative_task(facts: dict[str, Any], feedback: list[str]) -> InferenceTask[
         ),
         input={"facts": facts},
         output_model=NarrativeOutput,
+        max_tokens=2500,
+    )
+
+
+# ----------------------------------------------------------------------------------------------
+# chat request parsing (natural-language entry point)
+# ----------------------------------------------------------------------------------------------
+PARSE_SYSTEM = (
+    "You are the request parser of ThesisLab, a research engine that forecasts falsifiable targets. You turn a "
+    "chat message into a structured request draft. You never invent thresholds, dates, series, tickers, capital "
+    "or probabilities: a field is filled only when the message states it or clearly implies it, otherwise it is "
+    "null and named in missing_information. Quotes are copied verbatim from the message. Output JSON only."
+)
+
+# Well-known mappings the parser may apply without the message naming the series id. Kept here (not in the
+# prompt text only) so code and tests can check the model against the same table.
+SERIES_GUIDE: tuple[tuple[str, str], ...] = (
+    ("bitcoin / BTC price", "binance BTCUSDT, transform level (hourly if resolution is within 10 days, else daily)"),
+    ("ether / ETH price", "binance ETHUSDT, transform level (hourly if resolution is within 10 days, else daily)"),
+    (
+        "US CPI headline month over month",
+        "bls CUSR0000SA0 (seasonally adjusted), pct_change_mom, monthly, rounding_decimals 1",
+    ),
+    (
+        "US CPI headline year over year",
+        "bls CUUR0000SA0 (not seasonally adjusted), pct_change_yoy, monthly, rounding_decimals 1",
+    ),
+    ("US core CPI month over month", "bls CUSR0000SA0L1E, pct_change_mom, monthly, rounding_decimals 1"),
+    ("US core CPI year over year", "bls CUUR0000SA0L1E, pct_change_yoy, monthly, rounding_decimals 1"),
+    ("US unemployment rate (U-3)", "bls LNS14000000, level, monthly, rounding_decimals 1, unit percent"),
+    ("Henry Hub natural gas spot price", "eia NG.RNGWHHD.D, level, daily, unit USD/MMBtu"),
+    ("WTI crude oil spot price", "eia PET.RWTC.D, level, daily, unit USD/bbl"),
+    ("US 10-year Treasury yield", "fred DGS10, level, daily, unit percent"),
+    ("effective federal funds rate", "fred DFF, level, daily, unit percent"),
+    ("US regular gasoline retail price", "fred GASREGW, level, weekly, unit USD/gal"),
+)
+
+KALSHI_TICKER_GUIDE = (
+    "Kalshi tickers encode the contract: KXBTCD-26DEC1817-T44499.99 is 'Bitcoin above 44,499.99 at 17:00 ET on "
+    "2026-12-18' (ET in winter is UTC-5, so 22:00 UTC); KXETHD is the same for ether; KXCPI-26DEC-T0.2 is 'CPI-U "
+    "month over month above 0.2% for December 2026'; KXCPIYOY-26DEC-T3.3 is 'CPI year over year above 3.3% for "
+    "December 2026'; KXU3-26DEC-T4.0 is 'unemployment rate above 4.0% for December 2026'; KXNATGASW settles on Pyth "
+    "NATGAS, not EIA. A ticker's strike and data month are clearly implied, so you may decode them (quote the ticker "
+    "as threshold_quote). A monthly print's release date is NOT in its ticker: leave resolution_time_utc null "
+    "unless the message states it (the code reads the market's close time)."
+)
+
+
+class _ParseOut(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class ObservableDraft(_ParseOut):
+    source: Literal["binance", "fred", "bls", "eia"]
+    series: str = Field(description="Exact series id from the mapping list or the message, e.g. BTCUSDT, CUSR0000SA0")
+    transform: Literal["level", "pct_change_mom", "pct_change_yoy", "change"]
+    frequency: Literal["hourly", "daily", "weekly", "monthly"]
+    reference_period: str | None = Field(
+        description="YYYY-MM of the month a monthly print measures, when stated or clearly implied; else null"
+    )
+
+
+class MarketDraft(_ParseOut):
+    venue: Literal["kalshi", "polymarket", "1024ex"]
+    market_id: str = Field(
+        description="Kalshi market ticker, Polymarket market slug or 1024EX market id, copied exactly from the message"
+    )
+
+
+class TargetDraft(_ParseOut):
+    kind: Literal["threshold", "binary_event"] = Field(
+        description="threshold: a series compared with a number at one instant; binary_event: a yes/no event "
+        "that only a prediction market can price"
+    )
+    description: str | None = Field(
+        description="One-sentence resolution definition built only from stated or clearly implied facts"
+    )
+    observable: ObservableDraft | None
+    comparator: Literal[">", ">=", "<", "<="] | None
+    threshold: float | None = Field(description="The number exactly as stated (percent targets in percent units)")
+    threshold_quote: str | None = Field(description="The exact words of the message that state the threshold")
+    unit: str | None
+    rounding_decimals: int | None = Field(description="Decimals the resolution source reports, if known")
+    resolution_time_utc: str | None = Field(description="ISO-8601 UTC instant at which the target is observed")
+    resolution_time_quote: str | None = Field(description="The exact words of the message that state the time")
+    resolution_source: str | None
+
+
+class ThesisDraft(_ParseOut):
+    forecastable: bool = Field(
+        description="False when the message asks no question with a resolvable outcome (greetings, opinions)"
+    )
+    not_forecastable_reason: str | None
+    question: str = Field(description="The research question restated in one plain sentence")
+    hypothesis: str | None = Field(description="The user's thesis, only if the message states one")
+    target: TargetDraft
+    decision_deadline_utc: str | None = Field(description="ISO-8601 UTC, only if the message states when to decide")
+    decision_market: MarketDraft | None = Field(description="The contract to compare against, from a link or ticker")
+    capital: float | None = Field(description="Paper capital in USD, only if the message states an amount")
+    asset: str | None = Field(description="Underlying asset ticker if any, e.g. BTC")
+    search_terms: list[str] = Field(description="2-4 short literature search phrases about the target's drivers")
+    families: list[
+        Literal[
+            "papers",
+            "central_bank_research",
+            "official_data",
+            "physical",
+            "prediction_markets",
+            "exchange",
+            "company",
+            "historical_analogues",
+        ]
+    ] = Field(description="Source families relevant to this target")
+    news_query: str | None = Field(description="One short news search query about the target's drivers")
+    competing_hypotheses: list[str] = Field(description="At most 3 alternative explanations, if any")
+    missing_information: list[str] = Field(
+        description="Essential facts the message does not state, as short phrases such as 'threshold', "
+        "'resolution date and time (UTC)', 'which price series', 'which market'"
+    )
+    notes: str = Field(description="Ambiguities and how the message was read, one or two sentences")
+
+
+def parse_request_task(
+    *, message: str, as_of_iso: str, as_of_weekday: str, market_links: list[dict[str, Any]]
+) -> InferenceTask[ThesisDraft]:
+    mappings = "; ".join(f"{k} -> {v}" for k, v in SERIES_GUIDE)
+    return InferenceTask(
+        name="thesislab.parse_request",
+        prompt_version=PARSE_VERSION,
+        system=PARSE_SYSTEM,
+        instructions=(
+            "Turn the message into a ThesisLab request draft. A threshold target compares one observable series "
+            "with a number at one instant (the resolution time); a binary_event target is a yes/no event priced by a "
+            "prediction market. Observables come only from binance, fred, bls or eia. Well-known mappings you may "
+            f"apply without the message naming the series id: {mappings}. Any other series only if the message "
+            "names its id. "
+            + KALSHI_TICKER_GUIDE
+            + " market_links lists links and tickers that code found in the message; pick the decision_market from "
+            "them or from a ticker written in the message, copying the id exactly. Never construct a ticker. "
+            "Resolve relative dates ('tonight', 'Friday', 'end of the year') against as_of; 'tonight' or 'today's "
+            "close' for US markets means 16:00 ET, which is 21:00 UTC in winter. When a date has no time: daily "
+            "official series (EIA, FRED) use 23:59 UTC of that date; for crypto leave resolution_time_utc null and "
+            "list 'resolution time of day (UTC)' in missing_information. ThesisLab observes the level at one instant: "
+            "if the message says 'by'/'before' a date, use that date and say in notes that touching earlier is not "
+            "modelled. Put thresholds in the units the source reports (percent changes in percent, prices in "
+            "dollars; '$50k' is 50000). Never fill a threshold, date, series, ticker or capital by assumption; "
+            "leave it null and list it in missing_information. Set forecastable=false only when nothing in the "
+            "message could be resolved as yes or no."
+        ),
+        input={
+            "message": message,
+            "as_of": as_of_iso,
+            "as_of_weekday": as_of_weekday,
+            "market_links": market_links,
+        },
+        output_model=ThesisDraft,
         max_tokens=2500,
     )

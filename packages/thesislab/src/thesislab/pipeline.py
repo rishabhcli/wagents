@@ -119,6 +119,10 @@ class Pipeline:
 
     # ------------------------------------------------------------------------------------------
     def run(self) -> ThesisResponse:
+        if self.req.context.notes:
+            # Context supplied with the request (e.g. a chat parse note or a MarketGrid consultation) is shown in
+            # the dossier; it reaches the framing model as context but never the probability arithmetic.
+            self.ctx.notice("info", "request_context", f"Context supplied with the request: {self.req.context.notes}")
         self._fetch_primary()
         self._frame()
         self._fetch_documents()
