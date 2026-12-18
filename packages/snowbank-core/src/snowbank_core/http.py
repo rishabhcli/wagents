@@ -29,6 +29,7 @@ class HttpResult:
     attempts: int
     headers: dict[str, str]
     text: str
+    content: bytes = b""  # raw body (binary payloads such as PDFs)
 
     def json(self) -> Any:
         return json.loads(self.text)
@@ -122,6 +123,7 @@ class HttpFetcher:
                         attempts=attempt,
                         headers={k.lower(): v for k, v in response.headers.items()},
                         text=response.text,
+                        content=response.content,
                     )
                 body = redact_text(response.text[:300])
                 last_error = f"HTTP {response.status_code}: {body}"
