@@ -524,6 +524,14 @@ class PaperOrder(StrictModel):
     wire_payload: dict[str, object] | None = Field(
         default=None, description="Exact venue request body (testnet) or the simulated equivalent"
     )
+    submission: Literal["simulated", "sent", "replayed", "not_sent"] | None = Field(
+        default=None,
+        description="simulated = paper fill; sent = signed and sent to the 1024EX testnet; replayed = the recorded "
+        "testnet reply replayed in fixture mode (nothing sent); not_sent = refused before sending",
+    )
+    venue_response: dict[str, object] | None = Field(
+        default=None, description="The 1024EX testnet reply (live, or replayed from its recording)"
+    )
 
 
 class FillRecord(StrictModel):

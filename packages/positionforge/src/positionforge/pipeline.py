@@ -8,14 +8,16 @@ from typing import Any
 
 import httpx
 import numpy as np
+from snowbank_core.config import DataMode
 from snowbank_core.hashing import content_hash, sha256_hex
 from snowbank_core.runtime import RunContext, run_grounded
 from snowbank_core.schemas import DataStatus, InferenceSource, Narrative, ResultStatus
 
-from positionforge.costs import round_down
+from positionforge.costs import fee, round_down
+from positionforge.execution import testnet_exec
 from positionforge.execution.paper import simulate_fill
 from positionforge.execution.safety import check_mode
-from positionforge.execution.testnet import Ex1024TestnetClient, TestnetUnavailable, credentials_present
+from positionforge.execution.testnet import Ex1024TestnetClient, TestnetUnavailable
 from positionforge.hedges import assess
 from positionforge.ledger import Ledger, attribution, replay
 from positionforge.model_inputs import Effective, ModelBuild, build_model, effective_rules, load_all, view_age_hours
@@ -51,6 +53,12 @@ from positionforge.schemas import (
 )
 
 PERP_SIDES = (Side.LONG, Side.SHORT)
+ROUTING_FACT = {
+    "sent": "signed and sent to the 1024EX testnet",
+    "replayed": "signed and sent to the 1024EX testnet",
+    "not_sent": "not sent",
+    "simulated": "paper simulation against the observed book",
+}
 BINARY_SIDES = (Side.YES, Side.NO)
 
 
@@ -191,7 +199,9 @@ class Pipeline:
         triggers = self._triggers(plan, snaps, eff, hedges)
         self._assumptions(snaps, model, eff)
         status = self._status(decision, snaps)
-        narrative = self._narrative(decision, label, allocation, metrics, hedges, triggers, views, rejection, plan)
+        narrative = self._narrative(
+            decision, label, allocation, metrics, hedges, triggers, views, rejection, plan, orders
+        )
         if narrative.source is InferenceSource.UNAVAILABLE and status is ResultStatus.COMPLETE:
             status = ResultStatus.PARTIAL
         return PositionForgeResponse(
@@ -842,7 +852,14 @@ class Pipeline:
             return ExecutionModeLabel.PAPER, (
                 "PAPER: every order is simulated against the observed order book. No order reaches any venue; no funds move."
             )
-        if credentials_present(self.ctx.settings):
+        present, _ = testnet_exec.credentials_status(self.ctx, self.req_hash)
+        replay = self.ctx.settings.data_mode is DataMode.FIXTURE
+        if present:
+            if replay:
+                return ExecutionModeLabel.TESTNET, (
+                    "TESTNET (replayed): the recorded 1024EX testnet replies are replayed in fixture mode; nothing is "
+                    "sent. Every other venue is simulated on paper (labelled per order). No mainnet order route exists."
+                )
             return ExecutionModeLabel.TESTNET, (
                 "TESTNET: 1024EX testnet orders are signed and sent to api-testnet-stable.1024ex.com; every other venue "
                 "is simulated on paper (labelled per order). No mainnet order route exists."
@@ -857,9 +874,11 @@ class Pipeline:
                 "PAPER (testnet requested): 1024EX testnet credentials are not configured, so orders were simulated on paper "
                 "because allow_paper_fallback=true."
             )
+        when = " (as recorded)" if replay else ""
         return None, (
-            "REFUSED: testnet execution needs EX1024_TESTNET_API_KEY and EX1024_TESTNET_API_SECRET (environment or "
-            "~/.snowbank/secrets.env). Nothing was sent. Re-run with execution.mode='paper' or allow_paper_fallback=true."
+            f"REFUSED: testnet execution needs EX1024_TESTNET_API_KEY and EX1024_TESTNET_API_SECRET (environment or "
+            f"~/.snowbank/secrets.env); none were configured{when}. Nothing was sent. Re-run with execution.mode='paper' "
+            "or allow_paper_fallback=true."
         )
 
     def _execute(
@@ -868,12 +887,13 @@ class Pipeline:
         orders: list[PaperOrder] = []
         fills: list[FillRecord] = []
         client: Ex1024TestnetClient | None = None
-        if label is ExecutionModeLabel.TESTNET:
-            try:
+
+        def testnet_client() -> Ex1024TestnetClient:
+            nonlocal client
+            if client is None:
                 client = Ex1024TestnetClient(self.ctx.settings, self.ctx.clock, transport=self.transport)
-            except TestnetUnavailable as exc:
-                self.ctx.notice("critical", "testnet_unavailable", exc.message)
-                label = ExecutionModeLabel.PLAN_ONLY
+            return client
+
         try:
             for i, (iid, (side, size)) in enumerate(sorted(plan.sizes.items()), start=1):
                 snap = snaps[iid]
@@ -901,48 +921,76 @@ class Pipeline:
                     continue
                 if venue_mode is ExecutionModeLabel.PAPER:
                     done, new_fills = simulate_fill(order, snap, self.as_of)
-                    orders.append(done.model_copy(update={"execution_mode": ExecutionModeLabel.PAPER}))
+                    orders.append(
+                        done.model_copy(update={"execution_mode": ExecutionModeLabel.PAPER, "submission": "simulated"})
+                    )
                     fills.extend(new_fills)
                     continue
-                assert client is not None
-                path = "/api/v1/perp/orders" if snap.kind is InstrumentKind.PERPETUAL else "/api/v1/prediction/orders"
-                result = client.submit(path, order.wire_payload or {})
-                if not result.ok:
-                    orders.append(
-                        order.model_copy(update={"status": "rejected", "reject_reason": f"testnet: {result.error}"})
-                    )
-                    continue
-                status = (
-                    "filled"
-                    if result.filled and result.filled >= order.size - 1e-9
-                    else ("partially_filled" if result.filled else "submitted")
-                )
-                orders.append(order.model_copy(update={"status": status, "venue_order_id": result.venue_order_id}))
-                if result.filled:
-                    price = order.limit_price or 0.0
-                    fills.append(
-                        FillRecord(
-                            fill_id=f"{order.client_order_id}-t1",
-                            client_order_id=order.client_order_id,
-                            instrument_id=iid,
-                            venue=snap.venue,
-                            side=side,
-                            price=price,
-                            size=result.filled,
-                            notional=price * result.filled,
-                            fee=0.0,
-                            slippage_cost=0.0,
-                            liquidity="taker",
-                            execution_mode=ExecutionModeLabel.TESTNET,
-                            filled_at=self.as_of,
-                            book_status=DataStatus.LIVE,
-                            book_retrieved_at=self.as_of,
-                        )
-                    )
+                order, fill = self._send_testnet(order, snap, testnet_client)
+                orders.append(order)
+                if fill is not None:
+                    fills.append(fill)
         finally:
             if client is not None:
                 client.close()
         return orders, fills
+
+    def _send_testnet(
+        self, order: PaperOrder, snap: InstrumentSnapshot, client: Any
+    ) -> tuple[PaperOrder, FillRecord | None]:
+        path = "/api/v1/perp/orders" if snap.kind is InstrumentKind.PERPETUAL else "/api/v1/prediction/orders"
+        try:
+            result, how = testnet_exec.send(
+                self.ctx, client, path, order.wire_payload or {}, book_live=snap.data_status is DataStatus.LIVE
+            )
+        except TestnetUnavailable as exc:
+            result, how = testnet_exec.not_sent(exc.message), "not_sent"
+        reply = result.raw or None
+        if not result.ok:
+            self.ctx.notice(
+                "warning", "testnet_order_not_filled", f"{order.client_order_id}: {result.error}", [snap.id]
+            )
+            return order.model_copy(
+                update={
+                    "status": "rejected",
+                    "reject_reason": f"testnet: {result.error}",
+                    "submission": how,
+                    "venue_response": reply,
+                }
+            ), None
+        filled = result.filled or 0.0
+        status = "filled" if filled >= order.size - 1e-9 else ("partially_filled" if filled > 0 else "submitted")
+        done = order.model_copy(
+            update={
+                "status": status,
+                "venue_order_id": result.venue_order_id,
+                "submission": how,
+                "venue_response": reply,
+                "reject_reason": result.error if status != "filled" else None,
+            }
+        )
+        if filled <= 0:
+            return done, None
+        price = result.avg_price or order.limit_price or 0.0
+        mid = _side_mid(snap, order.side)
+        payout = snap.terms.payout_per_contract if snap.terms else 1.0
+        return done, FillRecord(
+            fill_id=f"{order.client_order_id}-t1",
+            client_order_id=order.client_order_id,
+            instrument_id=snap.id,
+            venue=snap.venue,
+            side=order.side,
+            price=price,
+            size=filled,
+            notional=price * filled,
+            fee=fee(snap.fee_model, price=price, size=filled, payout=payout),
+            slippage_cost=abs(price - mid) * filled if mid is not None else 0.0,
+            liquidity="taker",
+            execution_mode=ExecutionModeLabel.TESTNET,
+            filled_at=self.as_of,
+            book_status=snap.data_status,
+            book_retrieved_at=snap.books[0].provenance.retrieved_at if snap.books else None,
+        )
 
     def _ledger(
         self,
@@ -1340,6 +1388,7 @@ class Pipeline:
         views: list[ResolvedView],
         rejection: list[str],
         plan: Plan,
+        orders: list[PaperOrder],
     ) -> Narrative:
         def r(x: float | None, nd: int = 2) -> float | None:
             return None if x is None else round(float(x), nd)
@@ -1412,6 +1461,17 @@ class Pipeline:
             ],
             "not_traded": plan.no_edge,
             "rejection_reasons": rejection,
+            "orders": [
+                {
+                    "instrument": o.instrument_id,
+                    "mode": o.execution_mode.value,
+                    "status": o.status,
+                    # mode-invariant: a live submission and its fixture replay are the same event
+                    "routing": ROUTING_FACT.get(o.submission or "", "planned only"),
+                    "venue_reply": o.reject_reason,
+                }
+                for o in orders
+            ],
         }
         facts["reporting_conventions"] = {
             "percentiles": [5, 50, 95],

@@ -205,13 +205,19 @@ def test_no_source_file_has_another_order_route() -> None:
     posts: list[str] = []
     for path in sorted(SRC.rglob("*.py")):
         text = path.read_text(encoding="utf-8")
-        for match in re.finditer(r"\.(post|post_json|put|patch|delete)\(", text):
+        for match in re.finditer(r"\.(post|post_json|put|patch|delete|request)\(", text):
             posts.append(f"{path.relative_to(SRC)}:{text[: match.start()].count(chr(10)) + 1}")
         for url in re.findall(r"https?://[^\s\"'`)]+", text):
             if re.search(r"/(orders?|exchange|portfolio)(\b|/)", url):
                 assert "api-testnet-stable.1024ex.com" in url, f"order-like URL outside the testnet: {url} in {path}"
     files = {p.split(":")[0] for p in posts}
-    assert files == {"adapters/riverbit.py", "execution/testnet.py"}, posts
+    assert files == {"adapters/riverbit.py", "execution/testnet.py", "execution/testnet_exec.py"}, posts
+    # testnet_exec only calls the signed, allowlisted Ex1024TestnetClient; it has no HTTP client of its own
+    routed = (SRC / "execution" / "testnet_exec.py").read_text(encoding="utf-8")
+    assert "import httpx" not in routed and "client().request(" in routed
+    client_src = (SRC / "execution" / "testnet.py").read_text(encoding="utf-8")
+    assert client_src.count("self._client.request(") == 1
+    assert "assert_order_url_allowed(url)" in client_src.split("self._client.request(")[0].rsplit("def request", 1)[1]
     riverbit = (SRC / "adapters" / "riverbit.py").read_text(encoding="utf-8")
     assert 'INFO_URL = "https://pre-api.riverbit.io/info"' in riverbit
     assert "/exchange" not in riverbit

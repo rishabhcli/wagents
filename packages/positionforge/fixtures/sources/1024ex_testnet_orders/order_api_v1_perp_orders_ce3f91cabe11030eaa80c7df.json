@@ -1,0 +1,30 @@
+{
+ "fixture_version": 1,
+ "source": "1024ex_testnet_orders",
+ "resource": "order:/api/v1/perp/orders:ce3f91cabe11030eaa80c7df",
+ "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/orders",
+ "captured_at": "2026-12-18T14:56:45.974536Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "a7c8a65b9cae6249aea58ce4aa15a3118b2ecbbd5d5f95d8408f4107dc259951",
+ "data": {
+  "http_status": 400,
+  "reply": {
+   "success": false,
+   "error": {
+    "code": "TRADE_INSUFFICIENT_MARGIN",
+    "codeNum": 13002,
+    "message": "Insufficient margin: 6.717407 required, 0.000000 available",
+    "details": {
+     "required": "6.717407",
+     "available": "0.000000"
+    }
+   },
+   "meta": {
+    "requestId": "req_90592d248e9042c783be0941dacf3f88",
+    "timestamp": 1797605805895
+   }
+  }
+ },
+ "notes": []
+}
