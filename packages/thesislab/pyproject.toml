@@ -8,6 +8,7 @@ license = { text = "Proprietary" }
 dependencies = [
     "snowbank-core",
     "numpy>=2.1",
+    "pypdf>=5.0",
 ]
 
 [project.scripts]

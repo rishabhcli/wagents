@@ -1,0 +1,112 @@
+{
+  "question": "Will colder-than-normal weather and storage conditions push the Henry Hub natural gas spot price above $3.50/MMBtu on December 31, 2026, and does the related Kalshi weekly natural gas contract offer a tradable edge?",
+  "hypothesis": "A heating-demand shock over the next two weeks tightens storage enough to lift Henry Hub spot above $3.50/MMBtu by year end.",
+  "target": {
+    "kind": "threshold",
+    "description": "EIA Henry Hub natural gas daily spot price (series NG.RNGWHHD.D) for December 31, 2026 is above 3.50 USD/MMBtu.",
+    "observable": {
+      "source": "eia",
+      "series": "NG.RNGWHHD.D",
+      "transform": "level",
+      "frequency": "daily"
+    },
+    "comparator": ">",
+    "threshold": 3.5,
+    "unit": "USD/MMBtu",
+    "resolution_time": "2026-12-31T23:00:00Z",
+    "resolution_source": "EIA Henry Hub Natural Gas Spot Price, daily (NG.RNGWHHD.D)"
+  },
+  "context": {
+    "market": "US natural gas (Henry Hub)",
+    "physical_system": "Weather-driven residential and commercial heating demand, working gas in storage and Henry Hub price formation"
+  },
+  "event_window": {
+    "start": "2026-12-18T00:00:00Z",
+    "end": "2026-12-31T23:00:00Z"
+  },
+  "decision_deadline": "2026-12-18T21:00:00Z",
+  "sources": {
+    "families": [
+      "official_data",
+      "physical",
+      "historical_analogues",
+      "papers",
+      "central_bank_research",
+      "prediction_markets",
+      "company"
+    ],
+    "search_terms": [
+      "natural gas price weather heating degree days",
+      "natural gas storage surprise price"
+    ],
+    "arxiv_ids": [
+      "2010.06227",
+      "2406.16400"
+    ],
+    "eia_storage": true,
+    "noaa_points": [
+      {
+        "name": "New York",
+        "lat": 40.7789,
+        "lon": -73.9692,
+        "ncei_station": "USW00094728",
+        "weight": 3
+      },
+      {
+        "name": "Chicago",
+        "lat": 41.9786,
+        "lon": -87.9048,
+        "ncei_station": "USW00094846",
+        "weight": 3
+      },
+      {
+        "name": "Philadelphia",
+        "lat": 39.8733,
+        "lon": -75.2268,
+        "ncei_station": "USW00013739",
+        "weight": 1.5
+      },
+      {
+        "name": "Boston",
+        "lat": 42.3606,
+        "lon": -71.0097,
+        "ncei_station": "USW00014739",
+        "weight": 1.5
+      }
+    ],
+    "markets": [
+      {
+        "venue": "kalshi",
+        "market_id": "KXNATGASW-26DEC1817-T3.499"
+      }
+    ],
+    "glasser_queries": [
+      "US natural gas prices cold weather storage December 2026"
+    ]
+  },
+  "acceptable_uncertainty": 0.35,
+  "decision": {
+    "market": {
+      "venue": "kalshi",
+      "market_id": "KXNATGASW-26DEC1817-T3.499"
+    },
+    "capital": 10000,
+    "max_position_fraction": 0.03,
+    "kelly_fraction": 0.25,
+    "risk_aversion": 2.0,
+    "fee_model": "kalshi",
+    "slippage": 0.01,
+    "min_edge": 0.03
+  },
+  "competing_hypotheses": [
+    "Storage 6% above the five-year average absorbs the weather shock without a price response",
+    "LNG feedgas and production changes dominate weather over a two-week window"
+  ],
+  "options": {
+    "n_simulations": 20000,
+    "interval_level": 0.9,
+    "max_documents": 5,
+    "walk_forward_cases": 150
+  },
+  "as_of": "2026-12-18T10:46:42Z"
+}

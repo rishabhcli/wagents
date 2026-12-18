@@ -1,0 +1,746 @@
+{
+ "fixture_version": 1,
+ "source": "1024ex",
+ "resource": "perp-funding:BTC-USDC",
+ "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
+ "captured_at": "2026-12-18T11:07:36.631581Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "0c2a4619050833983e40e2f7f5cfcb0cfafe9c364ee6287d6f816c8f8cec2a5c",
+ "data": {
+  "ctx": {
+   "success": true,
+   "data": {
+    "market": "BTC-USDC",
+    "lastPrice": "44655.95",
+    "markPrice": "44678.25",
+    "indexPrice": "44678.25",
+    "bid": "44647.6",
+    "ask": "44667.6",
+    "high24h": "0.00",
+    "low24h": "0.00",
+    "volume24h": "0.00",
+    "turnover24h": "0.00",
+    "openInterest": "0.5953",
+    "fundingRate": "0.00005000",
+    "nextFundingTime": 1797609600000,
+    "priceChange24h": "-1023.6",
+    "priceChangePercent24h": "-2.24"
+   },
+   "meta": {
+    "requestId": "req_4b9abd718f7b45c99ba4f2b4e5ed2d72",
+    "timestamp": 1797592056495
+   }
+  },
+  "history": {
+   "success": true,
+   "data": [
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "47004.55",
+     "indexPrice": "47004.55",
+     "settlementTime": 1797264000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "47325.65",
+     "indexPrice": "47325.65",
+     "settlementTime": 1797235200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "47629.55",
+     "indexPrice": "47629.55",
+     "settlementTime": 1797206400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "47862.25",
+     "indexPrice": "47862.25",
+     "settlementTime": 1797177600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "48417.65",
+     "indexPrice": "48417.65",
+     "settlementTime": 1796889600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "48217.6",
+     "indexPrice": "48217.6",
+     "settlementTime": 1796803200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "47322.75",
+     "indexPrice": "47322.75",
+     "settlementTime": 1796774400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "46316.65",
+     "indexPrice": "46316.65",
+     "settlementTime": 1796745600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "47615.95",
+     "indexPrice": "47615.95",
+     "settlementTime": 1796716800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "47437.75",
+     "indexPrice": "47437.75",
+     "settlementTime": 1796688000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "47636.75",
+     "indexPrice": "47636.75",
+     "settlementTime": 1796659200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "47882.45",
+     "indexPrice": "47882.45",
+     "settlementTime": 1796630400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "46426.35",
+     "indexPrice": "46426.35",
+     "settlementTime": 1796601600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "46388.85",
+     "indexPrice": "46388.85",
+     "settlementTime": 1796572800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "44006.25",
+     "indexPrice": "44006.25",
+     "settlementTime": 1796544000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "43051.75",
+     "indexPrice": "43051.75",
+     "settlementTime": 1796515200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "42236.55",
+     "indexPrice": "42236.55",
+     "settlementTime": 1796486400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "44828.85",
+     "indexPrice": "44828.85",
+     "settlementTime": 1796457600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "45448.15",
+     "indexPrice": "45448.15",
+     "settlementTime": 1796428800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "51149.55",
+     "indexPrice": "51149.55",
+     "settlementTime": 1796400000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "50636.25",
+     "indexPrice": "50636.25",
+     "settlementTime": 1796371200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "52956.25",
+     "indexPrice": "52956.25",
+     "settlementTime": 1796342400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "54542.85",
+     "indexPrice": "54542.85",
+     "settlementTime": 1796313600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "56164.55",
+     "indexPrice": "56164.55",
+     "settlementTime": 1796284800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "59625.95",
+     "indexPrice": "59625.95",
+     "settlementTime": 1796083200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "59703.85",
+     "indexPrice": "59703.85",
+     "settlementTime": 1796025600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "59994.55",
+     "indexPrice": "59994.55",
+     "settlementTime": 1795996800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "60000.55",
+     "indexPrice": "60000.55",
+     "settlementTime": 1795968000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "59369.65",
+     "indexPrice": "59369.65",
+     "settlementTime": 1795939200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "59363.15",
+     "indexPrice": "59363.15",
+     "settlementTime": 1795910400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "59482.75",
+     "indexPrice": "59482.75",
+     "settlementTime": 1795881600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "59840.15",
+     "indexPrice": "59840.15",
+     "settlementTime": 1795852800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "61662.95",
+     "indexPrice": "61662.95",
+     "settlementTime": 1795766400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "60570.55",
+     "indexPrice": "60570.55",
+     "settlementTime": 1795737600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "60652.45",
+     "indexPrice": "60652.45",
+     "settlementTime": 1795708800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "60536.65",
+     "indexPrice": "60536.65",
+     "settlementTime": 1795680000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "60442.45",
+     "indexPrice": "60442.45",
+     "settlementTime": 1795651200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "58318.65",
+     "indexPrice": "58318.65",
+     "settlementTime": 1795622400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "58753.3",
+     "indexPrice": "58753.3",
+     "settlementTime": 1795593600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "59829.55",
+     "indexPrice": "59829.55",
+     "settlementTime": 1795564800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "62927.65",
+     "indexPrice": "62927.65",
+     "settlementTime": 1795449600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "61271.35",
+     "indexPrice": "61271.35",
+     "settlementTime": 1795392000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "60885.05",
+     "indexPrice": "60885.05",
+     "settlementTime": 1795363200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "61999.55",
+     "indexPrice": "61999.55",
+     "settlementTime": 1795132800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "63123.85",
+     "indexPrice": "63123.85",
+     "settlementTime": 1795104000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "63719.35",
+     "indexPrice": "63719.35",
+     "settlementTime": 1795075200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "63041.65",
+     "indexPrice": "63041.65",
+     "settlementTime": 1795046400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "63119.45",
+     "indexPrice": "63119.45",
+     "settlementTime": 1795017600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "64883.25",
+     "indexPrice": "64883.25",
+     "settlementTime": 1794988800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "64948.35",
+     "indexPrice": "64948.35",
+     "settlementTime": 1794960000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "64049.15",
+     "indexPrice": "64049.15",
+     "settlementTime": 1794931200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "64732.85",
+     "indexPrice": "64732.85",
+     "settlementTime": 1794902400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "64899.35",
+     "indexPrice": "64899.35",
+     "settlementTime": 1794873600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "64419.85",
+     "indexPrice": "64419.85",
+     "settlementTime": 1794844800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "64976.15",
+     "indexPrice": "64976.15",
+     "settlementTime": 1794816000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "65343.25",
+     "indexPrice": "65343.25",
+     "settlementTime": 1794787200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "64731.55",
+     "indexPrice": "64731.55",
+     "settlementTime": 1794758400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "63987.15",
+     "indexPrice": "63987.15",
+     "settlementTime": 1794729600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "64134.55",
+     "indexPrice": "64134.55",
+     "settlementTime": 1794700800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "65753.85",
+     "indexPrice": "65753.85",
+     "settlementTime": 1794672000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "67176.95",
+     "indexPrice": "67176.95",
+     "settlementTime": 1794643200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "68327.25",
+     "indexPrice": "68327.25",
+     "settlementTime": 1794614400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "68872.95",
+     "indexPrice": "68872.95",
+     "settlementTime": 1794585600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "68595.05",
+     "indexPrice": "68595.05",
+     "settlementTime": 1794556800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "71456.05",
+     "indexPrice": "71456.05",
+     "settlementTime": 1794528000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "71664.25",
+     "indexPrice": "71664.25",
+     "settlementTime": 1794499200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "73644.45",
+     "indexPrice": "73644.45",
+     "settlementTime": 1794470400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "74051.35",
+     "indexPrice": "74051.35",
+     "settlementTime": 1794441600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "74009.65",
+     "indexPrice": "74009.65",
+     "settlementTime": 1794412800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "74094.75",
+     "indexPrice": "74094.75",
+     "settlementTime": 1794384000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "73807.75",
+     "indexPrice": "73807.75",
+     "settlementTime": 1794355200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "73292.25",
+     "indexPrice": "73292.25",
+     "settlementTime": 1794326400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "74833.05",
+     "indexPrice": "74833.05",
+     "settlementTime": 1794297600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "75336.95",
+     "indexPrice": "75336.95",
+     "settlementTime": 1794268800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "75540.05",
+     "indexPrice": "75540.05",
+     "settlementTime": 1794240000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "73890.95",
+     "indexPrice": "73890.95",
+     "settlementTime": 1794211200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "74820.85",
+     "indexPrice": "74820.85",
+     "settlementTime": 1794182400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "76078.55",
+     "indexPrice": "76078.55",
+     "settlementTime": 1794153600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "75976.35",
+     "indexPrice": "75976.35",
+     "settlementTime": 1794124800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "75862.45",
+     "indexPrice": "75862.45",
+     "settlementTime": 1794096000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "75751.65",
+     "indexPrice": "75751.65",
+     "settlementTime": 1794067200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "76088.85",
+     "indexPrice": "76088.85",
+     "settlementTime": 1794038400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "75848.25",
+     "indexPrice": "75848.25",
+     "settlementTime": 1794009600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "75832.75",
+     "indexPrice": "75832.75",
+     "settlementTime": 1793980800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "75627.85",
+     "indexPrice": "75627.85",
+     "settlementTime": 1793952000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "76121.15",
+     "indexPrice": "76121.15",
+     "settlementTime": 1793923200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "76033.15",
+     "indexPrice": "76033.15",
+     "settlementTime": 1793894400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "80365.65",
+     "indexPrice": "80365.65",
+     "settlementTime": 1793865600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "80502.75",
+     "indexPrice": "80502.75",
+     "settlementTime": 1793836800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "80426.25",
+     "indexPrice": "80426.25",
+     "settlementTime": 1793808000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "78156.75",
+     "indexPrice": "78156.75",
+     "settlementTime": 1793779200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "77469.75",
+     "indexPrice": "77469.75",
+     "settlementTime": 1793750400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "77708.75",
+     "indexPrice": "77708.75",
+     "settlementTime": 1793721600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "76829.75",
+     "indexPrice": "76829.75",
+     "settlementTime": 1793692800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "76812.65",
+     "indexPrice": "76812.65",
+     "settlementTime": 1793664000000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "77498.85",
+     "indexPrice": "77498.85",
+     "settlementTime": 1793635200000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "78089.05",
+     "indexPrice": "78089.05",
+     "settlementTime": 1793606400000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "78364.85",
+     "indexPrice": "78364.85",
+     "settlementTime": 1793577600000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "77974.25",
+     "indexPrice": "77974.25",
+     "settlementTime": 1793548800000
+    },
+    {
+     "market": "BTC-USDC",
+     "fundingRate": "0.00005000",
+     "markPrice": "77938.75",
+     "indexPrice": "77938.75",
+     "settlementTime": 1793520000000
+    }
+   ],
+   "meta": {
+    "requestId": "req_547315c164ac4015a4b5aab64cdefb72",
+    "timestamp": 1797592056585
+   }
+  }
+ },
+ "notes": []
+}

@@ -1,0 +1,18 @@
+{
+ "input_sha256": "c3c0f77a0e547ec17a3ae7bf62352008d2304f44b194851309b6fd22f405fe3d",
+ "input_tokens": 2317,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "claims": [],
+  "document_relevant": false,
+  "equations": [],
+  "notes": "The document is about a white-box building performance simulation model comparing heating methods (heat pumps vs. natural gas boilers) across various scenarios. It does not contain any data, analysis, or discussion about Henry Hub natural gas spot prices, natural gas price forecasting, or any price-related mechanisms. It is not relevant to the target question about whether the Henry Hub natural gas spot price will exceed $3.50/MMBtu on December 31, 2026.",
+  "sample_definition": null
+ },
+ "output_tokens": 125,
+ "prompt_version": "thesislab.extract.2026-12-18.3",
+ "recorded_at": "2026-12-18T11:10:14.029889+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.extract_evidence"
+}

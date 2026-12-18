@@ -1,0 +1,72 @@
+{
+ "input_sha256": "2a854a0f0fd96e88950d13cdaab1423161965c9d00cda6cfbe44c19a0f42ac5a",
+ "input_tokens": 2448,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "claims": [
+   {
+    "assumptions": [
+     "Log-transformation of realized volatility improves quantile estimation",
+     "Linear base models are sufficient for capturing volatility dynamics"
+    ],
+    "claim": "The Quantile Estimation through Residual Simulation (QRS) method applied to linear base models on log-transformed realized volatility data consistently outperforms more sophisticated alternatives for probabilistic forecasting of Bitcoin variance.",
+    "direction": "neutral",
+    "evidence_type": "predictive_correlation",
+    "identification": "machine_learning",
+    "interpretation": "The paper provides methodology for probabilistic volatility forecasting of Bitcoin, which informs how to model the distribution (especially tails and uncertainty) of Bitcoin price movements. However, it does not directly predict price levels or direction, so it is relevant to modeling the distribution around the target but does not indicate whether Bitcoin will be above or below the threshold.",
+    "limitations": [
+     "Only the abstract is available; sample period and out-of-sample details are not specified",
+     "Results are for variance/volatility forecasting, not price level forecasting",
+     "Specific forecast horizons are not stated in the abstract"
+    ],
+    "out_of_sample": null,
+    "passage": "Our empirical results for Bitcoin demonstrate that the Quantile Estimation through Residual Simulation (QRS) method, particularly when applied to linear base models operating on log-transformed realized volatility data, consistently outperforms more sophisticated alternatives.",
+    "relevance": "medium",
+    "sample": "Bitcoin realized variance; specific period not stated in abstract"
+   },
+   {
+    "assumptions": [
+     "Combining multiple base model forecasts via stacking improves probabilistic calibration"
+    ],
+    "claim": "Probabilistic stacking framework is robust for cryptocurrency volatility forecasting, providing comprehensive insights into uncertainty and risk.",
+    "direction": "neutral",
+    "evidence_type": "predictive_correlation",
+    "identification": "machine_learning",
+    "interpretation": "The robustness of ensemble probabilistic methods for Bitcoin volatility forecasting is relevant to understanding how to model uncertainty in Bitcoin price distributions, but does not inform the direction of price movement toward or away from the $44,500 threshold.",
+    "limitations": [
+     "Abstract-level description only; no quantitative details provided",
+     "Applies to volatility forecasting rather than price level prediction"
+    ],
+    "out_of_sample": null,
+    "passage": "Additionally, we highlight the robustness of the probabilistic stacking framework, providing comprehensive insights into uncertainty and risk inherent in cryptocurrency volatility forecasting.",
+    "relevance": "low",
+    "sample": "Bitcoin; specific period not stated in abstract"
+   },
+   {
+    "assumptions": [],
+    "claim": "Cryptocurrency markets are characterized by extreme volatility, making deterministic point forecasts inadequate for capturing the full spectrum of potential outcomes.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "none",
+    "interpretation": "The characterization of extreme volatility in cryptocurrency markets suggests wide confidence intervals around any Bitcoin price forecast at the December 2026 horizon, which is relevant to assessing the probability of the target threshold being crossed but does not indicate a direction.",
+    "limitations": [
+     "General statement without quantitative evidence in the abstract"
+    ],
+    "out_of_sample": null,
+    "passage": "Cryptocurrency markets are characterized by extreme volatility, making accurate forecasts essential for effective risk management and informed trading strategies. Traditional deterministic (point) forecasting methods are inadequate for capturing the full spectrum of potential volatility outcomes, underscoring the importance of probabilistic approaches.",
+    "relevance": "medium",
+    "sample": null
+   }
+  ],
+  "document_relevant": true,
+  "equations": [],
+  "notes": "Only the abstract of this paper is available. The paper focuses on probabilistic forecasting of Bitcoin realized variance (volatility), not price levels. It is relevant to the target insofar as it informs how to model the distribution of Bitcoin price uncertainty (tails, volatility regimes), but it provides no evidence on the direction of Bitcoin price or whether it will be above $44,499.99 on December 18, 2026. No out-of-sample validation details, equations, or specific sample periods are available from the abstract alone.",
+  "sample_definition": "Bitcoin realized variance data; specific sample period, frequency, and date range not stated in the abstract."
+ },
+ "output_tokens": 864,
+ "prompt_version": "thesislab.extract.2026-12-18.3",
+ "recorded_at": "2026-12-18T11:08:10.910183+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.extract_evidence"
+}

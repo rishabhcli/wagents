@@ -1,0 +1,296 @@
+{
+ "fixture_version": 1,
+ "source": "nber",
+ "resource": "search:natural gas price weather heating degree days natural gas storage surprise price:rows=5",
+ "endpoint": "https://api.crossref.org/works?filter=prefix:10.3386&query=natural+gas+price+weather+heating+degree+days+natural+gas+storage+surprise+price&rows=5&select=DOI,title,abstract,published,issued,author,URL",
+ "captured_at": "2026-12-18T10:46:51.292285Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "422ca6efdd6704cf6f3542ab3b807aff1107fcef665dc587b8eac2bf7b3f13d5",
+ "data": {
+  "status": "ok",
+  "message-type": "work-list",
+  "message-version": "1.0.0",
+  "message": {
+   "facets": {},
+   "total-results": 1055,
+   "items": [
+    {
+     "DOI": "10.3386/w24295",
+     "title": [
+      "Natural Gas Price Elasticities and Optimal Cost Recovery Under Consumer Heterogeneity: Evidence from 300 million natural gas bills"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2018,
+        2
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2018,
+        2
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Maximilian",
+       "family": "Auffhammer",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Edward",
+       "family": "Rubin",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w24295"
+    },
+    {
+     "DOI": "10.3386/w14030",
+     "title": [
+      "The Allocative Cost of Price Ceilings in the U.S. Residential Market for Natural Gas"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2008,
+        5
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2008,
+        5
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Lucas",
+       "family": "Davis",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Lutz",
+       "family": "Kilian",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w14030"
+    },
+    {
+     "DOI": "10.3386/w35759",
+     "title": [
+      "Responses to Extreme Price Changes: Evidence from the Residential Demand for Natural Gas"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2026,
+        9
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2026,
+        9
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Anna",
+       "family": "Alberini",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Levan",
+       "family": "Bezhanishvili",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Milan",
+       "family": "Ščasný",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Roberton",
+       "family": "Williams",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w35759"
+    },
+    {
+     "DOI": "10.3386/w22537",
+     "title": [
+      "The Impact of Removing Tax Preferences for U.S. Oil and Natural Gas Production: Measuring Tax Subsidies by an Equivalent Price Impact Approach"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2016,
+        8
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2016,
+        8
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Gilbert",
+       "family": "Metcalf",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w22537"
+    },
+    {
+     "DOI": "10.3386/w22532",
+     "title": [
+      "Trophy Hunting vs. Manufacturing Energy: The Price-Responsiveness of Shale Gas"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2016,
+        8
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2016,
+        8
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Richard",
+       "family": "Newell",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Brian",
+       "family": "Prest",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Ashley",
+       "family": "Vissing",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w22532"
+    }
+   ],
+   "items-per-page": 5,
+   "query": {
+    "start-index": 0,
+    "search-terms": "natural gas price weather heating degree days natural gas storage surprise price"
+   }
+  }
+ },
+ "notes": []
+}

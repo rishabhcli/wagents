@@ -1,0 +1,34 @@
+{
+ "input_sha256": "e6039c4281d043b4931307809096269748c6fbea1a52fa0f9d8abd71063be68e",
+ "input_tokens": 5476,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "executive_summary": "Bitcoin (BTCUSDT) last printed at 44,622.94 with ~11 hours to resolution against a 44,500 strike. The blended model estimates a 53.4% probability (90% range: 48.9%–57.7%) that BTC finishes above the strike, leaning YES. The Kalshi market mid is 56.5%, above the model's upper bound. After fees and slippage, no tradeable edge exists (best conservative edge −4.5% vs required 3%). Walk-forward testing shows the market model has not demonstrated skill over the base rate (BSS −0.026, not significant over ~14 effective cases). Decision: no position.",
+  "opposing_evidence_summary": "The two strongest evidence sources against the YES lean are funding_liquidity and historical_analogues. The funding_liquidity family shows current funding rates near neutral (z-scores of 0.43 and −0.23 vs historical distributions), producing a slightly negative log-likelihood ratio of −0.0051—mildly bearish rather than supportive of a YES outcome. The historical_analogues family estimates a median probability of only 47.3% (466 of 988 historical windows met the condition, effective n 89.8), which is below 50% and argues against BTC staying above the strike. All 11 literature evidence items (E1–E11) were neutral and provided no directional update (log LR 0). Walk-forward validation (market_model BSS −0.026, Brier 0.2591 vs baseline 0.2525, difference +0.0065 ± 0.0210 SE) further undermines confidence in the model's directional lean, as the model has not demonstrated statistically significant skill.",
+  "scenario_explanations": [
+   {
+    "explanation": "The root node encompasses all simulated states. The blended median probability is 53.4% (range 48.9%–57.7%), reflecting contributions from the prediction market (weight 0.475, median 56.5%), market model (weight 0.344, median 52.8%), and historical analogues (weight 0.181, median 47.3%). Literature and funding liquidity families contributed zero effective weight.",
+    "node_id": "S1"
+   },
+   {
+    "explanation": "Low market-model branch (1/3 probability). Under a pessimistic vol/drift draw, the median probability drops to 51.2% (range 47.6%–54.3%). Even here, the estimate remains slightly above 50%, reflecting BTC's modest buffer above the 44,500 strike.",
+    "node_id": "S1.1"
+   },
+   {
+    "explanation": "Base market-model branch (1/3 probability). The median probability is 53.4% (range 50.5%–56.3%), closely tracking the root node. Spot is 44,622.94 vs strike 44,499.99 with annualised vol of 0.671, leaving approximately a coin-flip outcome over the short horizon.",
+    "node_id": "S1.2"
+   },
+   {
+    "explanation": "High market-model branch (1/3 probability). The median probability rises to 55.6% (range 52.4%–59.0%), the most optimistic scenario. Even here, the probability remains well within the prediction market's current mid of 56.5%, offering no exploitable edge.",
+    "node_id": "S1.3"
+   }
+  ],
+  "what_would_change_the_view": "Three invalidation conditions (I1, I2, I3) would alter the current no-position stance. Per I1, if BTCUSDT price rises above 44,722.04, the market model alone would match the prediction market mid of 56.5%, strengthening the YES lean. Per I2, if the Kalshi YES ask falls below 0.432, a YES edge after costs would open. Per I3, if the Kalshi YES bid rises above 0.6345, a NO edge after costs would open. Additionally, if walk-forward skill metrics became statistically significant (currently not, per the Diebold-Mariano test at ~95%), the model's estimates would warrant greater confidence relative to the market price."
+ },
+ "output_tokens": 951,
+ "prompt_version": "thesislab.narrative.2026-12-18.2",
+ "recorded_at": "2026-12-18T11:09:56.270968+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.dossier_narrative"
+}

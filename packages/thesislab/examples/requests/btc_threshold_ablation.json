@@ -1,0 +1,84 @@
+{
+  "question": "Ablation: the same BTC question with the prediction-market family removed. How much does the range widen and does the paper position survive?",
+  "hypothesis": "Short-horizon BTC volatility makes the market's implied probability for a near-the-money strike roughly fair after fees.",
+  "target": {
+    "kind": "threshold",
+    "description": "The simple average of the 60 seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5:00 PM EST on December 18, 2026 is above 44,499.99 USD (Kalshi KXBTCD-26DEC1817-T44499.99).",
+    "observable": {
+      "source": "binance",
+      "series": "BTCUSDT",
+      "transform": "level",
+      "frequency": "hourly"
+    },
+    "comparator": ">",
+    "threshold": 44499.99,
+    "unit": "USD",
+    "resolution_time": "2026-12-18T22:00:00Z",
+    "resolution_source": "CF Benchmarks BRTI 60-second average (Kalshi KXBTCD); Binance BTCUSDT used as the observable proxy"
+  },
+  "context": {
+    "asset": "BTC",
+    "market": "Kalshi daily bitcoin above/below contracts"
+  },
+  "decision_deadline": "2026-12-18T21:30:00Z",
+  "sources": {
+    "families": [
+      "exchange",
+      "prediction_markets",
+      "historical_analogues",
+      "papers"
+    ],
+    "search_terms": [
+      "bitcoin realized volatility forecasting",
+      "prediction market calibration"
+    ],
+    "markets": [
+      {
+        "venue": "kalshi",
+        "market_id": "KXBTCD-26DEC1817-T44499.99"
+      }
+    ],
+    "exchange_symbols": [
+      {
+        "venue": "okx",
+        "symbol": "BTC-USDT-SWAP"
+      },
+      {
+        "venue": "riverbit",
+        "symbol": "BTC"
+      },
+      {
+        "venue": "ex1024",
+        "symbol": "BTC-USDC"
+      }
+    ]
+  },
+  "acceptable_uncertainty": 0.3,
+  "decision": {
+    "market": {
+      "venue": "kalshi",
+      "market_id": "KXBTCD-26DEC1817-T44499.99"
+    },
+    "capital": 5000,
+    "max_position_fraction": 0.04,
+    "max_loss": 200,
+    "kelly_fraction": 0.25,
+    "risk_aversion": 2.0,
+    "fee_model": "kalshi",
+    "slippage": 0.01,
+    "min_edge": 0.03
+  },
+  "competing_hypotheses": [
+    "A scheduled macro release moves BTC beyond diffusion-implied ranges before 5 PM EST"
+  ],
+  "options": {
+    "n_simulations": 20000,
+    "interval_level": 0.9,
+    "max_documents": 4,
+    "walk_forward_cases": 150
+  },
+  "disabled_families": [
+    "prediction_market"
+  ],
+  "as_of": "2026-12-18T11:07:32Z"
+}
