@@ -25,7 +25,21 @@ _LOG = get_logger("inference.bedrock")
 RETRYABLE_STATUS = {408, 409, 429, 500, 502, 503, 504, 529}
 
 
-def build_bedrock_client(settings: Settings) -> Any:
+def auth_candidates(settings: Settings) -> list[str]:
+    """Credential methods to try, in order. Explicit settings pin one; ``auto`` walks the chain
+    profile -> Bedrock API key -> default AWS chain, so an expired SSO/login session falls back."""
+    if settings.bedrock_auth != "auto":
+        return [settings.bedrock_auth]
+    chain: list[str] = []
+    if settings.aws_profile:
+        chain.append("profile")
+    if settings.secret("AWS_BEARER_TOKEN_BEDROCK") is not None:
+        chain.append("bearer")
+    chain.append("default_chain")
+    return chain
+
+
+def build_bedrock_client(settings: Settings, auth: str | None = None) -> Any:
     """Construct an ``AnthropicBedrock`` client from settings, without exposing credentials."""
     from anthropic import AnthropicBedrock
 
@@ -34,10 +48,8 @@ def build_bedrock_client(settings: Settings) -> Any:
             "AWS region is not configured: set SNOWBANK_AWS_REGION (or AWS_REGION) "
             "or run `snowbank models discover --write`"
         )
-    auth = settings.bedrock_auth
+    auth = auth or auth_candidates(settings)[0]
     bearer = settings.secret("AWS_BEARER_TOKEN_BEDROCK")
-    if auth == "auto":
-        auth = "profile" if settings.aws_profile else ("bearer" if bearer else "default_chain")
     common: dict[str, Any] = {
         "aws_region": settings.aws_region,
         "timeout": settings.inference_timeout_s,
@@ -80,9 +92,50 @@ class BedrockProvider:
             )
         self.model_id: str = resolved
         self.settings = settings
-        self._client = client if client is not None else build_bedrock_client(settings)
         self._sleep = sleep
         self._max_backoff_s = max_backoff_s
+        self._auth_chain: list[str] = [] if client is not None else auth_candidates(settings)
+        self._auth_index = 0
+        self.auth_method = "injected" if client is not None else ""
+        if client is not None:
+            self._client = client
+        else:
+            self._client = self._first_working_client()
+
+    def _first_working_client(self) -> Any:
+        last: ConfigError | None = None
+        while self._auth_index < len(self._auth_chain):
+            method = self._auth_chain[self._auth_index]
+            try:
+                client = build_bedrock_client(self.settings, auth=method)
+            except ConfigError as exc:
+                last = exc
+                self._auth_index += 1
+                continue
+            self.auth_method = method
+            return client
+        raise last or ConfigError("no Bedrock credential method is available")
+
+    def _advance_auth(self, reason: str) -> bool:
+        """Switch to the next credential method after a credential failure."""
+        if not self._auth_chain or self._auth_index + 1 >= len(self._auth_chain):
+            return False
+        previous = self.auth_method
+        self._auth_index += 1
+        try:
+            self._client = self._first_working_client()
+        except ConfigError:
+            return False
+        log_event(
+            _LOG,
+            30,
+            "bedrock credential fallback",
+            model=self.model_id,
+            from_method=previous,
+            to_method=self.auth_method,
+            reason=reason[:200],
+        )
+        return True
 
     def _classify(self, exc: Exception) -> tuple[str, bool, str | None]:
         """Return (kind, retryable, retry_after) for an SDK or botocore exception."""
@@ -154,6 +207,8 @@ class BedrockProvider:
             except Exception as exc:
                 kind, retryable, retry_after = self._classify(exc)
                 detail = redact_text(str(exc))[:400]
+                if kind in {"credentials", "authentication"} and self._advance_auth(detail):
+                    continue
                 if retryable and attempts < max_attempts:
                     delay = self._backoff(attempts, retry_after)
                     log_event(

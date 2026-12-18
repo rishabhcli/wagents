@@ -5,7 +5,8 @@ All settings come from the environment. Resolution order for each value:
 1. command-line flag (`--data-mode`, `--inference-mode`, `--home`, `--record-fixtures`, `--fixture-overlay`)
 2. process environment
 3. env files, first match wins: each path in `SNOWBANK_ENV_FILE` (`os.pathsep`-separated), then `./.env`,
-   then `~/.snowbank/secrets.env`
+   then `~/.snowbank/secrets.env`; `./.env` and `~/.snowbank/secrets.env` may themselves set
+   `SNOWBANK_ENV_FILE` to chain to an existing secret file (for example a Bedrock API key file)
 4. `config/inference.toml` (Bedrock model and region recorded by discovery)
 5. built-in default
 
@@ -40,7 +41,7 @@ Fully live runs: `--data-mode live --inference-mode live` (failures become `unav
 | `SNOWBANK_BEDROCK_FALLBACK_MODEL_IDS` | from `config/inference.toml` | used only when the primary model is not found or access is denied |
 | `SNOWBANK_AWS_REGION` | `AWS_REGION`, `AWS_DEFAULT_REGION`, then toml | `us-east-2` |
 | `SNOWBANK_AWS_PROFILE` | `AWS_PROFILE` | named profile; `login`/SSO profiles need `botocore[crt]` (installed) |
-| `SNOWBANK_BEDROCK_AUTH` | `auto` | `profile`, `bearer` (`AWS_BEARER_TOKEN_BEDROCK`), `default_chain`; `auto` picks profile, then bearer, then the default chain |
+| `SNOWBANK_BEDROCK_AUTH` | `auto` | `profile`, `bearer` (`AWS_BEARER_TOKEN_BEDROCK`), `default_chain`; `auto` tries the profile, then the Bedrock API key, then the default chain, and falls through to the next method when credentials fail at request time (e.g. an expired `aws login` session) |
 | `SNOWBANK_INFERENCE_TIMEOUT_S` | `180` | per request |
 | `SNOWBANK_INFERENCE_MAX_RETRIES` | `4` | retries for throttling, timeouts, 5xx; honours `Retry-After` |
 

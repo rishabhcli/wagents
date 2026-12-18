@@ -194,3 +194,22 @@ def test_no_secret_files_tracked() -> None:
     root = Path(__file__).resolve().parents[3]
     assert not (root / ".env").exists() or ".env" in (root / ".gitignore").read_text()
     assert "SNOWBANK" not in os.environ.get("NEVER_SET", "")
+
+
+def test_grounding_ignores_clock_times() -> None:
+    """Regression: '17:00Z' and '5 PM ET' are times, not invented numbers."""
+    facts = [0.42]
+    assert ungrounded_numbers("Settles at 17:00Z (5 PM ET) on Dec 19; implied 42%.", facts) == []
+    assert ungrounded_numbers("Observation 22:00:00Z vs 12:00 ET noon.", facts) == []
+
+
+def test_env_file_can_chain_to_another_secret_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    secret_file = tmp_path / "existing-secrets.env"
+    secret_file.write_text("EIA_API_KEY=chained-value-123\n", encoding="utf-8")
+    (tmp_path / ".env").write_text(f"SNOWBANK_ENV_FILE={secret_file}\n", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("SNOWBANK_ENV_FILE", raising=False)
+    monkeypatch.delenv("EIA_API_KEY", raising=False)
+    s = load_settings()
+    value = s.secret("EIA_API_KEY")
+    assert value is not None and value.get_secret_value() == "chained-value-123"

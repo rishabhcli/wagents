@@ -227,6 +227,11 @@ def load_settings(**overrides: Any) -> Settings:
     for default in (Path.cwd() / ".env", Path.home() / ".snowbank" / "secrets.env"):
         if default.is_file() and default not in env_files:
             env_files.append(default)
+            # An env file may point at further env files (e.g. an existing local secret file).
+            for raw in (_parse_env_file(default).get("SNOWBANK_ENV_FILE") or "").split(os.pathsep):
+                extra = Path(raw.strip()).expanduser() if raw.strip() else None
+                if extra is not None and extra.is_file() and extra not in env_files:
+                    env_files.append(extra)
     file_values: dict[str, str] = {}
     for path in reversed(env_files):  # earlier files win
         file_values.update(_parse_env_file(path))

@@ -254,3 +254,40 @@ def test_run_grounded_verifies_or_withholds(tmp_path: Path) -> None:
     off = _engine(tmp_path / "o", InferenceMode.OFF, None)
     res4 = run_grounded(off, _story_task, lambda s: [s.summary], facts)
     assert res4.narrative.source is InferenceSource.UNAVAILABLE and res4.narrative.text is None
+
+
+def test_recording_run_saves_fixture_from_cache_hit(tmp_path: Path) -> None:
+    """Regression: a --record-fixtures run served from the cache must still write the fixture."""
+    provider = ScriptedProvider({"Extraction": GOOD})
+    _engine(tmp_path, InferenceMode.AUTO, provider).run(_task())  # populates the cache only
+    recorder = _engine(tmp_path, InferenceMode.AUTO, provider, record_fixtures=True)
+    result = recorder.run(_task())
+    assert result.source is InferenceSource.CACHED
+    assert recorder.fixtures is not None
+    assert recorder.fixtures.load("test.extract", _task().input_sha256()) is not None
+
+
+def test_auth_chain_falls_back_on_credential_errors(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Regression: an expired AWS login session falls back to the Bedrock API key in auto mode."""
+    from snowbank_core.inference import bedrock as bedrock_mod
+
+    built: list[str] = []
+
+    class ExpiredLogin(Exception):
+        pass
+
+    def fake_build(settings: object, auth: str | None = None) -> object:
+        built.append(auth or "?")
+        outcomes: list[object] = [ExpiredLogin("session expired")] if auth == "profile" else [_Msg('{"summary":"ok"}')]
+        return type("C", (), {"messages": _FakeMessages(outcomes)})()
+
+    monkeypatch.setattr(bedrock_mod, "build_bedrock_client", fake_build)
+    monkeypatch.setattr(BedrockProvider, "_classify", lambda self, exc: ("credentials", False, None))
+    monkeypatch.setenv("AWS_BEARER_TOKEN_BEDROCK", "test-bearer-token-value")
+    settings = make_settings(tmp_path, aws_profile="expired-profile", bedrock_auth="auto")
+    provider = BedrockProvider(settings, sleep=lambda s: None)
+    assert provider.auth_method == "profile"
+    resp = provider.complete(system="s", messages=[], json_schema=None, max_tokens=10, thinking=False)
+    assert resp.text == '{"summary":"ok"}'
+    assert provider.auth_method == "bearer"
+    assert built == ["profile", "bearer"]

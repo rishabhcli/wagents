@@ -22,6 +22,11 @@ inference profiles visible to the configured AWS account and region, probes the 
 | Endpoint | `bedrock-runtime` InvokeModel through the official Anthropic SDK (`AnthropicBedrock`) |
 | SDK pin | `anthropic[bedrock]>=1.17,<2`: SDK 2.x sends API version 2026-10-21, which Bedrock accepts only for Claude 4.7+ |
 
+Credentials: in `auto` mode the provider tries the AWS profile, then a Bedrock API key
+(`AWS_BEARER_TOKEN_BEDROCK`, from the environment or an env file), then the default AWS chain, and moves
+to the next method when a request fails with a credential error. On 2026-12-18 the `aws login` session of
+the build profile expired overnight; runs continued on the Bedrock API key without code changes.
+
 If Opus 4.6 becomes unavailable, rerun discovery: it selects the strongest available Claude model and
 records the exact ID and reason. Fallback models are tried only for "model not found" or "access
 denied" errors, never to dodge throttling.
