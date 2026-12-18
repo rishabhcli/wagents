@@ -28,6 +28,9 @@ PYTHON_VERSION=3.13
 # product:agent port (matches config/agents.toml and each product's default `agent --port`)
 PRODUCTS=("marketgrid:8001" "thesislab:8002" "positionforge:8003")
 
+# Run from / so tools invoked as the service user never read config (e.g. uv.toml) from the caller's cwd.
+cd /
+
 if [[ ${EUID} -ne 0 ]]; then
   echo "bootstrap.sh must run as root (sudo)" >&2
   exit 1
