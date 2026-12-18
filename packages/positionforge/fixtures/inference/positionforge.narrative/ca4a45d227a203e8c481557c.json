@@ -1,0 +1,22 @@
+{
+ "input_sha256": "ca4a45d227a203e8c481557c3eec0ff2ad3f5bcb42d7e7118543eae862b59e6e",
+ "input_tokens": 1422,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "hedge_reasoning": "No hedges were requested or placed for this portfolio. There are no hedge legs to evaluate.",
+  "key_risks": [
+   "The order was rejected due to insufficient margin — 6.717407 required but 0.000000 available on the testnet account — meaning the intended position is not live and no exposure exists until the margin issue is resolved.",
+   "If eventually filled, the worst-case P&L is -0.8 USD and the 5th-percentile P&L is -0.33 USD, with a probability of loss of 0.4184.",
+   "A rebalance trigger fires if the mark price deviates by 0.02 or more from the entry reference of 44817.4, or if the funding rate changes sign, which could force unplanned adjustments.",
+   "Settlement terms changes on any contract would also trigger a rebalance, introducing operational risk if contract specifications are amended."
+  ],
+  "plan_changes_if": "The plan would change if the mark price moves such that |mark / 44817.4 - 1| >= 0.02 or if the funding rate changes sign, triggering a rebalance. A time stop is set at 2026-12-18T22:00:00+00:00, after which the position would be closed. Additionally, if any contract's settlement terms hash differs from the ledger record, a rebalance would be triggered. Before any of these apply, the margin shortfall must be resolved — 6.717407 is required but 0.000000 is currently available.",
+  "summary": "The portfolio targets a long position of 0.0003 BTC perpetual (btc_perp_1024ex) with a notional of 13.45 USD against capital of 1000.0 USD, expecting a profit of 0.05 USD. However, the order was rejected on the testnet: the venue replied \"testnet: TRADE_INSUFFICIENT_MARGIN: Insufficient margin: 6.717407 required, 0.000000 available\", so no fill occurred. Execution mode is testnet, with the order signed and sent to the 1024EX testnet. The worst-case P&L for this standalone position is -0.8 USD, with a 95% CVaR of -0.42 USD and a probability of loss of 0.4184."
+ },
+ "output_tokens": 534,
+ "prompt_version": "2026-12-18.3",
+ "recorded_at": "2026-12-18T15:03:52.016461+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "positionforge.narrative"
+}

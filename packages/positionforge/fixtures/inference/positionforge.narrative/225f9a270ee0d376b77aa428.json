@@ -1,0 +1,22 @@
+{
+ "input_sha256": "225f9a270ee0d376b77aa42837c0d1f5c4ca13ec82b0c481a9f798e4068c5ade",
+ "input_tokens": 1384,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "hedge_reasoning": "No hedges were requested or applied to this portfolio. The position is carried as a standalone long with no accompanying protective legs.",
+  "key_risks": [
+   "The worst-case P&L is -51.64 USD, which could materialize under adverse moves in the BTC perpetual market.",
+   "A rebalance is triggered when the mark price deviates by 0.02 or more from the entry of 44824.5, or if the funding rate changes sign — either event could force repositioning at unfavorable levels.",
+   "A time stop at 2026-12-18T22:00:00+00:00 imposes a hard exit window, potentially forcing closure during illiquid conditions.",
+   "Any change in a contract's settlement terms hash versus the ledger record triggers a rebalance, exposing the position to unexpected structural changes in the instrument."
+  ],
+  "plan_changes_if": "The plan would change if the mark price moves 0.02 or more from the entry of 44824.5, if the funding rate changes sign, if the time stop at 2026-12-18T22:00:00+00:00 is reached, or if any contract's settlement terms hash differs from the ledger record. Any of these triggers would prompt a rebalance or exit.",
+  "summary": "This paper-traded portfolio takes a single standalone long position of 0.0243 BTC perpetual (btc_perp_1024ex) with a notional value of 1089.24 USD against a capital base of 25000.0 USD. The position was filled in paper simulation against the observed book at an entry price of 44824.5. Expected P&L is 11.57 USD with a worst-case P&L of -51.64 USD and a max loss bound of 94.42 USD. The probability of loss stands at 0.2689, and the 95% CVaR is -27.22 USD."
+ },
+ "output_tokens": 440,
+ "prompt_version": "2026-12-18.3",
+ "recorded_at": "2026-12-18T15:03:30.233751+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "positionforge.narrative"
+}

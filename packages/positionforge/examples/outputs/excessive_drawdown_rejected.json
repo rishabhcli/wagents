@@ -1,0 +1,837 @@
+{
+  "schema_version": "positionforge.v1",
+  "status": "rejected",
+  "decision": "rejected",
+  "execution_mode": "plan_only",
+  "execution_notice": "NO ORDERS EXECUTED: the portfolio was rejected; any orders shown are plan-only.",
+  "portfolio_id": "pf-20261218T1459-80ac08-09a4be",
+  "portfolio_name": "Fixed 0.2 BTC long against a 1% drawdown limit",
+  "capital": 20000.0,
+  "currency": "USD",
+  "instruments": [
+    {
+      "id": "btc_perp",
+      "venue": "riverbit_testnet",
+      "symbol": "BTC",
+      "kind": "perpetual",
+      "display_name": "Riverbit testnet BTC perpetual",
+      "underlying": "BTC",
+      "status": "active",
+      "tradable": true,
+      "reference_price": {
+        "value": 44717.0,
+        "units": "USD",
+        "provenance": {
+          "source": "riverbit_testnet",
+          "endpoint": "https://pre-api.riverbit.io/info {'type': 'metaAndAssetCtxs'}",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:59:42.369772Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "riverbit_testnet/info_metaAndAssetCtxs.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "assetCtxs[BTC].markPx",
+          "raw_value": "44717.0",
+          "content_sha256": "7b28309cc587160302f87a28196b6bb61c9246d85a47ba75def629cc06371e43",
+          "note": null
+        }
+      },
+      "oracle_price": {
+        "value": 44739.3,
+        "units": "USD",
+        "provenance": {
+          "source": "riverbit_testnet",
+          "endpoint": "https://pre-api.riverbit.io/info {'type': 'metaAndAssetCtxs'}",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:59:42.369772Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "riverbit_testnet/info_metaAndAssetCtxs.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "assetCtxs[BTC].oraclePx",
+          "raw_value": "44739.3",
+          "content_sha256": "7b28309cc587160302f87a28196b6bb61c9246d85a47ba75def629cc06371e43",
+          "note": null
+        }
+      },
+      "funding_rate": {
+        "value": 1.2499999999999999e-05,
+        "units": "fraction_per_interval",
+        "provenance": {
+          "source": "riverbit_testnet",
+          "endpoint": "https://pre-api.riverbit.io/info {'type': 'metaAndAssetCtxs'}",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:59:42.369772Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "riverbit_testnet/info_metaAndAssetCtxs.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "assetCtxs[BTC].funding",
+          "raw_value": "0.000012499999999999999",
+          "content_sha256": "7b28309cc587160302f87a28196b6bb61c9246d85a47ba75def629cc06371e43",
+          "note": "interval 1.0h; next funding 2026-12-18T15:00:00+00:00"
+        }
+      },
+      "funding_interval_hours": 1.0,
+      "open_interest": {
+        "value": 723.43262,
+        "units": "BTC",
+        "provenance": {
+          "source": "riverbit_testnet",
+          "endpoint": "https://pre-api.riverbit.io/info {'type': 'metaAndAssetCtxs'}",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:59:42.369772Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "riverbit_testnet/info_metaAndAssetCtxs.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "assetCtxs[BTC].openInterest",
+          "raw_value": "723.43262",
+          "content_sha256": "7b28309cc587160302f87a28196b6bb61c9246d85a47ba75def629cc06371e43",
+          "note": null
+        }
+      },
+      "volume_24h": {
+        "value": 3911211.30839,
+        "units": "USD",
+        "provenance": {
+          "source": "riverbit_testnet",
+          "endpoint": "https://pre-api.riverbit.io/info {'type': 'metaAndAssetCtxs'}",
+          "document": null,
+          "retrieved_at": "2026-12-18T14:59:42.369772Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "riverbit_testnet/info_metaAndAssetCtxs.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "assetCtxs[BTC].dayNtlVlm",
+          "raw_value": "3911211.30839",
+          "content_sha256": "7b28309cc587160302f87a28196b6bb61c9246d85a47ba75def629cc06371e43",
+          "note": null
+        }
+      },
+      "books": [
+        {
+          "side_label": "perp",
+          "bids": [
+            {
+              "price": 44742.0,
+              "size": 0.02158
+            },
+            {
+              "price": 44741.0,
+              "size": 0.02607
+            },
+            {
+              "price": 44739.0,
+              "size": 0.03364
+            },
+            {
+              "price": 44737.0,
+              "size": 0.05438
+            },
+            {
+              "price": 44733.0,
+              "size": 0.06712
+            },
+            {
+              "price": 44730.0,
+              "size": 0.06713
+            },
+            {
+              "price": 44726.0,
+              "size": 0.09849
+            },
+            {
+              "price": 44719.0,
+              "size": 0.09851
+            },
+            {
+              "price": 44713.0,
+              "size": 0.09852
+            },
+            {
+              "price": 44705.0,
+              "size": 0.16855
+            },
+            {
+              "price": 44696.0,
+              "size": 0.21664
+            },
+            {
+              "price": 44683.0,
+              "size": 0.27165
+            },
+            {
+              "price": 43923.0,
+              "size": 0.01351
+            },
+            {
+              "price": 43835.0,
+              "size": 0.02509
+            },
+            {
+              "price": 43747.0,
+              "size": 0.02514
+            },
+            {
+              "price": 43659.0,
+              "size": 0.02519
+            },
+            {
+              "price": 43570.0,
+              "size": 0.02525
+            },
+            {
+              "price": 4851.0,
+              "size": 0.02061
+            },
+            {
+              "price": 4850.0,
+              "size": 0.02061
+            }
+          ],
+          "asks": [
+            {
+              "price": 44842.0,
+              "size": 0.00524
+            },
+            {
+              "price": 44847.0,
+              "size": 0.01155
+            },
+            {
+              "price": 44853.0,
+              "size": 0.01314
+            },
+            {
+              "price": 44856.0,
+              "size": 0.01312
+            },
+            {
+              "price": 44860.0,
+              "size": 0.0131
+            },
+            {
+              "price": 44864.0,
+              "size": 0.01836
+            },
+            {
+              "price": 44867.0,
+              "size": 0.02452
+            },
+            {
+              "price": 44871.0,
+              "size": 0.02449
+            },
+            {
+              "price": 44877.0,
+              "size": 0.03287
+            },
+            {
+              "price": 44884.0,
+              "size": 0.05961
+            },
+            {
+              "price": 44890.0,
+              "size": 0.0642
+            },
+            {
+              "price": 44897.0,
+              "size": 0.08214
+            },
+            {
+              "price": 45068.0,
+              "size": 0.02519
+            },
+            {
+              "price": 45156.0,
+              "size": 0.04429
+            },
+            {
+              "price": 45244.0,
+              "size": 0.0442
+            },
+            {
+              "price": 49889.0,
+              "size": 0.002
+            },
+            {
+              "price": 50888.0,
+              "size": 4.12517
+            },
+            {
+              "price": 63435.0,
+              "size": 2.79393
+            },
+            {
+              "price": 69500.0,
+              "size": 0.1
+            },
+            {
+              "price": 70000.0,
+              "size": 2.47061
+            },
+            {
+              "price": 79625.0,
+              "size": 1.6018
+            },
+            {
+              "price": 82888.0,
+              "size": 1.69555
+            },
+            {
+              "price": 84000.0,
+              "size": 0.25
+            }
+          ],
+          "source_timestamp": "2026-12-18T14:59:42.072000Z",
+          "provenance": {
+            "source": "riverbit_testnet",
+            "endpoint": "https://pre-api.riverbit.io/info {'type': 'l2Book', 'coin': 'BTC'}",
+            "document": null,
+            "retrieved_at": "2026-12-18T14:59:42.572603Z",
+            "source_timestamp": "2026-12-18T14:59:42.072000Z",
+            "data_status": "fixture",
+            "fixture_id": "riverbit_testnet/info_l2Book_BTC.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "levels",
+            "raw_value": null,
+            "content_sha256": "4989c1b691250a49ae602e1c4786609c66b5cdb51957254f2e9585cdd2b1008e",
+            "note": null
+          },
+          "derived_from": null
+        }
+      ],
+      "tick_size": 1.0,
+      "lot_size": 1e-05,
+      "min_size": 1e-05,
+      "min_notional": 10.0,
+      "max_leverage": 40.0,
+      "terms": {
+        "underlying": "BTC",
+        "reference_index": "Riverbit testnet oraclePx / markPx",
+        "settlement_source": "Riverbit testnet (continuous mark-to-market, no expiry)",
+        "comparator": null,
+        "strike": null,
+        "strike_upper": null,
+        "settlement_time": null,
+        "averaging_window_seconds": null,
+        "resolution_mechanism": null,
+        "payout_per_contract": 1.0,
+        "early_close_possible": null,
+        "ambiguities": [],
+        "quotes": [],
+        "terms_source": "venue_reference",
+        "inference_source": null
+      },
+      "fee_model": {
+        "kind": "bps_of_notional",
+        "taker_bps": 4.5,
+        "rate": null,
+        "exponent": null,
+        "source": "default_assumption",
+        "note": "Riverbit does not publish fee rates via /info; 4.5 bps taker assumed (Hyperliquid-style base tier)"
+      },
+      "data_status": "fixture",
+      "issues": [
+        "tick size derived from the 5-significant-figure rule",
+        "min notional 10 USD assumed (not published)"
+      ]
+    },
+    {
+      "id": "btc_reference",
+      "venue": "binance",
+      "symbol": "BTCUSDT",
+      "kind": "reference",
+      "display_name": "Binance BTCUSDT spot (reference only)",
+      "underlying": "BTC",
+      "status": "reference",
+      "tradable": false,
+      "reference_price": {
+        "value": 44818.615000000005,
+        "units": "USDT",
+        "provenance": {
+          "source": "binance",
+          "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+          "document": null,
+          "retrieved_at": "2026-12-18T15:02:19.542177Z",
+          "source_timestamp": null,
+          "data_status": "fixture",
+          "fixture_id": "binance/bookTicker_BTCUSDT.json",
+          "synthetic": false,
+          "cache_age_seconds": null,
+          "raw_field": "bidPrice/askPrice",
+          "raw_value": "44818.615000000005",
+          "content_sha256": "a9ff5500d7ce3afd566656ff2011f2404166d8d5cbbade19d3d65406c379c0bd",
+          "note": null
+        }
+      },
+      "oracle_price": null,
+      "funding_rate": null,
+      "funding_interval_hours": null,
+      "open_interest": null,
+      "volume_24h": null,
+      "books": [
+        {
+          "side_label": "spot",
+          "bids": [
+            {
+              "price": 44818.61,
+              "size": 2.8706
+            }
+          ],
+          "asks": [
+            {
+              "price": 44818.62,
+              "size": 0.8389
+            }
+          ],
+          "source_timestamp": null,
+          "provenance": {
+            "source": "binance",
+            "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+            "document": null,
+            "retrieved_at": "2026-12-18T15:02:19.542177Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "binance/bookTicker_BTCUSDT.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "bookTicker",
+            "raw_value": null,
+            "content_sha256": "a9ff5500d7ce3afd566656ff2011f2404166d8d5cbbade19d3d65406c379c0bd",
+            "note": null
+          },
+          "derived_from": null
+        }
+      ],
+      "tick_size": null,
+      "lot_size": null,
+      "min_size": null,
+      "min_notional": null,
+      "max_leverage": null,
+      "terms": null,
+      "fee_model": {
+        "kind": "none",
+        "taker_bps": null,
+        "rate": null,
+        "exponent": null,
+        "source": "default_assumption",
+        "note": "reference instrument; never traded"
+      },
+      "data_status": "fixture",
+      "issues": [
+        "reference only: Binance is never traded by PositionForge"
+      ]
+    }
+  ],
+  "views": [],
+  "scenario_model": {
+    "method": "correlated log-normal paths + index-basis noise + independent event draws, reweighted by entropy pooling",
+    "scenario_count": 4000,
+    "steps": 8,
+    "rng_seed": 2158757951,
+    "underlyings": [
+      {
+        "underlying": "BTC",
+        "spot": {
+          "value": 44818.615000000005,
+          "units": "USDT",
+          "provenance": {
+            "source": "binance",
+            "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+            "document": null,
+            "retrieved_at": "2026-12-18T15:02:19.542177Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "binance/bookTicker_BTCUSDT.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "bidPrice/askPrice",
+            "raw_value": "44818.61000000/44818.62000000",
+            "content_sha256": "a9ff5500d7ce3afd566656ff2011f2404166d8d5cbbade19d3d65406c379c0bd",
+            "note": "BTCUSDT best bid/ask mid"
+          }
+        },
+        "volatility_annualized": 0.602173044965891,
+        "volatility_source": "observed_realized",
+        "realized_vol_window": "BTCUSDT 1h closes 2026-12-11T16:00:00+00:00 to 2026-12-18T15:59:59.999000+00:00 (168 candles)",
+        "drift_annualized_posterior": 7.473679281480746,
+        "expected_return_to_time_stop": 0.006000000000000005,
+        "views_applied": [
+          "E[return to time stop] [BTC]"
+        ]
+      }
+    ],
+    "independent_events": [],
+    "view_residuals": [
+      {
+        "view": "E[return to time stop] [BTC]",
+        "target": 0.006,
+        "achieved": 0.005999999999999998,
+        "prior": 0.0060378399868283705
+      }
+    ],
+    "effective_sample_size": 3999.9800388470344,
+    "entropy_pooling_converged": true,
+    "equations": [
+      "ln S(t+dt) = ln S(t) + (mu - sigma^2/2) dt + sigma sqrt(dt) Z,  Z ~ N(0, Corr)",
+      "settlement value on index I at t: S(t) exp(e_I,t),  e ~ N(0, b^2), e = 0 for the Binance reference",
+      "q = argmin KL(q || p) s.t. E_q[g_j] = v_j  (entropy pooling)",
+      "CE = -(C / gamma) ln E_q[exp(-gamma X / C)]",
+      "binary Kelly f* = (p - c) / (1 - c);  linear Kelly f* = E[r] / Var[r];  cap = kelly_fraction x f*",
+      "CVaR_c = E_q[X | X in worst (1 - c) tail]"
+    ]
+  },
+  "allocation": [
+    {
+      "instrument_id": "btc_perp",
+      "venue": "riverbit_testnet",
+      "kind": "perpetual",
+      "side": "long",
+      "size": 0.2,
+      "entry_price_estimate": 44868.654850000006,
+      "notional": 8973.730970000002,
+      "weight_of_capital": 0.4486865485000001,
+      "margin_required": 4486.865485000001,
+      "expected_pnl": 4.41742770029565,
+      "worst_case_pnl": -516.4315852228185,
+      "max_loss_bound": 792.5145633671681,
+      "kelly_full_fraction": 1.2164835458509666,
+      "kelly_cap_fraction": 0.30412088646274166,
+      "caps": {
+        "position_size": 0.3565441071810246,
+        "kelly": 0.13554063742369996,
+        "liquidity": 0.2906475,
+        "concentration": 0.3565441071810246
+      },
+      "binding_constraints": [],
+      "fees_estimate": 18.082336696536615,
+      "funding_estimate": 0.7865101289747918,
+      "slippage_estimate": 15.330970000001253,
+      "rationale_codes": [
+        "exit:time_stop=100%",
+        "no stop: max loss bound uses a 5-sigma horizon move (8.52%)"
+      ]
+    }
+  ],
+  "metrics": {
+    "capital": 20000.0,
+    "pnl": {
+      "expected": 4.417427700295651,
+      "median": 6.627032832312111,
+      "p05": -248.2271240836875,
+      "p95": 254.77963076907477,
+      "worst_case": -516.4315852228185,
+      "best_case": 535.980128776586,
+      "cvar": -311.761750046432,
+      "probability_of_loss": 0.4821392687894676
+    },
+    "max_loss_bound": 792.5145633671681,
+    "drawdown_p95": 279.3825084590721,
+    "drawdown_limit": 200.0,
+    "expected_max_drawdown": 129.84060254755153,
+    "certainty_equivalent": 2.7012863616190006,
+    "expected_utility_gain": 2.7012863616190006,
+    "gross_exposure": 8973.730970000002,
+    "net_exposure_by_underlying": {
+      "BTC": 8973.730970000002
+    },
+    "concentration_by_cluster": {
+      "BTC": 0.4486865485000001
+    },
+    "concentration_by_venue": {
+      "riverbit_testnet": 0.4486865485000001
+    },
+    "capital_used": 4486.865485000001,
+    "costs_total": 34.199816825512656,
+    "scale_factor": 1.0,
+    "binding_limits": [
+      "CVaR(95%) loss 311.76 exceeds the drawdown budget 200.00",
+      "95th-percentile path drawdown 279.38 exceeds the limit 200.00"
+    ]
+  },
+  "hedges": [],
+  "orders": [
+    {
+      "client_order_id": "pf-c08-09a4be-01-btc_perp",
+      "instrument_id": "btc_perp",
+      "venue": "riverbit_testnet",
+      "venue_symbol": "BTC",
+      "side": "long",
+      "action": "buy",
+      "order_type": "limit",
+      "limit_price": 45112.0,
+      "size": 0.2,
+      "time_in_force": "IOC",
+      "reduce_only": false,
+      "execution_mode": "plan_only",
+      "status": "planned",
+      "reject_reason": null,
+      "venue_order_id": null,
+      "created_at": "2026-12-18T14:59:18Z",
+      "wire_payload": {
+        "simulated": true,
+        "coin": "BTC",
+        "is_buy": true,
+        "sz": 0.2,
+        "limit_px": 45112.0,
+        "tif": "Ioc",
+        "note": "Riverbit /exchange needs an EIP-712 wallet signature; simulated against the testnet book"
+      },
+      "submission": null,
+      "venue_response": null
+    }
+  ],
+  "fills": [],
+  "settlements": [],
+  "positions": [],
+  "results": null,
+  "attribution": [
+    {
+      "instrument_id": "btc_perp",
+      "price_pnl": 38.61724452580831,
+      "funding_pnl": -0.7865101289747918,
+      "fees": 18.082336696536615,
+      "slippage": 15.330970000001253,
+      "settlement_pnl": 0.0,
+      "total": 4.41742770029565,
+      "basis": "expected_at_horizon"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "entry-btc_perp",
+      "kind": "entry",
+      "instrument_id": "btc_perp",
+      "condition": "fill long 0.2 at or better than 44868.7 (IOC remainder cancelled)",
+      "level": 44868.654850000006,
+      "at_time": null,
+      "action": "enter position"
+    },
+    {
+      "id": "rebalance-btc_perp",
+      "kind": "rebalance",
+      "instrument_id": "btc_perp",
+      "condition": "|mark / 44868.7 - 1| >= 0.02 or funding rate changes sign",
+      "level": null,
+      "at_time": null,
+      "action": "re-run PositionForge with the ledger marks and resize"
+    },
+    {
+      "id": "time-stop",
+      "kind": "time_stop",
+      "instrument_id": null,
+      "condition": "time >= 2026-12-18T22:00:00+00:00",
+      "level": null,
+      "at_time": "2026-12-18T22:00:00Z",
+      "action": "close every open position that has not settled"
+    },
+    {
+      "id": "terms-change",
+      "kind": "rebalance",
+      "instrument_id": null,
+      "condition": "any contract's settlement terms hash differs from the ledger record",
+      "level": null,
+      "at_time": null,
+      "action": "stop adding risk; re-run hedge validation"
+    }
+  ],
+  "assumptions": [
+    {
+      "name": "BTC scenario anchor",
+      "value": "44818.6",
+      "source": "observed",
+      "detail": "binance BTCUSDT best bid/ask mid"
+    },
+    {
+      "name": "BTC volatility (annualised)",
+      "value": "0.6022",
+      "source": "observed",
+      "detail": "BTCUSDT 1h closes 2026-12-11T16:00:00+00:00 to 2026-12-18T15:59:59.999000+00:00 (168 candles)"
+    },
+    {
+      "name": "correlation",
+      "value": "single underlying",
+      "source": "derived",
+      "detail": null
+    },
+    {
+      "name": "btc_perp fee model",
+      "value": "bps_of_notional",
+      "source": "default_assumption",
+      "detail": "Riverbit does not publish fee rates via /info; 4.5 bps taker assumed (Hyperliquid-style base tier)"
+    },
+    {
+      "name": "btc_perp funding",
+      "value": "0.00001250 per 1h",
+      "source": "observed",
+      "detail": "current rate assumed to persist over the holding period"
+    },
+    {
+      "name": "btc_perp venue basis",
+      "value": "-22.67 bps",
+      "source": "observed",
+      "detail": "venue mark vs reference held constant through the horizon"
+    },
+    {
+      "name": "index basis at settlement",
+      "value": "6 bps std-dev",
+      "source": "request",
+      "detail": "different settlement indices diverge by this much at the settlement instant"
+    },
+    {
+      "name": "stops",
+      "value": "evaluated on a 9-point grid",
+      "source": "derived",
+      "detail": "intra-step gaps beyond a stop are captured as gap losses"
+    },
+    {
+      "name": "exit costs",
+      "value": "observed half-spread plus taker fee",
+      "source": "observed",
+      "detail": null
+    }
+  ],
+  "rejection_reasons": [
+    "fixed positions breach a limit: CVaR(95%) loss 313.08 exceeds the drawdown budget 200.00",
+    "fixed positions breach a limit: 95th-percentile path drawdown 280.69 exceeds the limit 200.00",
+    "largest compliant scale for the requested positions: 0.639x"
+  ],
+  "not_traded": [],
+  "ledger": null,
+  "narrative": {
+    "text": "This plan proposed a long position of 0.2 BTC perpetual with a notional value of 8973.73 USD against a capital base of 20000.0 USD, running in plan_only execution mode. The position was rejected because CVaR(95%) loss of 313.08 exceeds the drawdown budget of 200.00, and the 95th-percentile path drawdown of 280.69 also exceeds the 200.00 limit. The largest compliant scale for the requested positions would have been 0.639x of the proposed size. No orders were filled; the entry remains in planned status only.\n\nNo hedges were requested or evaluated for this trade. The position was sized as a standalone long without any protective legs, and the resulting unhedged risk profile is what caused both the CVaR and drawdown limits to bind, leading to outright rejection.\n\nThe probability of loss on the proposed position stands at 0.4821, meaning nearly half of scenarios result in a loss.\n\nThe worst-case P&L is -516.43 USD, well above the max loss bound of 792.51 USD and far in excess of the 200.00 drawdown budget.\n\nThe 5th-percentile P&L outcome is -248.23 USD, which alone exceeds the drawdown budget of 200.00.\n\nWithout any hedge, the position carries full directional BTC exposure, and no protective structure offsets adverse moves.\n\nThe plan would change if the position were scaled down to at most 0.639x of the requested size, which is the largest compliant scale cited. Additionally, the entry trigger requires a fill at or better than 44868.7 on an IOC basis; if the mark price moves 0.02 or more from 44868.7 or the funding rate changes sign, a rebalance would be triggered. A time stop is set at 2026-12-18T22:00:00+00:00, after which the plan expires. Any change in a contract's settlement terms hash versus the ledger record would also force a rebalance.",
+    "source": "fixture",
+    "grounding": "verified",
+    "ungrounded_numbers": [],
+    "note": null
+  },
+  "notices": [
+    {
+      "level": "info",
+      "code": "instrument_not_live",
+      "message": "btc_perp: market data is fixture, not live",
+      "related": [
+        "btc_perp"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "instrument_not_live",
+      "message": "btc_reference: market data is fixture, not live",
+      "related": [
+        "btc_reference"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "riverbit_testnet",
+      "resource": "info:metaAndAssetCtxs",
+      "status": "fixture",
+      "endpoint": "https://pre-api.riverbit.io/info {'type': 'metaAndAssetCtxs'}",
+      "retrieved_at": "2026-12-18T14:59:42.369772Z",
+      "latency_ms": null,
+      "fixture_id": "riverbit_testnet/info_metaAndAssetCtxs.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "bookTicker:BTCUSDT",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+      "retrieved_at": "2026-12-18T15:02:19.542177Z",
+      "latency_ms": null,
+      "fixture_id": "binance/bookTicker_BTCUSDT.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "riverbit_testnet",
+      "resource": "info:l2Book:BTC",
+      "status": "fixture",
+      "endpoint": "https://pre-api.riverbit.io/info {'type': 'l2Book', 'coin': 'BTC'}",
+      "retrieved_at": "2026-12-18T14:59:42.572603Z",
+      "latency_ms": null,
+      "fixture_id": "riverbit_testnet/info_l2Book_BTC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "bookTicker:BTCUSDT",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+      "retrieved_at": "2026-12-18T15:02:19.542177Z",
+      "latency_ms": null,
+      "fixture_id": "binance/bookTicker_BTCUSDT.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "klines:BTCUSDT:1h:168",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=168",
+      "retrieved_at": "2026-12-18T15:02:19.673256Z",
+      "latency_ms": null,
+      "fixture_id": "binance/klines_BTCUSDT_1h_168.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    }
+  ],
+  "metadata": {
+    "request_id": "pos-466254fbb1f64209a4be",
+    "product": "positionforge",
+    "product_version": "0.1.0",
+    "schema_version": "positionforge.v1",
+    "started_at": "2026-12-18T15:04:10.556581Z",
+    "finished_at": "2026-12-18T15:04:10.585719Z",
+    "duration_ms": 29.1,
+    "as_of": "2026-12-18T14:59:18Z",
+    "data_mode": "fixture",
+    "inference": {
+      "configured_mode": "fixture",
+      "model_id": "us.anthropic.claude-opus-4-6-v1",
+      "calls": [
+        {
+          "task": "positionforge.narrative",
+          "prompt_version": "2026-12-18.3",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "b6926a94fb91dde83cd5038995a7f2c6e61a0ea10c45bd92ec50cf46ea98b5eb",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T15:03:22.492071Z",
+          "latency_ms": null,
+          "input_tokens": 1504,
+          "output_tokens": 492,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        }
+      ]
+    },
+    "code_version": "3c2737e82ad2-dirty",
+    "config_fingerprint": "175e17ca3ba9e793",
+    "input_sha256": "80ac083fd219586c775f1cb6ad8e61fcbd5d04936077edc5f99ed5ef312d82fe",
+    "rng_seed": 2158757951
+  }
+}

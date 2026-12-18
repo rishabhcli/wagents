@@ -1,0 +1,33 @@
+{
+ "input_sha256": "fe13952925cec5f4ae4c9b65687774ff536d6072e9dbf0b6665bd6e424fc0ad6",
+ "input_tokens": 1609,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "close_all_by_utc": "2026-12-18T22:00:00Z",
+  "excluded_venues": [],
+  "max_drawdown_pct": null,
+  "max_gross_leverage": null,
+  "max_loss_per_position_pct": 0.05,
+  "max_position_pct": null,
+  "max_slippage_bps": null,
+  "quotes": [
+   {
+    "field": "max_loss_per_position_pct",
+    "quote": "Don't risk more than 5% of capital on any one idea"
+   },
+   {
+    "field": "close_all_by_utc",
+    "quote": "close everything by 5pm New York time today"
+   }
+  ],
+  "stop_loss_pct": null,
+  "take_profit_pct": null,
+  "unparsed": []
+ },
+ "output_tokens": 170,
+ "prompt_version": "2026-12-18.3",
+ "recorded_at": "2026-12-18T14:58:34.768884+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "positionforge.parse_constraints"
+}

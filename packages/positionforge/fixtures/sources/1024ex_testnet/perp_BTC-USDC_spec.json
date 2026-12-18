@@ -3,10 +3,10 @@
  "source": "1024ex_testnet",
  "resource": "perp:BTC-USDC:spec",
  "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC",
- "captured_at": "2026-12-18T14:56:44.705730Z",
+ "captured_at": "2026-12-18T15:02:19.157141Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "53be9b857477e37f0d42e5d6cfbc587b5c1a2ac4747ac8845197a1dcb0bf6950",
+ "content_sha256": "7d51c0a2c48358b7e6fce29b772316f3db6a15b0cf89736b1289669b5fa34195",
  "data": {
   "success": true,
   "data": {
@@ -18,7 +18,7 @@
    "stepSize": "0.000100000000000000",
    "minOrderSize": "0.0001",
    "minNotionalE6": 8066759,
-   "maxOrderSize": "111.8534",
+   "maxOrderSize": "111.5649",
    "maxLeverage": 5000,
    "marketMaxLeverage": 5000,
    "sessionDegraded": false,
@@ -30,8 +30,8 @@
    "haltReason": null
   },
   "meta": {
-   "requestId": "req_e96a42435d56486f8b10400b887ebd47",
-   "timestamp": 1797605804659
+   "requestId": "req_babe547901aa4707bb6a8c9142065020",
+   "timestamp": 1797606139112
   }
  },
  "notes": []
