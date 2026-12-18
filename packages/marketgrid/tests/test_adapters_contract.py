@@ -12,6 +12,7 @@ import pytest
 from marketgrid.adapters import events as ev
 from marketgrid.adapters import other, perps
 from marketgrid.adapters.common import Collector
+from marketgrid.registry import parse_explicit_symbol
 from marketgrid.schemas import MarketField, MarketGridRequest, Network, ObservedValue, Venue
 from marketgrid.service import MarketGridService
 from snowbank_core.schemas import DataStatus
@@ -167,3 +168,45 @@ def test_glasser_equity_quote_replays_without_spending(col: Collector) -> None:
     assert quote.source_timestamp is not None, "the provider's asOfUtc is the quote time"
     assert "paid Glasser run" in (quote.provenance.note or "")
     assert not (col.ctx.settings.home / "marketgrid" / "glasser_spend.json").exists()
+
+
+@pytest.mark.parametrize(
+    "bad", [{"currency": "EUR"}, {"symbol": "TSLA"}, {"asOfUtc": None}, {"exchange": "NYSE"}, {"price": False}]
+)
+def test_glasser_rejects_other_listings_and_missing_fields(bad: dict[str, Any]) -> None:
+    run = raw("glasser", "run_anyapi_google_finance.quote_NVDA_NASDAQ")
+    run["output"]["output"]["data"]["items"][0].update(bad)
+    run["output"]["unrelated"] = {"price": 27}
+    assert other._stock_quote(run, "NVDA", "NASDAQ") is None
+
+
+def test_glasser_explicit_listing() -> None:
+    assert parse_explicit_symbol(Venue.GLASSER, "NVDA:NASDAQ")[1] == "NVDA"
+    assert parse_explicit_symbol(Venue.GLASSER, "NVDA:NYSE")[1] is None
+    assert parse_explicit_symbol(Venue.GLASSER, "BTC")[1] is None
+
+
+def test_quote_stress_is_offline_fresh_and_independent_of_consensus(tmp_path: Path) -> None:
+    app = MarketGridService(make_settings(tmp_path))
+    request = {
+        "instruments": [{"venue": "glasser", "symbol": "NVDA"}, {"venue": "riverbit", "symbol": "NVDA"}],
+        "source_allowlist": ["glasser", "riverbit"],
+        "fields": ["price", "mark"],
+        "reference_notional_usd": 5000,
+        "as_of": "2026-12-18T10:34:19Z",
+    }
+    report = app.run(request, chat=True)
+    assert len([s for s in report.sources if s.resource.startswith("run:")]) == 1
+    assert all(c.consensus is None for c in report.comparisons)
+    assert {o.field: o.value for o in report.snapshot if o.venue is Venue.GLASSER} == pytest.approx(
+        {"day_low": 130.35, "day_high": 138.46, "previous_close": 123.279999, "last_price": 137.770004}
+    )
+    metrics = {d.id: d for d in report.derived}
+    stress = metrics["glasser_day_low_pnl:NVDA-USD:perp:riverbit-testnet"]
+    assert stress.value == pytest.approx(-201.90)
+    assert "closed" in stress.note and "fixture" in stress.note
+    assert stress.inputs[-1].endswith("glasser-anyapi:day_low")
+    assert any("Glasser stress" in r.label for r in app.chat_summary(report).rows)
+    stale = app.run({**request, "freshness": {"per_field": {"price": 5}}}, chat=True)
+    assert not any(d.id.startswith("glasser_day_") for d in stale.derived)
+    assert not (app.settings.home / "marketgrid" / "glasser_spend.json").exists()

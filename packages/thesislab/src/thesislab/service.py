@@ -10,6 +10,7 @@ from typing import Any, ClassVar
 
 from snowbank_core.chat.types import ChatSummary, ConsultRequest, ConsultResult, FormFieldSpec, WatchSpec
 from snowbank_core.errors import RequestValidationError
+from snowbank_core.glasser import run_policy
 from snowbank_core.market_links import find_market_links
 from snowbank_core.marketdata import calendar, yahoo
 from snowbank_core.runtime import RunContext
@@ -20,7 +21,6 @@ from snowbank_core.validation import issue
 
 from thesislab import __version__
 from thesislab import chat as tchat
-from thesislab.adapters.glasser import run_policy
 from thesislab.adapters.markets import fetch_market
 from thesislab.forecasts import ForecastStore
 from thesislab.pipeline import Pipeline

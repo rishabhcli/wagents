@@ -22,6 +22,10 @@ For a quick live check, ask MarketGrid to “Compare ETH spot on Coinbase and Kr
 and flag any stale feeds.” The [offline examples](examples/depth/README.md) cover crypto and stocks
 across all three agents using recorded data.
 
+Run `uv run python scripts/sponsor_demo.py` to replay a paper risk review and a separate forecast
+with and without Glasser news. The [sponsor demo guide](docs/sponsor-integrations.md) also includes
+an offline comparison of two contracts using the standalone Finch skill.
+
 | Agent | Ask it | Address |
 | --- | --- | --- |
 | **[MarketGrid](https://asi1.ai/ai/agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa)**: verified multi-venue market snapshots | "Compare BTC on Riverbit testnet, Binance, OKX and the nearest Kalshi contract" · "Normalize this contract: <Kalshi/Polymarket link>" · "Check this agent before I hire it: agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f" | [`agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa`](https://agentverse.ai/agents/details/agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa/profile) |
@@ -60,8 +64,7 @@ Bedrock inference, caching, audit and transports.
 
 ## Status (verified 2026-12-18)
 
-- **497 tests pass** (`uv run pytest`), including from a fresh clone with no API keys or env files;
-  ruff and strict mypy are clean on all 99 source files; Python 3.13 and 3.14.
+- **779 tests pass** in fixture mode (`make test`). Ruff and strict mypy pass (`make lint types`).
 - Each product installs and runs alone (`uv sync --package <product>`); `scripts/verify_clean.sh`
   checks this from a fresh clone.
 - All three ran **live** end to end with Claude Opus 4.6 on Amazon Bedrock (`us.anthropic.claude-opus-4-6-v1`,

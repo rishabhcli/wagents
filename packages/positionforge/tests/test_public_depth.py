@@ -1,5 +1,8 @@
 """Only priceable perpetuals can be sized. References and live submission stay separate."""
 
+import runpy
+from pathlib import Path
+
 import pytest
 from positionforge.service import PositionForgeService
 from snowbank_core.errors import RequestValidationError
@@ -135,3 +138,52 @@ def test_future_reference_falls_back_to_perp_oracle(app, example, override_sourc
     r = app.run(example("positionforge-ETH"))
     assert r.scenario_model.underlyings[0].spot.provenance.source == "hyperliquid"
     assert {"stale_reference", "reference_price_fallback"} <= {n.code for n in r.notices}
+
+
+@pytest.mark.parametrize("side,loss", [("long", "201.90"), ("short", "96.62")])
+def test_glasser_range_review_from_marketgrid(app, depth_settings, side, loss):
+    from marketgrid.service import MarketGridService
+    from snowbank_core.chat.types import ConsultResult
+
+    req = app.parse_request(
+        {
+            "portfolio_name": "NVDA stress",
+            "capital": 10000,
+            "as_of": "2026-12-18T10:34:19Z",
+            "horizon": {"horizon_end": "2026-12-18T21:00:00Z"},
+            "limits": {"max_drawdown_pct": 0.01, "max_position_pct": 0.5},
+            "instruments": [{"id": "r", "symbol": "NVDA", "venue": "riverbit_testnet", "allowed_sides": [side]}],
+            "execution": {"submit": False},
+        }
+    )
+    (check,) = app.plan_consultations(req)
+    grid = MarketGridService(depth_settings, audit=False)
+    report = grid.run(check.payload, chat=True).model_dump(mode="json")
+
+    def apply():
+        return app.apply_consultations(
+            req, [ConsultResult(id=check.id, target=check.target, ok=True, status="partial", payload=report)]
+        )[0]
+
+    updated = apply()
+    (stress,) = [c for c in updated.pretrade_checks if c.share_range]
+    assert loss in stress.message and "$100.00 limit" in stress.message
+    assert stress.severity == ("warning" if side == "long" else "info")
+    assert stress.instrument_ids == ["r"] and stress.share_range.low == 130.35
+    assert updated.rng_seed is not None and not updated.execution.submit
+    mark = next(o for o in report["snapshot"] if o["id"] == "obs:NVDA-USD:perp:riverbit-testnet:mark_price")
+    mark["provenance"]["data_status"] = "live"
+    assert not any(c.share_range for c in apply().pretrade_checks)
+    mark["provenance"]["data_status"] = "fixture"
+    for o in report["snapshot"]:
+        if o["field"] == "day_low":
+            o["freshness"] = "stale"
+    assert not any(c.share_range for c in apply().pretrade_checks)
+
+
+def test_recorded_sponsor_demo(capsys):
+    runpy.run_path(str(Path(__file__).resolve().parents[3] / "scripts/sponsor_demo.py"), run_name="__main__")
+    output = capsys.readouterr().out
+    assert "RECORDED DATA · paper plan only" in output
+    assert "$201.90 vs $100.00" in output and "proposed size" in output and "-$59.42" in output
+    assert "27.30% · without 28.66%" in output and "paper call unchanged" in output

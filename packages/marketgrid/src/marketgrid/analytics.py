@@ -545,6 +545,8 @@ class Analyzer:
                 entries=rows,
             )
             self.a.comparisons.append(group)
+            # A testnet-only comparison still has a useful range stress when the stock market is closed.
+            self._glasser_stress(rows, closed_refs)
             if cons.value is not None:
                 self.a.consensus[asset] = cons.value
                 self._metric(
@@ -580,6 +582,45 @@ class Analyzer:
                                 ],
                             )
                         )
+
+    def _glasser_stress(self, rows: list[ComparisonEntry], closed_refs: set[str]) -> None:
+        """Gross P&L if a perpetual revisits either extreme of the reported cash-equity range."""
+        ref = next((r for r in rows if r.venue is Venue.GLASSER and r.field == "equity_last_price"), None)
+        if not ref or not ref.value or not self._usable(self.obs.get(ref.observation_id)):
+            return
+        low = self._get(ref.instrument_id, "day_low")
+        high = self._get(ref.instrument_id, "day_high")
+        if not low or not high or not low.value or not high.value or not self._usable(low) or not self._usable(high):
+            return
+        notional = self.req.reference_notional_usd
+        session = "regular session closed" if ref.observation_id in closed_refs else "regular session open"
+        for r in rows:
+            if (
+                r.field != "mark_price"
+                or not r.value
+                or r.value <= 0
+                or not self._usable(self.obs.get(r.observation_id))
+            ):
+                continue
+            if r.data_status != ref.data_status:
+                continue  # never combine a recorded quote with a live mark
+            for extreme in (low, high):
+                assert extreme.value is not None
+                self._metric(
+                    f"glasser_{extreme.field}_pnl:{r.instrument_id}",
+                    f"Long P&L at Glasser share {extreme.field.replace('_', ' ')}",
+                    notional * (extreme.value / r.value - 1),
+                    "USD",
+                    f"{notional} USD × ({extreme.field} / mark_price - 1)",
+                    [r.observation_id, extreme.id],
+                    [r.instrument_id, ref.instrument_id],
+                    [
+                        "Illustrative gross long P&L before fees, funding and slippage. Reverse signs for a short.",
+                        "Assumes the perpetual moves to the share price. No probability or fill is implied.",
+                    ],
+                    note=f"{ref.data_status} · {session} · ${notional:,.2f} notional",
+                    digits=2,
+                )
 
     def _equity_reference(self, asset: str, rows: list[ComparisonEntry], closed_refs: set[str]) -> None:
         """Premium of each perp to the underlying share price, and an anomaly for large gaps."""

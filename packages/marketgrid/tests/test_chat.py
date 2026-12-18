@@ -525,3 +525,13 @@ def test_unknown_ticker_is_reported_not_silently_ignored(tmp_path: Path) -> None
     assert not resp.evidence.sufficient
     assert any("ZZZNOPE" in m for m in resp.evidence.missing)
     assert any("ZZZNOPE" in ref for ref in service.chat_summary(resp).references)
+
+
+def test_watch_never_rebuys_glasser_quotes_or_changes_consensus(service: MarketGridService) -> None:
+    response = load("07_nvda_equity_perp_reference")
+    original = json.loads((REQUESTS / "07_nvda_equity_perp_reference.json").read_text())
+    spec = chat.watch_spec(response, original)
+    assert spec and set(spec.recheck_request["source_allowlist"]) == {"riverbit", "1024ex"}
+    price = next(g for g in response.comparisons if g.id.endswith("price_usd"))
+    next(e for e in price.entries if e.venue.value == "glasser").included_in_consensus = True
+    assert chat.watch_spec(response, original) is None

@@ -3,9 +3,8 @@
 Route: ``POST /v1/runs`` with provider ``serper`` and endpoint ``/news`` (Google News: title, link,
 source, date and snippet for about ten articles; listed at a flat $0.001 per call). Before every run
 the listed price is read from the free ``POST /v1/endpoints/inspect`` endpoint and the run is refused
-unless the price is a flat amount within the per-run cap; the run also carries ``max_charge_usd`` so
-Glasser enforces the cap server-side. (The normalised ``/v1/solutions/gtm/web_research`` news route
-rejects ``max_charge_usd``, so it is not used.)
+unless the price is a flat amount within the per-run cap. Snowbank reserves the price locally
+before sending the request and includes it as ``max_charge_usd``.
 
 Glasser runs cost money, so they are disabled unless ``SNOWBANK_GLASSER_ALLOW_RUNS=1``. When
 enabled, the per-run cap is ``SNOWBANK_GLASSER_MAX_CHARGE_USD`` (default 0.05, hard ceiling 0.25),
@@ -15,58 +14,20 @@ and a spend ledger at ``<home>/thesislab/glasser_spend.json`` refuses new runs o
 
 from __future__ import annotations
 
-import json
-import time
-import uuid
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 from typing import Any
 
 from snowbank_core.errors import SourceFetchError, SourceNotConfigured
+from snowbank_core.glasser import GLASSER, SpendLedger, dollars, paid_run, run_policy
 from snowbank_core.runtime import RunContext
 from snowbank_core.sources import LiveFetch, SourcePayload
 from snowbank_core.timeutil import parse_timestamp
 
-from thesislab.adapters.common import Document, as_float, strip_html
+from thesislab.adapters.common import Document, strip_html
 
-GLASSER = "https://api.glasser.ai"
 NEWS_PROVIDER = "serper"
 NEWS_ENDPOINT = "/news"
-DONE = {"COMPLETED", "SUCCEEDED", "SUCCESS", "DONE"}
-PENDING = {"QUEUED", "RUNNING", "PENDING", "IN_PROGRESS"}
-
-
-def _setting(ctx: RunContext, name: str) -> str | None:
-    value = ctx.settings.secret(name)
-    return value.get_secret_value().strip() if value is not None else None
-
-
-def run_policy(ctx: RunContext) -> tuple[bool, float, float]:
-    """(runs allowed, per-run cap, total budget)."""
-    allowed = (_setting(ctx, "SNOWBANK_GLASSER_ALLOW_RUNS") or "").lower() in {"1", "true", "yes"}
-    cap = as_float(_setting(ctx, "SNOWBANK_GLASSER_MAX_CHARGE_USD"))
-    budget = as_float(_setting(ctx, "SNOWBANK_GLASSER_BUDGET_USD"))
-    return allowed, min(cap if cap is not None else 0.05, 0.25), min(budget if budget is not None else 0.25, 1.0)
-
-
-class SpendLedger:
-    def __init__(self, ctx: RunContext) -> None:
-        self.path = ctx.settings.home / "thesislab" / "glasser_spend.json"
-
-    def spent(self) -> float:
-        try:
-            data = json.loads(self.path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            return 0.0
-        return float(sum(as_float(r.get("charge_usd")) or 0.0 for r in data.get("runs", [])))
-
-    def add(self, run_id: str, charge: float, query: str) -> None:
-        try:
-            data = json.loads(self.path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            data = {"runs": []}
-        data["runs"].append({"run_id": run_id, "charge_usd": charge, "query": query})
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(data, indent=1), encoding="utf-8")
 
 
 def _news_items(data: dict[str, Any]) -> list[dict[str, Any]]:
@@ -162,7 +123,7 @@ def parse_glasser_news(data: Any, payload: SourcePayload, query: str, limit: int
     ]
 
 
-def listed_price(ctx: RunContext, auth: dict[str, str]) -> float:
+def listed_price(ctx: RunContext, auth: dict[str, str]) -> Decimal:
     """Flat per-call price of the news endpoint from the free inspect endpoint (refuses non-flat pricing)."""
     data, _ = ctx.http.post_json(
         f"{GLASSER}/v1/endpoints/inspect",
@@ -171,26 +132,12 @@ def listed_price(ctx: RunContext, auth: dict[str, str]) -> float:
         json_body={"provider": NEWS_PROVIDER, "endpoint": NEWS_ENDPOINT},
     )
     rule = ((data or {}).get("price") or {}).get("rule") or {}
-    price = as_float(rule.get("amount_usd"))
+    price = dollars(rule.get("amount_usd"))
     if rule.get("type") != "flat" or price is None:
         raise SourceFetchError(
             f"Glasser {NEWS_PROVIDER}{NEWS_ENDPOINT} has no flat listed price; refusing a paid run", source="glasser"
         )
     return price
-
-
-def _charge(data: dict[str, Any], fallback: float) -> float:
-    for key in ("charge_usd", "charged_usd", "cost_usd", "amount_usd"):
-        value = as_float(data.get(key))
-        if value is not None:
-            return value
-    billing = data.get("billing") or data.get("charge") or {}
-    if isinstance(billing, dict):
-        for key in ("charge_usd", "amount_usd", "total_usd"):
-            value = as_float(billing.get(key))
-            if value is not None:
-                return value
-    return fallback
 
 
 def glasser_news(ctx: RunContext, query: str, limit: int = 8) -> tuple[list[Document], SourcePayload]:
@@ -206,45 +153,15 @@ def glasser_news(ctx: RunContext, query: str, limit: int = 8) -> tuple[list[Docu
                 "Glasser runs are paid; set SNOWBANK_GLASSER_ALLOW_RUNS=1 to enable (capped per run and in total)",
                 source="glasser",
             )
-        spent = ledger.spent()
-        if spent + cap > budget:
-            raise SourceNotConfigured(f"Glasser budget reached (${spent:.3f} of ${budget:.2f})", source="glasser")
+        ledger.check(cap, budget)
         auth = {"Authorization": f"Bearer {key.get_secret_value().strip()}"}
         price = listed_price(ctx, auth)
         if price > cap:
             raise SourceNotConfigured(
-                f"Glasser {NEWS_PROVIDER}{NEWS_ENDPOINT} lists ${price:.4f} per call, above the ${cap:.2f} cap",
+                f"Glasser {NEWS_PROVIDER}{NEWS_ENDPOINT} lists ${price} per call, above the ${cap} cap",
                 source="glasser",
             )
-        data, res = ctx.http.post_json(
-            f"{GLASSER}/v1/runs",
-            source="glasser",
-            headers={**auth, "Idempotency-Key": str(uuid.uuid4())},
-            json_body={
-                "provider": NEWS_PROVIDER,
-                "endpoint": NEWS_ENDPOINT,
-                "input": {"q": query},
-                "max_charge_usd": f"{cap:.2f}",
-            },
-            max_retries=0,  # never repeat a paid call automatically
-        )
-        run_id = str((data or {}).get("id") or (data or {}).get("run_id") or "")
-        deadline = time.monotonic() + 45
-        while (
-            isinstance(data, dict)
-            and str(data.get("status", "")).upper() in PENDING
-            and run_id
-            and time.monotonic() < deadline
-        ):
-            time.sleep(2)
-            data, _ = ctx.http.get_json(f"{GLASSER}/v1/runs/{run_id}", source="glasser", headers=auth)
-        record = data if isinstance(data, dict) else {}
-        ledger.add(run_id, _charge(record, price), query)
-        status = str(record.get("status", "")).upper()
-        if status not in DONE and not (not status and _news_items(record)):
-            failure = record.get("failure") or record.get("error") or status or "no status"
-            raise SourceFetchError(f"Glasser run did not complete: {failure}", source="glasser", endpoint=res.url)
-        return LiveFetch(data=record, endpoint=res.url, latency_ms=res.latency_ms)
+        return paid_run(ctx, provider=NEWS_PROVIDER, endpoint=NEWS_ENDPOINT, inputs={"q": query}, price=price)
 
     payload = ctx.gateway.fetch("glasser", f"{NEWS_PROVIDER}_news:{query}", live)
     if not payload.ok:

@@ -17,6 +17,17 @@ that a script checks.
 - Before treating two event contracts as hedges or arbitrage legs.
 - Before pricing a contract against a reference price (you need the exact source, instant and window).
 
+## Compare two contracts
+
+Run `python3 normalize.py compare examples/*.contract.json` offline to try the bundled BTC pair.
+For new markets, pass two filenames, each containing one contract from `fetch`. If an event has
+several markets, select the intended strike in each event first.
+
+Read `differences`, `unknown_fields`, the two sets of `terms` and their supporting quotes.
+`verification_failed` exits with code 1. Stop and inspect the evidence. For `differences_found`,
+report the mismatches and unresolved fields. For `needs_review`, check the full payout conditions,
+tie rules, deadlines and data-outage provisions. Matching baseline fields cannot certify a hedge.
+
 ## Steps
 
 1. **Fetch the rules** (public endpoints, no keys):

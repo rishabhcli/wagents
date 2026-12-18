@@ -297,6 +297,14 @@ def parse_explicit_symbol(venue: Venue, symbol: str) -> tuple[InstrumentKind, st
         return InstrumentKind.PERPETUAL, asset
     if venue is Venue.DERIBIT:
         return InstrumentKind.INDEX, canonical_asset(s)
+    if venue is Venue.GLASSER:
+        ticker, separator, exchange = s.upper().partition(":")
+        asset = canonical_asset(ticker)
+        if not asset or (asset not in yahoo.US_STOCKS and asset not in yahoo.US_FUNDS):
+            return InstrumentKind.DATASET, None
+        if separator and exchange != ASSETS[asset].exchange:
+            return InstrumentKind.DATASET, None
+        return InstrumentKind.DATASET, asset
     if venue is Venue.YAHOO:
         asset = canonical_asset(s)
         if asset is None and re.fullmatch(r"\^?[A-Z]{1,6}(?:[.-][A-Z])?", s.upper()):

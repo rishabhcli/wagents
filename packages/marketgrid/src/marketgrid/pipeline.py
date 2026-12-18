@@ -470,6 +470,18 @@ class Pipeline:
                 F.SETTLEMENT_RULES,
             }:
                 continue
+            # Support every registered US listing when Glasser is specifically requested. Keep
+            # ordinary single-venue requests and broad stock screens out of the paid path.
+            explicit_glasser = Venue.GLASSER in named or Venue.GLASSER in (self.req.source_allowlist or [])
+            if (
+                not crypto
+                and Venue.GLASSER in allowed
+                and (
+                    explicit_glasser
+                    or (asset in {"NVDA", "AAPL", "AMD"} and (not named or named & {Venue.RIVERBIT, Venue.EX1024}))
+                )
+            ):
+                jobs.append((f"glasser {asset}", partial(other.glasser_reference, self.col, asset, why)))
             if named and named <= PUBLIC_VENUES and not self.req.source_allowlist:
                 continue
             if not crypto and asset not in {"NVDA", "AAPL", "AMD"} and not named & {Venue.RIVERBIT, Venue.EX1024}:
@@ -490,8 +502,6 @@ class Pipeline:
                 jobs.append((f"okx {asset}", partial(perps.okx_perp, self.col, asset, price_fields, why)))
             if crypto and Venue.CHAINLINK in allowed and (F.ORACLE in fields or F.PRICE in fields):
                 jobs.append((f"chainlink {asset}", partial(perps.chainlink_oracle, self.col, asset, price_fields, why)))
-            if not crypto and Venue.GLASSER in allowed:
-                jobs.append((f"glasser {asset}", partial(other.glasser_reference, self.col, asset, why)))
         return jobs
 
     def _explicit_jobs(self, fields: set[MarketField], allowed: set[Venue]) -> list[tuple[str, Callable[[], None]]]:
@@ -530,8 +540,7 @@ class Pipeline:
                 jobs.append((f"okx {asset}", partial(perps.okx_perp, self.col, asset, pf, why)))
             elif v is Venue.CHAINLINK:
                 jobs.append((f"chainlink {asset}", partial(perps.chainlink_oracle, self.col, asset, pf, why)))
-            elif v is Venue.GLASSER:
-                jobs.append((f"glasser {asset}", partial(other.glasser_reference, self.col, asset, why)))
+
         return jobs
 
     def _preliminary_spot(self) -> dict[str, float]:

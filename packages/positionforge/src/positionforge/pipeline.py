@@ -10,6 +10,7 @@ import httpx
 import numpy as np
 from snowbank_core.config import DataMode
 from snowbank_core.hashing import content_hash, sha256_hex
+from snowbank_core.render import money
 from snowbank_core.runtime import RunContext, run_grounded
 from snowbank_core.schemas import DataStatus, InferenceSource, Narrative, ResultStatus
 
@@ -191,6 +192,7 @@ class Pipeline:
             # report the evaluated structure so the buyer sees what was refused
             _, allocation, metrics = self._finalize(plan, snaps, model, eff)
 
+        self._share_stress(allocation, snaps)
         orders: list[PaperOrder] = []
         fills: list[FillRecord] = []
         label = exec_label or ExecutionModeLabel.PLAN_ONLY
@@ -251,6 +253,40 @@ class Pipeline:
         )
 
     # ------------------------------------------------------------------------------------------
+    def _share_stress(self, allocation: list[AllocationLine], snaps: dict[str, InstrumentSnapshot]) -> None:
+        """Reprice the actual proposed size at the adverse extreme, independently of the optimizer."""
+        limits = self.req.limits
+        budget = self.req.capital * min(limits.max_drawdown_pct, limits.max_loss_per_position_pct or 1.0)
+        for check in self.req.pretrade_checks:
+            span = check.share_range
+            if not span or check.source != "MarketGrid":
+                continue
+            for leg in allocation:
+                if (
+                    leg.instrument_id not in check.instrument_ids
+                    or leg.side not in PERP_SIDES
+                    or leg.entry_price_estimate is None
+                    or leg.size <= 0
+                ):
+                    continue
+                snap = snaps[leg.instrument_id]
+                if snap.underlying != span.asset or snap.data_status != span.data_status:
+                    continue
+                if not -120 <= (self.as_of - span.as_of).total_seconds() <= self.req.execution.max_quote_age_seconds:
+                    self.ctx.notice(
+                        "warning", "range_expired", f"{leg.instrument_id}: Glasser range outside quote tolerance"
+                    )
+                    continue
+                price = span.low if leg.side == Side.LONG else span.high
+                pnl = leg.size * (price - leg.entry_price_estimate) * (1 if leg.side == Side.LONG else -1)
+                self.ctx.notice(
+                    "warning" if pnl < -budget else "info",
+                    "pretrade_check",
+                    f"MarketGrid: Glasser plan: {leg.instrument_id} gross P&L {money(pnl, 'USD')} at ${price:,.2f} "
+                    f"vs ${budget:,.2f} loss limit · {span.data_status} quote {span.as_of.isoformat()}",
+                    [leg.instrument_id],
+                )
+
     def _request_notes(self) -> None:
         """Pre-trade checks become notices; plan-only runs record the mode an approval would use."""
         ex = self.req.execution

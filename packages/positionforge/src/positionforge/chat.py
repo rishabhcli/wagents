@@ -396,6 +396,17 @@ def _rows(resp: PositionForgeResponse) -> list[SummaryRow]:
     cur = resp.currency
     m = resp.metrics
     tail: list[SummaryRow] = []
+    for n in resp.notices:
+        if n.code == "pretrade_check" and n.message.startswith(
+            ("MarketGrid: Glasser range: ", "MarketGrid: Glasser plan: ")
+        ):
+            label = (
+                "Glasser · proposed size"
+                if n.message.startswith("MarketGrid: Glasser plan: ")
+                else "Glasser · size cap"
+            )
+            tail.append(SummaryRow(label=label, value=n.message.split(": ", 2)[2][:200]))
+    tail = tail[:4]
     if m is not None:
         tail.append(
             SummaryRow(
@@ -506,6 +517,8 @@ def _credits(resp: PositionForgeResponse) -> list[str]:
             out.append(v.user_source[:120])
     if any(n.code == "pretrade_check" and n.message.startswith("MarketGrid") for n in resp.notices):
         out.append("MarketGrid pre-trade check")
+    if any(n.code == "pretrade_check" and n.message.startswith("MarketGrid: Glasser range: ") for n in resp.notices):
+        out.append("Glasser share-price range via MarketGrid")
     return list(dict.fromkeys(out))[:8]
 
 

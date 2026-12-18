@@ -13,6 +13,7 @@ unchanged and says what was skipped.
 
 from __future__ import annotations
 
+import math
 import re
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -29,8 +30,10 @@ from positionforge.schemas import (
     PositionForgeRequest,
     PretradeCheck,
     ProbabilityView,
+    ShareRange,
     Side,
     Venue,
+    request_sha256,
 )
 
 THESISLAB_PREFIX = "thesislab:"
@@ -328,6 +331,85 @@ def _subject_instrument(subject: str) -> str:
     return subject
 
 
+def _range_checks(
+    req: PositionForgeRequest,
+    mg: dict[str, Any],
+    owner: dict[str, str],
+    ref_id: str | None,
+) -> list[PretradeCheck]:
+    """Compare the requested single-leg stress notional to the buyer's dollar loss limit."""
+    derived = {m["id"]: m for m in mg.get("derived") or [] if isinstance(m, dict) and isinstance(m.get("id"), str)}
+    snapshot = {o["id"]: o for o in mg.get("snapshot") or [] if isinstance(o, dict) and isinstance(o.get("id"), str)}
+    refs = {r.id: r for r in req.instruments}
+    checks = []
+    limit = req.capital * min(req.limits.max_drawdown_pct, req.limits.max_loss_per_position_pct or 1.0)
+    for inst, iid in owner.items():
+        ref = refs[iid]
+        if infer_kind(ref) is not InstrumentKind.PERPETUAL or _underlying(ref) not in yahoo.US_STOCKS:
+            continue
+        lo = derived.get(f"glasser_day_low_pnl:{inst}", {})
+        hi = derived.get(f"glasser_day_high_pnl:{inst}", {})
+        if any(
+            m.get("units") != "USD" or type(m.get("value")) not in (int, float) or not math.isfinite(m["value"])
+            for m in (lo, hi)
+        ):
+            continue
+        # Only carry prices linked to this exact mark and this asset's dated quote.
+        asset = _underlying(ref)
+        quote = f"obs:{asset}-USD:quote:glasser-anyapi"
+        mark = snapshot.get(f"obs:{inst}:mark_price", {})
+        if mark.get("freshness") != "fresh":
+            continue
+        low, high = (snapshot.get(f"{quote}:day_{key}", {}) for key in ("low", "high"))
+        if any(
+            m.get("inputs") != [f"obs:{inst}:mark_price", point.get("id")]
+            or point.get("venue") != "glasser"
+            or point.get("units") != "USD"
+            or point.get("freshness") != "fresh"
+            for m, point in ((lo, low), (hi, high))
+        ):
+            continue
+        if low.get("source_timestamp") != high.get("source_timestamp") or lo["value"] > hi["value"]:
+            continue
+        try:
+            status = low["provenance"]["data_status"]
+            if any(point["provenance"]["data_status"] != status for point in (high, mark)):
+                continue
+            span = ShareRange.model_validate(
+                {
+                    "asset": asset,
+                    "low": low.get("value"),
+                    "high": high.get("value"),
+                    "as_of": low.get("source_timestamp"),
+                    "data_status": status,
+                }
+            )
+        except (ValidationError, KeyError, TypeError):
+            continue
+        sides = set(ref.allowed_sides or [])
+        if sides == {Side.LONG}:
+            loss, side = -lo["value"], "long"
+        elif sides == {Side.SHORT}:
+            loss, side = hi["value"], "short"
+        else:
+            loss, side = max(-lo["value"], hi["value"]), "either side"
+        loss = max(0.0, loss)
+        checks.append(
+            PretradeCheck(
+                source=MG_SOURCE,
+                severity="warning" if loss > limit else "info",
+                share_range=span,
+                instrument_ids=[iid],
+                reference=ref_id,
+                message=(
+                    f"Glasser range: {iid} ({side}) · reference-size gross loss ${loss:,.2f} vs ${limit:,.2f} limit "
+                    f"at the reported share extremes · {lo.get('note') or 'reference notional'}"
+                )[:300],
+            )
+        )
+    return checks
+
+
 def marketgrid_checks(req: PositionForgeRequest, mg: dict[str, Any]) -> tuple[list[PretradeCheck], list[str]]:
     """Blocking MarketGrid findings on what we trade (and a clean record when there are none)."""
     _, owners = marketgrid_plan(req)
@@ -370,6 +452,8 @@ def marketgrid_checks(req: PositionForgeRequest, mg: dict[str, Any]) -> tuple[li
                         reference=ref_id,
                     )
                 )
+    stress = _range_checks(req, mg, owner, ref_id)
+    checks.extend(c for c in stress if c.severity == "warning")
     covered = sorted(set(owner.values()))
     missing = [iid for iid in owners if iid not in covered]
     lines: list[str] = []
@@ -390,6 +474,11 @@ def marketgrid_checks(req: PositionForgeRequest, mg: dict[str, Any]) -> tuple[li
             )
         )
         lines.append(f"MarketGrid pre-trade check: no stale or conflicting feed, hedge legs settle alike{note}.")
+    for check in stress:
+        if check.severity == "info":
+            checks.append(check)
+        if not any(check.message in line for line in lines):
+            lines.append(check.message)
     return checks[:12], lines
 
 
@@ -519,6 +608,12 @@ def apply_consultations(
                 **req.model_dump(mode="json"),
                 "probability_views": [v.model_dump(mode="json") for v in views],
                 "pretrade_checks": [c.model_dump(mode="json") for c in checks[:12]],
+                # Advisory inputs must not move the optimizer through its random seed.
+                **(
+                    {"rng_seed": int(request_sha256(req)[:8], 16)}
+                    if req.rng_seed is None and any(c.share_range for c in checks)
+                    else {}
+                ),
             }
         )
     except ValidationError as exc:

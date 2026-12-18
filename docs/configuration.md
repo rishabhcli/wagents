@@ -66,7 +66,7 @@ using the same `SNOWBANK_HOME`.
 | `NOAA_CDO_TOKEN` | ThesisLab | `api.weather.gov` only |
 | `SEMANTIC_SCHOLAR_API_KEY` | ThesisLab | keyless with backoff |
 | `AGENTVERSE_API_KEY` | MarketGrid | cached/fixture/unavailable |
-| `GLASSER_API_KEY`, `SNOWBANK_GLASSER_ALLOW_RUNS` (0), `SNOWBANK_GLASSER_MAX_CHARGE_USD` (0.05) | MarketGrid, ThesisLab | free catalog/search endpoints only; paid runs never happen unless explicitly allowed |
+| `GLASSER_API_KEY`, `SNOWBANK_GLASSER_ALLOW_RUNS` (0), `SNOWBANK_GLASSER_MAX_CHARGE_USD` (0.05), `SNOWBANK_GLASSER_BUDGET_USD` (0.25) | MarketGrid, ThesisLab | Free discovery by default. Metered calls require explicit opt-in. [Limits and reservations](sponsor-integrations.md#cost-and-evidence) apply separately to each product in each local home. |
 | `ETH_RPC_URL` | MarketGrid | `https://ethereum-rpc.publicnode.com` |
 | `EX1024_TESTNET_API_KEY`, `EX1024_TESTNET_API_SECRET` | PositionForge `testnet` mode | `testnet` mode refuses; `paper` mode works |
 

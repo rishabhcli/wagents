@@ -97,7 +97,7 @@ def render(r: MarketGridResponse) -> str:
     extra = [
         o
         for o in r.snapshot
-        if o.venue.value in {"yahoo", "sec_edgar", "deribit", "coingecko", "defillama", "fear_greed"}
+        if o.venue.value in {"glasser", "yahoo", "sec_edgar", "deribit", "coingecko", "defillama", "fear_greed"}
         and o.value is not None
     ]
     if extra:
@@ -206,6 +206,7 @@ def render(r: MarketGridResponse) -> str:
 
     out.append("\n## Derived metrics")
     wanted = (
+        "glasser_day_",
         "spread",
         "premium",
         "basis",

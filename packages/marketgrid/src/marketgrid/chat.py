@@ -35,6 +35,7 @@ from snowbank_core.market_links import MarketLink, find_market_links
 from snowbank_core.schemas import DataStatus
 from snowbank_core.timeutil import iso
 
+from marketgrid.freshness import equity_session_open
 from marketgrid.pipeline import FIELD_DEPENDENCIES, KEYWORD_FIELDS, mask_names
 from marketgrid.registry import ASSETS, assets_in_text, canonical_asset, parse_explicit_symbol, venues_in_text
 from marketgrid.schemas import (
@@ -602,6 +603,29 @@ def _rows(r: MarketGridResponse) -> list[SummaryRow]:
                 else "A single fresh price cannot establish cross-venue agreement."
             ),
         )
+    if not _settlement_only(r):
+        quotes = [o for o in r.snapshot if o.venue is Venue.GLASSER and o.field == "last_price" and o.value]
+        for stock in quotes[:3]:
+            values = {o.field: o.value for o in r.snapshot if o.instrument_id == stock.instrument_id and o.value}
+            parts = [f"${_price(values['last_price'])}", stock.freshness.value, stock.provenance.data_status.value]
+            if not equity_session_open(r.metadata.as_of):
+                parts.append("regular session closed")
+            if "day_low" in values and "day_high" in values:
+                parts.append(f"day ${_price(values['day_low'])}–${_price(values['day_high'])}")
+            if "previous_close" in values:
+                parts.append(f"prev close ${_price(values['previous_close'])}")
+            add(f"{stock.symbol.asset} share price (Glasser)", " · ".join(parts))
+        for inst in r.instruments:
+            low = derived.get(f"glasser_day_low_pnl:{inst.id}")
+            high = derived.get(f"glasser_day_high_pnl:{inst.id}")
+            if low is None or high is None:
+                continue
+            venue = VENUE_LABEL[inst.venue] + (" testnet" if inst.network is Network.TESTNET else "")
+            detail = next(m.note for m in r.derived if m.id == f"glasser_day_low_pnl:{inst.id}")
+            add(
+                f"{inst.asset} {venue} · Glasser stress",
+                f"Gross long P&L at share low / high: {low:+,.2f} / {high:+,.2f} USD · {detail}",
+            )
     for inst in r.instruments:
         if inst.status == "unresolved":
             add(f"{inst.venue_symbol} (unresolved)", inst.note or "symbol not found")
@@ -697,10 +721,6 @@ def _rows(r: MarketGridResponse) -> list[SummaryRow]:
                 for e in testnet
             )
             add(f"{g.asset} testnet reference", f"{listed} · testnet, not mainnet evidence")
-        for e in (e for e in g.entries if e.venue is Venue.GLASSER and e.value is not None):
-            closed = " · equity session closed" if e.note and "closed" in e.note else ""
-            dev = f" ({e.deviation_bps:+.1f} bps vs perp consensus)" if e.deviation_bps is not None else ""
-            add(f"{g.asset} share price (Glasser)", f"{_price(e.value or 0.0)}{dev}{closed}")
     for inst in _agents(r)[:5]:
         add(inst.title or inst.venue_symbol, _agent_row(r, inst))
     if not _settlement_only(r):
@@ -1009,6 +1029,8 @@ def watch_spec(r: MarketGridResponse, original_request: dict[str, Any] | None = 
     invalidation conditions already read "the snapshot is invalid when …", so ``>``/``<`` map directly; an
     ``outside [lower, upper]`` band becomes two conditions (``< lower`` and ``> upper``).
     """
+    if any(e.venue is Venue.GLASSER and e.included_in_consensus for g in r.comparisons for e in g.entries):
+        return None
     conditions = watch_conditions(r)
     if not conditions:
         return None
@@ -1016,9 +1038,15 @@ def watch_spec(r: MarketGridResponse, original_request: dict[str, Any] | None = 
     if r.valid_until is not None:
         period = int(min(300.0, max(120.0, (r.valid_until - r.metadata.as_of).total_seconds())))
     subjects = [g.asset for g in _price_groups(r)] or [t.contract_id for t in _focus_contracts(r)[:1]]
+    recheck = recheck_request(r, original_request)
+    if any(s.source == "glasser" for s in r.sources):
+        free = [v for v in (recheck.get("source_allowlist") or list(Venue)) if v != Venue.GLASSER]
+        if not free:
+            return None
+        recheck["source_allowlist"] = free
     return WatchSpec(
         conditions=conditions,
-        recheck_request=recheck_request(r, original_request),
+        recheck_request=recheck,
         period_seconds=period,
         label=_clip(f"MarketGrid watch: {', '.join(subjects) or 'snapshot'}", 120),
     )

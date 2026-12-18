@@ -1,6 +1,6 @@
 # AgentVerse Winterhack, Finance-only context
 
-Last checked: Dec 17, 2026, Pacific time.
+Sponsor and submission checks updated December 18, 2026, Pacific time.
 
 ## Event
 
@@ -17,7 +17,7 @@ Last checked: Dec 17, 2026, Pacific time.
 1. Build at least three Fetch.ai agents with uAgents.
 2. Register them on Agentverse and add the Agent Chat Protocol so they are discoverable on ASI:One.
 3. Publish the agents or skills on the Crewbase marketplace.
-4. Buy at least two creations from two different participants.
+4. Aim for three creations from three different participants to cover the [conflicting rule counts](sponsor-integrations.md#account-and-submission-checks-from-december-18).
 5. Combine the purchases with the team's own work and credit every creator.
 6. Submit a public repository, demo video, three agent addresses and the purchase attribution.
 7. Submit on Crewbase and the Fetch ASI:One route by 6:00 PM Pacific.
@@ -43,7 +43,7 @@ No agent requires another agent to run. The final demo can combine them, but eac
 | 1024EX Trading Agent | Closed. Use only as a testnet surface if accessible. |
 | 1024EX Finch task | Full or closed. Do not count the prize. |
 | Riverbit Finch task | Full. Use only as a testnet surface if accessible. |
-| Shelled AI | Gift card and credits are conditional. Confirm Finance eligibility before adding it. |
+| Shelled AI | The guide lists every track. Consider a winter shock preview if time permits. |
 | BAND | Excluded. It is the separate Agent-to-Agent Communication challenge. |
 | AdaL | Excluded from the Finance plan. |
 
@@ -51,6 +51,6 @@ No agent requires another agent to run. The final demo can combine them, but eac
 
 The working links are the [organizer guide](https://tinyurl.com/4vm7phfc), [Crewbase marketplace](https://hackathons.crewbasecollective.com/marketplace), [Crewbase submission](https://hackathons.crewbasecollective.com), [Winterhack ASI:One dashboard](https://asi1.ai/festival/winterhack/dashboard), [Fetch event and rubric](https://www.fetch.ai/events/hackathons/event/hackpack), [Glasser](https://glasser.ai/), [Finch](https://www.finchtech.ai/), [Riverbit](https://riverbit.io/) and [1024EX](https://www.1024ex.com/).
 
-## Open questions to settle at kickoff
+## Remaining submission checks
 
-At kickoff, settle five unknowns: current live access and rate limits for Riverbit and 1024EX market data; which prediction-market endpoints can be used read-only; whether Shelled accepts a Finance project; which Fetch submission agent is current and whether Most Popular stacks with Best Use; and which two outside marketplace creations are available and compatible.
+Follow the [sponsor demo and account checklist](sponsor-integrations.md). Verify acquisition and attribution for each outside creator, the active ASI:One submission route and any restrictions on combining prizes.

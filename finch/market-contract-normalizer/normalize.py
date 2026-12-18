@@ -8,6 +8,7 @@ Standard library only (Python 3.10+). No API keys. Public read-only endpoints:
 Commands
   fetch    TARGET                       -> contract JSON (rules text + structured fields)
   baseline TARGET | --contract FILE     -> deterministic extraction (no model), with verbatim quotes
+  compare  LEFT.json RIGHT.json          -> contrast two single-contract baselines and verify their quotes
   verify   --contract FILE --extraction FILE
                                         -> checks every quote occurs verbatim in the rules and that
                                            strike / time agree with the venue's structured fields
@@ -26,7 +27,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Any
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
@@ -170,7 +171,7 @@ def quote_in_source(quote: str, source: str, min_chars: int = 12) -> bool:
         if idx < 0:
             return False
         pos = idx + len(seg)
-    return True
+    return pos > 0
 
 
 def _sentences(text: str) -> list[str]:
@@ -218,6 +219,11 @@ def baseline(contract: dict[str, Any]) -> dict[str, Any]:
             r"\b(?:above|below|over|under|at least|greater than|less than)\s+\$?([\d,]+(?:\.\d+)?)", rules, re.I
         )
         strike = _as_float(m.group(1).replace(",", "")) if m else None
+    if strike is None and re.search(r"higher than the price specified in the title", rules, re.I):
+        stated = re.search(r"\babove\s+\$([\d,]+(?:\.\d+)?)", contract.get("title") or "", re.I)
+        group = _as_float(str(s.get("group_item_title")).replace(",", ""))
+        if stated and group is not None and group == _as_float(stated.group(1).replace(",", "")):
+            strike, comparison = group, "above"
     if comparison is None:
         if re.search(r"\b(above|greater than|over|at least)\b", rules, re.I):
             comparison = "above"
@@ -237,7 +243,7 @@ def baseline(contract: dict[str, Any]) -> dict[str, Any]:
     sources = [x.get("name") for x in s.get("settlement_sources") or [] if isinstance(x, dict) and x.get("name")]
     source = (sources[0] if sources else None) or s.get("resolution_source")
     if source:
-        token = re.escape(str(source).split()[0]) if not str(source).startswith("http") else None
+        token = re.escape(str(source).split()[0])
         if token is None or not quote("settlement_source", token):
             ambiguities.append(f"settlement source '{source}' is from structured fields; not named verbatim in rules")
     elif quote("settlement_source", r"\b(according to|as reported by|source|index|benchmark)\b"):
@@ -266,6 +272,9 @@ def baseline(contract: dict[str, Any]) -> dict[str, Any]:
     if times:
         tm = max(times, key=lambda x: len(x.group(0)))  # prefer "5 PM EST on Dec 18, 2026" over "5 PM EST"
         time_text = tm.group(0).strip()
+        quote("settlement_time", re.escape(time_text))
+    elif tm24 := re.search(r"\b\d{1,2}:\d{2} in the (?:ET|UTC) timezone(?: \(noon\))?", rules, re.I):
+        time_text = tm24.group(0)
         quote("settlement_time", re.escape(time_text))
     if s.get("can_close_early"):
         ambiguities.append("venue flags that the market can close early")
@@ -310,15 +319,61 @@ def verify(contract: dict[str, Any], extraction: dict[str, Any]) -> dict[str, An
     claimed = extraction.get("settlement_time_iso")
     if claimed and venue_time:
         try:
-            a = datetime.fromisoformat(str(claimed).replace("Z", "+00:00")).astimezone(UTC)
-            b = datetime.fromisoformat(str(venue_time).replace("Z", "+00:00")).astimezone(UTC)
+            a = datetime.fromisoformat(str(claimed).replace("Z", "+00:00"))
+            b = datetime.fromisoformat(str(venue_time).replace("Z", "+00:00"))
+            if a.tzinfo is None or b.tzinfo is None:
+                raise ValueError("missing time zone")
             if abs((a - b).total_seconds()) > 3600:
                 problems.append(f"settlement_time_iso {claimed} is more than 1 h from the venue time {venue_time}")
         except ValueError:
             problems.append(f"settlement_time_iso {claimed!r} is not ISO-8601")
+    if not checked:
+        problems.append("no supporting quotes supplied")
     if not extraction.get("outcome_condition"):
         problems.append("missing outcome_condition")
     return {"ok": not problems, "quotes_checked": checked, "problems": problems}
+
+
+def compare(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
+    """Compare recorded terms, never infer hedge equivalence from a lexical match."""
+    terms = [baseline(left), baseline(right)]
+    checks = [verify(contract, item) for contract, item in zip((left, right), terms, strict=True)]
+    differences, unknown = {}, []
+    for key in (
+        "settlement_source",
+        "settlement_time_iso",
+        "averaging_window_seconds",
+        "comparison",
+        "strike",
+        "strike_upper",
+    ):
+        if key == "strike_upper" and all(t["comparison"] != "between" for t in terms):
+            continue
+        a, b = (t.get(key) for t in terms)
+        if a is None or b is None:
+            unknown.append(key)
+            continue
+        if key == "settlement_time_iso":
+            try:
+                times = [datetime.fromisoformat(str(x).replace("Z", "+00:00")) for x in (a, b)]
+                if any(t.tzinfo is None for t in times):
+                    unknown.append(key)
+                    continue
+                if times[0] == times[1]:
+                    continue
+            except ValueError:
+                unknown.append(key)
+                continue
+        if a != b:
+            differences[key] = {"left": a, "right": b}
+    valid = all(check["ok"] for check in checks)
+    return {
+        "verdict": "verification_failed" if not valid else "differences_found" if differences else "needs_review",
+        "differences": differences,
+        "unknown_fields": unknown,
+        "checks": checks,
+        "terms": terms,
+    }
 
 
 # ------------------------------------------------------------------------------------------------
@@ -337,6 +392,9 @@ def main(argv: list[str] | None = None) -> int:
     p_base = sub.add_parser("baseline")
     p_base.add_argument("target", nargs="?")
     p_base.add_argument("--contract")
+    p_compare = sub.add_parser("compare")
+    p_compare.add_argument("left")
+    p_compare.add_argument("right")
     p_ver = sub.add_parser("verify")
     p_ver.add_argument("--contract", required=True)
     p_ver.add_argument("--extraction", required=True)
@@ -344,6 +402,18 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "fetch":
         out: Any = fetch(args.target)
+    elif args.cmd == "compare":
+        pair = []
+        for path in (args.left, args.right):
+            item = _load(path)
+            if isinstance(item, list) and len(item) == 1:
+                item = item[0]
+            if not isinstance(item, dict) or not item.get("rules_text"):
+                ap.error("compare requires one contract with rules_text per file. Select a market from each event.")
+            pair.append(item)
+        out = compare(pair[0], pair[1])
+        print(json.dumps(out, indent=2, ensure_ascii=False))
+        return 1 if out["verdict"] == "verification_failed" else 0
     elif args.cmd == "baseline":
         if args.contract:
             loaded = _load(args.contract)

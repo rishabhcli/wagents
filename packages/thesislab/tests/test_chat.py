@@ -324,6 +324,14 @@ def test_chat_summary_content_for_the_btc_dossier(chat_service: ThesisLabService
 def test_glasser_is_credited_when_its_news_contributed(chat_service: ThesisLabService) -> None:
     s = chat_service.chat_summary(_response("energy_natgas_weather"))
     assert any(c.startswith("Glasser") for c in s.credits)
+    impact = next(r.value for r in s.rows if r.label == "Glasser news impact")
+    assert "with news 27.30%" in impact and "without 28.66%" in impact
+    assert "paper call unchanged" in impact
+    neutral = _response("energy_natgas_weather")
+    for e in neutral.evidence:
+        if e.family == "company_industry":
+            e.log_likelihood_ratio = 0
+    assert not any("Glasser" in r.label for r in chat_service.chat_summary(neutral).rows)
     assert any("judgmental coefficients" in c for c in s.caveats)  # the physical adjustment binds
     assert not any(n.action == "handoff" for n in s.next_steps)  # the Kalshi market is a different event
     assert "context only" in s.headline

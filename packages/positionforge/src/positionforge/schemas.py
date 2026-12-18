@@ -264,6 +264,22 @@ class ExecutionSpec(StrictModel):
     )
 
 
+class ShareRange(StrictModel):
+    """Reported USD share extremes from one dated Glasser quote in a MarketGrid check."""
+
+    asset: str = Field(min_length=1, max_length=20)
+    low: float = Field(gt=0, allow_inf_nan=False)
+    high: float = Field(gt=0, allow_inf_nan=False)
+    as_of: datetime
+    data_status: Literal["fixture", "cached", "live"]
+
+    @model_validator(mode="after")
+    def _validate_range(self) -> ShareRange:
+        if self.low > self.high or self.as_of.tzinfo is None:
+            raise ValueError("need an ordered range and a timestamp with timezone")
+        return self
+
+
 class PretradeCheck(StrictModel):
     """A pre-trade check run before this request (e.g. a MarketGrid feed and settlement check).
 
@@ -276,6 +292,7 @@ class PretradeCheck(StrictModel):
     message: str = Field(min_length=1, max_length=300)
     instrument_ids: list[str] = Field(default_factory=list, max_length=12)
     reference: str | None = Field(default=None, max_length=80, description="e.g. the checker's request id")
+    share_range: ShareRange | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class FixedPosition(StrictModel):

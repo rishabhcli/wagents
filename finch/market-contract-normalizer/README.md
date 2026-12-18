@@ -54,7 +54,9 @@ python normalize.py verify --contract contract.json --extraction extraction.json
 Kalshi and Polymarket only. The baseline is pattern-based. Quote verification proves that a passage exists, not
 that it means what the extraction claims. Venue APIs can change field names.
 
-## Version 1 release notes
+## Offline buyer test
 
-First release: fetch (Kalshi market/event/series, Polymarket market/event), deterministic baseline, verbatim quote
-and structured-field verification, JSON Schema, a Kalshi BTC example.
+Run `python3 normalize.py compare examples/*.contract.json` from the skill directory.
+Both sets of quotes should pass verification. The result should flag three differences in the BTC contracts
+(source, time and strike) and leave the averaging window unresolved. The command accepts one contract per file.
+An exit code of 1 means verification failed. Always inspect the verdict and unknown fields before drawing conclusions.

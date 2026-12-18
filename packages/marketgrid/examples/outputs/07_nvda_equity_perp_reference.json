@@ -433,6 +433,90 @@
       }
     },
     {
+      "id": "obs:NVDA-USD:quote:glasser-anyapi:day_high",
+      "instrument_id": "NVDA-USD:quote:glasser-anyapi",
+      "venue": "glasser",
+      "network": "mainnet",
+      "kind": "dataset",
+      "field": "day_high",
+      "value": 138.46,
+      "units": "USD",
+      "symbol": {
+        "venue_symbol": "NVDA:NASDAQ",
+        "canonical_id": "NVDA-USD:quote:glasser-anyapi",
+        "asset": "NVDA",
+        "quote": "USD",
+        "method": "discovery",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:33:55Z",
+      "timestamp_basis": "source",
+      "age_seconds": 24.0,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "glasser",
+        "endpoint": "https://api.glasser.ai/v1/runs",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:06.432235Z",
+        "source_timestamp": "2026-12-18T10:33:55Z",
+        "data_status": "fixture",
+        "fixture_id": "glasser/run_anyapi_google_finance.quote_NVDA_NASDAQ.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "output.output.data.items[0].dayHigh",
+        "raw_value": "138.46",
+        "content_sha256": "73fcf2ad2ee6800460afcd06cd0445b452074285906b18a03989e621b7fd5f44",
+        "note": "Google Finance via AnyAPI, paid Glasser run (charge 0.0009 USD). Timestamp is the quote as-of time, not the time of each extreme or previous close."
+      }
+    },
+    {
+      "id": "obs:NVDA-USD:quote:glasser-anyapi:day_low",
+      "instrument_id": "NVDA-USD:quote:glasser-anyapi",
+      "venue": "glasser",
+      "network": "mainnet",
+      "kind": "dataset",
+      "field": "day_low",
+      "value": 130.35,
+      "units": "USD",
+      "symbol": {
+        "venue_symbol": "NVDA:NASDAQ",
+        "canonical_id": "NVDA-USD:quote:glasser-anyapi",
+        "asset": "NVDA",
+        "quote": "USD",
+        "method": "discovery",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:33:55Z",
+      "timestamp_basis": "source",
+      "age_seconds": 24.0,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "glasser",
+        "endpoint": "https://api.glasser.ai/v1/runs",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:06.432235Z",
+        "source_timestamp": "2026-12-18T10:33:55Z",
+        "data_status": "fixture",
+        "fixture_id": "glasser/run_anyapi_google_finance.quote_NVDA_NASDAQ.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "output.output.data.items[0].dayLow",
+        "raw_value": "130.35",
+        "content_sha256": "73fcf2ad2ee6800460afcd06cd0445b452074285906b18a03989e621b7fd5f44",
+        "note": "Google Finance via AnyAPI, paid Glasser run (charge 0.0009 USD). Timestamp is the quote as-of time, not the time of each extreme or previous close."
+      }
+    },
+    {
       "id": "obs:NVDA-USD:quote:glasser-anyapi:last_price",
       "instrument_id": "NVDA-USD:quote:glasser-anyapi",
       "venue": "glasser",
@@ -471,7 +555,49 @@
         "raw_field": "output.output.data.items[0].price",
         "raw_value": "137.770004",
         "content_sha256": "73fcf2ad2ee6800460afcd06cd0445b452074285906b18a03989e621b7fd5f44",
-        "note": "equity reference quote from a paid Glasser run (charge 0.0009 USD); stock-exchange price, may be outside regular trading hours"
+        "note": "Google Finance via AnyAPI, paid Glasser run (charge 0.0009 USD). Timestamp is the quote as-of time, not the time of each extreme or previous close."
+      }
+    },
+    {
+      "id": "obs:NVDA-USD:quote:glasser-anyapi:previous_close",
+      "instrument_id": "NVDA-USD:quote:glasser-anyapi",
+      "venue": "glasser",
+      "network": "mainnet",
+      "kind": "dataset",
+      "field": "previous_close",
+      "value": 123.279999,
+      "units": "USD",
+      "symbol": {
+        "venue_symbol": "NVDA:NASDAQ",
+        "canonical_id": "NVDA-USD:quote:glasser-anyapi",
+        "asset": "NVDA",
+        "quote": "USD",
+        "method": "discovery",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:33:55Z",
+      "timestamp_basis": "source",
+      "age_seconds": 24.0,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "glasser",
+        "endpoint": "https://api.glasser.ai/v1/runs",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:06.432235Z",
+        "source_timestamp": "2026-12-18T10:33:55Z",
+        "data_status": "fixture",
+        "fixture_id": "glasser/run_anyapi_google_finance.quote_NVDA_NASDAQ.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "output.output.data.items[0].previousClose",
+        "raw_value": "123.279999",
+        "content_sha256": "73fcf2ad2ee6800460afcd06cd0445b452074285906b18a03989e621b7fd5f44",
+        "note": "Google Finance via AnyAPI, paid Glasser run (charge 0.0009 USD). Timestamp is the quote as-of time, not the time of each extreme or previous close."
       }
     },
     {
@@ -1607,6 +1733,126 @@
       "note": null
     },
     {
+      "id": "glasser_day_high_pnl:NVDA-USD:perp:riverbit-testnet",
+      "name": "Long P&L at Glasser share day high",
+      "value": 193.25,
+      "units": "USD",
+      "formula": "10000.0 USD × (day_high / mark_price - 1)",
+      "inputs": [
+        "obs:NVDA-USD:perp:riverbit-testnet:mark_price",
+        "obs:NVDA-USD:quote:glasser-anyapi:day_high"
+      ],
+      "instrument_ids": [
+        "NVDA-USD:perp:riverbit-testnet",
+        "NVDA-USD:quote:glasser-anyapi"
+      ],
+      "assumptions": [
+        "Illustrative gross long P&L before fees, funding and slippage. Reverse signs for a short.",
+        "Assumes the perpetual moves to the share price. No probability or fill is implied."
+      ],
+      "note": "fixture · regular session closed · $10,000.00 notional"
+    },
+    {
+      "id": "glasser_day_high_pnl:NVDA-USDC:perp:1024ex-mainnet",
+      "name": "Long P&L at Glasser share day high",
+      "value": 210.16,
+      "units": "USD",
+      "formula": "10000.0 USD × (day_high / mark_price - 1)",
+      "inputs": [
+        "obs:NVDA-USDC:perp:1024ex-mainnet:mark_price",
+        "obs:NVDA-USD:quote:glasser-anyapi:day_high"
+      ],
+      "instrument_ids": [
+        "NVDA-USDC:perp:1024ex-mainnet",
+        "NVDA-USD:quote:glasser-anyapi"
+      ],
+      "assumptions": [
+        "Illustrative gross long P&L before fees, funding and slippage. Reverse signs for a short.",
+        "Assumes the perpetual moves to the share price. No probability or fill is implied."
+      ],
+      "note": "fixture · regular session closed · $10,000.00 notional"
+    },
+    {
+      "id": "glasser_day_high_pnl:NVDA-USDC:perp:1024ex-testnet",
+      "name": "Long P&L at Glasser share day high",
+      "value": 210.16,
+      "units": "USD",
+      "formula": "10000.0 USD × (day_high / mark_price - 1)",
+      "inputs": [
+        "obs:NVDA-USDC:perp:1024ex-testnet:mark_price",
+        "obs:NVDA-USD:quote:glasser-anyapi:day_high"
+      ],
+      "instrument_ids": [
+        "NVDA-USDC:perp:1024ex-testnet",
+        "NVDA-USD:quote:glasser-anyapi"
+      ],
+      "assumptions": [
+        "Illustrative gross long P&L before fees, funding and slippage. Reverse signs for a short.",
+        "Assumes the perpetual moves to the share price. No probability or fill is implied."
+      ],
+      "note": "fixture · regular session closed · $10,000.00 notional"
+    },
+    {
+      "id": "glasser_day_low_pnl:NVDA-USD:perp:riverbit-testnet",
+      "name": "Long P&L at Glasser share day low",
+      "value": -403.8,
+      "units": "USD",
+      "formula": "10000.0 USD × (day_low / mark_price - 1)",
+      "inputs": [
+        "obs:NVDA-USD:perp:riverbit-testnet:mark_price",
+        "obs:NVDA-USD:quote:glasser-anyapi:day_low"
+      ],
+      "instrument_ids": [
+        "NVDA-USD:perp:riverbit-testnet",
+        "NVDA-USD:quote:glasser-anyapi"
+      ],
+      "assumptions": [
+        "Illustrative gross long P&L before fees, funding and slippage. Reverse signs for a short.",
+        "Assumes the perpetual moves to the share price. No probability or fill is implied."
+      ],
+      "note": "fixture · regular session closed · $10,000.00 notional"
+    },
+    {
+      "id": "glasser_day_low_pnl:NVDA-USDC:perp:1024ex-mainnet",
+      "name": "Long P&L at Glasser share day low",
+      "value": -387.88,
+      "units": "USD",
+      "formula": "10000.0 USD × (day_low / mark_price - 1)",
+      "inputs": [
+        "obs:NVDA-USDC:perp:1024ex-mainnet:mark_price",
+        "obs:NVDA-USD:quote:glasser-anyapi:day_low"
+      ],
+      "instrument_ids": [
+        "NVDA-USDC:perp:1024ex-mainnet",
+        "NVDA-USD:quote:glasser-anyapi"
+      ],
+      "assumptions": [
+        "Illustrative gross long P&L before fees, funding and slippage. Reverse signs for a short.",
+        "Assumes the perpetual moves to the share price. No probability or fill is implied."
+      ],
+      "note": "fixture · regular session closed · $10,000.00 notional"
+    },
+    {
+      "id": "glasser_day_low_pnl:NVDA-USDC:perp:1024ex-testnet",
+      "name": "Long P&L at Glasser share day low",
+      "value": -387.88,
+      "units": "USD",
+      "formula": "10000.0 USD × (day_low / mark_price - 1)",
+      "inputs": [
+        "obs:NVDA-USDC:perp:1024ex-testnet:mark_price",
+        "obs:NVDA-USD:quote:glasser-anyapi:day_low"
+      ],
+      "instrument_ids": [
+        "NVDA-USDC:perp:1024ex-testnet",
+        "NVDA-USD:quote:glasser-anyapi"
+      ],
+      "assumptions": [
+        "Illustrative gross long P&L before fees, funding and slippage. Reverse signs for a short.",
+        "Assumes the perpetual moves to the share price. No probability or fill is implied."
+      ],
+      "note": "fixture · regular session closed · $10,000.00 notional"
+    },
+    {
       "id": "mid:NVDA-USD:perp:riverbit-testnet",
       "name": "book mid price",
       "value": 135.805,
@@ -2176,13 +2422,13 @@
     }
   ],
   "metadata": {
-    "request_id": "mar-011886a35ca64680b1c6",
+    "request_id": "mar-b1646e67f9544bf88f89",
     "product": "marketgrid",
     "product_version": "0.1.0",
     "schema_version": "marketgrid.v1",
-    "started_at": "2026-12-18T10:37:22.199376Z",
-    "finished_at": "2026-12-18T10:37:22.205038Z",
-    "duration_ms": 5.7,
+    "started_at": "2026-12-18T20:16:12.131391Z",
+    "finished_at": "2026-12-18T20:16:12.137860Z",
+    "duration_ms": 6.5,
     "as_of": "2026-12-18T10:34:19Z",
     "data_mode": "fixture",
     "inference": {
@@ -2221,8 +2467,8 @@
         }
       ]
     },
-    "code_version": "a77a844ae6ce-dirty",
-    "config_fingerprint": "502be25d844af9e2",
+    "code_version": "76f435b2f3eb-dirty",
+    "config_fingerprint": "53805c85f4dfe789",
     "input_sha256": "429ef78ca852365351e50a31ab592a8c5631aa40dd6a2eeeba96e22bdc2b300b",
     "rng_seed": null
   }

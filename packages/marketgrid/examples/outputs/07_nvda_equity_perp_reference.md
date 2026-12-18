@@ -1,6 +1,6 @@
 # MarketGrid snapshot 🟡 partial
 > **Question:** NVDA perps trade on Riverbit testnet and 1024EX. Are they tracking the real NVIDIA share price, and what does funding cost?
-As of **2026-12-18T10:34:19Z** · valid until **2026-12-18T10:35:55Z** · data `fixture` · inference `fixture` · request `mar-011886a35ca64680b1c6`
+As of **2026-12-18T10:34:19Z** · valid until **2026-12-18T10:35:55Z** · data `fixture` · inference `fixture` · request `mar-b1646e67f9544bf88f89`
 **Evidence:** Sufficient evidence: 1 requirement(s) met, 3 weak, 0 missing
 
 ## Answer
@@ -38,6 +38,14 @@ _Narrative: model output (fixture), every number verified against computed facts
 | 1024ex | mainnet | funding_apr | 5.47% APR | 0.0 | agrees | 15s | fixture |
 | 1024ex | testnet | funding_apr | 5.47% APR | 0.0 | non_comparable (not counted) | 14s | fixture |
 
+## Market and issuer data
+| source | symbol | field | value | unit | freshness | details |
+| --- | --- | --- | --- | --- | --- | --- |
+| glasser | NVDA:NASDAQ | day_high | 138.46 | USD | fresh | Google Finance via AnyAPI, paid Glasser run (charge 0.0009 USD). Timestamp is the quote as-of time, not the time of each extreme or previous close. |
+| glasser | NVDA:NASDAQ | day_low | 130.35 | USD | fresh | Google Finance via AnyAPI, paid Glasser run (charge 0.0009 USD). Timestamp is the quote as-of time, not the time of each extreme or previous close. |
+| glasser | NVDA:NASDAQ | last_price | 137.77 | USD | fresh | Google Finance via AnyAPI, paid Glasser run (charge 0.0009 USD). Timestamp is the quote as-of time, not the time of each extreme or previous close. |
+| glasser | NVDA:NASDAQ | previous_close | 123.28 | USD | fresh | Google Finance via AnyAPI, paid Glasser run (charge 0.0009 USD). Timestamp is the quote as-of time, not the time of each extreme or previous close. |
+
 ## Derived metrics
 | metric | instrument | value | units | formula | note |
 | --- | --- | --- | --- | --- | --- |
@@ -56,6 +64,12 @@ _Narrative: model output (fixture), every number verified against computed facts
 | annualised funding rate | NVDA-USD:perp:riverbit-testnet | -2.1019 | fraction per year | rate * (8760 / interval_hours) |  |
 | annualised funding rate | NVDA-USDC:perp:1024ex-mainnet | 0.0548 | fraction per year | rate * (8760 / interval_hours) |  |
 | annualised funding rate | NVDA-USDC:perp:1024ex-testnet | 0.0548 | fraction per year | rate * (8760 / interval_hours) |  |
+| Long P&L at Glasser share day high | NVDA-USD:perp:riverbit-testnet | 193.25 | USD | 10000.0 USD × (day_high / mark_price - 1) | fixture · regular session closed · $10,000.00 notional |
+| Long P&L at Glasser share day high | NVDA-USDC:perp:1024ex-mainnet | 210.16 | USD | 10000.0 USD × (day_high / mark_price - 1) | fixture · regular session closed · $10,000.00 notional |
+| Long P&L at Glasser share day high | NVDA-USDC:perp:1024ex-testnet | 210.16 | USD | 10000.0 USD × (day_high / mark_price - 1) | fixture · regular session closed · $10,000.00 notional |
+| Long P&L at Glasser share day low | NVDA-USD:perp:riverbit-testnet | -403.80 | USD | 10000.0 USD × (day_low / mark_price - 1) | fixture · regular session closed · $10,000.00 notional |
+| Long P&L at Glasser share day low | NVDA-USDC:perp:1024ex-mainnet | -387.88 | USD | 10000.0 USD × (day_low / mark_price - 1) | fixture · regular session closed · $10,000.00 notional |
+| Long P&L at Glasser share day low | NVDA-USDC:perp:1024ex-testnet | -387.88 | USD | 10000.0 USD × (day_low / mark_price - 1) | fixture · regular session closed · $10,000.00 notional |
 | mark premium to own index/oracle | NVDA-USD:perp:riverbit-testnet | -26.80 | bps | (mark / index - 1) * 1e4 |  |
 | mark premium to own index/oracle | NVDA-USDC:perp:1024ex-mainnet | 0 | bps | (mark / index - 1) * 1e4 |  |
 | mark premium to own index/oracle | NVDA-USDC:perp:1024ex-testnet | 0 | bps | (mark / index - 1) * 1e4 |  |
@@ -140,7 +154,10 @@ _Narrative: model output (fixture), every number verified against computed facts
 - `obs:NVDA-USD:perp:riverbit-testnet:mid_price` = 135.8050 USD (testnet collateral) · fresh (14s) · conf 0.41 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"type":"metaAndAssetCtxs"} · retrieved 2026-12-18T10:34:04.677541Z · fixture riverbit/testnet_metaAndAssetCtxs.json · raw `[1][5].midPx`=135.805
 - `obs:NVDA-USD:perp:riverbit-testnet:open_interest` = 479.8510 NVDA (contracts) · fresh (14s) · conf 0.41 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"type":"metaAndAssetCtxs"} · retrieved 2026-12-18T10:34:04.677541Z · fixture riverbit/testnet_metaAndAssetCtxs.json · raw `[1][5].openInterest`=479.851
 - `obs:NVDA-USD:perp:riverbit-testnet:oracle_price` = 136.2000 USD (testnet collateral) · fresh (14s) · conf 0.41 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"type":"metaAndAssetCtxs"} · retrieved 2026-12-18T10:34:04.677541Z · fixture riverbit/testnet_metaAndAssetCtxs.json · raw `[1][5].oraclePx`=136.200
+- `obs:NVDA-USD:quote:glasser-anyapi:day_high` = 138.4600 USD · fresh (24s) · conf 0.80 · glasser [FIXTURE] · https://api.glasser.ai/v1/runs · source ts 2026-12-18T10:33:55Z · retrieved 2026-12-18T10:34:06.432235Z · fixture glasser/run_anyapi_google_finance.quote_NVDA_NASDAQ.json · raw `output.output.data.items[0].dayHigh`=138.46
+- `obs:NVDA-USD:quote:glasser-anyapi:day_low` = 130.3500 USD · fresh (24s) · conf 0.80 · glasser [FIXTURE] · https://api.glasser.ai/v1/runs · source ts 2026-12-18T10:33:55Z · retrieved 2026-12-18T10:34:06.432235Z · fixture glasser/run_anyapi_google_finance.quote_NVDA_NASDAQ.json · raw `output.output.data.items[0].dayLow`=130.35
 - `obs:NVDA-USD:quote:glasser-anyapi:last_price` = 137.7700 USD · fresh (24s) · conf 0.80 · glasser [FIXTURE] · https://api.glasser.ai/v1/runs · source ts 2026-12-18T10:33:55Z · retrieved 2026-12-18T10:34:06.432235Z · fixture glasser/run_anyapi_google_finance.quote_NVDA_NASDAQ.json · raw `output.output.data.items[0].price`=137.770004
+- `obs:NVDA-USD:quote:glasser-anyapi:previous_close` = 123.2800 USD · fresh (24s) · conf 0.80 · glasser [FIXTURE] · https://api.glasser.ai/v1/runs · source ts 2026-12-18T10:33:55Z · retrieved 2026-12-18T10:34:06.432235Z · fixture glasser/run_anyapi_google_finance.quote_NVDA_NASDAQ.json · raw `output.output.data.items[0].previousClose`=123.279999
 - `obs:NVDA-USDC:perp:1024ex-mainnet:best_ask` = 135.6300 USDC · fresh (15s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker · source ts 2026-12-18T10:34:04.310000Z · retrieved 2026-12-18T10:34:04.354734Z · fixture 1024ex/mainnet_perp_ticker_NVDA-USDC.json · raw `data.ask`=135.63
 - `obs:NVDA-USDC:perp:1024ex-mainnet:best_bid` = 135.5800 USDC · fresh (15s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker · source ts 2026-12-18T10:34:04.310000Z · retrieved 2026-12-18T10:34:04.354734Z · fixture 1024ex/mainnet_perp_ticker_NVDA-USDC.json · raw `data.bid`=135.58
 - `obs:NVDA-USDC:perp:1024ex-mainnet:funding_rate` = 5.00e-05 rate per 8.0h interval · fresh (15s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/funding-rate · source ts 2026-12-18T10:34:04.490000Z · retrieved 2026-12-18T10:34:04.533029Z · fixture 1024ex/mainnet_perp_funding_NVDA-USDC.json · raw `data.fundingRate`=0.00005
@@ -159,9 +176,9 @@ _Narrative: model output (fixture), every number verified against computed facts
 - `obs:NVDA-USDC:perp:1024ex-testnet:open_interest` = 0 NVDA (base) · fresh (15s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker · source ts 2026-12-18T10:34:04.369000Z · retrieved 2026-12-18T10:34:04.413889Z · fixture 1024ex/testnet_perp_ticker_NVDA-USDC.json · raw `data.openInterest`=0.00
 
 ## Run metadata
-- Request `mar-011886a35ca64680b1c6` · marketgrid 0.1.0 · schema marketgrid.v1
-- As of 2026-12-18T10:34:19Z · started 2026-12-18T10:37:22.199376Z · 6 ms
+- Request `mar-b1646e67f9544bf88f89` · marketgrid 0.1.0 · schema marketgrid.v1
+- As of 2026-12-18T10:34:19Z · started 2026-12-18T20:16:12.131391Z · 6 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=2)
-- Code `a77a844ae6ce-dirty` · config `502be25d844af9e2` · input sha256 `429ef78ca8523653…`
+- Code `76f435b2f3eb-dirty` · config `53805c85f4dfe789` · input sha256 `429ef78ca8523653…`
   - inference `marketgrid.parse_request` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:32:49.975343Z
   - inference `marketgrid.narrative` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:35:20.180700Z

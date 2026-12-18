@@ -8,29 +8,25 @@ SNOWBANK_GLASSER_MAX_CHARGE_USD.
 
 from __future__ import annotations
 
-import json
-import time
-import uuid
-from pathlib import Path
+from decimal import Decimal
 from typing import Any
 
 from snowbank_core.config import DataMode
-from snowbank_core.errors import SourceFetchError, SourceNotConfigured
+from snowbank_core.errors import SourceNotConfigured
+from snowbank_core.glasser import GLASSER, dollars, paid_run, run_policy
+from snowbank_core.schemas import DataStatus
 from snowbank_core.sources import LiveFetch, SourcePayload
+from snowbank_core.timeutil import parse_timestamp
 
-from marketgrid.adapters.common import Collector
+from marketgrid.adapters.common import Collector, num
 from marketgrid.registry import ASSETS, VenueSymbol, agent_id
 from marketgrid.schemas import InstrumentKind, MarketField, Network, Venue
 
 F = MarketField
 AGENTVERSE = "https://agentverse.ai/v1"
-GLASSER = "https://api.glasser.ai"
+QUOTE_PROVIDER = "anyapi"
+QUOTE_ENDPOINT = "/google_finance.quote"
 _FINANCE_WORDS = ("stock", "quote", "crypto", "price", "market data", "sec ", "edgar", "finance", "ticker")
-
-
-def _flag(col: Collector, name: str) -> str | None:
-    value = col.ctx.settings.secret(name)
-    return value.get_secret_value().strip() if value else None
 
 
 def _agentverse_headers(col: Collector) -> dict[str, str] | None:
@@ -130,47 +126,17 @@ def _glasser_headers(col: Collector) -> dict[str, str] | None:
     return {"Authorization": f"Bearer {key.get_secret_value()}"} if key else None
 
 
-def _price_cap(entry: dict[str, Any]) -> float | None:
-    """Maximum charge of one run from a Glasser price rule (cap for metered, amount for flat)."""
-    price = entry.get("price") or {}
-    rule = price.get("rule") or {}
-    for key in ("cap_usd", "amount_usd", "base_usd"):
-        if rule.get(key) is not None:
-            try:
-                return float(rule[key])
-            except (TypeError, ValueError):
-                return None
-    try:
-        raw = entry.get("price_usd")
-        return float(str(raw)) if raw is not None else None
-    except (TypeError, ValueError):
-        return None
+def _price_cap(entry: dict[str, Any]) -> Decimal | None:
+    """Only a flat amount or a metered upper bound can authorize a run."""
+    rule = (entry.get("price") or {}).get("rule") or {}
+    if rule.get("type") == "metered":
+        return dollars(rule.get("cap_usd"))
+    if rule.get("type") == "flat":
+        return dollars(rule.get("amount_usd"))
+    return None
 
 
-def _spend_ledger(col: Collector) -> Path:
-    return col.ctx.settings.home / "marketgrid" / "glasser_spend.json"
-
-
-def _spent(col: Collector) -> float:
-    try:
-        rows = json.loads(_spend_ledger(col).read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return 0.0
-    return float(sum(float(r.get("charge_usd") or 0) for r in rows))
-
-
-def _record_spend(col: Collector, entry: dict[str, Any]) -> None:
-    path = _spend_ledger(col)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        rows = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        rows = []
-    rows.append(entry)
-    path.write_text(json.dumps(rows, indent=1), encoding="utf-8")
-
-
-def _quote_candidates(col: Collector, requested_by: str) -> list[dict[str, Any]]:
+def _quote_candidates(col: Collector) -> list[dict[str, Any]]:
     """Free discovery of stock-quote endpoints: endpoints/search with a key, else the public catalog.
 
     Replay modes (fixture, cached) try the recorded search first whether or not a key is configured here, so a
@@ -181,10 +147,16 @@ def _quote_candidates(col: Collector, requested_by: str) -> list[dict[str, Any]]
             "glasser",
             "endpoints:search:stock-quote",
             f"{GLASSER}/v1/endpoints/search",
-            {"use_case": "real-time stock quote for a US equity ticker", "query": "stock quote", "limit": 8},
+            {
+                "use_case": "real-time stock quote for a US equity ticker",
+                "query": "AnyAPI Google Finance stock quote",
+                "limit": 8,
+            },
             headers=_glasser_headers(col),
         )
         if p.ok and isinstance(p.data, dict):
+            if p.status is DataStatus.LIVE:
+                col.extras["glasser_task"] = p.data.get("task_id")
             return [
                 e
                 for e in p.data.get("data") or []
@@ -232,10 +204,13 @@ def glasser_reference(col: Collector, asset: str, requested_by: str) -> None:
     info = ASSETS.get(asset)
     if info is None or info.asset_class != "equity":
         return
-    cands = _quote_candidates(col, requested_by)
+    cands = _quote_candidates(col)
     priced = sorted(
         ((c, _price_cap(c)) for c in cands),
-        key=lambda cp: (cp[1] if cp[1] is not None else 9e9, f"{cp[0].get('provider')}{cp[0].get('endpoint')}"),
+        key=lambda cp: (
+            cp[1] if cp[1] is not None else Decimal("Infinity"),
+            f"{cp[0].get('provider')}{cp[0].get('endpoint')}",
+        ),
     )
     for c, cap in priced[:3]:
         ident = f"{c.get('provider')}{c.get('endpoint')}"
@@ -250,29 +225,16 @@ def glasser_reference(col: Collector, asset: str, requested_by: str) -> None:
             + (f"maximum charge {cap:g} USD per run" if cap is not None else "price per run not published")
             + " (Glasser endpoint search/catalog)",
         )
-    max_charge = float(_flag(col, "SNOWBANK_GLASSER_MAX_CHARGE_USD") or "0.05")
-    budget = float(_flag(col, "SNOWBANK_GLASSER_BUDGET_USD") or "0.25")
-    allow = _flag(col, "SNOWBANK_GLASSER_ALLOW_RUNS") == "1"
-    chosen = next(
-        (
-            (c, cap)
-            for c, cap in priced
-            if cap is not None and cap <= max_charge and str(c.get("endpoint", "")).endswith("google_finance.quote")
-        ),
-        None,
-    ) or next(((c, cap) for c, cap in priced if cap is not None and cap <= max_charge), None)
+    allow, max_charge, budget = run_policy(col.ctx)
+    # Never guess the contract of the cheapest search result.
+    provider, endpoint = QUOTE_PROVIDER, QUOTE_ENDPOINT
+    ident = provider + endpoint
+    task = col.extras.get("glasser_task")
     col.extras.setdefault("glasser", {})[asset] = {
         "candidates": [f"{c.get('provider')}{c.get('endpoint')}" for c, _ in priced[:3]],
         "paid_runs_enabled": allow and _glasser_headers(col) is not None,
-        "max_charge_usd": max_charge,
-        "budget_usd": budget,
     }
-    if chosen is None:
-        return
-    entry, cap = chosen
-    provider, endpoint = str(entry.get("provider")), str(entry.get("endpoint"))
-    venue_symbol = f"{asset}:{info.exchange}" if info.exchange and "google_finance" in endpoint else asset
-    ident = f"{provider}{endpoint}"
+    venue_symbol = f"{asset}:{info.exchange}" if info.exchange else asset
     sym = VenueSymbol(
         Venue.GLASSER,
         InstrumentKind.DATASET,
@@ -286,12 +248,9 @@ def glasser_reference(col: Collector, asset: str, requested_by: str) -> None:
         "glasser",
         f"endpoints:inspect:{ident}",
         f"{GLASSER}/v1/endpoints/inspect",
-        {"provider": provider, "endpoint": endpoint},
+        {"provider": provider, "endpoint": endpoint, **({"task_id": task} if task else {})},
         headers=_glasser_headers(col),
     )
-    sample = (inspect.data or {}).get("sample_input") if inspect.ok and isinstance(inspect.data, dict) else None
-    key_name = next(iter(sample), "symbol") if isinstance(sample, dict) and sample else "symbol"
-    run_input = {key_name: venue_symbol}
 
     def live() -> LiveFetch:
         headers = _glasser_headers(col)
@@ -300,136 +259,77 @@ def glasser_reference(col: Collector, asset: str, requested_by: str) -> None:
                 "Glasser paid runs are disabled (needs GLASSER_API_KEY and SNOWBANK_GLASSER_ALLOW_RUNS=1)",
                 source="glasser",
             )
-        if cap is None or cap > max_charge:
-            raise SourceNotConfigured(
-                f"run price cap {cap} exceeds SNOWBANK_GLASSER_MAX_CHARGE_USD={max_charge}", source="glasser"
-            )
-        if _spent(col) + cap > budget:
-            raise SourceNotConfigured(
-                f"Glasser budget {budget} USD would be exceeded (spent {_spent(col):.5f})", source="glasser"
-            )
+        contract = inspect.data if inspect.status is DataStatus.LIVE and isinstance(inspect.data, dict) else {}
+        cap = _price_cap(contract)
+        if (contract.get("provider"), contract.get("endpoint")) != (provider, endpoint) or cap is None:
+            raise SourceNotConfigured("Glasser quote contract or price ceiling unavailable", source="glasser")
+        if cap > max_charge or cap > budget:
+            raise SourceNotConfigured("Glasser quote exceeds the configured cap or budget", source="glasser")
         bal, _ = col.http.get_json(f"{GLASSER}/v1/balance", source="glasser", headers=headers)
-        if float((bal or {}).get("available_usd") or 0) < cap:
+        balance = dollars((bal or {}).get("available_usd"))
+        if balance is None or balance < cap:
             raise SourceNotConfigured("Glasser available balance is below the run price", source="glasser")
-        idem = str(uuid.uuid4())
-        data, result = col.http.post_json(
-            f"{GLASSER}/v1/runs",
-            source="glasser",
-            json_body={
-                "provider": provider,
-                "endpoint": endpoint,
-                "input": run_input,
-                "metadata": {"purpose": "marketgrid equity reference quote"},
-            },
-            headers={**headers, "Idempotency-Key": idem},
-            max_retries=0,
-        )
-        run = data or {}
-        for _ in range(20):
-            if str(run.get("status", "")).upper() in {"COMPLETED", "FAILED", "STOPPED", "TIMED_OUT"}:
-                break
-            time.sleep(2)
-            run, _ = col.http.get_json(f"{GLASSER}/v1/runs/{run.get('id')}", source="glasser", headers=headers)
-        _record_spend(
-            col,
-            {
-                "run_id": run.get("id"),
-                "endpoint": ident,
-                "charge_usd": run.get("charge_usd"),
-                "status": run.get("status"),
-                "at": col.ctx.clock.now().isoformat(),
-            },
-        )
-        if str(run.get("status", "")).upper() != "COMPLETED":
-            raise SourceFetchError(
-                f"Glasser run ended with status {run.get('status')}: {run.get('failure')}", source="glasser"
-            )
-        return LiveFetch(
-            {
-                k: run.get(k)
-                for k in (
-                    "id",
-                    "status",
-                    "provider",
-                    "endpoint",
-                    "output",
-                    "charge_usd",
-                    "charge_basis",
-                    "created_at",
-                    "completed_at",
-                )
-            },
-            result.url,
-            result.latency_ms,
+        return paid_run(
+            col.ctx, provider=provider, endpoint=endpoint, inputs={"symbol": venue_symbol}, price=cap, task_id=task
         )
 
     p = col.fetch("glasser", f"run:{ident}:{venue_symbol}", live)
-    if not p.ok:
-        col.register(
-            sym,
-            status="unavailable",
-            resolution="discovery",
-            requested_by=requested_by,
-            title=f"{asset} stock quote via Glasser {ident}",
-            note=p.error,
-        )
-        return
-    price, path, ts = _find_price((p.data or {}).get("output"))
+    record = p.data if p.ok and isinstance(p.data, dict) else {}
+    quote = _stock_quote(record, asset, info.exchange)
     col.register(
         sym,
-        status="resolved" if price is not None else "unavailable",
+        status="resolved" if quote else "unavailable",
         resolution="discovery",
         requested_by=requested_by,
         title=f"{asset} stock quote via Glasser {ident}",
-        note=None if price is not None else "run output had no recognised last-price field",
+        note=None if quote else p.error or "no timestamped USD quote for the requested listing",
     )
-    if price is not None:
-        col.observe(
-            p,
-            sym,
-            field="last_price",
-            raw=price,
-            units="USD",
-            market_field=F.PRICE,
-            raw_field=f"output{path}",
-            source_ts=ts,
-            mapping_method="discovery",
-            note=f"equity reference quote from a paid Glasser run (charge {(p.data or {}).get('charge_usd')} USD); "
-            "stock-exchange price, may be outside regular trading hours",
-        )
+    if not quote:
+        return
+    # The same paid response contains the full session range. Keep field-level provenance.
+    low, high = num(quote.get("dayLow")), num(quote.get("dayHigh"))
+    fields = {"price": "last_price", "previousClose": "previous_close"}
+    if low is not None and high is not None and 0 < low <= high:
+        fields.update(dayLow="day_low", dayHigh="day_high")
+    for raw, field in fields.items():
+        value = num(quote.get(raw))
+        if value is not None and value > 0:
+            col.observe(
+                p,
+                sym,
+                field=field,
+                raw=quote[raw],
+                units="USD",
+                market_field=F.PRICE,
+                raw_field=f"output.output.data.items[0].{raw}",
+                source_ts=quote["asOfUtc"],
+                mapping_method="discovery",
+                note=f"Google Finance via AnyAPI, paid Glasser run (charge {record.get('charge_usd')} USD). "
+                "Timestamp is the quote as-of time, not the time of each extreme or previous close.",
+            )
 
 
-_PRICE_KEYS = (
-    "price",
-    "last_price",
-    "lastprice",
-    "regular_market_price",
-    "regularmarketprice",
-    "last",
-    "current_price",
-)
-_TIME_KEYS = ("timestamp", "time", "last_trade_time", "updated_at", "as_of", "asofutc", "market_time")
-
-
-def _find_price(output: Any, path: str = "") -> tuple[float | None, str, Any]:
-    """Depth-first search for a last-price field in a Glasser run output."""
-    if isinstance(output, dict):
-        ts = next((output[k] for k in output if k.lower() in _TIME_KEYS), None)
-        for k, v in output.items():
-            if k.lower() in _PRICE_KEYS and not isinstance(v, dict | list):
-                from marketgrid.adapters.common import num
-
-                value = num(v)
-                if value is not None and value > 0:
-                    return value, f"{path}.{k}", ts
-        for k, v in output.items():
-            if isinstance(v, dict | list):
-                value, sub, sub_ts = _find_price(v, f"{path}.{k}")
-                if value is not None:
-                    return value, sub, sub_ts or ts
-    elif isinstance(output, list):
-        for i, v in enumerate(output[:5]):
-            value, sub, sub_ts = _find_price(v, f"{path}[{i}]")
-            if value is not None:
-                return value, sub, sub_ts
-    return None, "", None
+def _stock_quote(run: dict[str, Any], asset: str, exchange: str | None) -> dict[str, Any] | None:
+    """Reject provider errors, ambiguous listings and unrelated nested prices."""
+    if run.get("status") != "COMPLETED" or (run.get("provider"), run.get("endpoint")) != (
+        QUOTE_PROVIDER,
+        QUOTE_ENDPOINT,
+    ):
+        return None
+    try:
+        result = run["output"]["output"]
+        items = result["data"]["items"]
+    except (KeyError, TypeError):
+        return None
+    if result.get("found") is False or not isinstance(items, list) or len(items) != 1 or not isinstance(items[0], dict):
+        return None
+    item = items[0]
+    if (
+        item.get("symbol") != asset
+        or item.get("currency") != "USD"
+        or (exchange and item.get("exchange") != exchange)
+        or parse_timestamp(item.get("asOfUtc")) is None
+        or (num(item.get("price")) or 0) <= 0
+    ):
+        return None
+    return item

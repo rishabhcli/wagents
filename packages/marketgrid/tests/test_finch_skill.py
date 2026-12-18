@@ -56,3 +56,17 @@ def test_verify_rejects_paraphrase_and_wrong_strike(normalizer: ModuleType) -> N
     assert not report["ok"]
     assert any("not verbatim" in p for p in report["problems"])
     assert any("floor_strike" in p for p in report["problems"])
+
+
+def test_compare_highlights_rule_differences_without_asserting_equivalence(normalizer: ModuleType) -> None:
+    left = json.loads(EXAMPLE.read_text())
+    right = json.loads((SKILL / "examples/polymarket_BTC_44k.contract.json").read_text())
+    report = normalizer.compare(left, right)
+    assert report["verdict"] == "differences_found"
+    assert all(c["ok"] and c["quotes_checked"] > 0 for c in report["checks"])
+    assert set(report["differences"]) == {"settlement_source", "settlement_time_iso", "strike"}
+    assert report["differences"]["strike"]["right"] == 44000
+    assert report["unknown_fields"] == ["averaging_window_seconds"]
+    assert normalizer.compare(left, left)["verdict"] == "needs_review"
+    assert normalizer.compare(left, {"rules_text": "No usable terms."})["verdict"] == "verification_failed"
+    assert not normalizer.quote_in_source("... ... ... ...", left["rules_text"])

@@ -790,7 +790,7 @@ def _source_credits(resp: ThesisResponse) -> list[str]:
             if fam is not None and fam.log_likelihood_ratio
             else ""
         )
-        credits.append(f"Glasser: {len(glasser)} verified news item(s) via serper/news{effect}")
+        credits.append(f"Glasser: {len(glasser)} verified passage(s) via serper/news{effect}")
     used_inputs = {i.provenance.source for f in resp.signal_families if f.status == "used" for i in f.inputs}
     if "riverbit" in used_inputs:
         credits.append("Riverbit: testnet perpetual funding history (funding family)")
@@ -894,6 +894,16 @@ def chat_summary(resp: ThesisResponse, *, watchable: bool) -> ChatSummary:
             f"{pct(p.lower, 1)} – {pct(p.upper, 1)} (median {pct(p.median, 1)}, {round(p.level * 100)}% interval, "
             f"width {pct(p.width, 1)})",
         )
+        news = [e for e in resp.evidence if e.family == "company_industry" and e.log_likelihood_ratio]
+        without = next((a for a in resp.ablation if a.removed_family == "company_industry"), None)
+        # A family ablation isolates Glasser only when every directional claim came from it.
+        if without and news and all(e.passage_verified and e.citation.source_id.startswith("glasser:") for e in news):
+            call = "changed" if without.decision_changed else "unchanged"
+            row(
+                "Glasser news impact",
+                f"Median with news {pct(p.median, 2)} · without {pct(without.median, 2)} · "
+                f"paper call {call} (without news: {without.decision.replace('_', ' ')})",
+            )
     for item in resp.market_context:
         if item.name in (
             "eps diluted quarter",
