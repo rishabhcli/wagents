@@ -278,3 +278,130 @@ k = 1 − γ, a = n(1−c)/W and b = n·c/W. It is checked against a 60-digit re
 and BLS targets: Binance uses the last hourly close at or before resolution, a proxy for indexes
 such as CF BRTI. It writes scorecards with Brier, log loss and the market's Brier at issue, and
 prints running means.
+
+## Sources and live status (verified 2026-12-18)
+
+Every adapter goes through the source gateway and labels each value `live`, `cached`, `fixture` or
+`unavailable`; an unavailable source is reported in `sources`, `notices` and the affected family's
+reason, never replaced by invented data. All committed fixtures were recorded live (none is
+synthetic).
+
+| source | access | status during the build | used for |
+| --- | --- | --- | --- |
+| arXiv API and PDFs | keyless (3 s between calls) | live, recorded; full text = first 8 pages / 24k characters | papers, quoted equations |
+| Semantic Scholar | keyless or `SEMANTIC_SCHOLAR_API_KEY` | keyless requests rate-limited (429), no key configured → `unavailable` | paper search |
+| NBER via Crossref (`prefix:10.3386`) | keyless | live, recorded; mostly metadata only, so not used as evidence | working papers |
+| Fed FEDS, FEDS Notes, IFDP; NY Fed Liberty Street; BIS; ECB working papers | keyless RSS | live, recorded; the ECB feed is malformed XML and is reported as a notice | central-bank research |
+| FRED | `FRED_API_KEY` (JSON), else keyless fredgraph CSV | live (keyed), recorded | observables, nowcast drivers |
+| BLS | `BLS_API_KEY` (v2), else keyless | live (keyed), recorded | CPI target |
+| BEA | `BEA_API_KEY` | API returned 503 → treated as unavailable; keyed path implemented, no fixture | national accounts |
+| EIA | `EIA_API_KEY` (v2 series), keyless weekly storage JSON | live, recorded | Henry Hub spot, storage |
+| NOAA NWS forecasts | keyless | live, recorded | heating degree days |
+| NCEI 1991–2020 daily normals | keyless | live, recorded | HDD normals |
+| NOAA CDO (GHCND) | `NOAA_CDO_TOKEN` | live; GHCND lags about a week, so recent days are empty and the dossier says so | observed temperatures |
+| Kalshi | public API | live, recorded (CPI, BTC, natural gas) | prediction markets, rules |
+| Polymarket (gamma + CLOB) | public API | live, recorded (Fed, January 2027) for contract tests | prediction markets |
+| 1024EX | public API | live; BTC-USDC funding history too short to use | event markets, funding |
+| Binance (`data-api.binance.vision`) | keyless | live, recorded | BTC hourly and daily |
+| OKX | public API | live, recorded | funding |
+| Riverbit (testnet `pre-api`) | public API | live, recorded; funding history paged to `as_of` | funding |
+| Glasser (`serper /news` via metered runs) | `GLASSER_API_KEY` and `SNOWBANK_GLASSER_ALLOW_RUNS=1` | one recorded run, $0.001 charged; disabled by default | industry news |
+| Pyth Hermes | needs authentication (401) | not used; Kalshi's weekly natural-gas markets settle on Pyth NATGAS | — |
+
+Glasser runs cost money, so they need an explicit opt-in. Before each run the listed price is read
+from the free inspect endpoint; the run is refused unless it is a flat price within
+`SNOWBANK_GLASSER_MAX_CHARGE_USD` (default $0.05, ceiling $0.25) and is sent with `max_charge_usd`.
+A local ledger (`<home>/thesislab/glasser_spend.json`) refuses runs once
+`SNOWBANK_GLASSER_BUDGET_USD` (default $0.25) could be exceeded.
+
+## Inference (Claude on Amazon Bedrock)
+
+Model: Claude Opus 4.6 (`us.anthropic.claude-opus-4-6-v1`) through the core Bedrock provider
+(retries with backoff on throttling, structured JSON output validated against Pydantic models).
+
+| task | prompt version | input | output |
+| --- | --- | --- | --- |
+| `thesislab.frame_question` | `thesislab.frame.2026-12-18.1` | question, target, context, market rules | ambiguities, hypotheses, search terms, physical mechanism, rule alignment with a verbatim quote |
+| `thesislab.extract_evidence` | `thesislab.extract.2026-12-18.3` | one document (with publication date) and the target | ≤ 4 claims with verbatim passages, ≤ 3 equations |
+| `thesislab.dossier_narrative` | `thesislab.narrative.2026-12-18.2` | computed facts only | summary, scenario explanations, opposing evidence, what would change the view |
+
+Extraction runs two documents at a time (larger bursts were throttled). Fixture replay covers every
+model call in every example. The build used 79 successful live model calls; another 9 attempts
+failed (an expired AWS session and throttling).
+
+## Examples
+
+All requests pin `as_of` so they replay offline. Results below are the committed outputs in
+`packages/thesislab/examples/outputs/` (`.json` and `.md`).
+
+| request | what it exercises | result |
+| --- | --- | --- |
+| `macro_cpi_kalshi` | BLS CPI-U month-over-month with reporting rounding (effective threshold −0.05); FRED gasoline nowcast; Kalshi `KXCPI-26DEC-T-0.1`; central-bank research and arXiv/NBER evidence (one claim caught dating "December" as 2026, graded D) | 50.3%–64.8% (median 57.1%) vs market mid 0.465. **No position**: conservative edge 0.006 < 0.03, and the nowcast's walk-forward skill (BSS −0.049 over 81 months) is not significant |
+| `btc_threshold_kalshi` | Binance hourly market model with a 150-case walk-forward; analogues; funding from OKX, Riverbit and 1024EX; Kalshi `KXBTCD-26DEC1817-T44499.99` same-event check (BRTI rules); arXiv and NBER evidence | 48.9%–57.7% (median 53.4%) vs mid 0.565. **No position**: no edge after costs and no significant skill |
+| `btc_threshold_ablation` | the same request with `prediction_market` disabled | 43.4%–57.7% (median 50.6%); the model-only view sits below the market, but without demonstrated skill it is reported, not traded |
+| `energy_natgas_weather` | EIA Henry Hub (business-daily), NWS and NCEI heating degree days (−25%), EIA storage (+6.2% vs 5-year), arXiv full texts with quoted equations, Glasser headlines, a Kalshi weekly natural-gas market on another date | 19.3%–36.9% (median 27.3%). The Kalshi market is excluded (different date, settlement source and strike). **No position** |
+| `insufficient_evidence_testnet_token` | papers only, no observable, market or prior | `insufficient_evidence`: no range, no position, no forecast record; says what is missing |
+| `invalid_prior_certainty`, `invalid_inconsistent_dates` | validation | field-level errors (`prior.probability` must be < 1; deadline after resolution; decision without prediction markets; `max_loss` > `capital`) |
+
+None of the examples recommends a position. That is the honest result on 2026-12-18: wherever
+an edge appeared, the models behind it had not beaten the base rate out of sample beyond noise. The
+sizing, fee and expected-utility arithmetic is covered by unit tests.
+
+### Recording fixtures
+
+```bash
+# pass 1: stamp as_of and record source payloads live (inference off);
+# pass 2: record real Claude outputs against exactly those payloads;
+# pass 3: regenerate examples/outputs offline
+uv run python packages/thesislab/scripts/record_fixtures.py [--only STEM] [--glasser STEM] \
+    [--passes 1,2,3|g] [--keep-inference-cache]
+```
+
+Examples share resources (central-bank feeds, Binance candles, Kalshi books), so all sources are
+recorded first and model outputs second. A later example therefore never overwrites data that an
+earlier example's model outputs were recorded against. `--passes g` records only the Glasser
+resources of the `--glasser` examples.
+
+## Limitations
+
+- **Proxies.** Binance BTCUSDT hourly closes stand in for CF Benchmarks' BRTI (Kalshi averages the
+  60 seconds before 5 PM ET); the basis is not modelled. Kalshi's weekly natural-gas markets settle on
+  Pyth NATGAS, which needs authentication, so they can only be context for an EIA-settled target.
+- **Judgmental coefficients.** The physical, funding and evidence-grade coefficients are declared,
+  not fitted, and these adjustment families have no walk-forward. The sensitivity table shows their
+  effect at ×0 and ×2.
+- **Independence.** Families are pooled as conditionally independent opinions. The analogue base
+  rate and the macro model's baseline draw on the same history, so the pool can still lean towards
+  the base rate.
+- **Walk-forward statistics.** Overlap is handled with n_eff = n/h rather than a HAC estimator. The
+  market model's walk-forward covers 150 cases of recent history, so regime shifts outside that
+  window are not tested.
+- **Model output.** Passages, rule quotes, dates in claims, narrative numbers and cited ids are
+  verified. Whether a correctly quoted passage means what the extracted claim says, and whether a
+  narrative citation fits its sentence, is not machine-checked; the dossier keeps claims, passages
+  and interpretations in separate columns so a reader can check.
+- **Coverage.** Semantic Scholar needs a key at useful rates. NBER results via Crossref are mostly
+  metadata. The ECB feed was malformed. BEA was down (503), so its keyed path has no recorded
+  fixture. GHCND observations lag about a week. 1024EX BTC funding history was too short to use.
+- **Scope.** One contract per decision with no portfolio interaction. Kalshi taker fees follow the
+  published formula; other venues use `flat` or `none`. `score --auto` covers Binance, FRED and BLS
+  targets; EIA and venue-settled targets need explicit outcomes.
+- **Snapshots.** Examples are snapshots as of 2026-12-18 10:46Z (CPI, energy) and 11:07Z (BTC). Run
+  live for current prices; the BTC contract settles 2026-12-18 22:00Z.
+
+## Marketplace description and pricing (documentation only — not published)
+
+**ThesisLab — falsifiable research dossiers with a paper decision.**
+Send a question with a resolvable target. ThesisLab assembles papers, central-bank research,
+official statistics (FRED, BLS, EIA, NOAA), prediction-market prices and rules (Kalshi, Polymarket,
+1024EX), exchange data and funding, and opt-in industry news. It returns a probability range with
+the families behind it, their out-of-sample track record, verbatim-checked evidence, scenarios,
+ablations and what would change the view. It compares the range with the market after fees and
+slippage and makes a paper call that trades only when the edge survives costs and the model has
+beaten the base rate beyond noise. Every forecast gets an id and can be scored later. Paper-only:
+no orders, no keys or wallet required.
+
+Suggested pricing: **$0.75 per live dossier** (typically 6–10 Claude calls plus public data),
+**$0.25 per re-run** of the same request within 24 hours (cached documents), **free** fixture
+replays and scoring. Team tier **$99/month** for 200 dossiers with forecast scorecards. Paid
+upstream data (Glasser) passed through at cost, capped at $0.05 per request.
