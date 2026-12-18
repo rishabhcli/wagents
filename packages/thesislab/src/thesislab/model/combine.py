@@ -167,10 +167,14 @@ def scenario_branches(post: Posterior, driver: str) -> list[ScenarioBranch]:
 def most_influential(post: Posterior) -> str | None:
     """Estimator whose draws correlate most with the posterior samples (weighted)."""
     best, best_score = None, -1.0
+    if post.samples.size < 2 or float(np.std(post.samples)) <= 1e-12:
+        return None  # a point-mass posterior has no driver
     for name, draws in post.estimator_draws.items():
-        if draws.std() == 0:
+        if float(np.std(draws)) <= 1e-12:
             continue
         corr = float(np.corrcoef(draws, post.samples)[0, 1])
+        if not np.isfinite(corr):
+            continue
         score = abs(corr) * post.weights.get(name, 0.0)
         if score > best_score:
             best, best_score = name, score

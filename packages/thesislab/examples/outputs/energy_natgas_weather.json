@@ -1,0 +1,1690 @@
+{
+  "schema_version": "thesislab.v1",
+  "status": "partial",
+  "metadata": {
+    "request_id": "the-54e3b21cfcb14a0e8953",
+    "product": "thesislab",
+    "product_version": "0.1.0",
+    "schema_version": "thesislab.v1",
+    "started_at": "2026-12-18T10:50:48.374393Z",
+    "finished_at": "2026-12-18T10:50:48.453641Z",
+    "duration_ms": 79.2,
+    "as_of": "2026-12-18T10:46:42Z",
+    "data_mode": "fixture",
+    "inference": {
+      "configured_mode": "fixture",
+      "model_id": "us.anthropic.claude-opus-4-6-v1",
+      "calls": [
+        {
+          "task": "thesislab.dossier_narrative",
+          "prompt_version": "thesislab.narrative.2026-12-18.1",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "c9ed6b7e2691844561827a074ad070c8f658a03fdde0dc3a6e7ef7c54d62105f",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:49:54.373436Z",
+          "latency_ms": null,
+          "input_tokens": 4648,
+          "output_tokens": 1004,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "thesislab.extract_evidence",
+          "prompt_version": "thesislab.extract.2026-12-18.2",
+          "source": "unavailable",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "5d0f23bb2cb233884340484de3cd1db04176b46e6805a63ceed24735baeb9022",
+          "cache_key": "a6c8935c060d331f12c16d441c4277eaf52de8f5",
+          "recorded_at": null,
+          "latency_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "attempts": 0,
+          "repaired": false,
+          "error": "no recorded fixture for this exact input (inference mode: fixture)"
+        },
+        {
+          "task": "thesislab.extract_evidence",
+          "prompt_version": "thesislab.extract.2026-12-18.2",
+          "source": "unavailable",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "67306c027acd462bfa3f6026ca03d8b1db9613e9609d2c42ed3c280d2f9c758c",
+          "cache_key": "1767b78ff539ab430fe82393e58a4655e2ae5fee",
+          "recorded_at": null,
+          "latency_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "attempts": 0,
+          "repaired": false,
+          "error": "no recorded fixture for this exact input (inference mode: fixture)"
+        },
+        {
+          "task": "thesislab.extract_evidence",
+          "prompt_version": "thesislab.extract.2026-12-18.2",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "6a03d5b0a2f93e89f2d6034de9697ae8da39f6b37cd4246c8ff62e37f62b08b0",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:49:15.800959Z",
+          "latency_ms": null,
+          "input_tokens": 2350,
+          "output_tokens": 129,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "thesislab.extract_evidence",
+          "prompt_version": "thesislab.extract.2026-12-18.2",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "a00e18476df62af3423b1b35f1a27602861abd6821943095fd685093fc554747",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:49:14.684081Z",
+          "latency_ms": null,
+          "input_tokens": 2369,
+          "output_tokens": 97,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "thesislab.extract_evidence",
+          "prompt_version": "thesislab.extract.2026-12-18.2",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "fa49c1f503b82afb8784d56a2f81aaa0a0cdd89009210c9abb349fcc755690e1",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:49:37.522168Z",
+          "latency_ms": null,
+          "input_tokens": 7110,
+          "output_tokens": 1750,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "thesislab.frame_question",
+          "prompt_version": "thesislab.frame.2026-12-18.1",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "c2bd67e1f8a13e739345b55b599ecf87400ee85cc7fbb2aeb12ecee563c3003f",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:49:12.168490Z",
+          "latency_ms": null,
+          "input_tokens": 2750,
+          "output_tokens": 1148,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        }
+      ]
+    },
+    "code_version": "f5bcb07bc0b3-dirty",
+    "config_fingerprint": "ab2b91f7f25b70ca",
+    "input_sha256": "d8bb62b1db184b3220aa65806dd0ee79ccf665bac6b081c579a0403080c2c3d2",
+    "rng_seed": 3636159153
+  },
+  "question": "Will colder-than-normal weather and storage conditions push the Henry Hub natural gas spot price above $3.50/MMBtu on December 31, 2026, and does the related Kalshi weekly natural gas contract offer a tradable edge?",
+  "hypothesis": "A heating-demand shock over the next two weeks tightens storage enough to lift Henry Hub spot above $3.50/MMBtu by year end.",
+  "target": {
+    "kind": "threshold",
+    "description": "EIA Henry Hub natural gas daily spot price (series NG.RNGWHHD.D) for December 31, 2026 is above 3.50 USD/MMBtu.",
+    "observable": {
+      "source": "eia",
+      "series": "NG.RNGWHHD.D",
+      "transform": "level",
+      "frequency": "daily",
+      "reference_period": null
+    },
+    "comparator": ">",
+    "threshold": 3.5,
+    "effective_threshold": 3.5,
+    "unit": "USD/MMBtu",
+    "resolution_time": "2026-12-31T23:00:00Z",
+    "resolution_source": "EIA Henry Hub Natural Gas Spot Price, daily (NG.RNGWHHD.D)",
+    "horizon_hours": 324.22,
+    "filled_by_model": [],
+    "ambiguities": [
+      "December 31 may be a holiday or non-trading day; EIA may not publish a spot price for that date, raising the question of whether the most recent available price is used instead.",
+      "The question conflates two separate resolution mechanisms: (1) EIA Henry Hub spot price on Dec 31 and (2) the Kalshi weekly contract which settles on Dec 18 via Pyth NATGAS feed—these are different dates, sources, and thresholds.",
+      "The question asks whether weather and storage 'push' the price above $3.50, implying a causal attribution that is not directly resolvable from price data alone.",
+      "The EIA series NG.RNGWHHD.D reports a daily spot price, but the exact time-of-day cutoff for that price is not specified in the input."
+    ]
+  },
+  "competing_hypotheses": [
+    "Storage 6% above the five-year average absorbs the weather shock without a price response",
+    "LNG feedgas and production changes dominate weather over a two-week window",
+    "(model-suggested) Mild or near-normal weather materializes, removing the heating-demand shock entirely",
+    "(model-suggested) Year-end trading thin liquidity and position squaring cause price moves unrelated to fundamentals"
+  ],
+  "probability": {
+    "lower": 0.1782,
+    "median": 0.3028,
+    "upper": 0.4635,
+    "level": 0.9,
+    "width": 0.2853,
+    "method": "log-pool + Bayesian LR update; Monte Carlo credible interval",
+    "within_acceptable_uncertainty": true
+  },
+  "combination_method": "Weighted logarithmic pooling of estimator families (weights = declared base × walk-forward skill, Dirichlet-perturbed), then Bayesian log-likelihood-ratio updates from adjustment families; 20000 seeded Monte Carlo draws (seed 3636159153).",
+  "model_averaging_alternative": {
+    "lower": 0.1862,
+    "median": 0.3042,
+    "upper": 0.4615,
+    "level": 0.9,
+    "width": 0.2754,
+    "method": "linear pool (model averaging) + same LR updates",
+    "within_acceptable_uncertainty": true
+  },
+  "signal_families": [
+    {
+      "family": "market_model",
+      "role": "estimator",
+      "status": "used",
+      "probability": {
+        "lower": 0.2962,
+        "median": 0.4099,
+        "upper": 0.5342,
+        "level": 0.9,
+        "width": 0.238,
+        "method": "family logit-normal 90% interval",
+        "within_acceptable_uncertainty": true
+      },
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.3887,
+      "method": "lognormal (GBM) with EWMA(0.94) volatility and 25%-shrunk momentum drift; parameter uncertainty sampled",
+      "inputs": [
+        {
+          "name": "spot",
+          "value": 3.29,
+          "unit": "USD/MMBtu",
+          "provenance": {
+            "source": "eia",
+            "endpoint": "https://api.eia.gov/v2/seriesid/NG.RNGWHHD.D?api_key=[REDACTED]&length=2500",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:46:49.827699Z",
+            "source_timestamp": "2026-12-15T00:00:00Z",
+            "data_status": "fixture",
+            "fixture_id": "eia/series_NG.RNGWHHD.D_len=2500.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "NG.RNGWHHD.D.value",
+            "raw_value": "3.29",
+            "content_sha256": "f5fffbdd5b6749243a9fd00c61b0a97bdebbdbb0d7ce36e8d7bf4b9f670a6cd2",
+            "note": null
+          }
+        }
+      ],
+      "rationale": "spot 3.29 vs strike 3.5 over 407.0 h with annualised vol 1.240",
+      "walk_forward": {
+        "family": "market_model",
+        "n_cases": 150,
+        "window": "2026-04-22 → 2026-11-19 (daily, horizon 17 step(s))",
+        "brier": 0.3078,
+        "log_loss": 0.8121,
+        "baseline": "expanding-window base rate",
+        "baseline_brier": 0.2295,
+        "baseline_log_loss": 0.6518,
+        "brier_skill": -0.341,
+        "positives": 53
+      },
+      "reason": null
+    },
+    {
+      "family": "macro_model",
+      "role": "estimator",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "target is not a transformed macro print"
+    },
+    {
+      "family": "prediction_market",
+      "role": "estimator",
+      "status": "unavailable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "supplied market(s) resolve at a different time than the target, so their prices are not estimates of this event (kept as context only): kalshi KXNATGASW-26DEC1817-T3.499 closes 2026-12-18T22:00:00+00:00"
+    },
+    {
+      "family": "historical_analogues",
+      "role": "estimator",
+      "status": "used",
+      "probability": {
+        "lower": 0.1826,
+        "median": 0.3842,
+        "upper": 0.6353,
+        "level": 0.9,
+        "width": 0.4527,
+        "method": "family logit-normal 90% interval",
+        "within_acceptable_uncertainty": false
+      },
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.6113,
+      "method": "Beta-Jeffreys posterior on the frequency of the same relative move over the same horizon (overlapping windows, effective n = n/steps) restricted to the same calendar months",
+      "inputs": [
+        {
+          "name": "history_points",
+          "value": 2499.0,
+          "unit": "observations",
+          "provenance": {
+            "source": "eia",
+            "endpoint": "https://api.eia.gov/v2/seriesid/NG.RNGWHHD.D?api_key=[REDACTED]&length=2500",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:46:49.827699Z",
+            "source_timestamp": "2026-12-15T00:00:00Z",
+            "data_status": "fixture",
+            "fixture_id": "eia/series_NG.RNGWHHD.D_len=2500.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "NG.RNGWHHD.D.value",
+            "raw_value": "3.29",
+            "content_sha256": "f5fffbdd5b6749243a9fd00c61b0a97bdebbdbb0d7ce36e8d7bf4b9f670a6cd2",
+            "note": "full history used"
+          }
+        }
+      ],
+      "rationale": "72 of 187 historical windows met the condition (effective n 11.0)",
+      "walk_forward": null,
+      "reason": null
+    },
+    {
+      "family": "funding_liquidity",
+      "role": "adjustment",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "no perpetual venues supplied"
+    },
+    {
+      "family": "physical_constraints",
+      "role": "adjustment",
+      "status": "used",
+      "probability": null,
+      "log_likelihood_ratio": -0.4055,
+      "log_lr_range": [
+        -0.6082,
+        -0.2027
+      ],
+      "weight": 0.0,
+      "method": "log LR = 0.25·(HDD anomaly/10%) − 0.2·(storage surplus/5%), capped at ±ln 1.5; range 0.5×–1.5× of the point effect (judgmental coefficients, no walk-forward)",
+      "inputs": [
+        {
+          "name": "New York HDD 2026-12-18→2026-12-23 (forecast)",
+          "value": 123.5,
+          "unit": "°F-days",
+          "provenance": {
+            "source": "noaa",
+            "endpoint": "https://api.weather.gov/gridpoints/OKX/34,45/forecast",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:46:49.515927Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "noaa/forecast_40.7789_-73.9692.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "periods[].temperature",
+            "raw_value": "6 days",
+            "content_sha256": "6049d937cfe821ed6d42fbe854a7c810459ad20c587ed265e9d4bf8a302f6637",
+            "note": "HDD = max(0, 65 − (day high + night low)/2)"
+          }
+        },
+        {
+          "name": "New York normal HDD (1991-2020, same days)",
+          "value": 163.5,
+          "unit": "°F-days",
+          "provenance": {
+            "source": "ncei",
+            "endpoint": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-daily-1991-2020&stations=USW00094728&startDate=2010-01-01&endDate=2010-12-31&dataTypes=DLY-HTDD-NORMAL,DLY-TAVG-NORMAL&format=json",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:46:49.844523Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "ncei/normals-daily_USW00094728.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "DLY-HTDD-NORMAL",
+            "raw_value": "6 days",
+            "content_sha256": "c9fd9b5d5bdccd67f2f5416fef4e1e0476499464ac1d2367434e8729ea7d61eb",
+            "note": null
+          }
+        },
+        {
+          "name": "Chicago HDD 2026-12-18→2026-12-24 (forecast)",
+          "value": 187.0,
+          "unit": "°F-days",
+          "provenance": {
+            "source": "noaa",
+            "endpoint": "https://api.weather.gov/gridpoints/LOT/66,77/forecast",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:46:49.520719Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "noaa/forecast_41.9786_-87.9048.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "periods[].temperature",
+            "raw_value": "7 days",
+            "content_sha256": "8dcfe27363346b875404e98fb472c1f5732e57f5558c3d426a456a0cc46e6761",
+            "note": "HDD = max(0, 65 − (day high + night low)/2)"
+          }
+        },
+        {
+          "name": "Chicago normal HDD (1991-2020, same days)",
+          "value": 251.4,
+          "unit": "°F-days",
+          "provenance": {
+            "source": "ncei",
+            "endpoint": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-daily-1991-2020&stations=USW00094846&startDate=2010-01-01&endDate=2010-12-31&dataTypes=DLY-HTDD-NORMAL,DLY-TAVG-NORMAL&format=json",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:46:49.772564Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "ncei/normals-daily_USW00094846.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "DLY-HTDD-NORMAL",
+            "raw_value": "7 days",
+            "content_sha256": "7fc47be9ddc1bd99fa36b560f0efd85c2d6dffb469cd89a4b815d85e03efede8",
+            "note": null
+          }
+        },
+        {
+          "name": "Philadelphia HDD 2026-12-18→2026-12-23 (forecast)",
+          "value": 123.0,
+          "unit": "°F-days",
+          "provenance": {
+            "source": "noaa",
+            "endpoint": "https://api.weather.gov/gridpoints/PHI/48,75/forecast",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:46:49.722079Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "noaa/forecast_39.8733_-75.2268.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "periods[].temperature",
+            "raw_value": "6 days",
+            "content_sha256": "e58982e9633f4fea6d04e2766bf7c89daa2fceafe663322e027873dfb548f1bc",
+            "note": "HDD = max(0, 65 − (day high + night low)/2)"
+          }
+        },
+        {
+          "name": "Philadelphia normal HDD (1991-2020, same days)",
+          "value": 165.6,
+          "unit": "°F-days",
+          "provenance": {
+            "source": "ncei",
+            "endpoint": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-daily-1991-2020&stations=USW00013739&startDate=2010-01-01&endDate=2010-12-31&dataTypes=DLY-HTDD-NORMAL,DLY-TAVG-NORMAL&format=json",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:46:50.087035Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "ncei/normals-daily_USW00013739.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "DLY-HTDD-NORMAL",
+            "raw_value": "6 days",
+            "content_sha256": "bf264167973aaa1c5c0bd52b27334e94fed960100c2582ec2a83bd99b81e40c1",
+            "note": null
+          }
+        },
+        {
+          "name": "Boston HDD 2026-12-18→2026-12-23 (forecast)",
+          "value": 140.0,
+          "unit": "°F-days",
+          "provenance": {
+            "source": "noaa",
+            "endpoint": "https://api.weather.gov/gridpoints/BOX/73,101/forecast",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:46:49.987590Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "noaa/forecast_42.3606_-71.0097.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "periods[].temperature",
+            "raw_value": "6 days",
+            "content_sha256": "7f44065e383225cc6d3a374e9d0c1c069ebb9a7f3d94af54e70cd874653197ae",
+            "note": "HDD = max(0, 65 − (day high + night low)/2)"
+          }
+        },
+        {
+          "name": "Boston normal HDD (1991-2020, same days)",
+          "value": 183.3,
+          "unit": "°F-days",
+          "provenance": {
+            "source": "ncei",
+            "endpoint": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-daily-1991-2020&stations=USW00014739&startDate=2010-01-01&endDate=2010-12-31&dataTypes=DLY-HTDD-NORMAL,DLY-TAVG-NORMAL&format=json",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:46:50.049674Z",
+            "source_timestamp": null,
+            "data_status": "fixture",
+            "fixture_id": "ncei/normals-daily_USW00014739.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "DLY-HTDD-NORMAL",
+            "raw_value": "6 days",
+            "content_sha256": "d2e40886b82f4c65c94e4a3c3c486856fffc3f3e77691c7feac24d645a81ab45",
+            "note": null
+          }
+        },
+        {
+          "name": "working gas in storage (lower 48)",
+          "value": 3756.0,
+          "unit": "Bcf",
+          "provenance": {
+            "source": "eia",
+            "endpoint": "https://ir.eia.gov/ngs/wngsr.json",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:46:49.573498Z",
+            "source_timestamp": "2026-12-11T00:00:00Z",
+            "data_status": "fixture",
+            "fixture_id": "eia/storage_weekly_lower48.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "total lower 48",
+            "raw_value": "3756.0",
+            "content_sha256": "cddc4363ae4de03a7fd6759707a941feb9c2f7f8d74085f0a50e085402268aef",
+            "note": null
+          }
+        },
+        {
+          "name": "5-year average for the same week",
+          "value": 3537.0,
+          "unit": "Bcf",
+          "provenance": {
+            "source": "eia",
+            "endpoint": "https://ir.eia.gov/ngs/wngsr.json",
+            "document": null,
+            "retrieved_at": "2026-12-18T10:46:49.573498Z",
+            "source_timestamp": "2026-12-11T00:00:00Z",
+            "data_status": "fixture",
+            "fixture_id": "eia/storage_weekly_lower48.json",
+            "synthetic": false,
+            "cache_age_seconds": null,
+            "raw_field": "calculated.5yr-avg",
+            "raw_value": "3537.0",
+            "content_sha256": "cddc4363ae4de03a7fd6759707a941feb9c2f7f8d74085f0a50e085402268aef",
+            "note": null
+          }
+        }
+      ],
+      "rationale": "HDD anomaly -25.0%; storage vs 5-yr avg +6.2%",
+      "walk_forward": null,
+      "reason": null
+    },
+    {
+      "family": "literature",
+      "role": "adjustment",
+      "status": "unavailable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "4 evidence item(s) extracted but none graded above D with a direction"
+    },
+    {
+      "family": "company_industry",
+      "role": "adjustment",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "no relevant evidence extracted"
+    },
+    {
+      "family": "prior",
+      "role": "estimator",
+      "status": "not_applicable",
+      "probability": null,
+      "log_likelihood_ratio": null,
+      "log_lr_range": null,
+      "weight": 0.0,
+      "method": "—",
+      "inputs": [],
+      "rationale": "",
+      "walk_forward": null,
+      "reason": "no prior supplied"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "family": "literature",
+      "citation": {
+        "source_id": "arxiv:2406.16400v2",
+        "title": "Stochastic Path-Dependent Volatility Models for Price-Storage Dynamics in Natural Gas Markets and Discrete-Time Swing Option Pricing",
+        "authors": [
+          "Jinniao Qiu",
+          "Antony Ware",
+          "Yang Yang"
+        ],
+        "year": 2024,
+        "venue": "arXiv q-fin.MF",
+        "url": "https://arxiv.org/abs/2406.16400v2",
+        "doi": null,
+        "arxiv_id": "2406.16400v2",
+        "text_basis": "full_text"
+      },
+      "claim": "Natural gas prices exhibit high volatility and potentially contain 'roughness' (fractal-like irregular behavior), which is relevant for modeling the distribution and tails of price dynamics.",
+      "passage": "Natural gas prices are in general quite volatile and potentially contain \"roughness\".",
+      "passage_verified": true,
+      "evidence_type": "descriptive",
+      "identification": "descriptive_statistics",
+      "direction": "neutral",
+      "grade": "C",
+      "log_likelihood_ratio": 0.0,
+      "sample": "NGX Phys FP [CA/GJ] TCPL - Empress - Daily, Jan 2019 - Dec 2022",
+      "assumptions": [
+        "Observations from Canadian natural gas daily prices generalize to broader natural gas market behavior"
+      ],
+      "limitations": [
+        "Based on Canadian market data (NGX), not Henry Hub directly",
+        "Qualitative observation, not a quantitative estimate of roughness"
+      ],
+      "interpretation": "High volatility and roughness in natural gas prices implies wide distributional tails, meaning the probability of being above or below a given threshold like $3.50 is subject to substantial uncertainty. This informs distributional modeling but does not indicate a directional effect.",
+      "provenance": {
+        "source": "arxiv_pdf",
+        "endpoint": "https://arxiv.org/pdf/2406.16400v2",
+        "document": "https://arxiv.org/abs/2406.16400v2",
+        "retrieved_at": "2026-12-18T10:46:59.354275Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "arxiv_pdf/fulltext_2406.16400v2.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "d395c995fd51ea5a1692d047cfa396e1c42bf7519c83ba6a3569d9b0ab249a30",
+        "note": "claim 1 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E2",
+      "family": "literature",
+      "citation": {
+        "source_id": "arxiv:2406.16400v2",
+        "title": "Stochastic Path-Dependent Volatility Models for Price-Storage Dynamics in Natural Gas Markets and Discrete-Time Swing Option Pricing",
+        "authors": [
+          "Jinniao Qiu",
+          "Antony Ware",
+          "Yang Yang"
+        ],
+        "year": 2024,
+        "venue": "arXiv q-fin.MF",
+        "url": "https://arxiv.org/abs/2406.16400v2",
+        "doi": null,
+        "arxiv_id": "2406.16400v2",
+        "text_basis": "full_text"
+      },
+      "claim": "Underground natural gas storage levels have a significant impact on price dynamics, with spot prices more responsive to fundamentals when storage is low.",
+      "passage": "They concluded that spot prices were more responsive to economic fundamentals when storage was low, and that the level of underground natural gas storage had a significant impact on the relationship between spot and future prices.",
+      "passage_verified": true,
+      "evidence_type": "causal",
+      "identification": "time_series_econometric",
+      "direction": "neutral",
+      "grade": "B",
+      "log_likelihood_ratio": 0.0,
+      "sample": "U.S. natural gas market (citing Rubaszek and Uddin)",
+      "assumptions": [
+        "Storage-price relationship is a persistent structural feature of U.S. natural gas markets"
+      ],
+      "limitations": [
+        "This is a cited result from another paper, not directly estimated in this document",
+        "No specific quantitative estimates provided here"
+      ],
+      "interpretation": "Storage levels are a key driver of natural gas price dynamics. When storage is low, prices tend to be more sensitive to supply/demand fundamentals, which could push prices higher. This identifies a mechanism relevant to whether Henry Hub exceeds $3.50 but does not predict a specific direction for end-2026.",
+      "provenance": {
+        "source": "arxiv_pdf",
+        "endpoint": "https://arxiv.org/pdf/2406.16400v2",
+        "document": "https://arxiv.org/abs/2406.16400v2",
+        "retrieved_at": "2026-12-18T10:46:59.354275Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "arxiv_pdf/fulltext_2406.16400v2.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "d395c995fd51ea5a1692d047cfa396e1c42bf7519c83ba6a3569d9b0ab249a30",
+        "note": "claim 2 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E3",
+      "family": "literature",
+      "citation": {
+        "source_id": "arxiv:2406.16400v2",
+        "title": "Stochastic Path-Dependent Volatility Models for Price-Storage Dynamics in Natural Gas Markets and Discrete-Time Swing Option Pricing",
+        "authors": [
+          "Jinniao Qiu",
+          "Antony Ware",
+          "Yang Yang"
+        ],
+        "year": 2024,
+        "venue": "arXiv q-fin.MF",
+        "url": "https://arxiv.org/abs/2406.16400v2",
+        "doi": null,
+        "arxiv_id": "2406.16400v2",
+        "text_basis": "full_text"
+      },
+      "claim": "The proposed stochastic path-dependent volatility model incorporates mean-reversion in log-prices and path-dependent volatility driven by storage dynamics, capturing price-storage interplay in natural gas markets.",
+      "passage": "A possible mean-reverting behaviour is embedded into the log-price if λ > 0.",
+      "passage_verified": true,
+      "evidence_type": "descriptive",
+      "identification": "structural_model",
+      "direction": "neutral",
+      "grade": "C",
+      "log_likelihood_ratio": 0.0,
+      "sample": "NGX daily prices and Weekly Average Mountain Region Natural Gas Working Underground Storage, Jan 2019 - Dec 2022",
+      "assumptions": [
+        "Log-price follows mean-reverting dynamics with path-dependent volatility",
+        "Storage dynamics and price volatility are interlinked"
+      ],
+      "limitations": [
+        "Model is calibrated to Canadian natural gas data, not Henry Hub",
+        "No forecasts or price level predictions are produced in this paper"
+      ],
+      "interpretation": "Mean-reversion in log-prices suggests prices tend to revert toward a long-run level, which is relevant for modeling the probability of exceeding a threshold at a future date. However, the paper does not estimate or report what that mean-reversion level is for Henry Hub.",
+      "provenance": {
+        "source": "arxiv_pdf",
+        "endpoint": "https://arxiv.org/pdf/2406.16400v2",
+        "document": "https://arxiv.org/abs/2406.16400v2",
+        "retrieved_at": "2026-12-18T10:46:59.354275Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "arxiv_pdf/fulltext_2406.16400v2.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "d395c995fd51ea5a1692d047cfa396e1c42bf7519c83ba6a3569d9b0ab249a30",
+        "note": "claim 3 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E4",
+      "family": "literature",
+      "citation": {
+        "source_id": "arxiv:2406.16400v2",
+        "title": "Stochastic Path-Dependent Volatility Models for Price-Storage Dynamics in Natural Gas Markets and Discrete-Time Swing Option Pricing",
+        "authors": [
+          "Jinniao Qiu",
+          "Antony Ware",
+          "Yang Yang"
+        ],
+        "year": 2024,
+        "venue": "arXiv q-fin.MF",
+        "url": "https://arxiv.org/abs/2406.16400v2",
+        "doi": null,
+        "arxiv_id": "2406.16400v2",
+        "text_basis": "full_text"
+      },
+      "claim": "U.S. natural gas prices have been on an upward trend with crude oil prices but with considerably independent movements, and the relationship is conditioned by weather, seasonality, storage, and Gulf of Mexico production shut-ins.",
+      "passage": "U.S. natural gas prices have been on an upward trend with crude oil prices but with considerably independent movements. Natural gas analysts generally rely on weather and inventories as main drivers of natural gas prices.",
+      "passage_verified": true,
+      "evidence_type": "descriptive",
+      "identification": "descriptive_statistics",
+      "direction": "neutral",
+      "grade": "C",
+      "log_likelihood_ratio": 0.0,
+      "sample": "U.S. natural gas market (citing Brown and Yücel)",
+      "assumptions": [
+        "Multiple fundamental factors jointly determine natural gas prices"
+      ],
+      "limitations": [
+        "Cited from other literature, not directly estimated",
+        "No quantitative relationship specified"
+      ],
+      "interpretation": "This identifies the key fundamental drivers (oil prices, weather, storage, seasonality) of U.S. natural gas prices. These drivers determine whether Henry Hub will be above $3.50 at end-2026, but the paper provides no forecasts of these drivers.",
+      "provenance": {
+        "source": "arxiv_pdf",
+        "endpoint": "https://arxiv.org/pdf/2406.16400v2",
+        "document": "https://arxiv.org/abs/2406.16400v2",
+        "retrieved_at": "2026-12-18T10:46:59.354275Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "arxiv_pdf/fulltext_2406.16400v2.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "d395c995fd51ea5a1692d047cfa396e1c42bf7519c83ba6a3569d9b0ab249a30",
+        "note": "claim 4 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    }
+  ],
+  "strongest_opposing_evidence": [],
+  "assumptions": [
+    {
+      "assumption_id": "A1",
+      "text": "Signal families are conditionally independent given the target after declared weighting; correlated literature is discounted geometrically.",
+      "kind": "model",
+      "source_id": null
+    },
+    {
+      "assumption_id": "A2",
+      "text": "Prediction markets are one prior among several, never ground truth; a market that settles on a different definition gets half weight and wider uncertainty and is never traded.",
+      "kind": "model",
+      "source_id": null
+    },
+    {
+      "assumption_id": "A3",
+      "text": "The probability range is the central credible interval of the Monte Carlo posterior, not a frequentist confidence interval.",
+      "kind": "model",
+      "source_id": null
+    },
+    {
+      "assumption_id": "A4",
+      "text": "Prices follow a lognormal diffusion over the horizon; jumps and volatility regime shifts are represented only through parameter uncertainty.",
+      "kind": "model",
+      "source_id": null
+    },
+    {
+      "assumption_id": "A5",
+      "text": "Observations from Canadian natural gas daily prices generalize to broader natural gas market behavior",
+      "kind": "extracted",
+      "source_id": "arxiv:2406.16400v2"
+    },
+    {
+      "assumption_id": "A6",
+      "text": "Storage-price relationship is a persistent structural feature of U.S. natural gas markets",
+      "kind": "extracted",
+      "source_id": "arxiv:2406.16400v2"
+    },
+    {
+      "assumption_id": "A7",
+      "text": "Log-price follows mean-reverting dynamics with path-dependent volatility",
+      "kind": "extracted",
+      "source_id": "arxiv:2406.16400v2"
+    },
+    {
+      "assumption_id": "A8",
+      "text": "Storage dynamics and price volatility are interlinked",
+      "kind": "extracted",
+      "source_id": "arxiv:2406.16400v2"
+    },
+    {
+      "assumption_id": "A9",
+      "text": "Multiple fundamental factors jointly determine natural gas prices",
+      "kind": "extracted",
+      "source_id": "arxiv:2406.16400v2"
+    }
+  ],
+  "equations": [
+    {
+      "equation_id": "M1",
+      "expression": "logit P = Σᵢ wᵢ·logit pᵢ + Σⱼ ℓⱼ",
+      "meaning": "posterior log-odds: weighted log pool of estimator families plus log likelihood ratios of adjustment families",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M2",
+      "expression": "wᵢ ∝ w₀ᵢ·clip(1 + BSSᵢ, 0.25, 2), w ~ Dirichlet(60·w)",
+      "meaning": "weights from declared base weights and walk-forward Brier skill, with weight uncertainty",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M3",
+      "expression": "P(S_T > K) = Φ((ln(S₀/K) + (μ − σ²/2)τ) / (σ√τ))",
+      "meaning": "lognormal price model; σ from EWMA(0.94), μ = 0.25 × trailing 30-period drift",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M4",
+      "expression": "p ~ Beta(k_eff + ½, n_eff − k_eff + ½), n_eff = n / h",
+      "meaning": "base rate of the same relative move over the same horizon",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M5",
+      "expression": "ℓ_phys = 0.25·(ΔHDD%/10) − 0.20·(storage surplus%/5), |ℓ| ≤ ln 1.5",
+      "meaning": "weather-driven demand and storage tightness (sign flips for downside targets)",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M6",
+      "expression": "f* = (p − c)/(1 − c), f = min(k·f*, f_max)",
+      "meaning": "fractional Kelly at the conservative probability bound",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M7",
+      "expression": "CE = u⁻¹(p·u(W + n(1−c)) + (1−p)·u(W − n·c)) − W, u CRRA(γ)",
+      "meaning": "expected-utility check",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "Q1",
+      "expression": "dS(t) = (µ(t) − λS(t))dt + σ(t)dW(t), σ(t) = f(t, X(t), h((S)_t) + S(t) − S(0))",
+      "meaning": "The log-price S(t) follows mean-reverting dynamics with drift depending on a mean-reversion parameter λ and stochastic path-dependent volatility σ(t) that depends on time, a storage deviation process X(t), and a path-dependent function h of past log-prices.",
+      "kind": "extracted",
+      "citation_id": "arxiv:2406.16400v2",
+      "passage_verified": true
+    },
+    {
+      "equation_id": "Q2",
+      "expression": "S^α_t := ∫_0^t k_α(t, u) S(u) du 1_{t>0} + S(0) 1_{t=0}",
+      "meaning": "A weighted moving average of past log-prices using an α-parameterized power-law kernel, which introduces path-dependence and captures both short and long memory in price dynamics.",
+      "kind": "extracted",
+      "citation_id": "arxiv:2406.16400v2",
+      "passage_verified": false
+    },
+    {
+      "equation_id": "Q3",
+      "expression": "h(S_t) := (1 − α) ∫_0^t (S(u) − S(t)) / (t^{1−α}(t − u)^α) du",
+      "meaning": "The relative log-price level function that measures how far the current log-price is from its weighted historical average, serving as the source of path-dependence in the volatility model.",
+      "kind": "extracted",
+      "citation_id": "arxiv:2406.16400v2",
+      "passage_verified": false
+    }
+  ],
+  "scenario_tree": [
+    {
+      "node_id": "S1",
+      "label": "all simulated states",
+      "condition": "unconditional posterior",
+      "branch_probability": 1.0,
+      "event_probability": {
+        "lower": 0.1782,
+        "median": 0.3028,
+        "upper": 0.4635,
+        "level": 0.9,
+        "width": 0.2853,
+        "method": "posterior",
+        "within_acceptable_uncertainty": true
+      },
+      "driver": "historical_analogues",
+      "children": [
+        {
+          "node_id": "S1.1",
+          "label": "low historical analogues",
+          "condition": "historical_analogues draw in its lowest tercile",
+          "branch_probability": 0.3333,
+          "event_probability": {
+            "lower": 0.1509,
+            "median": 0.2273,
+            "upper": 0.298,
+            "level": 0.9,
+            "width": 0.1471,
+            "method": "posterior draws within the branch",
+            "within_acceptable_uncertainty": true
+          },
+          "driver": "historical_analogues",
+          "children": []
+        },
+        {
+          "node_id": "S1.2",
+          "label": "base historical analogues",
+          "condition": "historical_analogues draw in its middle tercile",
+          "branch_probability": 0.3333,
+          "event_probability": {
+            "lower": 0.2418,
+            "median": 0.303,
+            "upper": 0.3742,
+            "level": 0.9,
+            "width": 0.1324,
+            "method": "posterior draws within the branch",
+            "within_acceptable_uncertainty": true
+          },
+          "driver": "historical_analogues",
+          "children": []
+        },
+        {
+          "node_id": "S1.3",
+          "label": "high historical analogues",
+          "condition": "historical_analogues draw in its highest tercile",
+          "branch_probability": 0.3333,
+          "event_probability": {
+            "lower": 0.3064,
+            "median": 0.3928,
+            "upper": 0.5124,
+            "level": 0.9,
+            "width": 0.206,
+            "method": "posterior draws within the branch",
+            "within_acceptable_uncertainty": true
+          },
+          "driver": "historical_analogues",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "ablation": [
+    {
+      "removed_family": "market_model",
+      "median": 0.2907,
+      "lower": 0.1277,
+      "upper": 0.5394,
+      "width": 0.4117,
+      "width_change": 0.1264,
+      "decision": "no_position",
+      "decision_changed": false
+    },
+    {
+      "removed_family": "historical_analogues",
+      "median": 0.3153,
+      "lower": 0.213,
+      "upper": 0.4409,
+      "width": 0.2278,
+      "width_change": -0.0575,
+      "decision": "no_position",
+      "decision_changed": false
+    },
+    {
+      "removed_family": "physical_constraints",
+      "median": 0.3964,
+      "lower": 0.2506,
+      "upper": 0.5564,
+      "width": 0.3059,
+      "width_change": 0.0206,
+      "decision": "no_position",
+      "decision_changed": false
+    }
+  ],
+  "sensitivity": [
+    {
+      "parameter": "weight[market_model]",
+      "change": "×0.5",
+      "median": 0.3008,
+      "lower": 0.1592,
+      "upper": 0.4929
+    },
+    {
+      "parameter": "weight[market_model]",
+      "change": "×2",
+      "median": 0.3081,
+      "lower": 0.1983,
+      "upper": 0.441
+    },
+    {
+      "parameter": "weight[historical_analogues]",
+      "change": "×0.5",
+      "median": 0.3081,
+      "lower": 0.1983,
+      "upper": 0.441
+    },
+    {
+      "parameter": "weight[historical_analogues]",
+      "change": "×2",
+      "median": 0.3008,
+      "lower": 0.1592,
+      "upper": 0.4929
+    },
+    {
+      "parameter": "log_lr[physical_constraints]",
+      "change": "×0",
+      "median": 0.3964,
+      "lower": 0.2506,
+      "upper": 0.5564
+    },
+    {
+      "parameter": "log_lr[physical_constraints]",
+      "change": "×2",
+      "median": 0.2244,
+      "lower": 0.118,
+      "upper": 0.3816
+    },
+    {
+      "parameter": "market_model volatility",
+      "change": "×0.75",
+      "median": 0.304,
+      "lower": 0.1783,
+      "upper": 0.4646
+    },
+    {
+      "parameter": "market_model volatility",
+      "change": "×1.25",
+      "median": 0.3018,
+      "lower": 0.1769,
+      "upper": 0.4624
+    }
+  ],
+  "walk_forward": [
+    {
+      "family": "market_model",
+      "n_cases": 150,
+      "window": "2026-04-22 → 2026-11-19 (daily, horizon 17 step(s))",
+      "brier": 0.3078,
+      "log_loss": 0.8121,
+      "baseline": "expanding-window base rate",
+      "baseline_brier": 0.2295,
+      "baseline_log_loss": 0.6518,
+      "brier_skill": -0.341,
+      "positives": 53
+    }
+  ],
+  "market_comparison": {
+    "market": {
+      "venue": "kalshi",
+      "market_id": "KXNATGASW-26DEC1817-T3.499",
+      "title": "Will the natural gas close price be above 3.499 USD/MMBtu on December 18, 2026 at 5:00 PM EST?",
+      "settlement_text": "If the close price of the 1-minute candlestick for natural gas on December 18, 2026 at 5:00 PM EST is above 3.499 USD/MMBtu, then the market resolves to Yes. The settlement value is rounded to the nearest 3 decimal places. When confirming the settlement value, note the close price for the 1-minute candlestick at a given time is the price at the end of the immediately preceding one-minute interval. For example, the candlestick timestamped 4:59 PM reflects trading during 4:59:00 PM to 4:59:59 PM and closes at 5:00:00 PM. If no data is published by the specified source agency for the specified time, then the most recently available published data will be used to resolve the market.",
+      "same_event": false,
+      "same_event_reason": "market closes 2026-12-18T22:00:00+00:00 vs target resolution 2026-12-31T23:00:00+00:00; market strike 3.499 ≠ target threshold 3.5; The Kalshi market resolves on December 18, 2026 at 5:00 PM EST, whereas the target resolves on December 31, 2026—a 13-day difference.; The Kalshi market uses the Pyth NATGAS feed as its settlement source, whereas the target uses the EIA Henry Hub spot price series NG.RNGWHHD.D.; The Kalshi threshold is 3.499 USD/MMBtu (strictly above), whereas the target threshold is 3.50 USD/MMBtu—a minor but nonzero difference.",
+      "yes_bid": 0.0,
+      "yes_ask": 0.01,
+      "mid": 0.005,
+      "last": 0.01,
+      "volume": 212.37,
+      "depth_at_ask": 200.0,
+      "close_time": "2026-12-18T22:00:00Z",
+      "provenance": {
+        "source": "kalshi",
+        "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXNATGASW-26DEC1817-T3.499",
+        "document": "KXNATGASW-26DEC1817-T3.499",
+        "retrieved_at": "2026-12-18T10:46:49.504145Z",
+        "source_timestamp": "2026-12-11T22:00:02.632802Z",
+        "data_status": "fixture",
+        "fixture_id": "kalshi/market_KXNATGASW-26DEC1817-T3.499.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "yes_bid/yes_ask",
+        "raw_value": "0.0/0.01",
+        "content_sha256": "297561870de5b5cd6309299d1506856e3a9f2e11e7b089271c2a9abeb531b7f7",
+        "note": null
+      }
+    },
+    "model_lower": 0.1782,
+    "model_median": 0.3028,
+    "model_upper": 0.4635,
+    "fee_per_contract_yes": 0.0007,
+    "fee_per_contract_no": 0.0,
+    "slippage": 0.01,
+    "cost_yes": 0.0207,
+    "cost_no": null,
+    "edge_yes_conservative": 0.1575,
+    "edge_no_conservative": null
+  },
+  "decision": {
+    "action": "no_position",
+    "execution": "paper",
+    "venue": "kalshi",
+    "market_id": "KXNATGASW-26DEC1817-T3.499",
+    "contracts": 0,
+    "limit_price": null,
+    "cost": 0.0,
+    "max_loss": 0.0,
+    "expected_value": 0.0,
+    "expected_value_per_contract": null,
+    "certainty_equivalent_gain": null,
+    "kelly_fraction_full": null,
+    "kelly_fraction_applied": null,
+    "probability_used": null,
+    "reasons": [
+      "same_event: market closes 2026-12-18T22:00:00+00:00 vs target resolution 2026-12-31T23:00:00+00:00; market strike 3.499 ≠ target threshold 3.5; The Kalshi market resolves on December 18, 2026 at 5:00 PM EST, whereas the target resolves on December 31, 2026—a 13-day difference.; The Kalshi market uses the Pyth NATGAS feed as its settlement source, whereas the target uses the EIA Henry Hub spot price series NG.RNGWHHD.D.; The Kalshi threshold is 3.499 USD/MMBtu (strictly above), whereas the target threshold is 3.50 USD/MMBtu—a minor but nonzero difference.",
+      "demonstrated_skill: no non-market estimator beats the base rate out of sample; ThesisLab does not trade against a market on unproven models: market_model BSS -0.341"
+    ],
+    "checks": [
+      {
+        "name": "interval_width",
+        "passed": true,
+        "detail": "width 0.285 vs acceptable 0.350"
+      },
+      {
+        "name": "decision_deadline",
+        "passed": true,
+        "detail": "as_of 2026-12-18T10:46:42+00:00 vs deadline 2026-12-18T21:00:00+00:00"
+      },
+      {
+        "name": "same_event",
+        "passed": false,
+        "detail": "market closes 2026-12-18T22:00:00+00:00 vs target resolution 2026-12-31T23:00:00+00:00; market strike 3.499 ≠ target threshold 3.5; The Kalshi market resolves on December 18, 2026 at 5:00 PM EST, whereas the target resolves on December 31, 2026—a 13-day difference.; The Kalshi market uses the Pyth NATGAS feed as its settlement source, whereas the target uses the EIA Henry Hub spot price series NG.RNGWHHD.D.; The Kalshi threshold is 3.499 USD/MMBtu (strictly above), whereas the target threshold is 3.50 USD/MMBtu—a minor but nonzero difference."
+      },
+      {
+        "name": "market_open",
+        "passed": true,
+        "detail": "closes 2026-12-18T22:00:00+00:00"
+      },
+      {
+        "name": "edge_after_costs",
+        "passed": true,
+        "detail": "best conservative edge 0.1575 vs required 0.03"
+      },
+      {
+        "name": "demonstrated_skill",
+        "passed": false,
+        "detail": "no non-market estimator beats the base rate out of sample; ThesisLab does not trade against a market on unproven models: market_model BSS -0.341"
+      }
+    ]
+  },
+  "limitations": [
+    "5 document(s) had metadata only (no abstract or text) and were not used as evidence: Natural Gas Price Elasticities and Optimal Cost Recovery Under Consumer Heteroge; The Allocative Cost of Price Ceilings in the U.S. Residential Market for Natural; Responses to Extreme Price Changes: Evidence from the Residential Demand for Nat",
+    "physical inputs: New York: no GHCND observations published after the storage week ending 2026-12-11 (GHCND lags about a week); forecast days only; Chicago: no GHCND observations published after the storage week ending 2026-12-11 (GHCND lags about a week); forecast days only; Philadelphia: no GHCND observations published after the storage week ending 2026-12-11 (GHCND lags about a week); forecast days only; Boston: no GHCND observations published after the storage week ending 2026-12-11 (GHCND lags about a week); forecast days only"
+  ],
+  "invalidation_conditions": [
+    {
+      "condition_id": "I1",
+      "description": "Spot crosses the level at which the market model alone matches the market mid probability (0.005).",
+      "metric": "NG.RNGWHHD.D price",
+      "comparator": "<",
+      "threshold": 1.7573,
+      "current_value": 3.29
+    },
+    {
+      "condition_id": "I2",
+      "description": "Market YES ask falls below the model's lower bound minus costs, or YES bid rises above the upper bound: the model–market gap that motivates the view has changed sign.",
+      "metric": "kalshi KXNATGASW-26DEC1817-T3.499 yes_bid",
+      "comparator": ">",
+      "threshold": 0.4635,
+      "current_value": 0.0
+    },
+    {
+      "condition_id": "I3",
+      "description": "The weighted NOAA heating-degree-day anomaly changes sign on the next forecast update.",
+      "metric": "weighted HDD anomaly (%)",
+      "comparator": ">",
+      "threshold": 0.0,
+      "current_value": -25.0
+    }
+  ],
+  "monitoring_triggers": [
+    {
+      "trigger_id": "T1",
+      "description": "Re-run when the decision market quote moves materially.",
+      "source": "kalshi KXNATGASW-26DEC1817-T3.499",
+      "metric": "yes mid",
+      "condition": "|Δ mid| ≥ 0.05 since this dossier",
+      "action": "re-run ThesisLab; re-check edge after costs"
+    },
+    {
+      "trigger_id": "T2",
+      "description": "New EIA Weekly Natural Gas Storage Report.",
+      "source": "EIA ir.eia.gov/ngs/wngsr.json",
+      "metric": "net change vs 5-year average",
+      "condition": "every Thursday 10:30 ET release",
+      "action": "update the physical family and re-run"
+    },
+    {
+      "trigger_id": "T3",
+      "description": "NOAA forecast update changes the weighted HDD anomaly.",
+      "source": "api.weather.gov",
+      "metric": "weighted HDD anomaly",
+      "condition": "|Δ| ≥ 5 percentage points",
+      "action": "re-run the physical family"
+    },
+    {
+      "trigger_id": "T4",
+      "description": "Decision deadline approaching.",
+      "source": "clock",
+      "metric": "hours to decision deadline",
+      "condition": "≤ 24 h",
+      "action": "final re-run before the deadline"
+    }
+  ],
+  "forecast_record": {
+    "forecast_id": "tl-529b1c4a9110ed3ca42a",
+    "issued_at": "2026-12-18T10:46:42Z",
+    "question": "Will colder-than-normal weather and storage conditions push the Henry Hub natural gas spot price above $3.50/MMBtu on December 31, 2026, and does the related Kalshi weekly natural gas contract offer a tradable edge?",
+    "resolution_definition": "EIA Henry Hub natural gas daily spot price (series NG.RNGWHHD.D) for December 31, 2026 is above 3.50 USD/MMBtu.",
+    "resolution_time": "2026-12-31T23:00:00Z",
+    "resolution_source": "EIA Henry Hub Natural Gas Spot Price, daily (NG.RNGWHHD.D)",
+    "lower": 0.1782,
+    "median": 0.3028,
+    "upper": 0.4635,
+    "level": 0.9,
+    "scoring_probability": 0.3028,
+    "market_probability_at_issue": 0.005,
+    "model_version": "thesislab-model-2026.12.18",
+    "evidence_sha256": "68e962934e2b24a34efc6ca7bdbf0e1743b2c2fc4cdc947fe161e095db17a4bd",
+    "status": "open"
+  },
+  "narrative": {
+    "text": "The probability that the EIA Henry Hub natural gas spot price exceeds $3.50/MMBtu on December 31, 2026 is estimated at roughly 18%–46% (median ~30%). Current spot is $3.29 with annualized volatility of ~1.24 and a horizon of ~407 hours. Historical analogues show 72 of 187 windows meeting the condition (effective n 11). Physical constraints are bearish: HDD anomaly is −25% and storage surplus is +6.2% vs. the 5-year average. The related Kalshi contract (KXNATGASW-26DEC1817-T3.499) is not the same event due to differing resolution dates, price feeds, and thresholds. No position is recommended because no non-market estimator beats the base rate out of sample (market model BSS −0.341).\n\nThe root scenario encompasses all simulated states, yielding a 90% credible interval of 17.8%–46.4% (median 30.3%) for the price exceeding $3.50. This blends the market model (weight 0.389, point probability ~41.0%) with historical analogues (weight 0.611, median ~38.4%), adjusted downward by bearish physical constraints (log-LR −0.41).\n\nThe low historical-analogue branch (1/3 probability) represents outcomes where historical patterns most unfavorable to price appreciation apply. The probability range narrows to 15.1%–29.8% (median ~22.7%), reflecting periods where similar spot-to-strike gaps and volatility regimes rarely produced an upside breach.\n\nThe base historical-analogue branch (1/3 probability) represents the central historical tendency. The range is 24.2%–37.4% (median ~30.3%), closely matching the overall median and reflecting typical seasonal and volatility conditions.\n\nThe high historical-analogue branch (1/3 probability) captures scenarios where historical analogues most favorable to price appreciation apply. The range widens to 30.6%–51.2% (median ~39.3%), reflecting episodes of tighter supply, colder weather, or demand shocks that pushed prices above comparable thresholds.\n\nThe strongest bearish signals come from physical constraints: the weighted NOAA heating-degree-day anomaly stands at −25% (evidence from family physical_constraints, log-LR −0.41), indicating substantially warmer-than-normal conditions that suppress heating demand. Storage is +6.2% above the 5-year average, further easing supply-side pressure. Evidence E2 (grade B) confirms that spot prices are more responsive to fundamentals when storage is low—the current surplus works against a price spike. Additionally, the market model's walk-forward Brier Skill Score is −0.341 over 150 cases (53 positives), meaning it underperforms the expanding-window base rate out of sample, providing no demonstrated forecasting edge. The Kalshi market prices YES at only $0.01 (mid $0.005), suggesting the market assigns very low probability to breaching $3.499 by December 18.\n\nThe view would shift bullish if: (1) the weighted HDD anomaly turns positive (invalidation condition I3, current −25%, threshold >0%), signaling a return to colder-than-normal weather that would boost heating demand; (2) the spot price moves materially toward the $3.50 strike—the market model alone would match the Kalshi mid only if spot fell below ~$1.76 (I1), which is extremely unlikely, so upward spot movement toward $3.50 would narrow the gap; (3) the Kalshi YES bid rises above ~0.46 (I2), indicating the market is repricing toward the model range; or (4) storage surplus reverses to a deficit versus the 5-year average, which per evidence E2 would make spot prices more responsive to bullish fundamentals. Any combination of a cold snap plus storage draws could meaningfully raise the probability above the current 30% median.",
+    "source": "fixture",
+    "grounding": "verified",
+    "ungrounded_numbers": [],
+    "note": null
+  },
+  "sources": [
+    {
+      "source": "arxiv",
+      "resource": "ids:2010.06227,2406.16400",
+      "status": "fixture",
+      "endpoint": "https://export.arxiv.org/api/query?id_list=2010.06227,2406.16400&max_results=2",
+      "retrieved_at": "2026-12-18T10:46:50.467725Z",
+      "latency_ms": null,
+      "fixture_id": "arxiv/ids_2010.06227_2406.16400.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "arxiv",
+      "resource": "search:(all:natural AND all:gas AND all:weather AND all:heating) OR (all:natural AND all:gas AND all:storage AND all:surprise):max=6",
+      "status": "fixture",
+      "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:natural+AND+all:gas+AND+all:weather+AND+all:heating%29+OR+%28all:natural+AND+all:gas+AND+all:storage+AND+all:surprise%29&start=0&max_results=6&sortBy=relevance",
+      "retrieved_at": "2026-12-18T10:46:53.477605Z",
+      "latency_ms": null,
+      "fixture_id": "arxiv/search_all_natural_AND_all_gas_AND_all_weather_AND_all_heating_OR_all_natural_AND_all_gas_AND_all_storage_AND_all_surprise_max=6.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "arxiv_pdf",
+      "resource": "fulltext:2010.06227v2",
+      "status": "fixture",
+      "endpoint": "https://arxiv.org/pdf/2010.06227v2",
+      "retrieved_at": "2026-12-18T10:46:56.483702Z",
+      "latency_ms": null,
+      "fixture_id": "arxiv_pdf/fulltext_2010.06227v2.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "arxiv_pdf",
+      "resource": "fulltext:2406.16400v2",
+      "status": "fixture",
+      "endpoint": "https://arxiv.org/pdf/2406.16400v2",
+      "retrieved_at": "2026-12-18T10:46:59.354275Z",
+      "latency_ms": null,
+      "fixture_id": "arxiv_pdf/fulltext_2406.16400v2.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "central_bank_research",
+      "resource": "feed:bis_wp",
+      "status": "fixture",
+      "endpoint": "https://www.bis.org/doclist/wppubls.rss",
+      "retrieved_at": "2026-12-18T10:47:03.907909Z",
+      "latency_ms": null,
+      "fixture_id": "central_bank_research/feed_bis_wp.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "central_bank_research",
+      "resource": "feed:ecb_wp",
+      "status": "fixture",
+      "endpoint": "https://www.ecb.europa.eu/rss/wppub.html",
+      "retrieved_at": "2026-12-18T10:47:03.095434Z",
+      "latency_ms": null,
+      "fixture_id": "central_bank_research/feed_ecb_wp.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "central_bank_research",
+      "resource": "feed:fed_feds",
+      "status": "fixture",
+      "endpoint": "https://www.federalreserve.gov/feeds/feds.xml",
+      "retrieved_at": "2026-12-18T10:47:02.053076Z",
+      "latency_ms": null,
+      "fixture_id": "central_bank_research/feed_fed_feds.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "central_bank_research",
+      "resource": "feed:fed_ifdp",
+      "status": "fixture",
+      "endpoint": "https://www.federalreserve.gov/feeds/ifdp.xml",
+      "retrieved_at": "2026-12-18T10:47:02.303952Z",
+      "latency_ms": null,
+      "fixture_id": "central_bank_research/feed_fed_ifdp.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "central_bank_research",
+      "resource": "feed:fed_notes",
+      "status": "fixture",
+      "endpoint": "https://www.federalreserve.gov/feeds/feds_notes.xml",
+      "retrieved_at": "2026-12-18T10:47:02.177879Z",
+      "latency_ms": null,
+      "fixture_id": "central_bank_research/feed_fed_notes.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "central_bank_research",
+      "resource": "feed:nyfed_lse",
+      "status": "fixture",
+      "endpoint": "https://libertystreeteconomics.newyorkfed.org/feed/",
+      "retrieved_at": "2026-12-18T10:47:02.480897Z",
+      "latency_ms": null,
+      "fixture_id": "central_bank_research/feed_nyfed_lse.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "eia",
+      "resource": "series:NG.RNGWHHD.D:len=2500",
+      "status": "fixture",
+      "endpoint": "https://api.eia.gov/v2/seriesid/NG.RNGWHHD.D?api_key=[REDACTED]&length=2500",
+      "retrieved_at": "2026-12-18T10:46:49.827699Z",
+      "latency_ms": null,
+      "fixture_id": "eia/series_NG.RNGWHHD.D_len=2500.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "eia",
+      "resource": "storage:weekly:lower48",
+      "status": "fixture",
+      "endpoint": "https://ir.eia.gov/ngs/wngsr.json",
+      "retrieved_at": "2026-12-18T10:46:49.573498Z",
+      "latency_ms": null,
+      "fixture_id": "eia/storage_weekly_lower48.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "glasser",
+      "resource": "news:US natural gas prices cold weather storage December 2026:limit=8",
+      "status": "unavailable",
+      "endpoint": null,
+      "retrieved_at": null,
+      "latency_ms": null,
+      "fixture_id": null,
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": "no fixture recorded for this resource (data mode: fixture)",
+      "fallback_from": null
+    },
+    {
+      "source": "kalshi",
+      "resource": "market:KXNATGASW-26DEC1817-T3.499",
+      "status": "fixture",
+      "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXNATGASW-26DEC1817-T3.499",
+      "retrieved_at": "2026-12-18T10:46:49.504145Z",
+      "latency_ms": null,
+      "fixture_id": "kalshi/market_KXNATGASW-26DEC1817-T3.499.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "nber",
+      "resource": "search:natural gas price weather heating degree days natural gas storage surprise price:rows=5",
+      "status": "fixture",
+      "endpoint": "https://api.crossref.org/works?filter=prefix:10.3386&query=natural+gas+price+weather+heating+degree+days+natural+gas+storage+surprise+price&rows=5&select=DOI,title,abstract,published,issued,author,URL",
+      "retrieved_at": "2026-12-18T10:46:51.292285Z",
+      "latency_ms": null,
+      "fixture_id": "nber/search_natural_gas_price_weather_heating_degree_days_natural_gas_storage_surprise_price_rows=5.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "ncei",
+      "resource": "normals-daily:USW00013739",
+      "status": "fixture",
+      "endpoint": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-daily-1991-2020&stations=USW00013739&startDate=2010-01-01&endDate=2010-12-31&dataTypes=DLY-HTDD-NORMAL,DLY-TAVG-NORMAL&format=json",
+      "retrieved_at": "2026-12-18T10:46:50.087035Z",
+      "latency_ms": null,
+      "fixture_id": "ncei/normals-daily_USW00013739.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "ncei",
+      "resource": "normals-daily:USW00014739",
+      "status": "fixture",
+      "endpoint": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-daily-1991-2020&stations=USW00014739&startDate=2010-01-01&endDate=2010-12-31&dataTypes=DLY-HTDD-NORMAL,DLY-TAVG-NORMAL&format=json",
+      "retrieved_at": "2026-12-18T10:46:50.049674Z",
+      "latency_ms": null,
+      "fixture_id": "ncei/normals-daily_USW00014739.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "ncei",
+      "resource": "normals-daily:USW00094728",
+      "status": "fixture",
+      "endpoint": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-daily-1991-2020&stations=USW00094728&startDate=2010-01-01&endDate=2010-12-31&dataTypes=DLY-HTDD-NORMAL,DLY-TAVG-NORMAL&format=json",
+      "retrieved_at": "2026-12-18T10:46:49.844523Z",
+      "latency_ms": null,
+      "fixture_id": "ncei/normals-daily_USW00094728.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "ncei",
+      "resource": "normals-daily:USW00094846",
+      "status": "fixture",
+      "endpoint": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-daily-1991-2020&stations=USW00094846&startDate=2010-01-01&endDate=2010-12-31&dataTypes=DLY-HTDD-NORMAL,DLY-TAVG-NORMAL&format=json",
+      "retrieved_at": "2026-12-18T10:46:49.772564Z",
+      "latency_ms": null,
+      "fixture_id": "ncei/normals-daily_USW00094846.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "ncei_cdo",
+      "resource": "ghcnd:USW00013739:2026-12-08:2026-12-17",
+      "status": "fixture",
+      "endpoint": "https://www.ncei.noaa.gov/cdo-web/api/v2/data?datasetid=GHCND&stationid=GHCND:USW00013739&startdate=2026-12-08&enddate=2026-12-17&datatypeid=TMAX,TMIN&units=standard&limit=1000",
+      "retrieved_at": "2026-12-18T10:46:50.013737Z",
+      "latency_ms": null,
+      "fixture_id": "ncei_cdo/ghcnd_USW00013739_2026-12-08_2026-12-17.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "ncei_cdo",
+      "resource": "ghcnd:USW00014739:2026-12-08:2026-12-17",
+      "status": "fixture",
+      "endpoint": "https://www.ncei.noaa.gov/cdo-web/api/v2/data?datasetid=GHCND&stationid=GHCND:USW00014739&startdate=2026-12-08&enddate=2026-12-17&datatypeid=TMAX,TMIN&units=standard&limit=1000",
+      "retrieved_at": "2026-12-18T10:46:49.975614Z",
+      "latency_ms": null,
+      "fixture_id": "ncei_cdo/ghcnd_USW00014739_2026-12-08_2026-12-17.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "ncei_cdo",
+      "resource": "ghcnd:USW00094728:2026-12-08:2026-12-17",
+      "status": "fixture",
+      "endpoint": "https://www.ncei.noaa.gov/cdo-web/api/v2/data?datasetid=GHCND&stationid=GHCND:USW00094728&startdate=2026-12-08&enddate=2026-12-17&datatypeid=TMAX,TMIN&units=standard&limit=1000",
+      "retrieved_at": "2026-12-18T10:46:49.719098Z",
+      "latency_ms": null,
+      "fixture_id": "ncei_cdo/ghcnd_USW00094728_2026-12-08_2026-12-17.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "ncei_cdo",
+      "resource": "ghcnd:USW00094846:2026-12-08:2026-12-17",
+      "status": "fixture",
+      "endpoint": "https://www.ncei.noaa.gov/cdo-web/api/v2/data?datasetid=GHCND&stationid=GHCND:USW00094846&startdate=2026-12-08&enddate=2026-12-17&datatypeid=TMAX,TMIN&units=standard&limit=1000",
+      "retrieved_at": "2026-12-18T10:46:49.924602Z",
+      "latency_ms": null,
+      "fixture_id": "ncei_cdo/ghcnd_USW00094846_2026-12-08_2026-12-17.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "noaa",
+      "resource": "forecast:39.8733,-75.2268",
+      "status": "fixture",
+      "endpoint": "https://api.weather.gov/gridpoints/PHI/48,75/forecast",
+      "retrieved_at": "2026-12-18T10:46:49.722079Z",
+      "latency_ms": null,
+      "fixture_id": "noaa/forecast_39.8733_-75.2268.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "noaa",
+      "resource": "forecast:40.7789,-73.9692",
+      "status": "fixture",
+      "endpoint": "https://api.weather.gov/gridpoints/OKX/34,45/forecast",
+      "retrieved_at": "2026-12-18T10:46:49.515927Z",
+      "latency_ms": null,
+      "fixture_id": "noaa/forecast_40.7789_-73.9692.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "noaa",
+      "resource": "forecast:41.9786,-87.9048",
+      "status": "fixture",
+      "endpoint": "https://api.weather.gov/gridpoints/LOT/66,77/forecast",
+      "retrieved_at": "2026-12-18T10:46:49.520719Z",
+      "latency_ms": null,
+      "fixture_id": "noaa/forecast_41.9786_-87.9048.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "noaa",
+      "resource": "forecast:42.3606,-71.0097",
+      "status": "fixture",
+      "endpoint": "https://api.weather.gov/gridpoints/BOX/73,101/forecast",
+      "retrieved_at": "2026-12-18T10:46:49.987590Z",
+      "latency_ms": null,
+      "fixture_id": "noaa/forecast_42.3606_-71.0097.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "semantic_scholar",
+      "resource": "search:natural gas price weather heating degree days natural gas storage surprise price:limit=6",
+      "status": "unavailable",
+      "endpoint": null,
+      "retrieved_at": null,
+      "latency_ms": null,
+      "fixture_id": null,
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": "no fixture recorded for this resource (data mode: fixture)",
+      "fallback_from": null
+    }
+  ],
+  "notices": [
+    {
+      "level": "warning",
+      "code": "feed_unparseable",
+      "message": "ECB working papers: ECB working papers feed is not valid XML: not well-formed (invalid token): line 7, column 299",
+      "related": [
+        "ecb_wp"
+      ]
+    },
+    {
+      "level": "warning",
+      "code": "extraction_unavailable",
+      "message": "evidence extraction unavailable for arxiv:2010.06227v2",
+      "related": [
+        "arxiv:2010.06227v2"
+      ]
+    },
+    {
+      "level": "warning",
+      "code": "extraction_unavailable",
+      "message": "evidence extraction unavailable for arxiv:2503.21666v1",
+      "related": [
+        "arxiv:2503.21666v1"
+      ]
+    },
+    {
+      "level": "warning",
+      "code": "stale_price",
+      "message": "latest NG.RNGWHHD.D observation is 82.8 h old at as_of",
+      "related": [
+        "NG.RNGWHHD.D"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+ "input_sha256": "c92c9ab95e3454a3ad9566ed61f2fbf6f7cf331046fa2ba15e6e36e3fe3d8247",
+ "input_tokens": 2616,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "ambiguities": [
+   "The observable proxy is Binance BTCUSDT, but resolution is based on CF Benchmarks BRTI — these can diverge due to exchange-specific liquidity, latency, and index methodology differences",
+   "The question text asks about an ablation removing the prediction-market family, but resolution is still tied to the Kalshi contract's CF Benchmarks price; the ablation framing introduces ambiguity about whether the question is about the BTC price level itself or the value of a trading position",
+   "'Simple average of the sixty seconds' — exact timestamp alignment (are seconds 16:59:00–16:59:59 or 16:59:01–17:00:00?) is not fully specified beyond the rules text",
+   "The strike of 44,499.99 is far below current BTC prices (Dec 2026 context), which could make this a deep-in-the-money contract — the question's framing about 'near-the-money strike' may not match the actual strike level"
+  ],
+  "comparator": ">",
+  "competing_hypotheses": [
+   "A scheduled macro release moves BTC beyond diffusion-implied ranges before 5 PM EST",
+   "BTC price is already far above 44,499.99 by Dec 2026, making this contract virtually certain to resolve Yes regardless of intraday volatility",
+   "A large-scale crypto exchange outage or liquidity event causes BRTI to diverge materially from Binance BTCUSDT, invalidating the proxy-based position assessment",
+   "An extreme black-swan sell-off (regulatory action, major hack, stablecoin collapse) drives BTC below the strike within the trading day"
+  ],
+  "market_alignment": [
+   {
+    "market_id": "KXBTCD-26DEC1817-T44499.99",
+    "mismatch_notes": [
+     "The target's observable proxy uses Binance BTCUSDT, but the market resolves on CF Benchmarks BRTI — these are not identical price sources",
+     "The target description and the Kalshi market rules are otherwise aligned on variable, threshold, and resolution time"
+    ],
+    "rule_quote": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 44499.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes.",
+    "same_resolution_source": true,
+    "same_time": true,
+    "same_variable": true
+   }
+  ],
+  "notes": "The question frames this as an ablation exercise: assessing the BTC price target after removing prediction-market probability signals. The core resolution question is straightforward — whether BTC's BRTI average exceeds $44,499.99 at 5 PM EST on Dec 18, 2026. The strike at ~$44,500 may be significantly below prevailing BTC prices by Dec 2026, which would make this a deep-in-the-money contract with very high resolution probability. The hypothesis about short-horizon volatility making the implied probability 'roughly fair' would only apply if BTC were trading near the strike. No data on current BTC price as of the as_of date is provided in the input, so we cannot confirm the moneyness.",
+  "physical_mechanism": {
+   "applies": false,
+   "mechanism_chain": [],
+   "rationale": "Bitcoin is a digital financial asset. No physical mechanism (weather, commodity supply/demand, etc.) plausibly drives BTC price over a same-day horizon. Price is determined by market supply-demand dynamics, speculative flows, and macro sentiment — none of which constitute a physical causal chain.",
+   "required_data": []
+  },
+  "relevant_signal_families": [
+   "BTC spot price level",
+   "BTC intraday realized volatility",
+   "crypto exchange basis spreads",
+   "macro event calendar (scheduled releases)",
+   "options-implied BTC volatility"
+  ],
+  "search_terms": [
+   "CF Benchmarks BRTI methodology Bitcoin Real-Time Index",
+   "BTC short-horizon intraday volatility distribution",
+   "Kalshi daily bitcoin contracts settlement rules",
+   "Bitcoin implied volatility term structure daily expiry",
+   "BTCUSDT vs BRTI basis divergence"
+  ],
+  "target_variable": "Simple average of the 60 seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5:00 PM EST on December 18, 2026",
+  "threshold": 44499.99,
+  "threshold_quote": "above 44499.99 at 5 PM EST on Dec 18, 2026",
+  "unit": "USD"
+ },
+ "output_tokens": 989,
+ "prompt_version": "thesislab.frame.2026-12-18.1",
+ "recorded_at": "2026-12-18T10:47:19.766736+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.frame_question"
+}

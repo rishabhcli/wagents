@@ -1,0 +1,3727 @@
+{
+ "fixture_version": 1,
+ "source": "riverbit",
+ "resource": "funding:BTC:from=1794960000000",
+ "endpoint": "https://pre-api.riverbit.io/info (POST metaAndAssetCtxs, fundingHistory)",
+ "captured_at": "2026-12-18T10:46:47.100314Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "1a41bb9e68332dc98d5a89a5d2be9986a4419b5726cb3ebe75ff4627d6acdac5",
+ "data": {
+  "ctx": [
+   {
+    "universe": [
+     {
+      "name": "RBT",
+      "szDecimals": 2,
+      "maxLeverage": 20,
+      "marginMode": "normal",
+      "status": "paused",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "BTC",
+      "szDecimals": 5,
+      "maxLeverage": 40,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "ETH",
+      "szDecimals": 4,
+      "maxLeverage": 25,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "SOL",
+      "szDecimals": 2,
+      "maxLeverage": 20,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "DOT",
+      "szDecimals": 1,
+      "maxLeverage": 10,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "NVDA",
+      "szDecimals": 3,
+      "maxLeverage": 20,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "XRP",
+      "szDecimals": 0,
+      "maxLeverage": 20,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "BNB",
+      "szDecimals": 3,
+      "maxLeverage": 10,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "TRX",
+      "szDecimals": 0,
+      "maxLeverage": 10,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "ADA",
+      "szDecimals": 0,
+      "maxLeverage": 10,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "LINK",
+      "szDecimals": 1,
+      "maxLeverage": 10,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "AVAX",
+      "szDecimals": 2,
+      "maxLeverage": 10,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "SUI",
+      "szDecimals": 1,
+      "maxLeverage": 10,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "LTC",
+      "szDecimals": 2,
+      "maxLeverage": 10,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "ARB",
+      "szDecimals": 1,
+      "maxLeverage": 10,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "UNI",
+      "szDecimals": 1,
+      "maxLeverage": 10,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "AAVE",
+      "szDecimals": 2,
+      "maxLeverage": 10,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "NEAR",
+      "szDecimals": 1,
+      "maxLeverage": 10,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "OP",
+      "szDecimals": 1,
+      "maxLeverage": 5,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "POL",
+      "szDecimals": 0,
+      "maxLeverage": 5,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     },
+     {
+      "name": "DOGE",
+      "szDecimals": 0,
+      "maxLeverage": 10,
+      "marginMode": "normal",
+      "status": "active",
+      "marketSlippage": {
+       "frontendMarketBps": 800,
+       "triggerMarketBps": 1000
+      }
+     }
+    ],
+    "marginTables": [
+     [
+      50,
+      {
+       "description": "",
+       "marginTiers": [
+        {
+         "lowerBound": "0.000000",
+         "maxLeverage": 50
+        }
+       ]
+      }
+     ],
+     [
+      51,
+      {
+       "description": "tiered 10x",
+       "marginTiers": [
+        {
+         "lowerBound": "0.000000",
+         "maxLeverage": 10
+        },
+        {
+         "lowerBound": "3000000.000000",
+         "maxLeverage": 5
+        }
+       ]
+      }
+     ],
+     [
+      52,
+      {
+       "description": "tiered 10x (2)",
+       "marginTiers": [
+        {
+         "lowerBound": "0.000000",
+         "maxLeverage": 10
+        },
+        {
+         "lowerBound": "20000000.000000",
+         "maxLeverage": 5
+        }
+       ]
+      }
+     ],
+     [
+      53,
+      {
+       "description": "tiered 20x",
+       "marginTiers": [
+        {
+         "lowerBound": "0.000000",
+         "maxLeverage": 20
+        },
+        {
+         "lowerBound": "40000000.000000",
+         "maxLeverage": 10
+        }
+       ]
+      }
+     ],
+     [
+      54,
+      {
+       "description": "tiered 20x (2)",
+       "marginTiers": [
+        {
+         "lowerBound": "0.000000",
+         "maxLeverage": 20
+        },
+        {
+         "lowerBound": "70000000.000000",
+         "maxLeverage": 10
+        }
+       ]
+      }
+     ],
+     [
+      55,
+      {
+       "description": "tiered 25x",
+       "marginTiers": [
+        {
+         "lowerBound": "0.000000",
+         "maxLeverage": 25
+        },
+        {
+         "lowerBound": "100000000.000000",
+         "maxLeverage": 15
+        }
+       ]
+      }
+     ],
+     [
+      56,
+      {
+       "description": "tiered 40x",
+       "marginTiers": [
+        {
+         "lowerBound": "0.000000",
+         "maxLeverage": 40
+        },
+        {
+         "lowerBound": "150000000.000000",
+         "maxLeverage": 20
+        }
+       ]
+      }
+     ],
+     [
+      57,
+      {
+       "description": "single 100x (PRE test)",
+       "marginTiers": [
+        {
+         "lowerBound": "0.000000",
+         "maxLeverage": 100
+        }
+       ]
+      }
+     ],
+     [
+      58,
+      {
+       "description": "tiered 100x small (PRE test)",
+       "marginTiers": [
+        {
+         "lowerBound": "0.000000",
+         "maxLeverage": 100
+        },
+        {
+         "lowerBound": "500.000000",
+         "maxLeverage": 50
+        },
+        {
+         "lowerBound": "1000.000000",
+         "maxLeverage": 40
+        },
+        {
+         "lowerBound": "2500.000000",
+         "maxLeverage": 20
+        },
+        {
+         "lowerBound": "5000.000000",
+         "maxLeverage": 10
+        }
+       ]
+      }
+     ],
+     [
+      59,
+      {
+       "description": "DOT 100x first tier 100k testnet-rust 2026-10-23",
+       "marginTiers": [
+        {
+         "lowerBound": "0.000000",
+         "maxLeverage": 100
+        },
+        {
+         "lowerBound": "100000.000000",
+         "maxLeverage": 50
+        },
+        {
+         "lowerBound": "200000.000000",
+         "maxLeverage": 40
+        },
+        {
+         "lowerBound": "500000.000000",
+         "maxLeverage": 20
+        },
+        {
+         "lowerBound": "1000000.000000",
+         "maxLeverage": 10
+        }
+       ]
+      }
+     ]
+    ],
+    "collateralToken": 0
+   },
+   [
+    {
+     "openInterest": "2435.22",
+     "markPx": "101.4282",
+     "oraclePx": "100.7650",
+     "midPx": null,
+     "funding": null,
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "0",
+     "dayBaseVlm": "0",
+     "prevDayPx": "101.4282",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "723.22305",
+     "markPx": "44690.2",
+     "oraclePx": "44670.5",
+     "midPx": "44677.5",
+     "funding": "0.0000125",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "3935884.45564",
+     "dayBaseVlm": "86.79387",
+     "prevDayPx": "45473.0",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "1138.0625",
+     "markPx": "1443.60",
+     "oraclePx": "1444.16",
+     "midPx": "1444.15",
+     "funding": "0.0000125",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "4073349.43377",
+     "dayBaseVlm": "2805.7742",
+     "prevDayPx": "1422.00",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "22307.84",
+     "markPx": "55.4310",
+     "oraclePx": "55.4050",
+     "midPx": "55.5670",
+     "funding": null,
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "350048.46494",
+     "dayBaseVlm": "6120.54",
+     "prevDayPx": "54.1030",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "1479497.6",
+     "markPx": "0.56919",
+     "oraclePx": "0.56965",
+     "midPx": "0.56942",
+     "funding": "-0.000004854060130840402",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "36968.68642",
+     "dayBaseVlm": "64094.1",
+     "prevDayPx": "0.55811",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "475.275",
+     "markPx": "136.115",
+     "oraclePx": "136.530",
+     "midPx": "136.125",
+     "funding": "-0.00023439519894688163",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "407605.45484",
+     "dayBaseVlm": "3032.254",
+     "prevDayPx": "129.860",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "317723",
+     "markPx": "0.762887",
+     "oraclePx": "0.763250",
+     "midPx": "0.763190",
+     "funding": "0.000012499999999999999",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "869114.07442",
+     "dayBaseVlm": "1131897",
+     "prevDayPx": "0.762660",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "705.394",
+     "markPx": "433.883",
+     "oraclePx": "433.650",
+     "midPx": "433.950",
+     "funding": "0.000012499999999999999",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "110580.46815",
+     "dayBaseVlm": "252.27",
+     "prevDayPx": "434.880",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "1212696",
+     "markPx": "0.281100",
+     "oraclePx": "0.281150",
+     "midPx": "0.281160",
+     "funding": "0.0000125",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "32193.89346",
+     "dayBaseVlm": "115013",
+     "prevDayPx": "0.277820",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "2768449",
+     "markPx": "0.127081",
+     "oraclePx": "0.127150",
+     "midPx": "0.127135",
+     "funding": "0.000012500000000000002",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "106890.7338",
+     "dayBaseVlm": "832352",
+     "prevDayPx": "0.127460",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "28882",
+     "markPx": "7.60100",
+     "oraclePx": "7.60550",
+     "midPx": "7.60165",
+     "funding": "0.000012499999999999999",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "155033.27206",
+     "dayBaseVlm": "20513.3",
+     "prevDayPx": "7.44260",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "27918.29",
+     "markPx": "5.9256",
+     "oraclePx": "5.9305",
+     "midPx": "5.9281",
+     "funding": "-0.00000970514218872312",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "106217.169639",
+     "dayBaseVlm": "17838.5",
+     "prevDayPx": "5.8881",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "673346.6",
+     "markPx": "0.56245",
+     "oraclePx": "0.56270",
+     "midPx": "0.56257",
+     "funding": "0.000012499999999999999",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "102214.220366",
+     "dayBaseVlm": "180320.6",
+     "prevDayPx": "0.55724",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "9843.6",
+     "markPx": "40.5533",
+     "oraclePx": "40.5850",
+     "midPx": "40.5610",
+     "funding": "-0.0000006508038607102988",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "208031.87445",
+     "dayBaseVlm": "5071.81",
+     "prevDayPx": "40.4090",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "4317736.4",
+     "markPx": "0.10494",
+     "oraclePx": "0.10495",
+     "midPx": "0.10499",
+     "funding": "0.000012500000000000002",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "43635.008786",
+     "dayBaseVlm": "414147.5",
+     "prevDayPx": "0.10176",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "83953.2",
+     "markPx": "4.01720",
+     "oraclePx": "4.02050",
+     "midPx": "4.01895",
+     "funding": "0.000012499999999999999",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "64161.04005",
+     "dayBaseVlm": "15885.8",
+     "prevDayPx": "3.97190",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "4122.1",
+     "markPx": "92.4674",
+     "oraclePx": "92.5400",
+     "midPx": "92.5155",
+     "funding": "-0.000010602241934415906",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "240494.45818",
+     "dayBaseVlm": "2593.47",
+     "prevDayPx": "91.9760",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "89811.7",
+     "markPx": "2.24674",
+     "oraclePx": "2.24800",
+     "midPx": "2.24830",
+     "funding": "0.000012499999999999999",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "487085.66345",
+     "dayBaseVlm": "212057.8",
+     "prevDayPx": "2.31640",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "2153300.9",
+     "markPx": "0.06400",
+     "oraclePx": "0.06404",
+     "midPx": "0.06402",
+     "funding": "0.000012499999999999999",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "16459.923465",
+     "dayBaseVlm": "251289.7",
+     "prevDayPx": "0.06506",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "3374103",
+     "markPx": "0.060535",
+     "oraclePx": "0.058280",
+     "midPx": "0.060535",
+     "funding": "0.00488052519965108",
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "4113.618487",
+     "dayBaseVlm": "68445",
+     "prevDayPx": "0.058923",
+     "premium": null,
+     "impactPxs": null
+    },
+    {
+     "openInterest": "2001760",
+     "markPx": "0.046025",
+     "oraclePx": "0.046025",
+     "midPx": null,
+     "funding": null,
+     "nextFundingTime": 1797591600000,
+     "fundingIntervalHours": 1,
+     "dayNtlVlm": "328.905",
+     "dayBaseVlm": "7200",
+     "prevDayPx": "0.042800",
+     "premium": null,
+     "impactPxs": null
+    }
+   ]
+  ],
+  "history": [
+   {
+    "time": 1794960000063,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.000309010052944465"
+   },
+   {
+    "time": 1794963600036,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00032287849957631485"
+   },
+   {
+    "time": 1794967200013,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.000354204847170869"
+   },
+   {
+    "time": 1794970800009,
+    "coin": "BTC",
+    "fundingRate": "0.000008903994224371362",
+    "premium": "-0.0004287680462050291"
+   },
+   {
+    "time": 1794974400064,
+    "coin": "BTC",
+    "fundingRate": "0.000008497833823747126",
+    "premium": "-0.000432017329410023"
+   },
+   {
+    "time": 1794978000056,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000006",
+    "premium": "-0.00039321583137375937"
+   },
+   {
+    "time": 1794981600031,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00037001553970963653"
+   },
+   {
+    "time": 1794985200009,
+    "coin": "BTC",
+    "fundingRate": "0.000011734217654556941",
+    "premium": "-0.0004061262587635445"
+   },
+   {
+    "time": 1794988800058,
+    "coin": "BTC",
+    "fundingRate": "0.000012360778984111167",
+    "premium": "-0.00040111376812711067"
+   },
+   {
+    "time": 1794992400008,
+    "coin": "BTC",
+    "fundingRate": "0.000012201667915334803",
+    "premium": "-0.0004023866566773216"
+   },
+   {
+    "time": 1794996000062,
+    "coin": "BTC",
+    "fundingRate": "0.00001111192781688732",
+    "premium": "-0.00041110457746490144"
+   },
+   {
+    "time": 1794999600035,
+    "coin": "BTC",
+    "fundingRate": "0.000009091598854907922",
+    "premium": "-0.00042726720916073664"
+   },
+   {
+    "time": 1795003200062,
+    "coin": "BTC",
+    "fundingRate": "0.000007858509073434278",
+    "premium": "-0.0004371319274125258"
+   },
+   {
+    "time": 1795006800067,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00037967098781983735"
+   },
+   {
+    "time": 1795010400020,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003797140408063023"
+   },
+   {
+    "time": 1795014000015,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003790311343795404"
+   },
+   {
+    "time": 1795017600016,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003339180444156655"
+   },
+   {
+    "time": 1795021200006,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003520460511121119"
+   },
+   {
+    "time": 1795024800034,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003987650181133903"
+   },
+   {
+    "time": 1795028400035,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00036232836996313313"
+   },
+   {
+    "time": 1795032000065,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00029961746388237816"
+   },
+   {
+    "time": 1795035600053,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003097804676877726"
+   },
+   {
+    "time": 1795039200041,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00035627676852988946"
+   },
+   {
+    "time": 1795042800006,
+    "coin": "BTC",
+    "fundingRate": "0.000011016028203827719",
+    "premium": "-0.00041187177436937826"
+   },
+   {
+    "time": 1795046400000,
+    "coin": "BTC",
+    "fundingRate": "0.000002808828050784893",
+    "premium": "-0.00047752937559372087"
+   },
+   {
+    "time": 1795050000058,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00039602200707022456"
+   },
+   {
+    "time": 1795053600032,
+    "coin": "BTC",
+    "fundingRate": "0.000008820639918755721",
+    "premium": "-0.00042943488064995424"
+   },
+   {
+    "time": 1795057200021,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.000051341306027995305"
+   },
+   {
+    "time": 1795060800055,
+    "coin": "BTC",
+    "fundingRate": "0.000009565953325667879",
+    "premium": "-0.000423472373394657"
+   },
+   {
+    "time": 1795064400018,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003672292123920852"
+   },
+   {
+    "time": 1795068000009,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003409321968633836"
+   },
+   {
+    "time": 1795071600035,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003692814925111891"
+   },
+   {
+    "time": 1795075200009,
+    "coin": "BTC",
+    "fundingRate": "0.00000782536350969837",
+    "premium": "-0.00043739709192241305"
+   },
+   {
+    "time": 1795078800024,
+    "coin": "BTC",
+    "fundingRate": "0.000007873024178176833",
+    "premium": "-0.00043701580657458535"
+   },
+   {
+    "time": 1795082400023,
+    "coin": "BTC",
+    "fundingRate": "0.000005660936681718669",
+    "premium": "-0.00045471250654625066"
+   },
+   {
+    "time": 1795086000047,
+    "coin": "BTC",
+    "fundingRate": "0.000005972828837255952",
+    "premium": "-0.0004522173693019524"
+   },
+   {
+    "time": 1795089600027,
+    "coin": "BTC",
+    "fundingRate": "0.000008681555074467463",
+    "premium": "-0.0004305475594042603"
+   },
+   {
+    "time": 1795093200049,
+    "coin": "BTC",
+    "fundingRate": "0.000006888786134931524",
+    "premium": "-0.0004448897109205478"
+   },
+   {
+    "time": 1795096800043,
+    "coin": "BTC",
+    "fundingRate": "0.000009850306922071568",
+    "premium": "-0.00042119754462342746"
+   },
+   {
+    "time": 1795100400021,
+    "coin": "BTC",
+    "fundingRate": "0.00001216455529052778",
+    "premium": "-0.00040268355767577777"
+   },
+   {
+    "time": 1795104000049,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.000326030732089652"
+   },
+   {
+    "time": 1795107600051,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002648237284790997"
+   },
+   {
+    "time": 1795111200036,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00029164270804613507"
+   },
+   {
+    "time": 1795114800057,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00028728931491855036"
+   },
+   {
+    "time": 1795118400043,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003236089435616114"
+   },
+   {
+    "time": 1795122000002,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00038186836878055335"
+   },
+   {
+    "time": 1795125600001,
+    "coin": "BTC",
+    "fundingRate": "0.000004502951601490761",
+    "premium": "-0.0004639763871880739"
+   },
+   {
+    "time": 1795129200032,
+    "coin": "BTC",
+    "fundingRate": "0.000005175187268618991",
+    "premium": "-0.0004585985018510481"
+   },
+   {
+    "time": 1795132800002,
+    "coin": "BTC",
+    "fundingRate": "0.000012174596784627394",
+    "premium": "-0.00040260322572298086"
+   },
+   {
+    "time": 1795136400064,
+    "coin": "BTC",
+    "fundingRate": "0.000008466863162482716",
+    "premium": "-0.0004322650947001383"
+   },
+   {
+    "time": 1795140000000,
+    "coin": "BTC",
+    "fundingRate": "0.000011324542820121428",
+    "premium": "-0.0004094036574390286"
+   },
+   {
+    "time": 1795143600064,
+    "coin": "BTC",
+    "fundingRate": "0.000010991901844686309",
+    "premium": "-0.00041206478524250954"
+   },
+   {
+    "time": 1795147200038,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000006",
+    "premium": "-0.00039069483914703227"
+   },
+   {
+    "time": 1795150800015,
+    "coin": "BTC",
+    "fundingRate": "0.000012108985616383071",
+    "premium": "-0.00040312811506893544"
+   },
+   {
+    "time": 1795154400053,
+    "coin": "BTC",
+    "fundingRate": "0.000009914140335031668",
+    "premium": "-0.00042068687731974667"
+   },
+   {
+    "time": 1795158000017,
+    "coin": "BTC",
+    "fundingRate": "0.000011146640939160413",
+    "premium": "-0.0004108268724867167"
+   },
+   {
+    "time": 1795161600015,
+    "coin": "BTC",
+    "fundingRate": "0.000005224475664641081",
+    "premium": "-0.00045820419468287137"
+   },
+   {
+    "time": 1795165200055,
+    "coin": "BTC",
+    "fundingRate": "0.00000828703025510907",
+    "premium": "-0.00043370375795912745"
+   },
+   {
+    "time": 1795168800044,
+    "coin": "BTC",
+    "fundingRate": "0.000004382153079704267",
+    "premium": "-0.0004649427753623659"
+   },
+   {
+    "time": 1795172400048,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003593057055478517"
+   },
+   {
+    "time": 1795176000059,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.000378398924037253"
+   },
+   {
+    "time": 1795179600023,
+    "coin": "BTC",
+    "fundingRate": "0.000009829948864149725",
+    "premium": "-0.0004213604090868022"
+   },
+   {
+    "time": 1795183200015,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003847791821465261"
+   },
+   {
+    "time": 1795186800015,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003188047448158004"
+   },
+   {
+    "time": 1795190400036,
+    "coin": "BTC",
+    "fundingRate": "0.0001038035565662461",
+    "premium": "0.0013304284525299688"
+   },
+   {
+    "time": 1795194000015,
+    "coin": "BTC",
+    "fundingRate": "0.0012544692663879055",
+    "premium": "0.010535754131103244"
+   },
+   {
+    "time": 1795197600006,
+    "coin": "BTC",
+    "fundingRate": "0.0002934816963178469",
+    "premium": "0.0028478535705427754"
+   },
+   {
+    "time": 1795201200058,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002563202290676659"
+   },
+   {
+    "time": 1795204800004,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003142670272158166"
+   },
+   {
+    "time": 1795208400001,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002920682938898445"
+   },
+   {
+    "time": 1795212000050,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00029879983406837945"
+   },
+   {
+    "time": 1795215600021,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000006",
+    "premium": "-0.0003957214385885323"
+   },
+   {
+    "time": 1795219200024,
+    "coin": "BTC",
+    "fundingRate": "0.00000648602618492078",
+    "premium": "-0.00044811179052063377"
+   },
+   {
+    "time": 1795222800001,
+    "coin": "BTC",
+    "fundingRate": "0.00000410139273178624",
+    "premium": "-0.0004671888581457101"
+   },
+   {
+    "time": 1795226400025,
+    "coin": "BTC",
+    "fundingRate": "0.00000607431891413115",
+    "premium": "-0.0004514054486869508"
+   },
+   {
+    "time": 1795230000050,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000006",
+    "premium": "-0.00039925995586834716"
+   },
+   {
+    "time": 1795233600068,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00024769721718379147"
+   },
+   {
+    "time": 1795237200053,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00033959781842280253"
+   },
+   {
+    "time": 1795240800010,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002701658079516952"
+   },
+   {
+    "time": 1795244400013,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00017139313880994131"
+   },
+   {
+    "time": 1795248000049,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00026912557340471547"
+   },
+   {
+    "time": 1795251600006,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00032820525781928657"
+   },
+   {
+    "time": 1795255200023,
+    "coin": "BTC",
+    "fundingRate": "0.000005930574085197958",
+    "premium": "-0.00045255540731841635"
+   },
+   {
+    "time": 1795258800023,
+    "coin": "BTC",
+    "fundingRate": "0.00001241182676639476",
+    "premium": "-0.00040070538586884193"
+   },
+   {
+    "time": 1795262400030,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00037378877517564026"
+   },
+   {
+    "time": 1795266000011,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003484416076289579"
+   },
+   {
+    "time": 1795269600065,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00030514876583005306"
+   },
+   {
+    "time": 1795273200056,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00024282971823559843"
+   },
+   {
+    "time": 1795276800063,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00020607198464345472"
+   },
+   {
+    "time": 1795280400058,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003139541150607288"
+   },
+   {
+    "time": 1795284000056,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003647910743850288"
+   },
+   {
+    "time": 1795287600048,
+    "coin": "BTC",
+    "fundingRate": "0.000010844722861158477",
+    "premium": "-0.0004132422171107322"
+   },
+   {
+    "time": 1795291200000,
+    "coin": "BTC",
+    "fundingRate": "0.000005660352065195272",
+    "premium": "-0.00045471718347843784"
+   },
+   {
+    "time": 1795294800001,
+    "coin": "BTC",
+    "fundingRate": "-0.00000152392851613352",
+    "premium": "-0.0005121914281290682"
+   },
+   {
+    "time": 1795298400041,
+    "coin": "BTC",
+    "fundingRate": "0.000002413917552209639",
+    "premium": "-0.0004806886595823229"
+   },
+   {
+    "time": 1795302000019,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003956158499464185"
+   },
+   {
+    "time": 1795305600031,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003250927377909381"
+   },
+   {
+    "time": 1795309200016,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003601231204136801"
+   },
+   {
+    "time": 1795312800050,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003340847884618141"
+   },
+   {
+    "time": 1795316400018,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002826184400308001"
+   },
+   {
+    "time": 1795320000017,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00022875418518682967"
+   },
+   {
+    "time": 1795323600017,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00026017845454703967"
+   },
+   {
+    "time": 1795327200000,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00023235434808138172"
+   },
+   {
+    "time": 1795330800025,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00030640399833542194"
+   },
+   {
+    "time": 1795334400046,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002924160750323271"
+   },
+   {
+    "time": 1795338000033,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00023550840011627997"
+   },
+   {
+    "time": 1795341600010,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00020041072163939108"
+   },
+   {
+    "time": 1795345200003,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00023488757875908176"
+   },
+   {
+    "time": 1795348800001,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00032836790476134395"
+   },
+   {
+    "time": 1795352400011,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00026273595653392406"
+   },
+   {
+    "time": 1795356000015,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00029017459708013515"
+   },
+   {
+    "time": 1795359600000,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003423754612043677"
+   },
+   {
+    "time": 1795363200003,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00037235954690258193"
+   },
+   {
+    "time": 1795366800028,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003436652942951291"
+   },
+   {
+    "time": 1795370400039,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002884624577738465"
+   },
+   {
+    "time": 1795374000021,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003296166178116981"
+   },
+   {
+    "time": 1795377600066,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00034379788319949717"
+   },
+   {
+    "time": 1795381200017,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.000294121678053525"
+   },
+   {
+    "time": 1795384800013,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003284073789403727"
+   },
+   {
+    "time": 1795388400036,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003675532673379942"
+   },
+   {
+    "time": 1795392000030,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003633833686910207"
+   },
+   {
+    "time": 1795395600052,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003741618347476859"
+   },
+   {
+    "time": 1795399200035,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003207059405078493"
+   },
+   {
+    "time": 1795402800059,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002488803534473516"
+   },
+   {
+    "time": 1795406400030,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00021170074684165866"
+   },
+   {
+    "time": 1795410000008,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.000298146237110073"
+   },
+   {
+    "time": 1795413600049,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00032935702234811865"
+   },
+   {
+    "time": 1795417200033,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00037827348161386304"
+   },
+   {
+    "time": 1795420800021,
+    "coin": "BTC",
+    "fundingRate": "0.000012035047359428732",
+    "premium": "-0.00040371962112457015"
+   },
+   {
+    "time": 1795424400002,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003729565986027603"
+   },
+   {
+    "time": 1795428000008,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003209464215419796"
+   },
+   {
+    "time": 1795431600002,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00033864202748441595"
+   },
+   {
+    "time": 1795435200058,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003526894732779976"
+   },
+   {
+    "time": 1795438800043,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00031096654631194233"
+   },
+   {
+    "time": 1795442400023,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002524289748043557"
+   },
+   {
+    "time": 1795446000037,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00009635180438290702"
+   },
+   {
+    "time": 1795449600010,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00020231489222384137"
+   },
+   {
+    "time": 1795453200046,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00022033163745137818"
+   },
+   {
+    "time": 1795456800016,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00024023780784273246"
+   },
+   {
+    "time": 1795460400058,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002688147767517025"
+   },
+   {
+    "time": 1795464000065,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002758837635280985"
+   },
+   {
+    "time": 1795467600022,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00025051361406977133"
+   },
+   {
+    "time": 1795471200034,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00029081713264711754"
+   },
+   {
+    "time": 1795474800001,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00034004315540790713"
+   },
+   {
+    "time": 1795478400058,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003739842649859916"
+   },
+   {
+    "time": 1795482000026,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "-0.000008222833645074338"
+   },
+   {
+    "time": 1795485600041,
+    "coin": "BTC",
+    "fundingRate": "0.000013823613786632623",
+    "premium": "0.000610588910293061"
+   },
+   {
+    "time": 1795489200014,
+    "coin": "BTC",
+    "fundingRate": "0.0002830887224433592",
+    "premium": "0.0027647097795468734"
+   },
+   {
+    "time": 1795492800049,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00013373942202182232"
+   },
+   {
+    "time": 1795496400029,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00011701812598497082"
+   },
+   {
+    "time": 1795500000061,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.0004833382687786847"
+   },
+   {
+    "time": 1795503600059,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.00033845843690311344"
+   },
+   {
+    "time": 1795507200064,
+    "coin": "BTC",
+    "fundingRate": "0.0001387715912400489",
+    "premium": "0.0016101727299203913"
+   },
+   {
+    "time": 1795510800029,
+    "coin": "BTC",
+    "fundingRate": "0.0002722493959420761",
+    "premium": "0.002677995167536609"
+   },
+   {
+    "time": 1795514400040,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0001742158826912177"
+   },
+   {
+    "time": 1795518000009,
+    "coin": "BTC",
+    "fundingRate": "0.00003610597506269512",
+    "premium": "0.0007888478005015609"
+   },
+   {
+    "time": 1795521600005,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.0003557079773998346"
+   },
+   {
+    "time": 1795525200010,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.0004453572152187757"
+   },
+   {
+    "time": 1795528800045,
+    "coin": "BTC",
+    "fundingRate": "0.000016611777373234124",
+    "premium": "0.000632894218985873"
+   },
+   {
+    "time": 1795532400037,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00006980198442919616"
+   },
+   {
+    "time": 1795536000010,
+    "coin": "BTC",
+    "fundingRate": "0.000018512724392537303",
+    "premium": "0.0006481017951402984"
+   },
+   {
+    "time": 1795539600031,
+    "coin": "BTC",
+    "fundingRate": "0.00005873837670457688",
+    "premium": "0.000969907013636615"
+   },
+   {
+    "time": 1795543200010,
+    "coin": "BTC",
+    "fundingRate": "0.000046841029179727707",
+    "premium": "0.0008747282334378217"
+   },
+   {
+    "time": 1795546800062,
+    "coin": "BTC",
+    "fundingRate": "0.000038446460613070666",
+    "premium": "0.0008075716849045653"
+   },
+   {
+    "time": 1795550400038,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000006",
+    "premium": "0.0005961452059956292"
+   },
+   {
+    "time": 1795554000006,
+    "coin": "BTC",
+    "fundingRate": "0.00002212260507640165",
+    "premium": "0.0006769808406112132"
+   },
+   {
+    "time": 1795557600041,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.00035627258468647386"
+   },
+   {
+    "time": 1795561200030,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.000005078817869596951"
+   },
+   {
+    "time": 1795564800030,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.000365533587606506"
+   },
+   {
+    "time": 1795568400001,
+    "coin": "BTC",
+    "fundingRate": "0.000028382507559655506",
+    "premium": "0.0007270600604772441"
+   },
+   {
+    "time": 1795572000045,
+    "coin": "BTC",
+    "fundingRate": "0.0000876632025411637",
+    "premium": "0.0012013056203293096"
+   },
+   {
+    "time": 1795575600021,
+    "coin": "BTC",
+    "fundingRate": "0.000016337232404142497",
+    "premium": "0.00063069785923314"
+   },
+   {
+    "time": 1795579200058,
+    "coin": "BTC",
+    "fundingRate": "0.0000315704047459745",
+    "premium": "0.000752563237967796"
+   },
+   {
+    "time": 1795582800019,
+    "coin": "BTC",
+    "fundingRate": "0.00007571470245086348",
+    "premium": "0.0011057176196069079"
+   },
+   {
+    "time": 1795586400053,
+    "coin": "BTC",
+    "fundingRate": "0.000018727203946882723",
+    "premium": "0.0006498176315750618"
+   },
+   {
+    "time": 1795590000056,
+    "coin": "BTC",
+    "fundingRate": "0.000016490530253086244",
+    "premium": "0.00063192424202469"
+   },
+   {
+    "time": 1795593600002,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00015869250078928528"
+   },
+   {
+    "time": 1795597200011,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00016566142926530353"
+   },
+   {
+    "time": 1795600800041,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00016552950522854054"
+   },
+   {
+    "time": 1795604400049,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00016879700752004564"
+   },
+   {
+    "time": 1795608000036,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00017098744757305042"
+   },
+   {
+    "time": 1795611600023,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00016428719994534454"
+   },
+   {
+    "time": 1795615200008,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00008641022650391882"
+   },
+   {
+    "time": 1795618800066,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.0001302503031529907"
+   },
+   {
+    "time": 1795622400008,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00015507378342406047"
+   },
+   {
+    "time": 1795626000043,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00013506163018172214"
+   },
+   {
+    "time": 1795629600038,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "-0.00010082208474120363"
+   },
+   {
+    "time": 1795633200016,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00013068096563552915"
+   },
+   {
+    "time": 1795636800065,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.0001438123553944211"
+   },
+   {
+    "time": 1795640400006,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00016417567489020277"
+   },
+   {
+    "time": 1795644000045,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.000209802991512988"
+   },
+   {
+    "time": 1795647600047,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002586502401785858"
+   },
+   {
+    "time": 1795651200053,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00028622348273183"
+   },
+   {
+    "time": 1795654800036,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00015045651586876718"
+   },
+   {
+    "time": 1795658400058,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00007027509870874136"
+   },
+   {
+    "time": 1795662000051,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00003383265214955506"
+   },
+   {
+    "time": 1795665600037,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "-0.0000542206149329779"
+   },
+   {
+    "time": 1795669200020,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00013665681359997035"
+   },
+   {
+    "time": 1795672800031,
+    "coin": "BTC",
+    "fundingRate": "0.00003282457022466136",
+    "premium": "0.0007625965617972909"
+   },
+   {
+    "time": 1795676400029,
+    "coin": "BTC",
+    "fundingRate": "0.00015375825729130037",
+    "premium": "0.001730066058330403"
+   },
+   {
+    "time": 1795680000059,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "0.0002359358663177218"
+   },
+   {
+    "time": 1795683600040,
+    "coin": "BTC",
+    "fundingRate": "0.000014082843066909881",
+    "premium": "0.0006126627445352791"
+   },
+   {
+    "time": 1795687200012,
+    "coin": "BTC",
+    "fundingRate": "0.00011903621063784263",
+    "premium": "0.001452289685102741"
+   },
+   {
+    "time": 1795690800056,
+    "coin": "BTC",
+    "fundingRate": "0.000054289318181704164",
+    "premium": "0.0009343145454536333"
+   },
+   {
+    "time": 1795694400059,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.000002003930298021518"
+   },
+   {
+    "time": 1795698000033,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.00042408237968664177"
+   },
+   {
+    "time": 1795701600064,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.000043893525342210436"
+   },
+   {
+    "time": 1795705200003,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.00032869076424288455"
+   },
+   {
+    "time": 1795708800065,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.0004041087452626384"
+   },
+   {
+    "time": 1795712400025,
+    "coin": "BTC",
+    "fundingRate": "0.00026877540178243064",
+    "premium": "0.002650203214259445"
+   },
+   {
+    "time": 1795716000049,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.00038279846637590556"
+   },
+   {
+    "time": 1795719600052,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.000004806966271706998"
+   },
+   {
+    "time": 1795723200037,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00001741364538585542"
+   },
+   {
+    "time": 1795726800052,
+    "coin": "BTC",
+    "fundingRate": "-0.000034941432620026516",
+    "premium": "-0.0007795314609602121"
+   },
+   {
+    "time": 1795730400056,
+    "coin": "BTC",
+    "fundingRate": "-0.00028155164172699056",
+    "premium": "-0.0027524131338159245"
+   },
+   {
+    "time": 1795734000052,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00014292000949478324"
+   },
+   {
+    "time": 1795737600044,
+    "coin": "BTC",
+    "fundingRate": "0.0000030555505684778565",
+    "premium": "-0.00047555559545217716"
+   },
+   {
+    "time": 1795741200035,
+    "coin": "BTC",
+    "fundingRate": "-0.0000029859162835259816",
+    "premium": "-0.0005238873302682079"
+   },
+   {
+    "time": 1795744800018,
+    "coin": "BTC",
+    "fundingRate": "-0.00004293822147681454",
+    "premium": "-0.0008435057718145163"
+   },
+   {
+    "time": 1795748400021,
+    "coin": "BTC",
+    "fundingRate": "-0.0012917466849037352",
+    "premium": "-0.010833973479229882"
+   },
+   {
+    "time": 1795752000036,
+    "coin": "BTC",
+    "fundingRate": "-0.0016374303934869308",
+    "premium": "-0.013599443147895447"
+   },
+   {
+    "time": 1795755600013,
+    "coin": "BTC",
+    "fundingRate": "-0.0015328629834006897",
+    "premium": "-0.012762903867205518"
+   },
+   {
+    "time": 1795759200015,
+    "coin": "BTC",
+    "fundingRate": "-0.0020134425472229127",
+    "premium": "-0.0166075403777833"
+   },
+   {
+    "time": 1795762800014,
+    "coin": "BTC",
+    "fundingRate": "-0.0022217663013842617",
+    "premium": "-0.018274130411074094"
+   },
+   {
+    "time": 1795766400016,
+    "coin": "BTC",
+    "fundingRate": "-0.0021304265529136827",
+    "premium": "-0.01754341242330946"
+   },
+   {
+    "time": 1795770000042,
+    "coin": "BTC",
+    "fundingRate": "-0.0022502002882097446",
+    "premium": "-0.018501602305677958"
+   },
+   {
+    "time": 1795773600009,
+    "coin": "BTC",
+    "fundingRate": "-0.0019765040585074385",
+    "premium": "-0.01631203246805951"
+   },
+   {
+    "time": 1795777200039,
+    "coin": "BTC",
+    "fundingRate": "-0.0000020217531161070883",
+    "premium": "-0.0005161740249288567"
+   },
+   {
+    "time": 1795780800017,
+    "coin": "BTC",
+    "fundingRate": "0.000005574986321330143",
+    "premium": "-0.00045540010942935887"
+   },
+   {
+    "time": 1795784400015,
+    "coin": "BTC",
+    "fundingRate": "0.000004717905826798019",
+    "premium": "-0.00046225675338561586"
+   },
+   {
+    "time": 1795788000000,
+    "coin": "BTC",
+    "fundingRate": "0.000007205211410655844",
+    "premium": "-0.00044235830871475326"
+   },
+   {
+    "time": 1795791600062,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00037748999122094804"
+   },
+   {
+    "time": 1795795200006,
+    "coin": "BTC",
+    "fundingRate": "-0.00004491943901226649",
+    "premium": "-0.0008593555120981319"
+   },
+   {
+    "time": 1795798800061,
+    "coin": "BTC",
+    "fundingRate": "-0.000015555702733365906",
+    "premium": "-0.0006244456218669273"
+   },
+   {
+    "time": 1795802400015,
+    "coin": "BTC",
+    "fundingRate": "0.00001144682557134234",
+    "premium": "-0.0004084253954292613"
+   },
+   {
+    "time": 1795806000035,
+    "coin": "BTC",
+    "fundingRate": "0.000011381356908448323",
+    "premium": "-0.0004089491447324134"
+   },
+   {
+    "time": 1795809600026,
+    "coin": "BTC",
+    "fundingRate": "0.000011153628297334082",
+    "premium": "-0.00041077097362132736"
+   },
+   {
+    "time": 1795813200055,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000006",
+    "premium": "-0.0003886271973546989"
+   },
+   {
+    "time": 1795816800045,
+    "coin": "BTC",
+    "fundingRate": "0.000009640343746841053",
+    "premium": "-0.0004228772500252716"
+   },
+   {
+    "time": 1795820400028,
+    "coin": "BTC",
+    "fundingRate": "0.000007996136724551104",
+    "premium": "-0.0004360309062035912"
+   },
+   {
+    "time": 1795824000031,
+    "coin": "BTC",
+    "fundingRate": "0.000004203658320806167",
+    "premium": "-0.0004663707334335507"
+   },
+   {
+    "time": 1795827600014,
+    "coin": "BTC",
+    "fundingRate": "0.0000066854490098221494",
+    "premium": "-0.0004465164079214228"
+   },
+   {
+    "time": 1795831200056,
+    "coin": "BTC",
+    "fundingRate": "-0.0000035726440664479465",
+    "premium": "-0.0005285811525315836"
+   },
+   {
+    "time": 1795838400038,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0001074295565070802"
+   },
+   {
+    "time": 1795842000033,
+    "coin": "BTC",
+    "fundingRate": "0.0000064057645881455605",
+    "premium": "-0.0004487538832948355"
+   },
+   {
+    "time": 1795845600040,
+    "coin": "BTC",
+    "fundingRate": "0.0000073241290507399765",
+    "premium": "-0.0004414069675940802"
+   },
+   {
+    "time": 1795849200010,
+    "coin": "BTC",
+    "fundingRate": "-0.000044951033272170254",
+    "premium": "-0.000859608266177362"
+   },
+   {
+    "time": 1795852800053,
+    "coin": "BTC",
+    "fundingRate": "-0.000021206015259913843",
+    "premium": "-0.0006696481220793108"
+   },
+   {
+    "time": 1795856400060,
+    "coin": "BTC",
+    "fundingRate": "0.0000021900462704123718",
+    "premium": "-0.00048247962983670104"
+   },
+   {
+    "time": 1795860000018,
+    "coin": "BTC",
+    "fundingRate": "-0.000006719985161994708",
+    "premium": "-0.0005537598812959577"
+   },
+   {
+    "time": 1795863600046,
+    "coin": "BTC",
+    "fundingRate": "0.000012266307614596773",
+    "premium": "-0.0004018695390832258"
+   },
+   {
+    "time": 1795867200058,
+    "coin": "BTC",
+    "fundingRate": "-0.00008476314512705974",
+    "premium": "-0.001178105161016478"
+   },
+   {
+    "time": 1795870800057,
+    "coin": "BTC",
+    "fundingRate": "-0.00008002737348151114",
+    "premium": "-0.0011402189878520891"
+   },
+   {
+    "time": 1795874400028,
+    "coin": "BTC",
+    "fundingRate": "-0.00008272478279043623",
+    "premium": "-0.0011617982623234899"
+   },
+   {
+    "time": 1795878000051,
+    "coin": "BTC",
+    "fundingRate": "-0.00018471245483865357",
+    "premium": "-0.0019776996387092286"
+   },
+   {
+    "time": 1795881600043,
+    "coin": "BTC",
+    "fundingRate": "-0.00011858775582360964",
+    "premium": "-0.0014487020465888771"
+   },
+   {
+    "time": 1795885200000,
+    "coin": "BTC",
+    "fundingRate": "-0.00007250065439989785",
+    "premium": "-0.0010800052351991828"
+   },
+   {
+    "time": 1795888800015,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00037035384866948226"
+   },
+   {
+    "time": 1795892400021,
+    "coin": "BTC",
+    "fundingRate": "-0.000015202061814461028",
+    "premium": "-0.0006216164945156882"
+   },
+   {
+    "time": 1795896000047,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00033790333288918103"
+   },
+   {
+    "time": 1795899600027,
+    "coin": "BTC",
+    "fundingRate": "0.000012049577721850291",
+    "premium": "-0.0004036033782251977"
+   },
+   {
+    "time": 1795903200030,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003848028375648821"
+   },
+   {
+    "time": 1795906800032,
+    "coin": "BTC",
+    "fundingRate": "-0.0000026718445674145413",
+    "premium": "-0.0005213747565393163"
+   },
+   {
+    "time": 1795910400010,
+    "coin": "BTC",
+    "fundingRate": "-0.000010417110101670096",
+    "premium": "-0.0005833368808133608"
+   },
+   {
+    "time": 1795914000026,
+    "coin": "BTC",
+    "fundingRate": "0.0000068835470931145196",
+    "premium": "-0.00044493162325508385"
+   },
+   {
+    "time": 1795917600010,
+    "coin": "BTC",
+    "fundingRate": "0.000010472833015214429",
+    "premium": "-0.0004162173358782846"
+   },
+   {
+    "time": 1795921200052,
+    "coin": "BTC",
+    "fundingRate": "-0.0000016327496316095408",
+    "premium": "-0.0005130619970528763"
+   },
+   {
+    "time": 1795924800054,
+    "coin": "BTC",
+    "fundingRate": "0.00000017014136387242412",
+    "premium": "-0.0004986388690890206"
+   },
+   {
+    "time": 1795928400029,
+    "coin": "BTC",
+    "fundingRate": "0.000008460656147325428",
+    "premium": "-0.0004323147508213966"
+   },
+   {
+    "time": 1795932000032,
+    "coin": "BTC",
+    "fundingRate": "-0.00002101493976449063",
+    "premium": "-0.0006681195181159251"
+   },
+   {
+    "time": 1795935600040,
+    "coin": "BTC",
+    "fundingRate": "0.000004838773413866171",
+    "premium": "-0.00046128981268907064"
+   },
+   {
+    "time": 1795939200063,
+    "coin": "BTC",
+    "fundingRate": "-0.0000016815940633717504",
+    "premium": "-0.000513452752506974"
+   },
+   {
+    "time": 1795942800062,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003637252924035449"
+   },
+   {
+    "time": 1795946400043,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.000317239677646318"
+   },
+   {
+    "time": 1795950000018,
+    "coin": "BTC",
+    "fundingRate": "0.000009892877174680608",
+    "premium": "-0.00042085698260255515"
+   },
+   {
+    "time": 1795953600008,
+    "coin": "BTC",
+    "fundingRate": "-0.000018512791321025215",
+    "premium": "-0.0006481023305682017"
+   },
+   {
+    "time": 1795957200044,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002319448287533018"
+   },
+   {
+    "time": 1795960800067,
+    "coin": "BTC",
+    "fundingRate": "-0.000006221103483781176",
+    "premium": "-0.0005497688278702494"
+   },
+   {
+    "time": 1795964400005,
+    "coin": "BTC",
+    "fundingRate": "-0.000007151671551986844",
+    "premium": "-0.0005572133724158948"
+   },
+   {
+    "time": 1795968000016,
+    "coin": "BTC",
+    "fundingRate": "0.000011274718683577427",
+    "premium": "-0.0004098022505313806"
+   },
+   {
+    "time": 1795971600049,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00038572918961966526"
+   },
+   {
+    "time": 1795975200033,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003623567886779213"
+   },
+   {
+    "time": 1795978800022,
+    "coin": "BTC",
+    "fundingRate": "-0.000004680441967321345",
+    "premium": "-0.0005374435357385708"
+   },
+   {
+    "time": 1795982400043,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003525822859384789"
+   },
+   {
+    "time": 1795986000040,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00035295838340523633"
+   },
+   {
+    "time": 1795989600028,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00023886765904231592"
+   },
+   {
+    "time": 1795993200030,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000006",
+    "premium": "-0.0003996941132833118"
+   },
+   {
+    "time": 1795996800034,
+    "coin": "BTC",
+    "fundingRate": "0.0000066062372708502155",
+    "premium": "-0.0004471501018331983"
+   },
+   {
+    "time": 1796000400059,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003548213681981009"
+   },
+   {
+    "time": 1796004000031,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003287505155272221"
+   },
+   {
+    "time": 1796007600057,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00039384457486367773"
+   },
+   {
+    "time": 1796011200029,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003452415322503296"
+   },
+   {
+    "time": 1796014800027,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00037568255785816625"
+   },
+   {
+    "time": 1796018400013,
+    "coin": "BTC",
+    "fundingRate": "0.00000678667807337614",
+    "premium": "-0.0004457065754129909"
+   },
+   {
+    "time": 1796022000052,
+    "coin": "BTC",
+    "fundingRate": "0.000007958266417339918",
+    "premium": "-0.00043633386866128067"
+   },
+   {
+    "time": 1796025600041,
+    "coin": "BTC",
+    "fundingRate": "0.000010175888066426993",
+    "premium": "-0.00041859289546858407"
+   },
+   {
+    "time": 1796029200055,
+    "coin": "BTC",
+    "fundingRate": "-0.0000003470524374633361",
+    "premium": "-0.0005027764194997067"
+   },
+   {
+    "time": 1796032800012,
+    "coin": "BTC",
+    "fundingRate": "0.0000048548262824292356",
+    "premium": "-0.0004611613897405661"
+   },
+   {
+    "time": 1796036400018,
+    "coin": "BTC",
+    "fundingRate": "0.000004996485789732772",
+    "premium": "-0.00046002811368213783"
+   },
+   {
+    "time": 1796040000046,
+    "coin": "BTC",
+    "fundingRate": "0.000009086947616974988",
+    "premium": "-0.0004273044190642001"
+   },
+   {
+    "time": 1796043600022,
+    "coin": "BTC",
+    "fundingRate": "0.000005175396465712003",
+    "premium": "-0.000458596828274304"
+   },
+   {
+    "time": 1796047200048,
+    "coin": "BTC",
+    "fundingRate": "0.000012294874353077233",
+    "premium": "-0.00040164100517538215"
+   },
+   {
+    "time": 1796050800025,
+    "coin": "BTC",
+    "fundingRate": "0.000008326858290350516",
+    "premium": "-0.0004333851336771959"
+   },
+   {
+    "time": 1796054400002,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00032402551961871495"
+   },
+   {
+    "time": 1796058000033,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003716015268552805"
+   },
+   {
+    "time": 1796061600012,
+    "coin": "BTC",
+    "fundingRate": "0.0000073589419629145156",
+    "premium": "-0.0004411284642966839"
+   },
+   {
+    "time": 1796065200038,
+    "coin": "BTC",
+    "fundingRate": "0.000007321419913717926",
+    "premium": "-0.0004414286406902566"
+   },
+   {
+    "time": 1796068800061,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003574392156065859"
+   },
+   {
+    "time": 1796072400028,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00036642888258492666"
+   },
+   {
+    "time": 1796076000051,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003720596344300871"
+   },
+   {
+    "time": 1796079600037,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00034764704169319444"
+   },
+   {
+    "time": 1796083200041,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00035860629016266324"
+   },
+   {
+    "time": 1796086800051,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00037762970726322876"
+   },
+   {
+    "time": 1796090400000,
+    "coin": "BTC",
+    "fundingRate": "0.000011136826651543282",
+    "premium": "-0.00041090538678765376"
+   },
+   {
+    "time": 1796094000038,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00034332177702934365"
+   },
+   {
+    "time": 1796097600023,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00030499604294171895"
+   },
+   {
+    "time": 1796101200013,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003739625142311103"
+   },
+   {
+    "time": 1796104800027,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003468127568367986"
+   },
+   {
+    "time": 1796108400005,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003246062483651265"
+   },
+   {
+    "time": 1796112000036,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000006",
+    "premium": "-0.0003938070275006912"
+   },
+   {
+    "time": 1796115600016,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003698140645400879"
+   },
+   {
+    "time": 1796119200023,
+    "coin": "BTC",
+    "fundingRate": "0.0000069426589279464494",
+    "premium": "-0.0004444587285764284"
+   },
+   {
+    "time": 1796122800000,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000006",
+    "premium": "-0.00039776701729822106"
+   },
+   {
+    "time": 1796126400059,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00037672600373469433"
+   },
+   {
+    "time": 1796130000045,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00032061411780638286"
+   },
+   {
+    "time": 1796133600048,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00028582820042679323"
+   },
+   {
+    "time": 1796137200032,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00032915670775424035"
+   },
+   {
+    "time": 1796140800003,
+    "coin": "BTC",
+    "fundingRate": "0.000004747694908064028",
+    "premium": "-0.0004620184407354878"
+   },
+   {
+    "time": 1796144400043,
+    "coin": "BTC",
+    "fundingRate": "0.000003357880931782174",
+    "premium": "-0.0004731369525457426"
+   },
+   {
+    "time": 1796148000015,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003748521132193127"
+   },
+   {
+    "time": 1796151600002,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00025005693196684015"
+   },
+   {
+    "time": 1796155200045,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00025976657534849734"
+   },
+   {
+    "time": 1796158800058,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002133429150923953"
+   },
+   {
+    "time": 1796162400042,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00016044783902939683"
+   },
+   {
+    "time": 1796166000066,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0001588132134838403"
+   },
+   {
+    "time": 1796169600059,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00016832449882085037"
+   },
+   {
+    "time": 1796173200021,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00018968909240422508"
+   },
+   {
+    "time": 1796176800058,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002505012749271922"
+   },
+   {
+    "time": 1796180400003,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.0001986000100765845"
+   },
+   {
+    "time": 1796184000064,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00025492277725226606"
+   },
+   {
+    "time": 1796187600009,
+    "coin": "BTC",
+    "fundingRate": "-0.00004703178762367924",
+    "premium": "-0.0008762543009894339"
+   },
+   {
+    "time": 1796191200059,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00005288535625539297"
+   },
+   {
+    "time": 1796194800009,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00000975554743732262"
+   },
+   {
+    "time": 1796198400054,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00004996319934832264"
+   },
+   {
+    "time": 1796202000002,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.000245412977821869"
+   },
+   {
+    "time": 1796205600029,
+    "coin": "BTC",
+    "fundingRate": "0.00006050954979508461",
+    "premium": "0.0009840763983606769"
+   },
+   {
+    "time": 1796209200036,
+    "coin": "BTC",
+    "fundingRate": "0.00010944715468859948",
+    "premium": "0.0013755772375087958"
+   },
+   {
+    "time": 1796212800056,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "-0.0000031812060427835404"
+   },
+   {
+    "time": 1796216400013,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0000014409890491999043"
+   },
+   {
+    "time": 1796220000025,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.0004356835401166857"
+   },
+   {
+    "time": 1796223600012,
+    "coin": "BTC",
+    "fundingRate": "0.00003141941111125823",
+    "premium": "0.0007513552888900658"
+   },
+   {
+    "time": 1796227200025,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.0001696170682396188"
+   },
+   {
+    "time": 1796230800064,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "-0.00007929876280709653"
+   },
+   {
+    "time": 1796234400012,
+    "coin": "BTC",
+    "fundingRate": "0.00001875156012095405",
+    "premium": "0.0006500124809676324"
+   },
+   {
+    "time": 1796238000062,
+    "coin": "BTC",
+    "fundingRate": "0.00007133785094765542",
+    "premium": "0.0010707028075812434"
+   },
+   {
+    "time": 1796241600029,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00006118183671573397"
+   },
+   {
+    "time": 1796245200052,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.000006864594963574761"
+   },
+   {
+    "time": 1796248800003,
+    "coin": "BTC",
+    "fundingRate": "0.00034362788932240087",
+    "premium": "0.003249023114579207"
+   },
+   {
+    "time": 1796252400022,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.0005489921760270707"
+   },
+   {
+    "time": 1796256000035,
+    "coin": "BTC",
+    "fundingRate": "0.0001410840235169645",
+    "premium": "0.001628672188135716"
+   },
+   {
+    "time": 1796259600034,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.0005187857112660053"
+   },
+   {
+    "time": 1796263200021,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.0005562220942836508"
+   },
+   {
+    "time": 1796266800057,
+    "coin": "BTC",
+    "fundingRate": "0.000026962105079767835",
+    "premium": "0.0007156968406381427"
+   },
+   {
+    "time": 1796270400044,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0001431540081814009"
+   },
+   {
+    "time": 1796274000021,
+    "coin": "BTC",
+    "fundingRate": "0.0003536081100212489",
+    "premium": "0.003328864880169991"
+   },
+   {
+    "time": 1796277600060,
+    "coin": "BTC",
+    "fundingRate": "0.0010894425141636814",
+    "premium": "0.009215540113309452"
+   },
+   {
+    "time": 1796306400008,
+    "coin": "BTC",
+    "fundingRate": "0.000026113901243135417",
+    "premium": "0.0007089112099450833"
+   },
+   {
+    "time": 1796313600049,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003655907128868199"
+   },
+   {
+    "time": 1796335200062,
+    "coin": "BTC",
+    "fundingRate": "-0.00018096280833348257",
+    "premium": "-0.0019477024666678605"
+   },
+   {
+    "time": 1796338800034,
+    "coin": "BTC",
+    "fundingRate": "-0.0003564100518788897",
+    "premium": "-0.0033512804150311174"
+   },
+   {
+    "time": 1796353200068,
+    "coin": "BTC",
+    "fundingRate": "-0.0000699318529923423",
+    "premium": "-0.0010594548239387385"
+   },
+   {
+    "time": 1796374800010,
+    "coin": "BTC",
+    "fundingRate": "-0.00007024131149719376",
+    "premium": "-0.00106193049197755"
+   },
+   {
+    "time": 1796382000066,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00032314311629196143"
+   },
+   {
+    "time": 1796385600038,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00026577635498018155"
+   },
+   {
+    "time": 1796392800018,
+    "coin": "BTC",
+    "fundingRate": "-0.00004902752319754161",
+    "premium": "-0.0008922201855803329"
+   },
+   {
+    "time": 1796396400022,
+    "coin": "BTC",
+    "fundingRate": "-0.00017293672423750832",
+    "premium": "-0.0018834937939000665"
+   },
+   {
+    "time": 1796400000008,
+    "coin": "BTC",
+    "fundingRate": "-0.0010392162661307031",
+    "premium": "-0.008813730129045625"
+   },
+   {
+    "time": 1796436000016,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00017671024428553162"
+   },
+   {
+    "time": 1796526000039,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00023409412757965513"
+   },
+   {
+    "time": 1796529600040,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00020379046338577436"
+   },
+   {
+    "time": 1796533200049,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00018033032111863584"
+   },
+   {
+    "time": 1796536800032,
+    "coin": "BTC",
+    "fundingRate": "-0.00002094729353748627",
+    "premium": "-0.0006675783482998902"
+   },
+   {
+    "time": 1796540400045,
+    "coin": "BTC",
+    "fundingRate": "-0.0000568736371335068",
+    "premium": "-0.0009549890970680544"
+   },
+   {
+    "time": 1796562000022,
+    "coin": "BTC",
+    "fundingRate": "0.000010852288107369678",
+    "premium": "-0.0004131816951410426"
+   },
+   {
+    "time": 1796565600019,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00014278787113069738"
+   },
+   {
+    "time": 1796569200012,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00015931150962498008"
+   },
+   {
+    "time": 1796572800035,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00012759252879625417"
+   },
+   {
+    "time": 1796576400008,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00010561691246987067"
+   },
+   {
+    "time": 1796580000008,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00011749895707598199"
+   },
+   {
+    "time": 1796583600020,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00013922940134918573"
+   },
+   {
+    "time": 1796587200054,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0002074050881657524"
+   },
+   {
+    "time": 1796590800052,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00004307558307990549"
+   },
+   {
+    "time": 1796594400041,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00011521887980973077"
+   },
+   {
+    "time": 1796598000009,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00018383905506876393"
+   },
+   {
+    "time": 1796601600002,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0001253618430376383"
+   },
+   {
+    "time": 1796605200017,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00009807445559950345"
+   },
+   {
+    "time": 1796608800063,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00017601841833828606"
+   },
+   {
+    "time": 1796612400068,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00019620311640709153"
+   },
+   {
+    "time": 1796616000054,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00011707515734269756"
+   },
+   {
+    "time": 1796619600006,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00006930323879735079"
+   },
+   {
+    "time": 1796623200011,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00008299908934842297"
+   },
+   {
+    "time": 1796626800049,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00010360331940288797"
+   },
+   {
+    "time": 1796630400006,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0001646520048398822"
+   },
+   {
+    "time": 1796634000022,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00011042769239679137"
+   },
+   {
+    "time": 1796637600040,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00007619553612847339"
+   },
+   {
+    "time": 1796641200014,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "0.00002084348163895448"
+   },
+   {
+    "time": 1796644800041,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00024353481453304835"
+   },
+   {
+    "time": 1796648400060,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00005502230418928891"
+   },
+   {
+    "time": 1796652000051,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.0000880378286459388"
+   },
+   {
+    "time": 1796655600057,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "-0.00010992503188389303"
+   },
+   {
+    "time": 1796659200063,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "-0.000014279867172142225"
+   },
+   {
+    "time": 1796662800067,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.0000968858097587816"
+   },
+   {
+    "time": 1796666400033,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "-0.00006207328915111995"
+   },
+   {
+    "time": 1796670000045,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00012787089350822255"
+   },
+   {
+    "time": 1796673600004,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.000120269041533917"
+   },
+   {
+    "time": 1796677200035,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00013757772611659334"
+   },
+   {
+    "time": 1796680800027,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00018402794694078142"
+   },
+   {
+    "time": 1796684400023,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00011925935835806156"
+   },
+   {
+    "time": 1796688000030,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.000008401018598010337"
+   },
+   {
+    "time": 1796691600019,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0000051714294678472206"
+   },
+   {
+    "time": 1796695200037,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.000005584269847466846"
+   },
+   {
+    "time": 1796698800052,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0000108427865196307"
+   },
+   {
+    "time": 1796702400057,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0000037694763921841327"
+   },
+   {
+    "time": 1796706000041,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0000016574067768173707"
+   },
+   {
+    "time": 1796709600004,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00003781445103079542"
+   },
+   {
+    "time": 1796713200061,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.000042827924965804784"
+   },
+   {
+    "time": 1796716800015,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00014043782591686068"
+   },
+   {
+    "time": 1796720400035,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0001586916530188023"
+   },
+   {
+    "time": 1796724000028,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00017016388673148837"
+   },
+   {
+    "time": 1796727600040,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00013181548015381715"
+   },
+   {
+    "time": 1796731200038,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00012644252601635994"
+   },
+   {
+    "time": 1796734800035,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00008928170363055844"
+   },
+   {
+    "time": 1796738400018,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "-0.000022957602901033328"
+   },
+   {
+    "time": 1796742000053,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.0005362680589691754"
+   },
+   {
+    "time": 1796745600055,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00009447082789816218"
+   },
+   {
+    "time": 1796749200046,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.0004416055087922962"
+   },
+   {
+    "time": 1796752800035,
+    "coin": "BTC",
+    "fundingRate": "-0.00013831663217220828",
+    "premium": "-0.0016065330573776663"
+   },
+   {
+    "time": 1796756400045,
+    "coin": "BTC",
+    "fundingRate": "-0.00006418009885123243",
+    "premium": "-0.0010134407908098594"
+   },
+   {
+    "time": 1796760000009,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00012948491661010267"
+   },
+   {
+    "time": 1796763600050,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00025204924057707856"
+   },
+   {
+    "time": 1796767200000,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00013493066459799416"
+   },
+   {
+    "time": 1796770800010,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00028575657255958494"
+   },
+   {
+    "time": 1796774400043,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "0.00022730133301779247"
+   },
+   {
+    "time": 1796778000059,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.0002338525819687356"
+   },
+   {
+    "time": 1796781600024,
+    "coin": "BTC",
+    "fundingRate": "-0.00003410708598040902",
+    "premium": "-0.0007728566878432722"
+   },
+   {
+    "time": 1796785200031,
+    "coin": "BTC",
+    "fundingRate": "-0.00003824848106418941",
+    "premium": "-0.0008059878485135153"
+   },
+   {
+    "time": 1796788800034,
+    "coin": "BTC",
+    "fundingRate": "-0.00023001602124189403",
+    "premium": "-0.0023401281699351522"
+   },
+   {
+    "time": 1796792400036,
+    "coin": "BTC",
+    "fundingRate": "-0.0004330224106838982",
+    "premium": "-0.003964179285471186"
+   },
+   {
+    "time": 1796796000019,
+    "coin": "BTC",
+    "fundingRate": "-0.00032076121976847287",
+    "premium": "-0.003066089758147783"
+   },
+   {
+    "time": 1796799600054,
+    "coin": "BTC",
+    "fundingRate": "-0.00010323015622607521",
+    "premium": "-0.0013258412498086017"
+   },
+   {
+    "time": 1796803200033,
+    "coin": "BTC",
+    "fundingRate": "-0.00006811216780923114",
+    "premium": "-0.0010448973424738491"
+   },
+   {
+    "time": 1796806800023,
+    "coin": "BTC",
+    "fundingRate": "-0.00012493708540198544",
+    "premium": "-0.0014994966832158835"
+   },
+   {
+    "time": 1796810400025,
+    "coin": "BTC",
+    "fundingRate": "-0.00011637991170025089",
+    "premium": "-0.0014310392936020071"
+   },
+   {
+    "time": 1796814000051,
+    "coin": "BTC",
+    "fundingRate": "-0.0001255063285778588",
+    "premium": "-0.0015040506286228704"
+   },
+   {
+    "time": 1796817600047,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00028602511630792984"
+   },
+   {
+    "time": 1796824800032,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "-0.00019810875545114297"
+   },
+   {
+    "time": 1796828400038,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0002827787536742251"
+   },
+   {
+    "time": 1796832000023,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00037824360259700897"
+   },
+   {
+    "time": 1796835600064,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.0003318841507104226"
+   },
+   {
+    "time": 1796839200008,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "-0.00003870004977822025"
+   },
+   {
+    "time": 1796842800024,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0001409582292039346"
+   },
+   {
+    "time": 1796846400023,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.0002945667139662417"
+   },
+   {
+    "time": 1796850000049,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.00025795905531440495"
+   },
+   {
+    "time": 1796853600030,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00020919077640629843"
+   },
+   {
+    "time": 1796857200042,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00013508039044242564"
+   },
+   {
+    "time": 1796860800054,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00010563567252573616"
+   },
+   {
+    "time": 1796864400016,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00006692106301904721"
+   },
+   {
+    "time": 1796868000026,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00013334502382663347"
+   },
+   {
+    "time": 1796871600015,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0001535989697639342"
+   },
+   {
+    "time": 1796875200027,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00009617096861737971"
+   },
+   {
+    "time": 1796878800004,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00015216733418525874"
+   },
+   {
+    "time": 1796882400032,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.00034384926541832157"
+   },
+   {
+    "time": 1796886000013,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.00036428737391845255"
+   },
+   {
+    "time": 1796889600034,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.00033789250216633245"
+   },
+   {
+    "time": 1796893200021,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.00039873156919938076"
+   },
+   {
+    "time": 1796896800061,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00014882050052898073"
+   },
+   {
+    "time": 1796900400048,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00010994103261288015"
+   },
+   {
+    "time": 1796904000047,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00006182789480711338"
+   },
+   {
+    "time": 1796907600062,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00009919508414323672"
+   },
+   {
+    "time": 1796911200035,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00020561098791043272"
+   },
+   {
+    "time": 1796914800052,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.00023040929423198968"
+   },
+   {
+    "time": 1796918400059,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.0002458173088157559"
+   },
+   {
+    "time": 1796922000042,
+    "coin": "BTC",
+    "fundingRate": "0.000012499999999999999",
+    "premium": "0.00025076742771051706"
+   },
+   {
+    "time": 1796925600008,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00019473260565840115"
+   },
+   {
+    "time": 1796929200065,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00022023048581661022"
+   },
+   {
+    "time": 1796932800014,
+    "coin": "BTC",
+    "fundingRate": "0.000012500000000000002",
+    "premium": "0.0002397808061223322"
+   },
+   {
+    "time": 1796936400003,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00019154256141021048"
+   },
+   {
+    "time": 1796940000045,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0001552611762511792"
+   },
+   {
+    "time": 1796943600016,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00013885823970532596"
+   },
+   {
+    "time": 1796947200019,
+    "coin": "BTC",
+    "fundingRate": "0.00020187891172183053",
+    "premium": "0.0021150312937746442"
+   },
+   {
+    "time": 1796950800003,
+    "coin": "BTC",
+    "fundingRate": "0.00042287793123894766",
+    "premium": "0.0038830234499115813"
+   },
+   {
+    "time": 1796954400056,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00017739346920646933"
+   },
+   {
+    "time": 1796958000062,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0001965943981171779"
+   },
+   {
+    "time": 1796961600018,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0002187261707954436"
+   },
+   {
+    "time": 1796965200033,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00016016541110793034"
+   },
+   {
+    "time": 1796968800056,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0001401804279716436"
+   },
+   {
+    "time": 1796972400041,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00014275150050561066"
+   },
+   {
+    "time": 1796976000033,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.000112063992465372"
+   },
+   {
+    "time": 1796979600065,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.0001291251307755714"
+   },
+   {
+    "time": 1796983200036,
+    "coin": "BTC",
+    "fundingRate": "0.0000125",
+    "premium": "0.00012234463564077507"
+   }
+  ]
+ },
+ "notes": []
+}

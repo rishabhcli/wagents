@@ -50,17 +50,31 @@ def crra_inverse(u: float, gamma: float) -> float:
 
 
 def certainty_equivalent_gain(p: float, cost: float, contracts: int, wealth: float, gamma: float) -> float:
-    """CE(W + bet) − W under CRRA utility; risk-neutral (γ = 0) reduces to expected value."""
+    """CE(W + bet) − W under CRRA utility; risk-neutral (γ = 0) reduces to expected value.
+
+    CRRA certainty equivalents are homogeneous of degree one in wealth, so the bet is evaluated on
+    relative outcomes 1 + a (win) and 1 − b (loss) and scaled back by W. With k = 1 − γ:
+        CE/W − 1 = expm1( log1p( p·expm1(k·log1p(a)) + (1−p)·expm1(k·log1p(−b)) ) / k )
+    which avoids the catastrophic cancellation of evaluating u⁻¹(E u) on absolute wealth when γ is
+    large (u ≈ 1/(γ−1) for every outcome). γ = 1 is the log-utility limit."""
     if contracts <= 0:
         return 0.0
-    win = wealth + contracts * (1 - cost)
-    lose = wealth - contracts * cost
     if gamma == 0:
         return p * contracts * (1 - cost) - (1 - p) * contracts * cost
-    eu = p * crra_utility(win, gamma) + (1 - p) * crra_utility(lose, gamma)
-    if eu == -math.inf:
+    if wealth <= 0:
         return -math.inf
-    return crra_inverse(eu, gamma) - wealth
+    a = contracts * (1 - cost) / wealth
+    b = contracts * cost / wealth
+    if b >= 1:
+        return -math.inf  # the losing outcome exhausts wealth
+    log_win, log_lose = math.log1p(a), math.log1p(-b)
+    if abs(gamma - 1.0) < 1e-9:
+        return wealth * math.expm1(p * log_win + (1 - p) * log_lose)
+    k = 1.0 - gamma
+    inner_minus_one = p * math.expm1(k * log_win) + (1 - p) * math.expm1(k * log_lose)
+    if inner_minus_one <= -1.0:
+        return -math.inf
+    return wealth * math.expm1(math.log1p(inner_minus_one) / k)
 
 
 @dataclass

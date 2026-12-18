@@ -1,0 +1,296 @@
+{
+ "fixture_version": 1,
+ "source": "nber",
+ "resource": "search:Riverbit RBT token price:rows=5",
+ "endpoint": "https://api.crossref.org/works?filter=prefix:10.3386&query=Riverbit+RBT+token+price&rows=5&select=DOI,title,abstract,published,issued,author,URL",
+ "captured_at": "2026-12-18T10:47:00.518133Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "141cab9d5a5dd3863803052edf85407b22e5981d7a67c8c6a5c63b90419b77db",
+ "data": {
+  "status": "ok",
+  "message-type": "work-list",
+  "message-version": "1.0.0",
+  "message": {
+   "facets": {},
+   "total-results": 855,
+   "items": [
+    {
+     "DOI": "10.3386/w26265",
+     "title": [
+      "The ICO Paradox: Transactions Costs, Token Velocity, and Token Value"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2019,
+        9
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2019,
+        9
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Richard",
+       "family": "Holden",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Anup",
+       "family": "Malani",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w26265"
+    },
+    {
+     "DOI": "10.3386/w27810",
+     "title": [
+      "Token-Based Platform Finance"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2020,
+        9
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2020,
+        9
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Lin William",
+       "family": "Cong",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Ye",
+       "family": "Li",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Neng",
+       "family": "Wang",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w27810"
+    },
+    {
+     "DOI": "10.3386/w33201",
+     "title": [
+      "Market Power and Redeemable Loyalty Token Design"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2024,
+        11
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2024,
+        11
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Kenneth",
+       "family": "Rogoff",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Zhiheng",
+       "family": "He",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Yang",
+       "family": "You",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w33201"
+    },
+    {
+     "DOI": "10.3386/w24774",
+     "title": [
+      "Initial Coin Offerings: Financing Growth with Cryptocurrency Token Sales"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2018,
+        6
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2018,
+        6
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Sabrina",
+       "family": "Howell",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Marina",
+       "family": "Niessner",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "David",
+       "family": "Yermack",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w24774"
+    },
+    {
+     "DOI": "10.3386/w23723",
+     "title": [
+      "Price Uncertainty and Price-Contingent Securities"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2017,
+        8
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2017,
+        8
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Geoffrey",
+       "family": "Heal",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w23723"
+    }
+   ],
+   "items-per-page": 5,
+   "query": {
+    "start-index": 0,
+    "search-terms": "Riverbit RBT token price"
+   }
+  }
+ },
+ "notes": []
+}

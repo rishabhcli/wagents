@@ -1,0 +1,18 @@
+{
+ "input_sha256": "a00e18476df62af3423b1b35f1a27602861abd6821943095fd685093fc554747",
+ "input_tokens": 2369,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "claims": [],
+  "document_relevant": false,
+  "equations": [],
+  "notes": "The document addresses attribution of extreme heatwave events to anthropogenic climate change using Markov processes and extreme value theory applied to European temperature data from ERA5 and CMIP6 simulations. It has no bearing on Henry Hub natural gas spot prices, natural gas market dynamics, or any drivers/mechanisms relevant to the target variable.",
+  "sample_definition": null
+ },
+ "output_tokens": 97,
+ "prompt_version": "thesislab.extract.2026-12-18.2",
+ "recorded_at": "2026-12-18T10:49:14.684081+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.extract_evidence"
+}

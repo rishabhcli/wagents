@@ -1,0 +1,34 @@
+{
+ "input_sha256": "152e4dbb42dcffb0ec922a37743f57bcebe4fdccc3eeee2524ab4e6b00e53e24",
+ "input_tokens": 4734,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "executive_summary": "This dossier evaluates whether BTC/USD will exceed $44,500 by Dec 18, 2026 (Kalshi KXBTCD-26DEC1817-T44499.99), with the prediction-market family disabled. The model estimates the probability at 52.7% (90% range: 45.3%–59.4%), versus the market mid of 55.5%. The best conservative edge is −7.1% (NO side), well below the 3% threshold required. Walk-forward testing shows the market model underperforms the base rate (Brier skill −8.1%). No non-market estimator demonstrates out-of-sample skill. Decision: no position. The 14.0% probability width is within the 30% acceptable threshold, so uncertainty is manageable, but insufficient edge and unproven skill preclude a trade.",
+  "opposing_evidence_summary": "The strongest challenge to our no-position conclusion would be evidence that the market is mispriced. Evidence E1 and E4 note that prediction markets exhibit persistent underconfidence (compression toward 50%) in political markets, but E4 clarifies this effect is not robust on Polymarket and pertains to political—not crypto—domains. Evidence E9 and E10 show prediction markets beat language models in forecasting accuracy via superior sorting, suggesting the market mid of 55.5% is a strong baseline. E5–E7 highlight extreme crypto volatility and the value of probabilistic frameworks, but these are descriptive and do not directionally favor a position. The walk-forward test shows the market model's Brier skill score is −8.1% versus the expanding-window base rate (Brier 0.262 vs 0.243 over 150 cases), meaning our non-market estimators have not demonstrated positive out-of-sample skill. All 11 evidence items are graded C with neutral direction, providing no directional support.",
+  "scenario_explanations": [
+   {
+    "explanation": "The root node encompasses all simulated states. The median probability of BTC exceeding $44,500 is 52.7%, with a 90% credible interval of 45.3% to 59.4% (width 14.0%). This is derived from two active families: the market model (weight 62.6%) and historical analogues (weight 37.4%). The range sits below and straddles the market mid of 55.5%, indicating no exploitable gap after costs.",
+    "node_id": "S1"
+   },
+   {
+    "explanation": "The low market-model branch (probability ~33.3%) represents scenarios where the drift or vol input is unfavorable. The median probability drops to 48.5% (range 43.0%–52.6%), placing BTC more likely below the $44,500 strike. Even in this bearish branch, the edge versus market pricing does not clear the cost hurdle.",
+    "node_id": "S1.1"
+   },
+   {
+    "explanation": "The base market-model branch (probability ~33.3%) uses central parameter estimates. The median is 52.6% (range 49.5%–55.7%), closely aligned with the market mid of 55.5%. This confirms the model and the market largely agree under base conditions.",
+    "node_id": "S1.2"
+   },
+   {
+    "explanation": "The high market-model branch (probability ~33.3%) reflects favorable drift scenarios. The median rises to 56.7% (range 53.3%–61.2%). Even in this optimistic case the probability overlaps the market's pricing, leaving no actionable YES-side edge after costs (YES cost is 58.7%).",
+    "node_id": "S1.3"
+   }
+  ],
+  "what_would_change_the_view": "Two specific invalidation conditions would change the view: (I1) if BTC spot rises above $44,739.15, the market model alone would match the market mid probability of 55.5%, potentially opening YES-side edge; (I2) if the Kalshi YES bid rises above 59.4% (our model upper bound), the model-market gap would invert and could signal a NO-side opportunity. More fundamentally, if the market model demonstrated positive out-of-sample skill (Brier skill score above zero rather than the current −8.1%), we would gain confidence to trade against the market price. A material narrowing of the bid-ask spread or reduction in fees (currently ~1.7¢ per contract) could also bring edge above the 3% threshold. Finally, any new directional evidence graded above C—such as on-chain flow data or macro catalysts—could shift the probability range outside the market's pricing band."
+ },
+ "output_tokens": 1045,
+ "prompt_version": "thesislab.narrative.2026-12-18.1",
+ "recorded_at": "2026-12-18T10:47:54.468025+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.dossier_narrative"
+}

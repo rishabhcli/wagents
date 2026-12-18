@@ -1,0 +1,12 @@
+{
+ "fixture_version": 1,
+ "source": "ncei_cdo",
+ "resource": "ghcnd:USW00014739:2026-12-08:2026-12-17",
+ "endpoint": "https://www.ncei.noaa.gov/cdo-web/api/v2/data?datasetid=GHCND&stationid=GHCND:USW00014739&startdate=2026-12-08&enddate=2026-12-17&datatypeid=TMAX,TMIN&units=standard&limit=1000",
+ "captured_at": "2026-12-18T10:46:49.975614Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+ "data": {},
+ "notes": []
+}

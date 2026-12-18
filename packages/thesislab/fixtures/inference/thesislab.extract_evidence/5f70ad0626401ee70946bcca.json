@@ -1,0 +1,74 @@
+{
+ "input_sha256": "5f70ad0626401ee70946bcca33935d24258535fa24624cb24aa443c4c4299a5e",
+ "input_tokens": 2471,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "claims": [
+   {
+    "assumptions": [
+     "Models never see a price or order book",
+     "Most rows carry no news, so models work with less information than the market"
+    ],
+    "claim": "Prediction markets beat every language model tested in forecasting accuracy, with the gap attributable to sorting (discrimination) rather than calibration.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "descriptive_statistics",
+    "interpretation": "The document benchmarks LLMs against prediction markets including Kalshi, which is the resolution source for the target. It suggests that Kalshi market prices are superior forecasts relative to LLM outputs, informing how one might model or trust the probability implied by the Kalshi contract price for this Bitcoin threshold question.",
+    "limitations": [
+     "Results are described as exploratory",
+     "One window's market data cannot be redistributed",
+     "News improvement carries a leakage caveat on one window"
+    ],
+    "out_of_sample": true,
+    "passage": "The market beats every model. The gap is in sorting, not calibration: the models separate likely from unlikely outcomes less well than the crowd does.",
+    "relevance": "medium",
+    "sample": "10,536 market moments from Polymarket and Kalshi; 4,865 held-out primary rows"
+   },
+   {
+    "assumptions": [
+     "Ensemble methods tested include equal-weighted and learned combinations"
+    ],
+    "claim": "No combination of the language models, whether equal-weighted or learned, matches the market's forecasting performance.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "descriptive_statistics",
+    "interpretation": "Even model ensembles cannot replicate market-level accuracy, reinforcing that the Kalshi contract price itself is likely a better estimator of the probability that BTC exceeds the threshold than any LLM-based forecast.",
+    "limitations": [
+     "Specific ensemble methods and training details not described in abstract"
+    ],
+    "out_of_sample": true,
+    "passage": "No combination of the models, equal-weighted or learned, matches the market.",
+    "relevance": "low",
+    "sample": "4,865 held-out primary rows from Polymarket and Kalshi"
+   },
+   {
+    "assumptions": [
+     "Depth of order book is a meaningful proxy for market informativeness"
+    ],
+    "claim": "The accuracy gap between markets and models narrows in deeper order books, though returns are no worse in thin markets.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "descriptive_statistics",
+    "interpretation": "For the specific Kalshi Bitcoin contract in question, market liquidity/depth may affect how informative the contract price is about the true probability. In deeper markets, the crowd's informational advantage over models is clearer.",
+    "limitations": [
+     "Robustness varies across windows",
+     "Exact definition of thin vs deep not provided in abstract"
+    ],
+    "out_of_sample": true,
+    "passage": "Returns are no worse in thin markets, though the accuracy gap narrows in deeper order books, clearly on one window and less robustly on another.",
+    "relevance": "low",
+    "sample": "4,865 held-out primary rows; comparison across thin and deep order-book segments"
+   }
+  ],
+  "document_relevant": true,
+  "equations": [],
+  "notes": "The document is a benchmark study comparing LLMs to prediction-market prices on platforms including Kalshi, the resolution source for this target. It does not address Bitcoin price levels or probabilities directly, so it provides no directional evidence for whether BTC will exceed $44,499.99. Its relevance is methodological: it informs the reliability of prediction-market prices as probability estimates for such threshold questions and suggests that Kalshi contract prices are better forecasts than LLM outputs.",
+  "sample_definition": "10,536 market moments from Polymarket and Kalshi prediction markets; headline results use 4,865 held-out primary rows. Models are price-blind (never see a price or order book)."
+ },
+ "output_tokens": 816,
+ "prompt_version": "thesislab.extract.2026-12-18.2",
+ "recorded_at": "2026-12-18T10:47:31.676920+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.extract_evidence"
+}

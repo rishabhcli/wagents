@@ -1,0 +1,93 @@
+{
+ "input_sha256": "750e41b030b4964e43f562fa15898e878bb2dde114c6e051c4b982ea0eead6c3",
+ "input_tokens": 2309,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "claims": [
+   {
+    "assumptions": [
+     "Calibration patterns measured on historical data generalize to future contracts",
+     "Logistic recalibration framework is an appropriate measure of calibration"
+    ],
+    "claim": "Prediction market prices on Kalshi exhibit persistent underconfidence in political markets, where prices compress toward 50%, and this pattern replicates on Polymarket.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "descriptive_statistics",
+    "interpretation": "The target is a Kalshi binary contract on Bitcoin price. The finding that calibration varies by domain on Kalshi means that the market price of this Bitcoin contract may not be a well-calibrated probability; systematic biases (possibly different from political markets) may exist for crypto contracts. This informs how to interpret the contract price but does not indicate a direction for Bitcoin price.",
+    "limitations": [
+     "The finding is about political markets specifically; applicability to crypto/financial threshold contracts like the target is not directly tested",
+     "Underconfidence pattern is domain-specific and may not transfer to Bitcoin price contracts"
+    ],
+    "out_of_sample": true,
+    "passage": "The most robust pattern is persistent underconfidence in political markets, where prices compress toward 50\\%; it replicates on Polymarket.",
+    "relevance": "medium",
+    "sample": "353 million trades across 429,000 binary contracts on Kalshi and Polymarket"
+   },
+   {
+    "assumptions": [
+     "Cell-level logistic recalibration is a valid decomposition framework"
+    ],
+    "claim": "Calibration of prediction market prices is conditional on event domain, time-to-resolution, and trade size.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "descriptive_statistics",
+    "interpretation": "For the target Kalshi Bitcoin contract, this means its market price should not be naively read as a probability. Time-to-resolution and trade size effects could distort the implied probability, which is relevant for modeling the distribution of outcomes but does not indicate a directional effect on Bitcoin price.",
+    "limitations": [
+     "The paper's abstract does not provide domain-specific calibration parameters for crypto/financial contracts",
+     "The decomposition explains 87.3% in-sample but only 71.5% out-of-sample variance on Kalshi, indicating some instability"
+    ],
+    "out_of_sample": true,
+    "passage": "Calibration is therefore conditional: a price's meaning depends on what, when and how much is traded.",
+    "relevance": "medium",
+    "sample": "353 million trades across 429,000 binary contracts on Kalshi and Polymarket"
+   },
+   {
+    "assumptions": [
+     "Logistic recalibration slope is the appropriate measure of miscalibration"
+    ],
+    "claim": "A descriptive decomposition of cell-level logistic recalibration slopes explains 87.3% of in-sample variance on Kalshi and 71.5% out-of-sample.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "descriptive_statistics",
+    "interpretation": "The out-of-sample validation suggests that calibration patterns on Kalshi are partially stable and predictable, which is useful for anyone using Kalshi contract prices (including the target Bitcoin contract) as probability estimates. However, the gap between in-sample and out-of-sample fit suggests caution.",
+    "limitations": [
+     "Out-of-sample R² drops notably (87.3% to 71.5%), suggesting overfitting risk",
+     "No specific results reported for crypto or financial threshold contracts"
+    ],
+    "out_of_sample": true,
+    "passage": "A descriptive decomposition of cell-level logistic recalibration slopes explains 87.3\\% of in-sample variance on Kalshi (71.5\\% out-of-sample).",
+    "relevance": "low",
+    "sample": "Kalshi binary contracts (subset of 429,000 contracts)"
+   },
+   {
+    "assumptions": [
+     "Trade size is a meaningful covariate for calibration",
+     "Political market dynamics may generalize to other domains"
+    ],
+    "claim": "Large political trades on Kalshi are associated with further price compression toward 50%, but this effect is not robust on Polymarket.",
+    "direction": "neutral",
+    "evidence_type": "predictive_correlation",
+    "identification": "descriptive_statistics",
+    "interpretation": "The trade-size effect on calibration is domain-specific (political) and not robust across platforms, limiting its direct applicability to interpreting the target Bitcoin price contract on Kalshi. It does highlight that trade-size-dependent biases may exist in Kalshi contracts generally.",
+    "limitations": [
+     "Finding is specific to political markets and does not replicate cross-platform",
+     "No evidence this applies to crypto/financial threshold contracts"
+    ],
+    "out_of_sample": false,
+    "passage": "Large political trades on Kalshi are associated with further compression, with a calibration-slope gap of roughly one-half that survives market- and event-clustered bootstraps but is not robust on Polymarket.",
+    "relevance": "low",
+    "sample": "Large trades in political markets on Kalshi and Polymarket"
+   }
+  ],
+  "document_relevant": true,
+  "equations": [],
+  "notes": "The document is about calibration of prediction market prices, not about Bitcoin price dynamics. It is relevant to the target because the target is a Kalshi binary contract and the paper informs how to interpret Kalshi contract prices as probabilities. However, the paper provides no evidence about Bitcoin price levels, volatility, or the likelihood of BTC exceeding $44,500. All claims are marked direction=neutral because they inform modeling/interpretation of the contract price rather than indicating whether the target threshold will be exceeded.",
+  "sample_definition": "353 million trades across 429,000 binary contracts on Kalshi and Polymarket prediction markets"
+ },
+ "output_tokens": 1212,
+ "prompt_version": "thesislab.extract.2026-12-18.2",
+ "recorded_at": "2026-12-18T10:47:36.049760+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.extract_evidence"
+}

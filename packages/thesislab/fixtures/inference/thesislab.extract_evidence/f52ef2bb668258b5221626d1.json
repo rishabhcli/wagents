@@ -1,0 +1,68 @@
+{
+ "input_sha256": "f52ef2bb668258b5221626d1ae605e08524ec6bac9c890092db64af5d20dacd9",
+ "input_tokens": 2289,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "claims": [
+   {
+    "assumptions": [],
+    "claim": "The Bitcoin market exhibits extremely high risk characterized by significant volatility, entangled jumps, and extensive consecutive jumps reflecting major worldwide incidents.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "descriptive_statistics",
+    "interpretation": "Characterizes Bitcoin's risk dynamics (high volatility, jump behavior) which informs how to model the distribution and tail risks of Bitcoin price, relevant to assessing the probability of crossing any price threshold.",
+    "limitations": [
+     "Abstract only; no details on sample period or data frequency provided in this excerpt"
+    ],
+    "out_of_sample": false,
+    "passage": "The Bitcoin market is extremely risky in the sense of volatility, entangled jumps, and extensive consecutive jumps, which reflect the major incidents worldwide.",
+    "relevance": "medium",
+    "sample": null
+   },
+   {
+    "assumptions": [
+     "Realized variance framework applies to Bitcoin high-frequency data"
+    ],
+    "claim": "Lagged realized variance increases future realized variance, while jumps (especially positive ones) significantly reduce future realized variance.",
+    "direction": "neutral",
+    "evidence_type": "predictive_correlation",
+    "identification": "time_series_econometric",
+    "interpretation": "Describes the autoregressive structure of Bitcoin realized variance and the dampening effect of jumps on future variance. This informs volatility modeling but does not directly indicate a directional price movement toward or away from the $44,500 threshold.",
+    "limitations": [
+     "Abstract-level summary; no coefficient magnitudes, confidence intervals, or sample details provided"
+    ],
+    "out_of_sample": false,
+    "passage": "Empirical study shows that the lagged realized variance increases the future realized variance, while the jumps, especially positive ones, significantly reduce future realized variance.",
+    "relevance": "medium",
+    "sample": null
+   },
+   {
+    "assumptions": [
+     "Out-of-sample evaluation metric is based on forecasting accuracy and utility gain"
+    ],
+    "claim": "For long-term realized variance forecasting, explicitly modelling jumps and signed estimators improves forecasting accuracy and utility gain, but this is unnecessary for short-term forecasts.",
+    "direction": "neutral",
+    "evidence_type": "predictive_correlation",
+    "identification": "time_series_econometric",
+    "interpretation": "Provides guidance on volatility forecasting methodology for Bitcoin. Modeling jumps improves long-horizon variance forecasts, which is relevant for assessing the uncertainty (width of confidence intervals) around Bitcoin's price level at a future date like December 2026, but does not indicate the direction of price movement.",
+    "limitations": [
+     "No specifics on forecast horizon definitions (short-term vs long-term) or the out-of-sample period provided in the abstract"
+    ],
+    "out_of_sample": true,
+    "passage": "The out-of-sample forecasting model reveals that, in terms of forecasting accuracy and utility gain, investors interested in the long-term realized variance benefit from explicitly modelling the jumps and signed estimators, which is unnecessary for the short-term realized variance forecast.",
+    "relevance": "medium",
+    "sample": null
+   }
+  ],
+  "document_relevant": true,
+  "equations": [],
+  "notes": "The document is an abstract-only excerpt from a 2019 paper on Bitcoin realized volatility and jump dynamics. It is relevant to the target insofar as it characterizes Bitcoin's volatility structure and forecasting methodology, which informs the distribution modeling needed to assess the probability of Bitcoin exceeding a price threshold. However, it provides no price-level forecasts, no directional predictions, and no information specific to the 2026 time horizon or the $44,499.99 threshold. All claims are classified as direction=neutral because they inform volatility/distribution modeling rather than directional price movement.",
+  "sample_definition": null
+ },
+ "output_tokens": 784,
+ "prompt_version": "thesislab.extract.2026-12-18.2",
+ "recorded_at": "2026-12-18T10:48:22.223526+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.extract_evidence"
+}

@@ -1,0 +1,272 @@
+{
+ "fixture_version": 1,
+ "source": "nber",
+ "resource": "search:inflation nowcasting gasoline prices consumer price index forecast energy pass-through:rows=5",
+ "endpoint": "https://api.crossref.org/works?filter=prefix:10.3386&query=inflation+nowcasting+gasoline+prices+consumer+price+index+forecast+energy+pass-through&rows=5&select=DOI,title,abstract,published,issued,author,URL",
+ "captured_at": "2026-12-18T10:47:03.495949Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "23f1c133ce1893d034858760d2b0d73cebe2b71be829a90e2e2b969ae05c7245",
+ "data": {
+  "status": "ok",
+  "message-type": "work-list",
+  "message-version": "1.0.0",
+  "message": {
+   "facets": {},
+   "total-results": 225,
+   "items": [
+    {
+     "DOI": "10.3386/w1211",
+     "title": [
+      "Automobile Prices and Quality: Did the Gasoline Price Increase Change Consumer Tastes in the U.S.?"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        1983,
+        10
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        1983,
+        10
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Makoto",
+       "family": "Ohta",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w1211"
+    },
+    {
+     "DOI": "10.3386/w35561",
+     "title": [
+      "The Anatomy of Tariff Pass-through into Consumer Prices"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2026,
+        7
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2026,
+        7
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Mary",
+       "family": "Amiti",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Sebastian",
+       "family": "Heise",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "David",
+       "family": "Weinstein",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w35561"
+    },
+    {
+     "DOI": "10.3386/w4505",
+     "title": [
+      "The Consumer Price Index as a Measure of Inflation"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        1993,
+        10
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        1993,
+        10
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Michael",
+       "family": "Bryan",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Stephen",
+       "family": "Cecchetti",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w4505"
+    },
+    {
+     "DOI": "10.3386/w27663",
+     "title": [
+      "The Missing Inflation Puzzle: The Role of the Wage-Price Pass-Through"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2020,
+        8
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2020,
+        8
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Sebastian",
+       "family": "Heise",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Fatih",
+       "family": "Karahan",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      },
+      {
+       "given": "Ayşegül",
+       "family": "Şahin",
+       "sequence": "additional",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w27663"
+    },
+    {
+     "DOI": "10.3386/w24558",
+     "title": [
+      "Shock Value: Bill Smoothing and Energy Price Pass-Through"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2018,
+        4
+       ]
+      ]
+     },
+     "issued": {
+      "date-parts": [
+       [
+        2018,
+        4
+       ]
+      ]
+     },
+     "author": [
+      {
+       "given": "Catherine",
+       "family": "Hausman",
+       "sequence": "first",
+       "affiliation": [],
+       "role": [
+        {
+         "vocabulary": "crossref",
+         "role": "author"
+        }
+       ]
+      }
+     ],
+     "URL": "https://doi.org/10.3386/w24558"
+    }
+   ],
+   "items-per-page": 5,
+   "query": {
+    "start-index": 0,
+    "search-terms": "inflation nowcasting gasoline prices consumer price index forecast energy pass-through"
+   }
+  }
+ },
+ "notes": []
+}
