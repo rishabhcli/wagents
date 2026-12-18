@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import threading
+from collections import OrderedDict
 from datetime import UTC, datetime, timedelta
 from itertools import pairwise
 from pathlib import Path
 from typing import Any, ClassVar
 
+from snowbank_core.chat.types import ChatSummary, ConsultRequest, ConsultResult, FormFieldSpec, WatchSpec
 from snowbank_core.errors import RequestValidationError
 from snowbank_core.runtime import RunContext
 from snowbank_core.schemas import ValidationIssue
@@ -14,9 +17,10 @@ from snowbank_core.service import ProductService, extract_json_object
 from snowbank_core.timeutil import parse_timestamp
 from snowbank_core.validation import issue
 
-from positionforge import __version__
+from positionforge import __version__, chat, consult
 from positionforge.adapters.ex1024 import is_perp_symbol
 from positionforge.execution.safety import check_mode
+from positionforge.ledger import find_by_request
 from positionforge.pipeline import Pipeline
 from positionforge.prompts import RequestDraft, request_task
 from positionforge.render import render_markdown
@@ -27,6 +31,8 @@ from positionforge.schemas import (
     PositionForgeResponse,
     Side,
     Venue,
+    plan_sha256,
+    request_sha256,
 )
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
@@ -45,6 +51,11 @@ class PositionForgeService(ProductService[PositionForgeRequest, PositionForgeRes
         "contracts from your own views: joint scenarios, hedge validation, capped Kelly / CVaR sizing, exact "
         "orders, fill and settlement ledger. Paper or testnet only."
     )
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self._recent: OrderedDict[str, PositionForgeRequest] = OrderedDict()
+        self._recent_lock = threading.Lock()
 
     # ------------------------------------------------------------------------------------------
     def validate_semantics(self, request: PositionForgeRequest) -> list[ValidationIssue]:
@@ -170,17 +181,24 @@ class PositionForgeService(ProductService[PositionForgeRequest, PositionForgeRes
             issues.append(issue("instruments", "at least one tradable (non-reference) instrument is required"))
         return issues
 
-    def execute(self, request: PositionForgeRequest, ctx: RunContext) -> PositionForgeResponse:
-        return Pipeline(request, ctx, transport=self.transport).run()
-
     def render_markdown(self, response: PositionForgeResponse) -> str:
         return render_markdown(response)
 
     # ------------------------------------------------------------------------------------------
-    def request_from_text(self, text: str) -> PositionForgeRequest:
+    # chat entry and chat hooks (snowbank_core.chat); see positionforge.chat / positionforge.consult
+    # ------------------------------------------------------------------------------------------
+    starter_prompts: ClassVar[tuple[str, ...]] = chat.STARTER_PROMPTS
+
+    def draft_from_text(self, text: str) -> dict[str, Any]:
+        """Chat text -> unvalidated request payload (the model parses; missing facts stay missing).
+
+        The draft may carry ``missing_information`` (the model's list of facts the message lacks);
+        ``parse_request`` consumes it and names those facts next to any validation issue so a form
+        card can ask for them. Pasted Kalshi/Polymarket links always become instruments.
+        """
         payload = extract_json_object(text)
         if payload is not None:
-            return self.parse_request(payload)
+            return payload
         ctx = self.new_context()
         try:
             now = ctx.clock.now()
@@ -188,24 +206,95 @@ class PositionForgeService(ProductService[PositionForgeRequest, PositionForgeRes
         finally:
             ctx.close()
         if res.output is None:
-            raise RequestValidationError(
-                [
-                    ValidationIssue(
-                        field="<root>",
-                        problem=f"could not parse the message without inference: {res.record.error}. "
-                        "Send a JSON request (GET /v1/schema/request).",
-                        code="inference_unavailable",
-                    )
-                ]
-            )
-        return self.parse_request(draft_to_request(res.output, now, text))
+            raise chat.inference_unavailable(res.record.error)
+        draft = draft_to_request(res.output, now, text, mark_missing_in_name=False)
+        missing = list(res.output.missing_information)
+        chat.apply_market_links(draft, text, missing)
+        chat.settle_execution_mode(draft)
+        if missing:
+            draft[chat.MISSING_KEY] = missing
+        return draft
+
+    def parse_request(self, payload: Any) -> PositionForgeRequest:
+        payload, missing = chat.split_draft_extras(payload, datetime.now(UTC))
+        try:
+            return super().parse_request(payload)
+        except RequestValidationError as exc:
+            extra = chat.missing_issues(missing, exc.issues)
+            if extra:
+                raise RequestValidationError([*exc.issues, *extra]) from exc
+            raise
+
+    def execute(self, request: PositionForgeRequest, ctx: RunContext) -> PositionForgeResponse:
+        self._remember(request)
+        return Pipeline(request, ctx, transport=self.transport).run()
+
+    def _remember(self, request: PositionForgeRequest) -> None:
+        with self._recent_lock:
+            self._recent[request_sha256(request)] = request
+            while len(self._recent) > 128:
+                self._recent.popitem(last=False)
+
+    def request_for(self, response: PositionForgeResponse) -> PositionForgeRequest | None:
+        """The request behind a response: this process's recent runs, else the audit record."""
+        with self._recent_lock:
+            hit = self._recent.get(response.metadata.input_sha256)
+        if hit is not None:
+            return hit
+        record = self.audit.load(response.metadata.request_id) if self.audit is not None else None
+        if not record or not isinstance(record.get("request"), dict):
+            return None
+        try:
+            req = PositionForgeRequest.model_validate(record["request"])
+        except ValueError:
+            return None
+        return req if request_sha256(req) == response.metadata.input_sha256 else None
+
+    def form_fields(self) -> list[FormFieldSpec]:
+        return list(chat.FORM_FIELDS)
+
+    def chat_defaults(self, request: PositionForgeRequest) -> PositionForgeRequest:
+        """Chat requests run plan-only (review first), except the one approved re-run of a reviewed plan.
+
+        A request executes from chat only if ``execution.approved_plan`` names exactly this plan and no
+        ledger exists for it yet; the pipeline enforces the same rule, so this is a convenience, not
+        the safety check.
+        """
+        ex = request.execution
+        if ex.submit and ex.approved_plan and ex.approved_plan == plan_sha256(request):
+            root = self.settings.home / "positionforge" / "ledgers"
+            if find_by_request(root, request_sha256(request)) is None:
+                return request
+        if not ex.submit and ex.approved_plan is None:
+            return request
+        plan = ex.model_copy(update={"submit": False, "approved_plan": None})
+        return request.model_copy(update={"execution": plan})
+
+    def estimate_seconds(self, request: PositionForgeRequest) -> int:
+        return chat.estimate_seconds(request, self.settings.inference_mode)
+
+    def chat_summary(self, response: PositionForgeResponse) -> ChatSummary:
+        return chat.chat_summary(response, watchable=bool(chat.watch_conditions(response)))
+
+    def watch_spec(self, response: PositionForgeResponse) -> WatchSpec | None:
+        return chat.watch_spec(self.request_for(response), response)
+
+    def plan_consultations(self, request: PositionForgeRequest) -> list[ConsultRequest]:
+        return consult.plan_consultations(request)
+
+    def apply_consultations(
+        self, request: PositionForgeRequest, results: list[ConsultResult]
+    ) -> tuple[PositionForgeRequest, list[str]]:
+        return consult.apply_consultations(request, results)
 
 
 def _fraction(value: float) -> float:
     return value / 100.0 if 1.0 < value <= 100.0 else value
 
 
-def draft_to_request(draft: RequestDraft, now: datetime, text: str) -> dict[str, Any]:
+def draft_to_request(
+    draft: RequestDraft, now: datetime, text: str, *, mark_missing_in_name: bool = True
+) -> dict[str, Any]:
     """Assemble a request from a parsed chat draft. Missing essentials stay missing (validation names them)."""
     missing = list(draft.missing_information)
     payload: dict[str, Any] = {
@@ -256,6 +345,6 @@ def draft_to_request(draft: RequestDraft, now: datetime, text: str) -> dict[str,
         deadline = parse_timestamp(draft.decision_deadline_utc)
         if deadline is not None:
             payload["horizon"]["decision_deadline"] = deadline.isoformat()
-    if missing:
+    if missing and mark_missing_in_name:
         payload["portfolio_name"] = f"{payload['portfolio_name']} (missing: {', '.join(missing)[:60]})"
     return payload
