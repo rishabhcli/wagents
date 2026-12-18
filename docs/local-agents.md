@@ -1,9 +1,12 @@
 # Local agents (uAgents) and protocols
 
-Each product runs as its own local uAgent. Nothing is registered or published: the agents use a no-op
-registration policy (no Almanac contract or API calls), no mailbox, no proxy, no telemetry, and resolve
-addresses from a local address book. Publishing to Agentverse / ASI:One is a separate, deliberate step
-that this repository does not perform.
+Each product runs as its own uAgent in one of two modes, chosen with `SNOWBANK_AGENT_MODE`:
+
+- `local` (default, used by tests): nothing is registered or published. The agents use a no-op
+  registration policy (no Almanac contract or API calls), no mailbox, no proxy, no telemetry, and
+  resolve addresses from a local address book.
+- `mailbox`: the agents are reachable on Agentverse and ASI:One through an Agentverse mailbox. See
+  [Publishing on Agentverse](#publishing-on-agentverse-mailbox-mode) below.
 
 ## Start and stop
 
@@ -59,8 +62,43 @@ creates a loop implicitly there and raises `RuntimeError: There is no current ev
 `snowbank_core.compat.ensure_event_loop()` creates and installs a loop and passes it to `Agent(loop=...)`.
 Verified on Python 3.13.18 and 3.14.10 (`test_build_agent_constructs_without_running_loop`).
 
-## Publishing later (not performed)
+## Publishing on Agentverse (mailbox mode)
 
-When the team decides to publish: give each agent a funded testnet identity or an Agentverse mailbox,
-replace the local-only registration policy with uAgents' default policy, set `publish_agent_details=True`,
-and follow the Agentverse/ASI:One registration flow. Review README text and pricing copy in `docs/` first.
+`snowbank_core.publish.agent_options` builds the uAgent arguments for each mode. In `mailbox` mode:
+
+| setting | value | why |
+| --- | --- | --- |
+| `mailbox` | `True`, no explicit endpoint | messages arrive through the Agentverse mailbox; the process only makes outbound calls |
+| registration | Almanac **API** policy | free signed attestation; the default policy would also try the mainnet Almanac contract, which needs wallet funds |
+| `network` | `mainnet` | the `agent://` Almanac that Agentverse and ASI:One resolve |
+| resolver | local address book first, then the Almanac | siblings on the same host talk directly |
+| `enable_agent_inspector` | `True` | serves `/agent_info` and `/connect`, to loopback clients only |
+| `publish_agent_details` | `True` | `/connect` sends the description and README |
+| `readme_path`, `description`, `metadata` | from `config/agents.toml` | the Agentverse profile and search tags |
+| manifests | published | both protocols' manifests go to the Almanac |
+| `handle_messages_concurrently` | `True` (both modes) | long runs do not block other chats |
+
+`config/agents.toml` is the committed listing: display name, uAgent name (32 characters at most,
+the Agentverse registration limit), handle suggestion, description, starter prompts, tags, port and
+the published address. Each agent's profile README is `packages/<product>/agentverse/README.md`.
+
+The flow, on the host that runs the agents (see `deploy/aws/README.md` for the AWS box):
+
+```bash
+SNOWBANK_AGENT_MODE=mailbox uv run marketgrid agent     # same for thesislab and positionforge
+uv run snowbank agents connect          # POST AgentverseConnectRequest to each agent's /connect
+uv run snowbank agents profile          # starter prompts, README, metadata
+uv run snowbank agents addresses        # names, addresses, Agentverse profile links
+uv run snowbank agents addresses --write              # on the mailbox host: fill config/agents.toml
+uv run snowbank agents addresses --write --set thesislab=agent1...   # from another machine
+```
+
+- `connect` needs a write-capable Agentverse key in `AGENTVERSE_API_KEY` (or name another secret
+  with `--key-env`). It does what the Agentverse Inspector does in a browser: the agent proves its
+  identity and registers its mailbox and profile. Output shows success or the reason per agent;
+  the key is never printed.
+- `profile` re-registers the connected agent with its starter prompts. uAgents' `/connect` sends
+  the description and README but never starter prompts, and every reconnect resets them, so run
+  `profile` after each `connect`. If the suggested handle is taken, the profile is pushed without it.
+- `addresses --write` only records addresses from this machine's address book in mailbox mode, so
+  laptop identities are never written by mistake.

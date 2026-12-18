@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Run the `snowbank` admin CLI on the agent host with the same environment as the agent units,
+# as the snowbank user. Installed to /usr/local/bin by bootstrap.sh.
+#   snowbank-admin agents connect     # once per agent identity, after the units are up
+#   snowbank-admin agents profile     # starter prompts, README, metadata (re-run after a connect)
+#   snowbank-admin agents addresses   # names, addresses, Agentverse profile links
+set -euo pipefail
+if [[ ${EUID} -ne 0 ]]; then
+  exec sudo "$0" "$@"
+fi
+set -a
+# shellcheck disable=SC1091
+. /etc/snowbank/snowbank.env
+if [[ -f /etc/snowbank/code-version.env ]]; then
+  # shellcheck disable=SC1091
+  . /etc/snowbank/code-version.env
+fi
+set +a
+export SNOWBANK_AGENT_MODE="${SNOWBANK_AGENT_MODE:-mailbox}"
+export SNOWBANK_ENV_FILE="${SNOWBANK_ENV_FILE:-/etc/snowbank/secrets.env}"
+export SNOWBANK_HOME="${SNOWBANK_HOME:-/var/lib/snowbank}"
+cd "${SNOWBANK_HOME}"
+exec runuser -u snowbank -- /opt/snowbank/.venv/bin/snowbank "$@"

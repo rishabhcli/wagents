@@ -1,0 +1,44 @@
+# Snowbank agent, one instance per product: snowbank-agent@marketgrid, @thesislab, @positionforge.
+# Installed by deploy/aws/bootstrap.sh. Mailbox mode: the agent only makes outbound calls
+# (Agentverse mailbox, Almanac API, data sources, Bedrock); its HTTP server listens on 127.0.0.1.
+[Unit]
+Description=Snowbank %i agent (uAgents, Agentverse mailbox)
+Documentation=file:///opt/snowbank/deploy/aws/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=snowbank
+Group=snowbank
+# uAgents keeps ctx.storage in <cwd>/<address>_data.json, so the working directory is SNOWBANK_HOME.
+WorkingDirectory=/var/lib/snowbank
+Environment=SNOWBANK_AGENT_MODE=mailbox
+Environment=SNOWBANK_ENV_FILE=/etc/snowbank/secrets.env
+Environment=SNOWBANK_HOME=/var/lib/snowbank
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+# snowbank.env (0600 root): non-secret settings. agent-%i.env: SNOWBANK_AGENT_PORT.
+# code-version.env: SNOWBANK_CODE_VERSION written by scripts/deploy_aws.sh (the box has no .git).
+EnvironmentFile=/etc/snowbank/snowbank.env
+EnvironmentFile=/etc/snowbank/agent-%i.env
+EnvironmentFile=-/etc/snowbank/code-version.env
+ExecStart=/opt/snowbank/.venv/bin/%i agent --host 127.0.0.1 --port ${SNOWBANK_AGENT_PORT}
+Restart=always
+RestartSec=5
+# uAgents waits up to 60 s for in-flight handlers on shutdown.
+TimeoutStopSec=75
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/snowbank
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
