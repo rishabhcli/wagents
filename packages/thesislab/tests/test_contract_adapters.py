@@ -49,6 +49,20 @@ def test_kalshi_unknown_ticker_is_unavailable_not_invented(ctx: RunContext) -> N
     assert snap.payload.error and "no fixture" in snap.payload.error
 
 
+FED_SLUG = "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
+
+
+def test_polymarket_gamma_and_clob_book(ctx: RunContext) -> None:
+    snap = ad.polymarket_market(ctx, FED_SLUG)
+    assert snap.payload.status is DataStatus.FIXTURE
+    assert snap.title and "Fed" in snap.title
+    assert snap.yes_bid is not None and snap.yes_ask is not None and 0 < snap.yes_bid <= snap.yes_ask < 1
+    assert snap.depth_at_ask is not None and snap.depth_at_ask > 0
+    assert snap.settlement_text and "federal funds" in snap.settlement_text
+    assert snap.source_timestamp is not None  # the CLOB book carries its own snapshot time
+    assert snap.close_time is not None and snap.close_time.year == 2027
+
+
 # --------------------------------------------------------------------------- official data
 def test_bls_series_monthly_index(ctx: RunContext) -> None:
     series = ad.bls_series(ctx, "CUSR0000SA0", 2017, 2026)
