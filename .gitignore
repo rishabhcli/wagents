@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Snowbank runtime state: caches, logs, audit trails, local agent seeds, paper ledgers
+.snowbank/
+var/
+
+# Secrets: never commit real environment files
+.env
+.env.*
+!.env.example
+*.seed
+*.pem
+*.key
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
