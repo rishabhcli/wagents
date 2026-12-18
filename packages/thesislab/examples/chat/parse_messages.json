@@ -1,0 +1,12 @@
+{
+  "as_of": "2026-12-18T17:00:00Z",
+  "note": "Chat messages whose thesislab.parse_request outputs are recorded under fixtures/inference (scripts/record_parse_fixtures.py). The first four are the agent's starter prompts; vague_btc is not forecastable and incomplete_btc lacks a resolution time.",
+  "messages": {
+    "btc_threshold": "Will BTC be above $50,000 on 2027-01-31 16:00 UTC?",
+    "kalshi_cpi_link": "Is Kalshi mispricing this CPI contract? https://kalshi.com/markets/kxcpi/cpi/KXCPI-26DEC-T-0.1",
+    "cpi_print": "Will US CPI inflation be above 3.3% year over year in the December 2026 report, released 2027-01-13 at 08:30 ET?",
+    "natgas_henry_hub": "Will the Henry Hub natural gas spot price be above $3.50/MMBtu on 2026-12-31, given the cold-weather outlook and storage?",
+    "vague_btc": "Will Bitcoin crash this winter?",
+    "incomplete_btc": "Will Bitcoin fall below $40,000?"
+  }
+}

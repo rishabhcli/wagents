@@ -1,0 +1,59 @@
+{
+ "input_sha256": "00d6ef522f65657093e655ab9588e087d9b6539ca8f06ac637dbae37e0a833b0",
+ "input_tokens": 4061,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "asset": "BTC",
+  "capital": null,
+  "competing_hypotheses": [
+   "BTC could fall below $50,000 due to a broader crypto market downturn or regulatory crackdown",
+   "BTC could remain well above $50,000 due to continued institutional adoption and favorable macro conditions",
+   "BTC could hover near $50,000 making the outcome uncertain"
+  ],
+  "decision_deadline_utc": null,
+  "decision_market": null,
+  "families": [
+   "exchange",
+   "papers",
+   "prediction_markets"
+  ],
+  "forecastable": true,
+  "hypothesis": null,
+  "missing_information": [],
+  "news_query": "Bitcoin BTC price outlook 2027",
+  "not_forecastable_reason": null,
+  "notes": "The message explicitly states the threshold ($50,000), the asset (BTC), and the resolution time (2027-01-31 16:00 UTC). Since the resolution date is more than 10 days from as_of, daily frequency is used for the observable. No prediction market link or ticker was provided.",
+  "question": "Will Bitcoin be above $50,000 at 16:00 UTC on 2027-01-31?",
+  "search_terms": [
+   "Bitcoin price forecast 2027",
+   "BTC market outlook",
+   "cryptocurrency price drivers",
+   "Bitcoin macro correlation"
+  ],
+  "target": {
+   "comparator": ">",
+   "description": "Bitcoin price (BTCUSDT on Binance) is above $50,000 at 2027-01-31 16:00 UTC.",
+   "kind": "threshold",
+   "observable": {
+    "frequency": "daily",
+    "reference_period": null,
+    "series": "BTCUSDT",
+    "source": "binance",
+    "transform": "level"
+   },
+   "resolution_source": "Binance BTCUSDT",
+   "resolution_time_quote": "2027-01-31 16:00 UTC",
+   "resolution_time_utc": "2027-01-31T16:00:00Z",
+   "rounding_decimals": null,
+   "threshold": 50000.0,
+   "threshold_quote": "$50,000",
+   "unit": "USD"
+  }
+ },
+ "output_tokens": 433,
+ "prompt_version": "thesislab.parse.2026-12-18.1",
+ "recorded_at": "2026-12-18T17:00:00+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.parse_request"
+}
