@@ -1,0 +1,40 @@
+[
+  {
+    "method": "deterministic baseline",
+    "venue": "kalshi",
+    "id": "KXBTCD-26DEC1817-T44999.99",
+    "comparison": "above",
+    "strike": 44999.99,
+    "strike_upper": null,
+    "outcome_condition": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 44999.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes.",
+    "settlement_source": "CF Benchmarks",
+    "settlement_time_text": "5 PM EST on Dec 18, 2026",
+    "settlement_time_iso": "2026-12-18T22:00:00Z",
+    "averaging_window_seconds": 60,
+    "quotes": [
+      {
+        "field": "strike",
+        "text": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 44999.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes."
+      },
+      {
+        "field": "outcome_condition",
+        "text": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 44999.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes."
+      },
+      {
+        "field": "settlement_source",
+        "text": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 44999.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes."
+      },
+      {
+        "field": "averaging_window",
+        "text": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 44999.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes."
+      },
+      {
+        "field": "settlement_time",
+        "text": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 44999.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes."
+      }
+    ],
+    "ambiguities": [
+      "venue flags that the market can close early"
+    ]
+  }
+]
