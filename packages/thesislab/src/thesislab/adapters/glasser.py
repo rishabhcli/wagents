@@ -18,7 +18,7 @@ from __future__ import annotations
 import json
 import time
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from snowbank_core.errors import SourceFetchError, SourceNotConfigured
@@ -80,46 +80,86 @@ def _news_items(data: dict[str, Any]) -> list[dict[str, Any]]:
     return []
 
 
-def _published(value: Any) -> datetime | None:
-    stamp = parse_timestamp(value) if value else None
+_UNITS = {"minute": 60, "min": 60, "hour": 3600, "day": 86400, "week": 7 * 86400, "month": 30 * 86400}
+
+
+def _published(value: Any, reference: datetime | None) -> datetime | None:
+    """Absolute timestamps, ``Dec 16, 2026`` style dates, or ``21 hours ago`` relative to the run time."""
+    stamp = parse_timestamp(value) if isinstance(value, str) and value[:1].isdigit() and "-" in value else None
     if stamp is not None:
         return stamp
-    if isinstance(value, str):
-        for fmt in ("%b %d, %Y", "%d %b %Y", "%B %d, %Y"):
-            try:
-                return datetime.strptime(value.strip(), fmt).replace(tzinfo=UTC)
-            except ValueError:
-                continue
-    return None  # relative dates ("3 hours ago") are kept only as text
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    for fmt in ("%b %d, %Y", "%d %b %Y", "%B %d, %Y"):
+        try:
+            return datetime.strptime(text, fmt).replace(tzinfo=UTC)
+        except ValueError:
+            continue
+    parts = text.lower().split()
+    if reference is not None and len(parts) == 3 and parts[2] == "ago" and parts[0].isdigit():
+        unit = parts[1].rstrip("s")
+        if unit in _UNITS:
+            return reference - timedelta(seconds=int(parts[0]) * _UNITS[unit])
+    return None
 
 
 def parse_glasser_news(data: Any, payload: SourcePayload, query: str, limit: int = 8) -> list[Document]:
+    """News results become one document per article when articles carry snippets; headline-only results
+    (Google News via Serper returns title, source and date) become a single headline digest, so the
+    extractor can quote headlines verbatim."""
     if not isinstance(data, dict):
         raise ValueError("Glasser response must be an object")
-    docs = []
-    for i, item in enumerate(_news_items(data)):
+    reference = parse_timestamp(data.get("completed_at") or data.get("created_at"))
+    run_id = str(data.get("id", "run"))
+    articles = []
+    for item in _news_items(data):
         title = strip_html(item.get("title")).strip()
-        text = strip_html(item.get("snippet") or item.get("description") or item.get("text"))
-        if not title:
-            continue
-        published = _published(item.get("date") or item.get("published_at") or item.get("age"))
-        docs.append(
+        if title:
+            text = strip_html(item.get("snippet") or item.get("description") or item.get("text"))
+            published = _published(item.get("date") or item.get("published_at") or item.get("age"), reference)
+            articles.append((title, text, published, item))
+        if len(articles) >= limit:
+            break
+    venue = f"Google News via Glasser ({NEWS_PROVIDER}{NEWS_ENDPOINT})"
+    if any(text for _, text, _, _ in articles):
+        return [
             Document(
-                source_id=f"glasser:{data.get('id', 'run')}:{i}",
+                source_id=f"glasser:{run_id}:{i}",
                 source="glasser",
                 title=title,
                 text=text,
                 text_basis="summary" if text else "metadata_only",
                 payload=payload,
                 year=published.year if published else None,
-                venue=f"{item.get('source') or 'news'} via Glasser ({NEWS_PROVIDER} news)",
+                venue=f"{item.get('source') or 'news'}; {venue}",
                 url=item.get("link") or item.get("url"),
                 published=published,
             )
+            for i, (title, text, published, item) in enumerate(articles)
+        ]
+    if not articles:
+        return []
+    lines = []
+    for title, _, published, item in articles:
+        when = published.strftime("%Y-%m-%d") if published else str(item.get("date") or "undated")
+        lines.append(f"{title} ({item.get('source') or 'unknown outlet'}, {when})")
+    dates = [p for _, _, p, _ in articles if p is not None]
+    latest = max(dates) if dates else None
+    return [
+        Document(
+            source_id=f"glasser:{run_id}:headlines",
+            source="glasser",
+            title=f'Industry news headlines for "{query}" ({len(articles)} articles)',
+            text="\n".join(lines),
+            text_basis="summary",
+            payload=payload,
+            year=latest.year if latest else None,
+            venue=venue,
+            url=str(data.get("run_url") or "") or None,
+            published=latest,
         )
-        if len(docs) >= limit:
-            break
-    return docs
+    ]
 
 
 def listed_price(ctx: RunContext, auth: dict[str, str]) -> float:

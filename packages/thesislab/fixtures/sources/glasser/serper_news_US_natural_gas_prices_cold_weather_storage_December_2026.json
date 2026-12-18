@@ -1,0 +1,131 @@
+{
+ "fixture_version": 1,
+ "source": "glasser",
+ "resource": "serper_news:US natural gas prices cold weather storage December 2026",
+ "endpoint": "https://api.glasser.ai/v1/runs",
+ "captured_at": "2026-12-18T10:56:07.598695Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "5f0a632d03b4f5ce52007563c47fb23d944f38d4f0dae17ac54496a1dda2981c",
+ "data": {
+  "id": "a738c02d-c8f8-4800-9e67-d3861aa258fb",
+  "run_url": "https://app.glasser.ai/runs/a738c02d-c8f8-4800-9e67-d3861aa258fb",
+  "provider": "serper",
+  "endpoint": "/news",
+  "endpoint_version": 2,
+  "status": "COMPLETED",
+  "failure": null,
+  "input": {
+   "q": "US natural gas prices cold weather storage December 2026"
+  },
+  "output": {
+   "news": [
+    {
+     "date": "21 hours ago",
+     "link": "https://naturalgasintel.com/news/natural-gas-sell-off-accelerates-ahead-of-storage-report/",
+     "title": "Natural Gas Sell-off Accelerates Ahead of Storage Report",
+     "source": "Natural Gas Intelligence",
+     "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxjHwdNogHH3VDmmnFCPxCUjSeQ9oJwawNlxT56-gfkZpiysMPs15BWNrzXjwPBPE8cyQLGdI0IXgDD49DTe_3y50GOJTIHDlTGlzpIAnmg_c&s",
+     "position": 1
+    },
+    {
+     "date": "2 days ago",
+     "link": "https://www.bloomberg.com/news/articles/2026-12-15/us-natural-gas-wavers-on-cold-outlook-expected-storage-overhang",
+     "title": "US Natural Gas Wavers on Cold Outlook, Expected Storage Overhang",
+     "source": "Bloomberg",
+     "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSE0AGQZs1l6goloBj2OZEmbOSIlcjp4ySzq_pJu7tJw_oda5JQQis62zkmzypQ03ZChjYhkmFNg4lsFCkGjtT1yEYeSYIUHCwKEyBGqJSUFmR8&s",
+     "position": 2
+    },
+    {
+     "date": "1 day ago",
+     "link": "https://naturalgasintel.com/news/despite-storage-overhang-natural-gas-futures-show-signs-of-life/",
+     "title": "Despite Storage Overhang, Natural Gas Futures Show Signs of Life",
+     "source": "Natural Gas Intelligence",
+     "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxjHwdNogHH3VDmmnFCPxCUjSeQ9oJwawNlxT56-gfkZpiysMPs15BWNrzXjwPBPE8cyQLGdI0IXgDD49DTe_3y50GOJTIHDlTGlzpIAnmg_c&s",
+     "position": 3
+    },
+    {
+     "date": "15 hours ago",
+     "link": "https://www.barchart.com/story/news/9337318/nat-gas-prices-plummet-on-abundant-supplies-and-warm-us-temps",
+     "title": "Nat-Gas Prices Plummet on Abundant Supplies and Warm US Temps",
+     "source": "Barchart.com",
+     "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_1AtjpY0_dDwq-6bEKfona-25z-n9iuS1zxV7-X1QHc5aQr3ggHpf5PBO0ZUKs7r9LB8Juz7zQvwVYISLRSxJ8NthoNZAaVUyLJ_vP6CpWicO&s",
+     "position": 4
+    },
+    {
+     "date": "23 hours ago",
+     "link": "https://www.fxempire.com/forecasts/article/natural-gas-news-weather-forecast-and-eia-report-set-up-next-move-1653121",
+     "title": "Natural Gas News: Weather Forecast and EIA Report Set Up Next Move",
+     "source": "FXEmpire",
+     "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOrgB60_8C0C54PItxXSMl-qvEtD5Qs6cahthF64OdX35Zh2EvtNCMxf1IpCCu9ZX6OvOYoLukhM8GDu8gZ07AgKxoG9j-fdKpozHb6hrZd0eO&s",
+     "position": 5
+    },
+    {
+     "date": "1 day ago",
+     "link": "https://www.barchart.com/story/news/9316981/colder-us-weather-forecasts-boost-nat-gas-prices",
+     "title": "Colder US Weather Forecasts Boost Nat-Gas Prices",
+     "source": "Barchart.com",
+     "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAvFBSAVKuQ2aZNNeDAcQyZ3MRsA-fZrzUUPF5ypl1VeIv6gzFU12qllEHktIVjAapecQjdLx5oRYfbTxrItZXVJCuHGo2AZ6JhNz5bzPwphdY&s",
+     "position": 6
+    },
+    {
+     "date": "2 days ago",
+     "link": "https://www.barchart.com/story/news/9297865/above-normal-us-storage-weighs-on-nat-gas-prices",
+     "title": "Above-Normal US Storage Weighs on Nat-Gas Prices",
+     "source": "Barchart.com",
+     "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQMkI1DQyPrNE1Tb5lYo38f8WuhkgSNEaFLVKVyuI9bLFCtGoqirKVH0898uC_RrMT9cBZt-Ir4GLT8kKBPiDS0eg7f4_EAlG68mfPdUNPgoU&s",
+     "position": 7
+    },
+    {
+     "date": "2 days ago",
+     "link": "https://www.aogr.com/magazine/cover-story/continued-growth-forecast-for-both-supply-demand-this-winter-heating-season",
+     "title": "Continued Growth Forecast For Both Supply, Demand This Winter Heating Season | Cover Story | Magazine",
+     "source": "American Oil & Gas Reporter",
+     "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp0XUszlMO-KUBPmZE-1YW-_0EzmaRKS0PZzatw2H_1tWbv0Jmb657GF3Kxhcgl_f_HTcSmJQWPQ0jpjiaGWTZEWzfEWqA22hEhpQ-1MKtQc4&s",
+     "position": 8
+    },
+    {
+     "date": "2 days ago",
+     "link": "https://www.ogj.com/general-interest/economics-markets/news/55425289/qatar-lng-recovery-strong-european-imports-improve-gas-supply-outlook",
+     "title": "Qatar LNG recovery, strong European imports improve gas supply outlook",
+     "source": "Oil & Gas Journal",
+     "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgMfi998vt-hHp4h5BGWOXYWPqwm8adOLR12FCKC7SqFBknWvd78lzLyBfrLEvBBdladkP8HHwhIRdOkHGFA7xzo1AFzF2MMZAWMhE39Nl5AWL&s",
+     "position": 9
+    },
+    {
+     "date": "1 day ago",
+     "link": "https://www.nasdaq.com/articles/colder-us-weather-forecasts-boost-nat-gas-prices-1",
+     "title": "Colder US Weather Forecasts Boost Nat-Gas Prices",
+     "source": "Nasdaq",
+     "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiC5dgVcTbrcv78xPDmFBdOwAUnKNX-nqZVfNXIrrev1Oe3aRSpb6vS2l_E8UUglz6UeL9G2hrfshohxI8pKyxdhkj9hsmpa9r3cuiHrkXhpFI&s",
+     "position": 10
+    }
+   ],
+   "searchParameters": {
+    "q": "US natural gas prices cold weather storage December 2026",
+    "num": 10,
+    "page": 1,
+    "type": "news",
+    "engine": "google",
+    "allowSuggested": true
+   }
+  },
+  "provider_response": {
+   "http_status": 200
+  },
+  "charge_usd": "0.001",
+  "charge_basis": {
+   "clause": "rule",
+   "quantity": null
+  },
+  "stoppable": false,
+  "stop_requested_at": null,
+  "created_at": "2026-12-18T10:56:06.330Z",
+  "started_at": "2026-12-18T10:56:06.346Z",
+  "completed_at": "2026-12-18T10:56:07.562Z",
+  "task_id": null,
+  "task_url": null,
+  "metadata": {}
+ },
+ "notes": []
+}

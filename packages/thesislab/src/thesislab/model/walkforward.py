@@ -25,10 +25,35 @@ class WalkForwardResult:
     baseline_brier: float
     baseline_log_loss: float
     positives: int
+    brier_diff_se: float = math.inf
+    effective_cases: float = 0.0
 
     @property
     def skill(self) -> float:
         return 1.0 - self.brier / self.baseline_brier if self.baseline_brier > 0 else 0.0
+
+    @property
+    def significant(self) -> bool:
+        """One-sided Diebold–Mariano-style test at about 95%: the model's Brier score is below the baseline's by
+        more than 1.645 overlap-adjusted standard errors of the paired difference."""
+        return (self.brier - self.baseline_brier) + SIGNIFICANCE_Z * self.brier_diff_se < 0
+
+
+SIGNIFICANCE_Z = 1.645
+
+
+def paired_brier_se(
+    probs: Sequence[float], base: Sequence[float], outcomes: Sequence[int], steps: int
+) -> tuple[float, float]:
+    """Standard error of the mean paired Brier difference (model − baseline) and the effective number of cases.
+
+    Forecasts h steps ahead made every step overlap, so consecutive errors are correlated; the effective sample
+    size is taken as n / h (the usual variance-inflation adjustment for h-step overlapping forecasts)."""
+    d = np.array([(p - y) ** 2 - (b - y) ** 2 for p, b, y in zip(probs, base, outcomes, strict=True)], dtype=float)
+    n_eff = max(len(d) / max(steps, 1), 1.0)
+    if d.size < 2:
+        return math.inf, n_eff
+    return float(np.std(d, ddof=1) / math.sqrt(n_eff)), n_eff
 
 
 def walk_forward_market(
@@ -42,6 +67,7 @@ def walk_forward_market(
     *,
     cases: int = 120,
     min_history: int = 60,
+    obs_per_year: float | None = None,
 ) -> WalkForwardResult:
     """Each case t: fit vol on data ≤ t, forecast P(S_{t+steps}/S_t cmp ratio); the baseline is the
     expanding-window base rate of the same event (the analogue estimator without seasonality)."""
@@ -50,14 +76,15 @@ def walk_forward_market(
     start = max(min_history, end - cases)
     if end - start < 20:
         raise ValueError("not enough history for walk-forward evaluation")
-    ppy = periods_per_year(frequency)
+    ppy = obs_per_year or periods_per_year(frequency)
     tau = horizon_hours / (24 * 365.25)
     probs, base, outs = [], [], []
     for t in range(start, end):
         hist = prices[: t + 1]
         rets = log_returns(hist)
         sigma = ewma_vol(rets[-250:]) * math.sqrt(ppy)
-        p = gbm_probability(hist[-1], hist[-1] / ratio, sigma, 0.0, tau, comparator)
+        # the event is S_{t+h} / S_t cmp ratio, i.e. a strike of S_t · ratio
+        p = gbm_probability(hist[-1], hist[-1] * ratio, sigma, 0.0, tau, comparator)
         y = 1 if compare(prices[t + steps] / prices[t], comparator, ratio) else 0
         prior = [1 if compare(prices[i + steps] / prices[i], comparator, ratio) else 0 for i in range(0, t - steps + 1)]
         b = (sum(prior) + 0.5) / (len(prior) + 1.0)
@@ -66,6 +93,7 @@ def walk_forward_market(
         outs.append(y)
     brier, ll = mean_scores(probs, outs)
     bb, bll = mean_scores(base, outs)
+    se, n_eff = paired_brier_se(probs, base, outs, steps)
     return WalkForwardResult(
         family="market_model",
         n_cases=len(outs),
@@ -76,6 +104,8 @@ def walk_forward_market(
         baseline_brier=bb,
         baseline_log_loss=bll,
         positives=sum(outs),
+        brier_diff_se=se,
+        effective_cases=n_eff,
     )
 
 
@@ -106,6 +136,7 @@ def walk_forward_macro(
         outs.append(1 if compare(float(x[t]), comparator, threshold_eff) else 0)
     brier, ll = mean_scores(probs, outs)
     bb, bll = mean_scores(base, outs)
+    se, n_eff = paired_brier_se(probs, base, outs, 1)
     t0, t1 = times[min(start + 1, len(times) - 1)], times[-1]
     return WalkForwardResult(
         family="macro_model",
@@ -117,4 +148,6 @@ def walk_forward_macro(
         baseline_brier=bb,
         baseline_log_loss=bll,
         positives=sum(outs),
+        brier_diff_se=se,
+        effective_cases=n_eff,
     )

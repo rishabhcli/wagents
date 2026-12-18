@@ -13,6 +13,7 @@ from thesislab.model.families import (
     PHYSICAL_CAP,
     combine_evidence,
     driver_changes,
+    driver_changes_first_k,
     evidence_log_lr,
     ewma_vol,
     fit_nowcast,
@@ -255,16 +256,42 @@ def test_fit_nowcast_recovers_a_line_and_rejects_degenerate_input() -> None:
         fit_nowcast(ys, [1.0] * 48)
 
 
-def test_macro_nowcast_estimator_and_walk_forward_pairs() -> None:
+def test_driver_changes_first_k_uses_only_early_observations() -> None:
+    pts = [(datetime(2026, 1, d, tzinfo=UTC), 100.0) for d in (5, 12, 19, 26)] + [
+        (datetime(2026, 2, d, tzinfo=UTC), v) for d, v in ((2, 110.0), (9, 130.0), (16, 500.0))
+    ]
+    first2 = driver_changes_first_k(pts, 2)
+    assert first2[(2026, 2)] == (pytest.approx(20.0), 2)  # mean(110, 130) vs January's 100
+    assert driver_changes_first_k(pts, 1)[(2026, 2)] == (pytest.approx(10.0), 1)
+    with pytest.raises(ValueError):
+        driver_changes_first_k(pts, 0)
+
+
+def test_macro_nowcast_estimator_and_walk_forward_triples() -> None:
     rng = np.random.default_rng(4)
-    keys = _monthly(73)
-    driver = {k: (float(x), 4) for k, x in zip(keys, rng.normal(0, 4, 73), strict=True)}
-    target = {k: 0.2 + 0.03 * driver[k][0] + float(e) for k, e in zip(keys[:-1], rng.normal(0, 0.05, 72), strict=True)}
+    keys = _monthly(97)
+    driver = {k: (float(x), 2) for k, x in zip(keys, rng.normal(0, 4, 97), strict=True)}
+    target = {k: 0.2 + 0.03 * driver[k][0] + float(e) for k, e in zip(keys[:-1], rng.normal(0, 0.05, 96), strict=True)}
     ref = keys[-1]
-    est, pairs = macro_nowcast(target, driver, ref, ">", 0.15, np.random.default_rng(8))
+    est, triples = macro_nowcast(target, driver, ref, ">", 0.15, np.random.default_rng(8))
     expected_mean = 0.2 + 0.03 * driver[ref][0]
     assert est.details["nowcast_mean"] == pytest.approx(expected_mean, abs=0.05)
-    assert len(pairs) == 60 - 36  # window of 60 months, walk-forward from month 36
-    assert all(0 <= p <= 1 and y in (0, 1) for p, y in pairs)
+    assert len(triples) == 96 - 36  # every month with at least 36 months of history
+    assert all(0 <= p <= 1 and 0 < b < 1 and y in (0, 1) for p, b, y in triples)
+    # the driver explains the target, so the nowcast beats the expanding base rate by a wide margin
+    brier = sum((p - y) ** 2 for p, _, y in triples) / len(triples)
+    base = sum((b - y) ** 2 for _, b, y in triples) / len(triples)
+    assert brier < 0.5 * base
     with pytest.raises(ValueError, match="reference month"):
         macro_nowcast(target, driver, (2031, 1), ">", 0.15, np.random.default_rng(8))
+
+
+def test_macro_nowcast_never_trains_on_the_reference_month_or_later() -> None:
+    rng = np.random.default_rng(6)
+    keys = _monthly(61)
+    driver = {k: (float(x), 3) for k, x in zip(keys, rng.normal(0, 4, 61), strict=True)}
+    target = {k: 0.03 * driver[k][0] for k in keys[:-1]}
+    ref = keys[30]  # pretend we are mid-history: later months must be ignored
+    est, triples = macro_nowcast(target, driver, ref, ">", 0.0, np.random.default_rng(1), min_train=24)
+    assert est.details["intercept"] == pytest.approx(0.0, abs=1e-9)
+    assert len(triples) == 30 - 24

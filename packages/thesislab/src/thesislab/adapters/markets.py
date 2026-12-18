@@ -96,7 +96,8 @@ def parse_kalshi(market_data: Any, book_data: Any, series_data: Any, payload: So
         floor_strike=as_float(market.get("floor_strike")),
         cap_strike=as_float(market.get("cap_strike")),
         payload=payload,
-        source_timestamp=parse_timestamp(market.get("updated_time")),
+        # Kalshi's updated_time tracks contract metadata, not the quote; the book is as of retrieval
+        source_timestamp=None,
     )
 
 
@@ -179,7 +180,8 @@ def parse_polymarket(gamma: Any, book: Any, payload: SourcePayload, outcome: str
         floor_strike=None,
         cap_strike=None,
         payload=payload,
-        source_timestamp=parse_timestamp(m.get("updatedAt")),
+        # the CLOB book carries its own snapshot time; gamma's updatedAt is market metadata
+        source_timestamp=parse_timestamp((book or {}).get("timestamp")) if isinstance(book, dict) else None,
     )
 
 
@@ -247,7 +249,7 @@ def parse_1024ex(detail: Any, outcomes: Any, book: Any, payload: SourcePayload, 
         floor_strike=None,
         cap_strike=None,
         payload=payload,
-        source_timestamp=parse_timestamp(d.get("updatedAt")),
+        source_timestamp=parse_timestamp(ob.get("timestamp") or ob.get("updatedAt")) if isinstance(ob, dict) else None,
     )
 
 

@@ -17,6 +17,14 @@ from snowbank_core.render import (
 from thesislab.schemas import ProbabilityRange, ScenarioNode, ThesisResponse
 
 
+def _val(x: float | None, places: int = 6) -> str:
+    """Up to ``places`` decimals with trailing zeros removed and thousands separators (2,499 · 3.29)."""
+    if x is None:
+        return "n/a"
+    text = f"{x:,.{places}f}"
+    return text.rstrip("0").rstrip(".") if "." in text else text
+
+
 def _range(r: ProbabilityRange | None) -> str:
     if r is None:
         return "n/a"
@@ -64,7 +72,8 @@ def render_dossier(r: ThesisResponse) -> str:
     d = r.decision
     lines.append("## Paper decision")
     if d.action == "no_position":
-        lines.append("**No position.** " + "; ".join(esc(x) for x in d.reasons))
+        lines.append("**No position.**")
+        lines.extend(f"- {esc(x)}" for x in d.reasons)
     else:
         lines.append(
             f"**{d.action.replace('_', ' ').upper()}** {d.contracts} contract(s) on {d.venue} `{d.market_id}` at limit "
@@ -108,11 +117,11 @@ def render_dossier(r: ThesisResponse) -> str:
                 ["Observable", obs],
                 [
                     "Comparator / threshold",
-                    f"{t.comparator or 'n/a'} {num(t.threshold, 6) if t.threshold is not None else ''} {t.unit or ''}",
+                    f"{t.comparator or 'n/a'} {_val(t.threshold) if t.threshold is not None else ''} {t.unit or ''}",
                 ],
                 [
                     "Effective threshold (after reported rounding)",
-                    num(t.effective_threshold, 6) if t.effective_threshold is not None else "n/a",
+                    _val(t.effective_threshold),
                 ],
                 ["Resolution time / source", f"{ts(t.resolution_time)} · {t.resolution_source}"],
                 ["Horizon", f"{num(t.horizon_hours, 1)} h"],
@@ -160,7 +169,7 @@ def render_dossier(r: ThesisResponse) -> str:
                     [
                         fam,
                         i.name,
-                        num(i.value, 6) if i.value is not None else "n/a",
+                        _val(i.value),
                         i.unit,
                         provenance_line(i.provenance),
                     ]
@@ -183,6 +192,8 @@ def render_dossier(r: ThesisResponse) -> str:
                     "Baseline",
                     "Baseline Brier",
                     "Brier skill",
+                    "Difference ± SE (effective cases)",
+                    "Beyond noise",
                     "Positives",
                 ],
                 [
@@ -195,6 +206,9 @@ def render_dossier(r: ThesisResponse) -> str:
                         w.baseline,
                         num(w.baseline_brier, 4),
                         num(w.brier_skill, 3, sign=True),
+                        f"{num(w.brier_difference, 4, sign=True)} ± {num(w.brier_difference_se, 4)} "
+                        f"(~{w.effective_cases:.0f})",
+                        "yes" if w.skill_significant else "no",
                         w.positives,
                     ]
                     for w in r.walk_forward
@@ -223,10 +237,10 @@ def render_dossier(r: ThesisResponse) -> str:
                     [
                         e.evidence_id,
                         e.family,
-                        e.grade,
+                        e.grade + (" ⚠" if e.caveat else ""),
                         e.direction,
                         f"{e.evidence_type} / {e.identification}",
-                        e.claim,
+                        e.claim + (f" _(caveat: {e.caveat})_" if e.caveat else ""),
                         (f"“{e.passage}”" if e.passage else "_not verified — not presented as sourced fact_"),
                         f"{e.citation.title} ({e.citation.year or 'n.d.'}) {e.citation.url or ''} [{e.citation.text_basis}]",
                     ]
@@ -240,7 +254,12 @@ def render_dossier(r: ThesisResponse) -> str:
             lines.append("Interpretation (model, kept separate from the evidence):")
             lines.extend(f"- {e.evidence_id}: {esc(e.interpretation)}" for e in interp)
     lines.append("")
-    lines.append("**Strongest opposing evidence:** " + (", ".join(r.strongest_opposing_evidence) or "none identified"))
+    if r.probability is not None:
+        lean = "YES" if r.probability.median >= 0.5 else "NO"
+        lines.append(
+            f"**Strongest evidence against the forecast's lean ({lean}, median {pct(r.probability.median, 1)}):** "
+            + (", ".join(r.strongest_opposing_evidence) or "none identified")
+        )
     lines.append("")
 
     if r.scenario_tree:

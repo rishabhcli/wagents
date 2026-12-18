@@ -2,13 +2,13 @@
   "schema_version": "thesislab.v1",
   "status": "partial",
   "metadata": {
-    "request_id": "the-54e3b21cfcb14a0e8953",
+    "request_id": "the-203b067bda1b4323b3ed",
     "product": "thesislab",
     "product_version": "0.1.0",
     "schema_version": "thesislab.v1",
-    "started_at": "2026-12-18T10:50:48.374393Z",
-    "finished_at": "2026-12-18T10:50:48.453641Z",
-    "duration_ms": 79.2,
+    "started_at": "2026-12-18T10:57:23.647871Z",
+    "finished_at": "2026-12-18T10:57:23.734437Z",
+    "duration_ms": 86.6,
     "as_of": "2026-12-18T10:46:42Z",
     "data_mode": "fixture",
     "inference": {
@@ -20,12 +20,12 @@
           "prompt_version": "thesislab.narrative.2026-12-18.1",
           "source": "fixture",
           "model_id": "us.anthropic.claude-opus-4-6-v1",
-          "input_sha256": "c9ed6b7e2691844561827a074ad070c8f658a03fdde0dc3a6e7ef7c54d62105f",
+          "input_sha256": "45ea1a0e8382ac897995024e69e51be4b585d6911b05649d3413a8e3a7986fd7",
           "cache_key": null,
-          "recorded_at": "2026-12-18T10:49:54.373436Z",
+          "recorded_at": "2026-12-18T10:57:23.070997Z",
           "latency_ms": null,
-          "input_tokens": 4648,
-          "output_tokens": 1004,
+          "input_tokens": 5604,
+          "output_tokens": 913,
           "attempts": 0,
           "repaired": false,
           "error": null
@@ -33,32 +33,47 @@
         {
           "task": "thesislab.extract_evidence",
           "prompt_version": "thesislab.extract.2026-12-18.2",
-          "source": "unavailable",
+          "source": "fixture",
           "model_id": "us.anthropic.claude-opus-4-6-v1",
-          "input_sha256": "5d0f23bb2cb233884340484de3cd1db04176b46e6805a63ceed24735baeb9022",
-          "cache_key": "a6c8935c060d331f12c16d441c4277eaf52de8f5",
-          "recorded_at": null,
+          "input_sha256": "4064de9bd5872d15247a371c221e9281b736363d318871c935acfc10ba689671",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:57:00.808566Z",
           "latency_ms": null,
-          "input_tokens": null,
-          "output_tokens": null,
+          "input_tokens": 2301,
+          "output_tokens": 871,
           "attempts": 0,
           "repaired": false,
-          "error": "no recorded fixture for this exact input (inference mode: fixture)"
+          "error": null
         },
         {
           "task": "thesislab.extract_evidence",
           "prompt_version": "thesislab.extract.2026-12-18.2",
-          "source": "unavailable",
+          "source": "fixture",
           "model_id": "us.anthropic.claude-opus-4-6-v1",
-          "input_sha256": "67306c027acd462bfa3f6026ca03d8b1db9613e9609d2c42ed3c280d2f9c758c",
-          "cache_key": "1767b78ff539ab430fe82393e58a4655e2ae5fee",
-          "recorded_at": null,
+          "input_sha256": "5d0f23bb2cb233884340484de3cd1db04176b46e6805a63ceed24735baeb9022",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:57:06.728783Z",
           "latency_ms": null,
-          "input_tokens": null,
-          "output_tokens": null,
+          "input_tokens": 6780,
+          "output_tokens": 1212,
           "attempts": 0,
           "repaired": false,
-          "error": "no recorded fixture for this exact input (inference mode: fixture)"
+          "error": null
+        },
+        {
+          "task": "thesislab.extract_evidence",
+          "prompt_version": "thesislab.extract.2026-12-18.2",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "67306c027acd462bfa3f6026ca03d8b1db9613e9609d2c42ed3c280d2f9c758c",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:56:52.564833Z",
+          "latency_ms": null,
+          "input_tokens": 2243,
+          "output_tokens": 130,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
         },
         {
           "task": "thesislab.extract_evidence",
@@ -122,8 +137,8 @@
         }
       ]
     },
-    "code_version": "f5bcb07bc0b3-dirty",
-    "config_fingerprint": "ab2b91f7f25b70ca",
+    "code_version": "7067ba3555ae-dirty",
+    "config_fingerprint": "856835e37f6d0fbd",
     "input_sha256": "d8bb62b1db184b3220aa65806dd0ee79ccf665bac6b081c579a0403080c2c3d2",
     "rng_seed": 3636159153
   },
@@ -161,21 +176,21 @@
     "(model-suggested) Year-end trading thin liquidity and position squaring cause price moves unrelated to fundamentals"
   ],
   "probability": {
-    "lower": 0.1782,
-    "median": 0.3028,
-    "upper": 0.4635,
+    "lower": 0.169,
+    "median": 0.2895,
+    "upper": 0.4476,
     "level": 0.9,
-    "width": 0.2853,
+    "width": 0.2786,
     "method": "log-pool + Bayesian LR update; Monte Carlo credible interval",
     "within_acceptable_uncertainty": true
   },
   "combination_method": "Weighted logarithmic pooling of estimator families (weights = declared base × walk-forward skill, Dirichlet-perturbed), then Bayesian log-likelihood-ratio updates from adjustment families; 20000 seeded Monte Carlo draws (seed 3636159153).",
   "model_averaging_alternative": {
-    "lower": 0.1862,
-    "median": 0.3042,
-    "upper": 0.4615,
+    "lower": 0.1765,
+    "median": 0.2908,
+    "upper": 0.4458,
     "level": 0.9,
-    "width": 0.2754,
+    "width": 0.2693,
     "method": "linear pool (model averaging) + same LR updates",
     "within_acceptable_uncertainty": true
   },
@@ -549,21 +564,24 @@
       "inputs": [],
       "rationale": "",
       "walk_forward": null,
-      "reason": "4 evidence item(s) extracted but none graded above D with a direction"
+      "reason": "8 evidence item(s) extracted but none graded above D with a direction"
     },
     {
       "family": "company_industry",
       "role": "adjustment",
-      "status": "not_applicable",
+      "status": "used",
       "probability": null,
-      "log_likelihood_ratio": null,
-      "log_lr_range": null,
+      "log_likelihood_ratio": -0.0638,
+      "log_lr_range": [
+        -0.0956,
+        -0.0319
+      ],
       "weight": 0.0,
-      "method": "—",
+      "method": "Σ graded log LRs with geometric discount 0.5^rank for correlated studies, capped at ±0.5",
       "inputs": [],
-      "rationale": "",
+      "rationale": "4 directional evidence item(s) from E9, E10, E11, E12",
       "walk_forward": null,
-      "reason": "no relevant evidence extracted"
+      "reason": null
     },
     {
       "family": "prior",
@@ -789,9 +807,404 @@
         "note": "claim 4 extracted by model; passage verified=True"
       },
       "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E5",
+      "family": "literature",
+      "citation": {
+        "source_id": "arxiv:2010.06227v2",
+        "title": "Distributional Modeling and Forecasting of Natural Gas Prices",
+        "authors": [
+          "Jonathan Berrisch",
+          "Florian Ziel"
+        ],
+        "year": 2020,
+        "venue": "arXiv stat.AP",
+        "url": "https://arxiv.org/abs/2010.06227v2",
+        "doi": "10.1002/for.2853",
+        "arxiv_id": "2010.06227v2",
+        "text_basis": "full_text"
+      },
+      "claim": "Natural gas price first differences exhibit very heavy tails (tail index τ ≈ 2.26 for Day-Ahead, 2.86 for Month-Ahead), indicating that the second moment hardly exists and standard least-squares methods are unreliable.",
+      "passage": "The tail-index estimate of the Day-Ahead time series is particularly low, with a value merely larger than 2. This indicates that the second moment hardly exists. Therefore standard least-squares methods likely lead to unreliable results due to the considerable inﬂuence of particular observations.",
+      "passage_verified": true,
+      "evidence_type": "descriptive",
+      "identification": "descriptive_statistics",
+      "direction": "neutral",
+      "grade": "C",
+      "log_likelihood_ratio": 0.0,
+      "sample": "Daily European TTF natural gas prices, January 2011 to March 2020",
+      "assumptions": [
+        "Generalized student-t distribution fitted to differenced time series"
+      ],
+      "limitations": [
+        "European TTF prices, not Henry Hub",
+        "Sample ends March 2020, far before target date of Dec 2026"
+      ],
+      "interpretation": "Heavy-tailed distributions in natural gas prices imply that extreme price movements are more likely than a normal distribution would suggest, which is relevant for modeling the probability of exceeding a specific threshold like $3.50/MMBtu.",
+      "provenance": {
+        "source": "arxiv_pdf",
+        "endpoint": "https://arxiv.org/pdf/2010.06227v2",
+        "document": "https://arxiv.org/abs/2010.06227v2",
+        "retrieved_at": "2026-12-18T10:46:56.483702Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "arxiv_pdf/fulltext_2010.06227v2.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "a6c31a169dc906c92d43ac835f17ce5a778264a8bc450fb9f84721cd54ee4774",
+        "note": "claim 1 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E6",
+      "family": "literature",
+      "citation": {
+        "source_id": "arxiv:2010.06227v2",
+        "title": "Distributional Modeling and Forecasting of Natural Gas Prices",
+        "authors": [
+          "Jonathan Berrisch",
+          "Florian Ziel"
+        ],
+        "year": 2020,
+        "venue": "arXiv stat.AP",
+        "url": "https://arxiv.org/abs/2010.06227v2",
+        "doi": "10.1002/for.2853",
+        "arxiv_id": "2010.06227v2",
+        "text_basis": "full_text"
+      },
+      "claim": "The proposed state-space models with skewed heavy-tailed distributions achieve a 13% (Day-Ahead) and 9% (Month-Ahead) reduction in out-of-sample CRPS compared to the best benchmark, mainly due to adequate modeling of volatility and heavy tails.",
+      "passage": "The proposed Day-Ahead (Month-Ahead) model leads to a 13% (9%) reduction in out-of-sample continuous ranked probability score (CRPS) compared to the best performing benchmark model, mainly due to adequate modeling of the volatility and heavy tails.",
+      "passage_verified": true,
+      "evidence_type": "predictive_correlation",
+      "identification": "time_series_econometric",
+      "direction": "neutral",
+      "grade": "B",
+      "log_likelihood_ratio": 0.0,
+      "sample": "Daily European TTF natural gas prices, January 2011 to March 2020",
+      "assumptions": [
+        "State-space model with skewed heavy-tailed error distributions",
+        "Inclusion of temperature, storage levels, EUA prices, oil, coal, and electricity prices as regressors"
+      ],
+      "limitations": [
+        "European TTF market, not US Henry Hub",
+        "Out-of-sample period not explicitly defined in the excerpt",
+        "Model designed for short-term (day/month-ahead) forecasting, not multi-year horizons"
+      ],
+      "interpretation": "Demonstrates that probabilistic models capturing volatility clustering and heavy tails significantly improve natural gas price forecasting, which is relevant methodology for assessing the probability distribution of future gas prices at any threshold.",
+      "provenance": {
+        "source": "arxiv_pdf",
+        "endpoint": "https://arxiv.org/pdf/2010.06227v2",
+        "document": "https://arxiv.org/abs/2010.06227v2",
+        "retrieved_at": "2026-12-18T10:46:56.483702Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "arxiv_pdf/fulltext_2010.06227v2.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "a6c31a169dc906c92d43ac835f17ce5a778264a8bc450fb9f84721cd54ee4774",
+        "note": "claim 2 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E7",
+      "family": "literature",
+      "citation": {
+        "source_id": "arxiv:2010.06227v2",
+        "title": "Distributional Modeling and Forecasting of Natural Gas Prices",
+        "authors": [
+          "Jonathan Berrisch",
+          "Florian Ziel"
+        ],
+        "year": 2020,
+        "venue": "arXiv stat.AP",
+        "url": "https://arxiv.org/abs/2010.06227v2",
+        "doi": "10.1002/for.2853",
+        "arxiv_id": "2010.06227v2",
+        "text_basis": "full_text"
+      },
+      "claim": "Both Day-Ahead and Month-Ahead natural gas price series exhibit conditional heteroscedasticity, asymmetric behavior in differences, and volatility clustering.",
+      "passage": "Extensive descriptive data analysis shows that both time series feature heavy tails, conditional heteroscedasticity, and show asymmetric behavior in their diﬀerences.",
+      "passage_verified": true,
+      "evidence_type": "descriptive",
+      "identification": "descriptive_statistics",
+      "direction": "neutral",
+      "grade": "C",
+      "log_likelihood_ratio": 0.0,
+      "sample": "Daily European TTF natural gas prices, January 2011 to March 2020",
+      "assumptions": [],
+      "limitations": [
+        "Findings are for European TTF, may differ for Henry Hub",
+        "Stylized facts from 2011-2020 may not persist to 2026"
+      ],
+      "interpretation": "Volatility clustering and asymmetric effects are important distributional features to account for when modeling the probability that gas prices exceed a given threshold at a future date.",
+      "provenance": {
+        "source": "arxiv_pdf",
+        "endpoint": "https://arxiv.org/pdf/2010.06227v2",
+        "document": "https://arxiv.org/abs/2010.06227v2",
+        "retrieved_at": "2026-12-18T10:46:56.483702Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "arxiv_pdf/fulltext_2010.06227v2.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "a6c31a169dc906c92d43ac835f17ce5a778264a8bc450fb9f84721cd54ee4774",
+        "note": "claim 3 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E8",
+      "family": "literature",
+      "citation": {
+        "source_id": "arxiv:2010.06227v2",
+        "title": "Distributional Modeling and Forecasting of Natural Gas Prices",
+        "authors": [
+          "Jonathan Berrisch",
+          "Florian Ziel"
+        ],
+        "year": 2020,
+        "venue": "arXiv stat.AP",
+        "url": "https://arxiv.org/abs/2010.06227v2",
+        "doi": "10.1002/for.2853",
+        "arxiv_id": "2010.06227v2",
+        "text_basis": "full_text"
+      },
+      "claim": "Fundamental factors like demand, supply, and weather have become increasingly important determinants of natural gas prices, while the impact of oil has declined from 2001 to 2018.",
+      "passage": null,
+      "passage_verified": false,
+      "evidence_type": "descriptive",
+      "identification": "time_series_econometric",
+      "direction": "neutral",
+      "grade": "D",
+      "log_likelihood_ratio": 0.0,
+      "sample": "Reference to T. Wang et al. (2019) covering 2001-2018",
+      "assumptions": [
+        "Dynamic model averaging framework from cited study"
+      ],
+      "limitations": [
+        "This is a summary of another study's findings, not original analysis",
+        "Refers to global/general gas market, not specifically Henry Hub or European market"
+      ],
+      "interpretation": "Suggests that for forecasting whether Henry Hub gas exceeds $3.50/MMBtu in Dec 2026, fundamental supply-demand factors and weather are more important drivers than oil price co-movement.",
+      "provenance": {
+        "source": "arxiv_pdf",
+        "endpoint": "https://arxiv.org/pdf/2010.06227v2",
+        "document": "https://arxiv.org/abs/2010.06227v2",
+        "retrieved_at": "2026-12-18T10:46:56.483702Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "arxiv_pdf/fulltext_2010.06227v2.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "a6c31a169dc906c92d43ac835f17ce5a778264a8bc450fb9f84721cd54ee4774",
+        "note": "claim 4 extracted by model; passage verified=False"
+      },
+      "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E9",
+      "family": "company_industry",
+      "citation": {
+        "source_id": "glasser:a738c02d-c8f8-4800-9e67-d3861aa258fb:headlines",
+        "title": "Industry news headlines for \"US natural gas prices cold weather storage December 2026\" (8 articles)",
+        "authors": [],
+        "year": 2026,
+        "venue": "Google News via Glasser (serper/news)",
+        "url": "https://app.glasser.ai/runs/a738c02d-c8f8-4800-9e67-d3861aa258fb",
+        "doi": null,
+        "arxiv_id": null,
+        "text_basis": "summary"
+      },
+      "claim": "Natural gas prices are experiencing a sell-off driven by abundant supplies and warm temperatures, which pressures prices downward.",
+      "passage": "Nat-Gas Prices Plummet on Abundant Supplies and Warm US Temps (Barchart.com, 2026-12-17)",
+      "passage_verified": true,
+      "evidence_type": "descriptive",
+      "identification": "none",
+      "direction": "opposes",
+      "grade": "C",
+      "log_likelihood_ratio": -0.05,
+      "sample": "US natural gas market, mid-December 2026",
+      "assumptions": [],
+      "limitations": [
+        "Headlines only; no quantitative price levels or magnitudes reported",
+        "No specific Henry Hub spot price quoted"
+      ],
+      "interpretation": "Plummeting prices due to abundant supplies and warm temperatures suggest downward pressure on Henry Hub prices, reducing the probability of exceeding $3.50/MMBtu by Dec 31.",
+      "provenance": {
+        "source": "glasser",
+        "endpoint": "https://api.glasser.ai/v1/runs",
+        "document": "https://app.glasser.ai/runs/a738c02d-c8f8-4800-9e67-d3861aa258fb",
+        "retrieved_at": "2026-12-18T10:56:07.598695Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "glasser/serper_news_US_natural_gas_prices_cold_weather_storage_December_2026.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "5f0a632d03b4f5ce52007563c47fb23d944f38d4f0dae17ac54496a1dda2981c",
+        "note": "claim 1 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E10",
+      "family": "company_industry",
+      "citation": {
+        "source_id": "glasser:a738c02d-c8f8-4800-9e67-d3861aa258fb:headlines",
+        "title": "Industry news headlines for \"US natural gas prices cold weather storage December 2026\" (8 articles)",
+        "authors": [],
+        "year": 2026,
+        "venue": "Google News via Glasser (serper/news)",
+        "url": "https://app.glasser.ai/runs/a738c02d-c8f8-4800-9e67-d3861aa258fb",
+        "doi": null,
+        "arxiv_id": null,
+        "text_basis": "summary"
+      },
+      "claim": "Above-normal US storage levels are weighing on natural gas prices, creating a storage overhang.",
+      "passage": "Above-Normal US Storage Weighs on Nat-Gas Prices (Barchart.com, 2026-12-16)",
+      "passage_verified": true,
+      "evidence_type": "descriptive",
+      "identification": "none",
+      "direction": "opposes",
+      "grade": "C",
+      "log_likelihood_ratio": -0.05,
+      "sample": "US natural gas market, December 16, 2026",
+      "assumptions": [],
+      "limitations": [
+        "No specific storage figures or deviation from 5-year average provided",
+        "Headline-level information only"
+      ],
+      "interpretation": "A storage overhang implies bearish supply fundamentals, which would tend to keep prices suppressed and reduce the likelihood of Henry Hub exceeding $3.50/MMBtu.",
+      "provenance": {
+        "source": "glasser",
+        "endpoint": "https://api.glasser.ai/v1/runs",
+        "document": "https://app.glasser.ai/runs/a738c02d-c8f8-4800-9e67-d3861aa258fb",
+        "retrieved_at": "2026-12-18T10:56:07.598695Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "glasser/serper_news_US_natural_gas_prices_cold_weather_storage_December_2026.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "5f0a632d03b4f5ce52007563c47fb23d944f38d4f0dae17ac54496a1dda2981c",
+        "note": "claim 2 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E11",
+      "family": "company_industry",
+      "citation": {
+        "source_id": "glasser:a738c02d-c8f8-4800-9e67-d3861aa258fb:headlines",
+        "title": "Industry news headlines for \"US natural gas prices cold weather storage December 2026\" (8 articles)",
+        "authors": [],
+        "year": 2026,
+        "venue": "Google News via Glasser (serper/news)",
+        "url": "https://app.glasser.ai/runs/a738c02d-c8f8-4800-9e67-d3861aa258fb",
+        "doi": null,
+        "arxiv_id": null,
+        "text_basis": "summary"
+      },
+      "claim": "Colder US weather forecasts are providing some upward support to natural gas prices.",
+      "passage": "Colder US Weather Forecasts Boost Nat-Gas Prices (Barchart.com, 2026-12-17)",
+      "passage_verified": true,
+      "evidence_type": "descriptive",
+      "identification": "none",
+      "direction": "supports",
+      "grade": "C",
+      "log_likelihood_ratio": 0.03,
+      "sample": "US natural gas market, December 17, 2026",
+      "assumptions": [
+        "Colder weather materializes as forecast"
+      ],
+      "limitations": [
+        "No magnitude of price increase specified",
+        "Competing headline on same day reports price plunge, suggesting mixed signals"
+      ],
+      "interpretation": "Colder weather forecasts could increase heating demand and push prices higher, supporting the possibility of reaching $3.50/MMBtu, but conflicting headlines suggest the effect may be limited.",
+      "provenance": {
+        "source": "glasser",
+        "endpoint": "https://api.glasser.ai/v1/runs",
+        "document": "https://app.glasser.ai/runs/a738c02d-c8f8-4800-9e67-d3861aa258fb",
+        "retrieved_at": "2026-12-18T10:56:07.598695Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "glasser/serper_news_US_natural_gas_prices_cold_weather_storage_December_2026.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "5f0a632d03b4f5ce52007563c47fb23d944f38d4f0dae17ac54496a1dda2981c",
+        "note": "claim 3 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E12",
+      "family": "company_industry",
+      "citation": {
+        "source_id": "glasser:a738c02d-c8f8-4800-9e67-d3861aa258fb:headlines",
+        "title": "Industry news headlines for \"US natural gas prices cold weather storage December 2026\" (8 articles)",
+        "authors": [],
+        "year": 2026,
+        "venue": "Google News via Glasser (serper/news)",
+        "url": "https://app.glasser.ai/runs/a738c02d-c8f8-4800-9e67-d3861aa258fb",
+        "doi": null,
+        "arxiv_id": null,
+        "text_basis": "summary"
+      },
+      "claim": "Natural gas futures are showing signs of recovery despite the bearish storage overhang, and both supply and demand growth are forecast for the winter heating season.",
+      "passage": "Despite Storage Overhang, Natural Gas Futures Show Signs of Life (Natural Gas Intelligence, 2026-12-17)",
+      "passage_verified": true,
+      "evidence_type": "descriptive",
+      "identification": "none",
+      "direction": "supports",
+      "grade": "C",
+      "log_likelihood_ratio": 0.03,
+      "sample": "US natural gas market, December 2026",
+      "assumptions": [
+        "Demand growth materializes sufficiently to offset supply growth"
+      ],
+      "limitations": [
+        "No price levels or percentage changes provided",
+        "Headline only, no underlying analysis available"
+      ],
+      "interpretation": "Signs of life in futures and forecast demand growth offer some bullish counterbalance, but the persistent storage overhang theme across multiple headlines suggests bearish fundamentals dominate.",
+      "provenance": {
+        "source": "glasser",
+        "endpoint": "https://api.glasser.ai/v1/runs",
+        "document": "https://app.glasser.ai/runs/a738c02d-c8f8-4800-9e67-d3861aa258fb",
+        "retrieved_at": "2026-12-18T10:56:07.598695Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "glasser/serper_news_US_natural_gas_prices_cold_weather_storage_December_2026.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "5f0a632d03b4f5ce52007563c47fb23d944f38d4f0dae17ac54496a1dda2981c",
+        "note": "claim 4 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
     }
   ],
-  "strongest_opposing_evidence": [],
+  "strongest_opposing_evidence": [
+    "E11",
+    "E12"
+  ],
   "assumptions": [
     {
       "assumption_id": "A1",
@@ -846,6 +1259,42 @@
       "text": "Multiple fundamental factors jointly determine natural gas prices",
       "kind": "extracted",
       "source_id": "arxiv:2406.16400v2"
+    },
+    {
+      "assumption_id": "A10",
+      "text": "Generalized student-t distribution fitted to differenced time series",
+      "kind": "extracted",
+      "source_id": "arxiv:2010.06227v2"
+    },
+    {
+      "assumption_id": "A11",
+      "text": "State-space model with skewed heavy-tailed error distributions",
+      "kind": "extracted",
+      "source_id": "arxiv:2010.06227v2"
+    },
+    {
+      "assumption_id": "A12",
+      "text": "Inclusion of temperature, storage levels, EUA prices, oil, coal, and electricity prices as regressors",
+      "kind": "extracted",
+      "source_id": "arxiv:2010.06227v2"
+    },
+    {
+      "assumption_id": "A13",
+      "text": "Dynamic model averaging framework from cited study",
+      "kind": "extracted",
+      "source_id": "arxiv:2010.06227v2"
+    },
+    {
+      "assumption_id": "A14",
+      "text": "Colder weather materializes as forecast",
+      "kind": "extracted",
+      "source_id": "glasser:a738c02d-c8f8-4800-9e67-d3861aa258fb:headlines"
+    },
+    {
+      "assumption_id": "A15",
+      "text": "Demand growth materializes sufficiently to offset supply growth",
+      "kind": "extracted",
+      "source_id": "glasser:a738c02d-c8f8-4800-9e67-d3861aa258fb:headlines"
     }
   ],
   "equations": [
@@ -891,6 +1340,14 @@
     },
     {
       "equation_id": "M6",
+      "expression": "ℓ_lit = Σ_r 0.5^r·sign·g(grade)·rel, |ℓ_lit| ≤ 0.5",
+      "meaning": "graded evidence: A 0.20, B 0.12, C 0.05, D 0; relevance weights 1/0.6/0.3",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M7",
       "expression": "f* = (p − c)/(1 − c), f = min(k·f*, f_max)",
       "meaning": "fractional Kelly at the conservative probability bound",
       "kind": "model",
@@ -898,7 +1355,7 @@
       "passage_verified": null
     },
     {
-      "equation_id": "M7",
+      "equation_id": "M8",
       "expression": "CE = u⁻¹(p·u(W + n(1−c)) + (1−p)·u(W − n·c)) − W, u CRRA(γ)",
       "meaning": "expected-utility check",
       "kind": "model",
@@ -937,11 +1394,11 @@
       "condition": "unconditional posterior",
       "branch_probability": 1.0,
       "event_probability": {
-        "lower": 0.1782,
-        "median": 0.3028,
-        "upper": 0.4635,
+        "lower": 0.169,
+        "median": 0.2895,
+        "upper": 0.4476,
         "level": 0.9,
-        "width": 0.2853,
+        "width": 0.2786,
         "method": "posterior",
         "within_acceptable_uncertainty": true
       },
@@ -953,11 +1410,11 @@
           "condition": "historical_analogues draw in its lowest tercile",
           "branch_probability": 0.3333,
           "event_probability": {
-            "lower": 0.1509,
-            "median": 0.2273,
-            "upper": 0.298,
+            "lower": 0.1429,
+            "median": 0.2159,
+            "upper": 0.2855,
             "level": 0.9,
-            "width": 0.1471,
+            "width": 0.1425,
             "method": "posterior draws within the branch",
             "within_acceptable_uncertainty": true
           },
@@ -970,11 +1427,11 @@
           "condition": "historical_analogues draw in its middle tercile",
           "branch_probability": 0.3333,
           "event_probability": {
-            "lower": 0.2418,
-            "median": 0.303,
-            "upper": 0.3742,
+            "lower": 0.23,
+            "median": 0.2895,
+            "upper": 0.3596,
             "level": 0.9,
-            "width": 0.1324,
+            "width": 0.1296,
             "method": "posterior draws within the branch",
             "within_acceptable_uncertainty": true
           },
@@ -987,11 +1444,11 @@
           "condition": "historical_analogues draw in its highest tercile",
           "branch_probability": 0.3333,
           "event_probability": {
-            "lower": 0.3064,
-            "median": 0.3928,
-            "upper": 0.5124,
+            "lower": 0.2934,
+            "median": 0.3775,
+            "upper": 0.4973,
             "level": 0.9,
-            "width": 0.206,
+            "width": 0.2039,
             "method": "posterior draws within the branch",
             "within_acceptable_uncertainty": true
           },
@@ -1004,31 +1461,41 @@
   "ablation": [
     {
       "removed_family": "market_model",
-      "median": 0.2907,
-      "lower": 0.1277,
-      "upper": 0.5394,
-      "width": 0.4117,
-      "width_change": 0.1264,
+      "median": 0.278,
+      "lower": 0.1209,
+      "upper": 0.5224,
+      "width": 0.4015,
+      "width_change": 0.1229,
       "decision": "no_position",
       "decision_changed": false
     },
     {
       "removed_family": "historical_analogues",
-      "median": 0.3153,
-      "lower": 0.213,
-      "upper": 0.4409,
-      "width": 0.2278,
-      "width_change": -0.0575,
+      "median": 0.3016,
+      "lower": 0.2023,
+      "upper": 0.4257,
+      "width": 0.2233,
+      "width_change": -0.0553,
       "decision": "no_position",
       "decision_changed": false
     },
     {
       "removed_family": "physical_constraints",
-      "median": 0.3964,
-      "lower": 0.2506,
-      "upper": 0.5564,
-      "width": 0.3059,
-      "width_change": 0.0206,
+      "median": 0.3814,
+      "lower": 0.2378,
+      "upper": 0.5424,
+      "width": 0.3046,
+      "width_change": 0.026,
+      "decision": "no_position",
+      "decision_changed": false
+    },
+    {
+      "removed_family": "company_industry",
+      "median": 0.3038,
+      "lower": 0.1782,
+      "upper": 0.4642,
+      "width": 0.286,
+      "width_change": 0.0074,
       "decision": "no_position",
       "decision_changed": false
     }
@@ -1037,58 +1504,72 @@
     {
       "parameter": "weight[market_model]",
       "change": "×0.5",
-      "median": 0.3008,
-      "lower": 0.1592,
-      "upper": 0.4929
+      "median": 0.2881,
+      "lower": 0.1502,
+      "upper": 0.4761
     },
     {
       "parameter": "weight[market_model]",
       "change": "×2",
-      "median": 0.3081,
-      "lower": 0.1983,
-      "upper": 0.441
+      "median": 0.2944,
+      "lower": 0.1879,
+      "upper": 0.4255
     },
     {
       "parameter": "weight[historical_analogues]",
       "change": "×0.5",
-      "median": 0.3081,
-      "lower": 0.1983,
-      "upper": 0.441
+      "median": 0.2944,
+      "lower": 0.1879,
+      "upper": 0.4255
     },
     {
       "parameter": "weight[historical_analogues]",
       "change": "×2",
-      "median": 0.3008,
-      "lower": 0.1592,
-      "upper": 0.4929
+      "median": 0.2881,
+      "lower": 0.1502,
+      "upper": 0.4761
     },
     {
       "parameter": "log_lr[physical_constraints]",
       "change": "×0",
-      "median": 0.3964,
-      "lower": 0.2506,
-      "upper": 0.5564
+      "median": 0.3814,
+      "lower": 0.2378,
+      "upper": 0.5424
     },
     {
       "parameter": "log_lr[physical_constraints]",
       "change": "×2",
-      "median": 0.2244,
-      "lower": 0.118,
-      "upper": 0.3816
+      "median": 0.2135,
+      "lower": 0.1112,
+      "upper": 0.3667
+    },
+    {
+      "parameter": "log_lr[company_industry]",
+      "change": "×0",
+      "median": 0.3038,
+      "lower": 0.1782,
+      "upper": 0.4642
+    },
+    {
+      "parameter": "log_lr[company_industry]",
+      "change": "×2",
+      "median": 0.2776,
+      "lower": 0.1599,
+      "upper": 0.431
     },
     {
       "parameter": "market_model volatility",
       "change": "×0.75",
-      "median": 0.304,
-      "lower": 0.1783,
-      "upper": 0.4646
+      "median": 0.2907,
+      "lower": 0.1688,
+      "upper": 0.4487
     },
     {
       "parameter": "market_model volatility",
       "change": "×1.25",
-      "median": 0.3018,
-      "lower": 0.1769,
-      "upper": 0.4624
+      "median": 0.2887,
+      "lower": 0.1675,
+      "upper": 0.4463
     }
   ],
   "walk_forward": [
@@ -1136,15 +1617,15 @@
         "note": null
       }
     },
-    "model_lower": 0.1782,
-    "model_median": 0.3028,
-    "model_upper": 0.4635,
+    "model_lower": 0.169,
+    "model_median": 0.2895,
+    "model_upper": 0.4476,
     "fee_per_contract_yes": 0.0007,
     "fee_per_contract_no": 0.0,
     "slippage": 0.01,
     "cost_yes": 0.0207,
     "cost_no": null,
-    "edge_yes_conservative": 0.1575,
+    "edge_yes_conservative": 0.1483,
     "edge_no_conservative": null
   },
   "decision": {
@@ -1170,7 +1651,7 @@
       {
         "name": "interval_width",
         "passed": true,
-        "detail": "width 0.285 vs acceptable 0.350"
+        "detail": "width 0.279 vs acceptable 0.350"
       },
       {
         "name": "decision_deadline",
@@ -1190,7 +1671,7 @@
       {
         "name": "edge_after_costs",
         "passed": true,
-        "detail": "best conservative edge 0.1575 vs required 0.03"
+        "detail": "best conservative edge 0.1483 vs required 0.03"
       },
       {
         "name": "demonstrated_skill",
@@ -1217,7 +1698,7 @@
       "description": "Market YES ask falls below the model's lower bound minus costs, or YES bid rises above the upper bound: the model–market gap that motivates the view has changed sign.",
       "metric": "kalshi KXNATGASW-26DEC1817-T3.499 yes_bid",
       "comparator": ">",
-      "threshold": 0.4635,
+      "threshold": 0.4476,
       "current_value": 0.0
     },
     {
@@ -1270,18 +1751,18 @@
     "resolution_definition": "EIA Henry Hub natural gas daily spot price (series NG.RNGWHHD.D) for December 31, 2026 is above 3.50 USD/MMBtu.",
     "resolution_time": "2026-12-31T23:00:00Z",
     "resolution_source": "EIA Henry Hub Natural Gas Spot Price, daily (NG.RNGWHHD.D)",
-    "lower": 0.1782,
-    "median": 0.3028,
-    "upper": 0.4635,
+    "lower": 0.169,
+    "median": 0.2895,
+    "upper": 0.4476,
     "level": 0.9,
-    "scoring_probability": 0.3028,
+    "scoring_probability": 0.2895,
     "market_probability_at_issue": 0.005,
     "model_version": "thesislab-model-2026.12.18",
-    "evidence_sha256": "68e962934e2b24a34efc6ca7bdbf0e1743b2c2fc4cdc947fe161e095db17a4bd",
+    "evidence_sha256": "46188f779f12ca267fdd96f24ea496274133a9eddf5cb848ea3624a3f9be453c",
     "status": "open"
   },
   "narrative": {
-    "text": "The probability that the EIA Henry Hub natural gas spot price exceeds $3.50/MMBtu on December 31, 2026 is estimated at roughly 18%–46% (median ~30%). Current spot is $3.29 with annualized volatility of ~1.24 and a horizon of ~407 hours. Historical analogues show 72 of 187 windows meeting the condition (effective n 11). Physical constraints are bearish: HDD anomaly is −25% and storage surplus is +6.2% vs. the 5-year average. The related Kalshi contract (KXNATGASW-26DEC1817-T3.499) is not the same event due to differing resolution dates, price feeds, and thresholds. No position is recommended because no non-market estimator beats the base rate out of sample (market model BSS −0.341).\n\nThe root scenario encompasses all simulated states, yielding a 90% credible interval of 17.8%–46.4% (median 30.3%) for the price exceeding $3.50. This blends the market model (weight 0.389, point probability ~41.0%) with historical analogues (weight 0.611, median ~38.4%), adjusted downward by bearish physical constraints (log-LR −0.41).\n\nThe low historical-analogue branch (1/3 probability) represents outcomes where historical patterns most unfavorable to price appreciation apply. The probability range narrows to 15.1%–29.8% (median ~22.7%), reflecting periods where similar spot-to-strike gaps and volatility regimes rarely produced an upside breach.\n\nThe base historical-analogue branch (1/3 probability) represents the central historical tendency. The range is 24.2%–37.4% (median ~30.3%), closely matching the overall median and reflecting typical seasonal and volatility conditions.\n\nThe high historical-analogue branch (1/3 probability) captures scenarios where historical analogues most favorable to price appreciation apply. The range widens to 30.6%–51.2% (median ~39.3%), reflecting episodes of tighter supply, colder weather, or demand shocks that pushed prices above comparable thresholds.\n\nThe strongest bearish signals come from physical constraints: the weighted NOAA heating-degree-day anomaly stands at −25% (evidence from family physical_constraints, log-LR −0.41), indicating substantially warmer-than-normal conditions that suppress heating demand. Storage is +6.2% above the 5-year average, further easing supply-side pressure. Evidence E2 (grade B) confirms that spot prices are more responsive to fundamentals when storage is low—the current surplus works against a price spike. Additionally, the market model's walk-forward Brier Skill Score is −0.341 over 150 cases (53 positives), meaning it underperforms the expanding-window base rate out of sample, providing no demonstrated forecasting edge. The Kalshi market prices YES at only $0.01 (mid $0.005), suggesting the market assigns very low probability to breaching $3.499 by December 18.\n\nThe view would shift bullish if: (1) the weighted HDD anomaly turns positive (invalidation condition I3, current −25%, threshold >0%), signaling a return to colder-than-normal weather that would boost heating demand; (2) the spot price moves materially toward the $3.50 strike—the market model alone would match the Kalshi mid only if spot fell below ~$1.76 (I1), which is extremely unlikely, so upward spot movement toward $3.50 would narrow the gap; (3) the Kalshi YES bid rises above ~0.46 (I2), indicating the market is repricing toward the model range; or (4) storage surplus reverses to a deficit versus the 5-year average, which per evidence E2 would make spot prices more responsive to bullish fundamentals. Any combination of a cold snap plus storage draws could meaningfully raise the probability above the current 30% median.",
+    "text": "The probability that the EIA Henry Hub spot price exceeds $3.50/MMBtu on December 31, 2026 is estimated at roughly 17%–45% (median ~29%). The spot price currently sits at $3.29 with annualised volatility of ~1.24 and only ~407 hours to resolution. Historical analogues (72 of 187 windows met the condition) anchor the estimate at ~38%, while the market model yields ~41%. Physical constraints are bearish: heating-degree-day anomaly is −25% and storage is +6.2% above the five-year average (E10, E11). The Kalshi contract (mid $0.005) is not the same event—it resolves 13 days earlier, uses a different feed, and a slightly different strike. No position is recommended because no non-market model beats the base rate out of sample.\n\nThe root node encompasses all simulated states and produces a 90% credible interval of 16.9%–44.8% (median 28.95%). This blends the historical-analogues family (weight 0.611) and the market model (weight 0.389), adjusted by physical-constraints and company/industry log-likelihood ratios.\n\nThe low historical-analogues branch (one-third weight) reflects periods where fewer analogous windows breached the threshold. The probability range narrows to 14.3%–28.6% (median ~21.6%), representing a scenario where current bearish fundamentals—warm weather (E9, E11) and above-average storage (E10)—persist through year-end.\n\nThe base historical-analogues branch (one-third weight) uses the central estimate from 72/187 historical windows meeting the condition. The range is 23.0%–36.0% (median ~29.0%), reflecting a continuation of mixed signals: some cold-weather support (E11, E12) offset by storage overhang (E10).\n\nThe high historical-analogues branch (one-third weight) represents scenarios where colder weather materialises more forcefully. The range widens to 29.3%–49.7% (median ~37.8%). This aligns with evidence E11 (colder forecasts providing upward support) and E12 (signs of recovery and demand growth in the heating season).\n\nThe strongest opposing evidence comes from current physical conditions and near-term market dynamics. Evidence E9 notes a sell-off driven by abundant supplies and warm temperatures. Evidence E10 highlights above-normal U.S. storage levels weighing on prices (+6.2% above the five-year average per the physical-constraints family). The HDD anomaly stands at −25%, indicating significantly warmer-than-normal conditions that suppress heating demand. Additionally, the walk-forward test shows the market model has a Brier skill score of −0.341 over 150 cases, meaning it underperforms a simple expanding-window base rate—providing no demonstrated forecasting edge.\n\nThree specific observations (invalidation conditions) would materially change the view: (I3) If the weighted NOAA heating-degree-day anomaly flips from the current −25% to above 0%, signalling a genuine cold snap that would boost demand and tighten supply. (I2) If the Kalshi YES bid rises above ~0.448, indicating the market is pricing the event much higher than our model upper bound and the model-market gap has reversed. (I1) If the spot price drops below ~$1.76, the market model alone would match the near-zero market mid. More broadly, a substantial drawdown in storage inventories below the five-year average or a sustained cold front through late December would shift the probability range materially upward.",
     "source": "fixture",
     "grounding": "verified",
     "ungrounded_numbers": [],
@@ -1446,15 +1927,15 @@
     },
     {
       "source": "glasser",
-      "resource": "news:US natural gas prices cold weather storage December 2026:limit=8",
-      "status": "unavailable",
-      "endpoint": null,
-      "retrieved_at": null,
+      "resource": "serper_news:US natural gas prices cold weather storage December 2026",
+      "status": "fixture",
+      "endpoint": "https://api.glasser.ai/v1/runs",
+      "retrieved_at": "2026-12-18T10:56:07.598695Z",
       "latency_ms": null,
-      "fixture_id": null,
+      "fixture_id": "glasser/serper_news_US_natural_gas_prices_cold_weather_storage_December_2026.json",
       "synthetic": false,
       "cache_age_seconds": null,
-      "error": "no fixture recorded for this resource (data mode: fixture)",
+      "error": null,
       "fallback_from": null
     },
     {
@@ -1663,19 +2144,11 @@
       ]
     },
     {
-      "level": "warning",
-      "code": "extraction_unavailable",
-      "message": "evidence extraction unavailable for arxiv:2010.06227v2",
+      "level": "info",
+      "code": "passage_unverified",
+      "message": "E8: the model's quoted passage was not found verbatim in arxiv:2010.06227v2; graded D and not presented as sourced fact",
       "related": [
-        "arxiv:2010.06227v2"
-      ]
-    },
-    {
-      "level": "warning",
-      "code": "extraction_unavailable",
-      "message": "evidence extraction unavailable for arxiv:2503.21666v1",
-      "related": [
-        "arxiv:2503.21666v1"
+        "E8"
       ]
     },
     {
