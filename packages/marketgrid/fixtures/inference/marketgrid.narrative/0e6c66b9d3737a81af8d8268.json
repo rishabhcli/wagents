@@ -1,0 +1,23 @@
+{
+ "_stored_at": "2026-12-18T10:34:55.709467+00:00",
+ "input_sha256": "0e6c66b9d3737a81af8d8268123f5463c0c87bdc9293b880f1972826d0110d88",
+ "input_tokens": 5655,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "Settlement terms differ substantially: source (CF Benchmarks BRTI vs Binance BTC/USDT), time (2026-12-18T22:00:00Z vs 2026-12-19T17:00:00Z), averaging (60s vs single prints), and strike (44999.99 vs 44000.0) — these are not equivalent bets.",
+   "Chainlink oracle price (44170.5822) deviates -24.08 bps from consensus and is 1640 seconds old, making it notably stale.",
+   "Polymarket contract 7775526 has a thin book flag: only 1708.81 USD available against a 2500 USD sell; liquidity data for both Polymarket contracts is stale beyond tolerance.",
+   "1024EX index on both mainnet and testnet is self-referential (single internal component), so it does not provide independent price confirmation."
+  ],
+  "headline": "Kalshi and Polymarket BTC contracts differ materially in settlement source, time, strike, and averaging",
+  "summary": "As of 2026-12-18T10:34:19Z, BTC cross-venue consensus is 44277.2 USD with a dispersion of 24.54 bps across feeds. The Kalshi contract KXBTCD-26DEC1817-T44999.99 (strike 44999.99, settlement via CF Benchmarks BRTI at 2026-12-18T22:00:00Z with a 60s averaging window) shows a yes_mid of 0.295 versus a lognormal reference probability of 0.2584. The closest Polymarket contract (7775524, strike 44000.0, settlement via Binance BTC/USDT single-print at 2026-12-19T17:00:00Z) has a yes_mid of 0.585 versus a reference probability of 0.5518. These are not the same bet: settlement sources differ (CF Benchmarks BRTI vs Binance BTC/USDT), observation times are 19 hours apart, averaging windows differ (60s vs single prints), and strikes differ by 999.99. Evidence is flagged as sufficient.",
+  "what_changed": null
+ },
+ "output_tokens": 521,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:34:55.709244+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}

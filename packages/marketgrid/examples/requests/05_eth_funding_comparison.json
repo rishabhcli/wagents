@@ -1,0 +1,22 @@
+{
+  "question": "Where is ETH perpetual funding richest right now, normalised to the same interval, and is the testnet funding usable as evidence?",
+  "assets": [
+    "ETH"
+  ],
+  "fields": [
+    "price",
+    "mark",
+    "funding",
+    "open_interest",
+    "volume"
+  ],
+  "source_allowlist": [
+    "riverbit",
+    "1024ex",
+    "okx",
+    "binance",
+    "chainlink"
+  ],
+  "comparison": "cross_venue",
+  "as_of": "2026-12-18T10:34:19Z"
+}

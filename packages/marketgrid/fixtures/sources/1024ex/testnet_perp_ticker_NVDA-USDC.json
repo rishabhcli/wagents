@@ -1,0 +1,35 @@
+{
+ "fixture_version": 1,
+ "source": "1024ex",
+ "resource": "testnet:perp:ticker:NVDA-USDC",
+ "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
+ "captured_at": "2026-12-18T10:34:04.413889Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "e06889d362e3dea671c9f0508e3b0ed2b39591e605d646f37c53425f6e79efe4",
+ "data": {
+  "success": true,
+  "data": {
+   "market": "NVDA-USDC",
+   "lastPrice": "135.75",
+   "markPrice": "135.61",
+   "indexPrice": "135.61",
+   "bid": "135.58",
+   "ask": "135.63",
+   "high24h": "0.00",
+   "low24h": "0.00",
+   "volume24h": "0.00",
+   "turnover24h": "0.00",
+   "openInterest": "0.00",
+   "fundingRate": "0.00005000",
+   "nextFundingTime": 1797609600000,
+   "priceChange24h": "6.36",
+   "priceChangePercent24h": "4.92"
+  },
+  "meta": {
+   "requestId": "req_6c457ef8020f4e7d81726a2034ea41d7",
+   "timestamp": 1797590044369
+  }
+ },
+ "notes": []
+}

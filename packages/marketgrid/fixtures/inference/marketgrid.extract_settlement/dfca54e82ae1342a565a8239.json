@@ -1,0 +1,50 @@
+{
+ "_stored_at": "2026-12-18T10:07:48.347735+00:00",
+ "input_sha256": "dfca54e82ae1342a565a8239237a0942e59e21b2c6475de485089492feec5cd9",
+ "input_tokens": 1852,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "ambiguities": [
+   "The settlement relies on a single 1-minute candle close price, not an averaged window; if Binance is unavailable or the candle data is missing/delayed at the specified time, no fallback source or procedure is described.",
+   "Price precision is stated to be determined by the number of decimal places in the source, but the exact precision for settlement is not explicitly specified.",
+   "No mention of how revisions or corrections to Binance candle data would be handled."
+  ],
+  "averaging_window_seconds": null,
+  "comparison": "above",
+  "outcome_condition": "The Binance 1-minute candle for BTC/USDT closing at 12:00 ET (noon) on December 18, 2026 has a final \"Close\" price higher than $42,000.",
+  "quotes": [
+   {
+    "field": "settlement_source",
+    "text": "The resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar."
+   },
+   {
+    "field": "settlement_time",
+    "text": "the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title"
+   },
+   {
+    "field": "strike",
+    "text": "higher than the price specified in the title"
+   },
+   {
+    "field": "outcome_condition",
+    "text": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\"."
+   },
+   {
+    "field": "settlement_source",
+    "text": "Please note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs."
+   }
+  ],
+  "settlement_source": "Binance BTC/USDT",
+  "settlement_time_iso": "2026-12-18T17:00:00Z",
+  "settlement_time_text": "12:00 in the ET timezone (noon) on December 18, 2026",
+  "strike": 42000.0,
+  "strike_upper": null,
+  "underlying": "BTC/USDT"
+ },
+ "output_tokens": 524,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:07:48.347401+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.extract_settlement"
+}

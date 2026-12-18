@@ -1,0 +1,55 @@
+{
+ "_stored_at": "2026-12-18T10:08:39.102671+00:00",
+ "input_sha256": "20519f9c9053f274a8750466389a34d573d61b4be04239fffc41e3e31876abe1",
+ "input_tokens": 1880,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "ambiguities": [
+   "The contract can close early (can_close_early is true), but the rules_text does not specify the conditions under which early close may occur.",
+   "The rules_text does not specify what happens if CF Benchmarks' BRTI data is unavailable, delayed, or revised during the settlement window.",
+   "The latest_expiration_time (2026-12-25T22:00:00Z) differs from the expected close_time (2026-12-18T22:00:00Z), suggesting possible delayed settlement, but the rules_text does not describe this scenario.",
+   "The rules_text states 'Not all cryptocurrency price data is the same. While checking a source like Google or Coinbase may help guide your decision, the price used to determine this market is based on CF Benchmarks' corresponding Real Time Index (RTI)' — indicating other sources may diverge from the settlement price."
+  ],
+  "averaging_window_seconds": 60,
+  "comparison": "above",
+  "outcome_condition": "The contract resolves to YES if the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) prices collected in the last minute before 5 PM EST on Dec 18, 2026 is above 44999.99.",
+  "quotes": [
+   {
+    "field": "settlement_source",
+    "text": "CF Benchmarks' Bitcoin Real-Time Index (BRTI)"
+   },
+   {
+    "field": "settlement_time",
+    "text": "5 PM EST on Dec 18, 2026"
+   },
+   {
+    "field": "averaging_window",
+    "text": "the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST"
+   },
+   {
+    "field": "averaging_window",
+    "text": "At the last minute before expiration, 60 RTI prices are collected. The official and final value is the average of these prices."
+   },
+   {
+    "field": "strike",
+    "text": "above 44999.99"
+   },
+   {
+    "field": "outcome_condition",
+    "text": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 44999.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes."
+   }
+  ],
+  "settlement_source": "CF Benchmarks' Bitcoin Real-Time Index (BRTI)",
+  "settlement_time_iso": "2026-12-18T22:00:00Z",
+  "settlement_time_text": "5 PM EST on Dec 18, 2026",
+  "strike": 44999.99,
+  "strike_upper": null,
+  "underlying": "BTC"
+ },
+ "output_tokens": 572,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:08:39.102314+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.extract_settlement"
+}

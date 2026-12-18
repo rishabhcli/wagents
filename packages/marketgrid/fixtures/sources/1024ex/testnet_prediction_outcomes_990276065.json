@@ -1,0 +1,52 @@
+{
+ "fixture_version": 1,
+ "source": "1024ex",
+ "resource": "testnet:prediction:outcomes:990276065",
+ "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276065/outcomes",
+ "captured_at": "2026-12-18T10:34:11.336759Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "c197e709fe7247c54862a9cc0d541caeb5aa8bcb67120ee000f126e5b4099069",
+ "data": {
+  "success": true,
+  "data": [
+   {
+    "id": "39c16330-3ada-46cc-a605-1c4b63113418",
+    "marketId": "990276065",
+    "outcomeIndex": 0,
+    "label": "Up",
+    "labelHash": "55490a4bf3a8e8cb5eed69720293a700",
+    "outcomeMint": "EcXUkg2dLjRezHZxiq3V2nwBCWX8AjrJQKFLAUQCHVT6",
+    "supply": 0,
+    "priceE6": 502000,
+    "volumeE6": 0,
+    "metadata": null,
+    "polymarketClobTokenId": null,
+    "polymarketConditionId": null,
+    "createdAt": "2026-12-18T10:25:07.586778Z",
+    "updatedAt": "2026-12-18T10:29:57.949632Z"
+   },
+   {
+    "id": "2f0f9b82-f6a5-41ac-bc3e-525b486a61cb",
+    "marketId": "990276065",
+    "outcomeIndex": 1,
+    "label": "Down",
+    "labelHash": "b86d11af79188e58af384b421f2799b0",
+    "outcomeMint": "7w3vhk3ZLNvfpD1mS2vVS5gF9bZfqa3Rv4qSkViUWoGL",
+    "supply": 0,
+    "priceE6": 503000,
+    "volumeE6": 0,
+    "metadata": null,
+    "polymarketClobTokenId": null,
+    "polymarketConditionId": null,
+    "createdAt": "2026-12-18T10:25:07.586778Z",
+    "updatedAt": "2026-12-18T10:29:57.963515Z"
+   }
+  ],
+  "meta": {
+   "requestId": "req_f4bcfd60b715423d8a73a4fabc682260",
+   "timestamp": 1797590051292
+  }
+ },
+ "notes": []
+}

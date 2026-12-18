@@ -1,0 +1,33 @@
+{
+  "question": "Show my BTC exposure picture across the Riverbit testnet perp, Binance spot and the Kalshi, Polymarket and 1024EX event contracts before my decision deadline. Is event pricing consistent with spot, and which feeds can I trust?",
+  "assets": [
+    "BTC"
+  ],
+  "instruments": [
+    {
+      "venue": "1024ex",
+      "symbol": "28357",
+      "network": "mainnet",
+      "text": "1024EX 'Bitcoin all time high by Dec 31 2026' contract"
+    }
+  ],
+  "fields": [
+    "price",
+    "mark",
+    "oracle",
+    "funding",
+    "open_interest",
+    "order_book",
+    "liquidity",
+    "volatility",
+    "odds",
+    "settlement_rules"
+  ],
+  "decision_deadline": "2026-12-18T21:00:00Z",
+  "comparison": "cross_venue",
+  "reference_notional_usd": 25000,
+  "event_notional_usd": 1000,
+  "max_event_contracts_per_venue": 3,
+  "detail": "standard",
+  "as_of": "2026-12-18T10:34:19Z"
+}

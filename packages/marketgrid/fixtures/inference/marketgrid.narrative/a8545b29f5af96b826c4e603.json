@@ -1,0 +1,23 @@
+{
+ "_stored_at": "2026-12-18T10:36:11.745967+00:00",
+ "input_sha256": "a8545b29f5af96b826c4e60307040749049bed3b5ea6e9520ae88ea1dafab593",
+ "input_tokens": 8221,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "Binance spot feed is stale (7215 seconds old vs 120-second tolerance), so the book_mid of 44279.215 may not reflect current price; Binance futures data is entirely unavailable.",
+   "Kalshi and Polymarket contracts with similar strikes (44000/44499.99) settle on different sources (CF Benchmarks BRTI vs Binance BTC/USDT), different times (2026-12-18T22:00:00Z vs 2026-12-19T17:00:00Z), and different averaging windows (60s vs single prints) — they are not fungible.",
+   "1024ex BTC-USDC index on both mainnet and testnet uses a single internal component ('1024_internal'), not an external reference price; its mark and index both show identical values of 44277.85 with 0.0 bps premium to its own index. Order books on 1024ex are thin — unable to fill a 25000 USD order on either side.",
+   "Testnet feeds from Riverbit (10.95% APR funding, +8.7 bps mark deviation) and 1024ex testnet are flagged non_comparable and should not be treated as mainnet evidence. No agent reliability metrics are present in this snapshot."
+  ],
+  "headline": "BTC consensus ~44267 USD; event contracts span three venues with divergent settlement terms and stale Binance feed",
+  "summary": "As of 2026-12-18T10:34:19Z, the BTC mainnet price consensus is 44267.4 USD with a cross-venue dispersion of 24.23 bps. Chainlink's oracle deviates -21.9 bps from consensus, while OKX mark sits at -2.2 bps and 1024ex mark/index at +2.4 bps. The Binance spot book_mid (44279.215) is flagged stale — its data is 7215 seconds old, well beyond the 120-second tolerance. Kalshi event contracts settling via CF Benchmarks BRTI at 2026-12-18T22:00:00Z (60-second averaging window) price BTC ≥44000 at 0.575, ≥44500 at 0.435, and ≥45000 at 0.295; Polymarket contracts settling via Binance BTC/USDT single prints at 2026-12-19T17:00:00Z price BTC >42000 at 0.895, >44000 at 0.585, and >46000 at 0.145. Mainnet funding consensus is 4.442% APR, with 1024ex at 5.475% APR and OKX at 3.41% APR. The decision deadline is 2026-12-18T21:00:00Z, roughly 10.5 hours away; evidence is flagged as sufficient.",
+  "what_changed": null
+ },
+ "output_tokens": 693,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:36:11.745858+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}

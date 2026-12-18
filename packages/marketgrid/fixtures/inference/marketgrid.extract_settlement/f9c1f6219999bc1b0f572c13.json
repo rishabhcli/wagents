@@ -1,0 +1,54 @@
+{
+ "_stored_at": "2026-12-18T10:07:27.180011+00:00",
+ "input_sha256": "f9c1f6219999bc1b0f572c133b4b7bb73c955a5850dd8d61bd1b975f2c4122b6",
+ "input_tokens": 1880,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "ambiguities": [
+   "The contract indicates can_close_early is true with a latest_expiration_time of 2026-12-25T22:00:00Z, but the rules_text does not specify the conditions or consequences of early close.",
+   "The rules_text does not specify a fallback or procedure in the event of a CF Benchmarks BRTI data-source outage or data revision.",
+   "The rules_text notes that sources like Google or Coinbase may differ from BRTI, but does not specify an alternative source if BRTI is unavailable."
+  ],
+  "averaging_window_seconds": 60,
+  "comparison": "above",
+  "outcome_condition": "The contract pays YES if the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST on Dec 18, 2026 is above 43999.99.",
+  "quotes": [
+   {
+    "field": "settlement_source",
+    "text": "CF Benchmarks' Bitcoin Real-Time Index (BRTI)"
+   },
+   {
+    "field": "settlement_time",
+    "text": "5 PM EST on Dec 18, 2026"
+   },
+   {
+    "field": "averaging_window",
+    "text": "the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST"
+   },
+   {
+    "field": "averaging_window",
+    "text": "At the last minute before expiration, 60 RTI prices are collected. The official and final value is the average of these prices."
+   },
+   {
+    "field": "strike",
+    "text": "above 43999.99"
+   },
+   {
+    "field": "outcome_condition",
+    "text": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 43999.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes."
+   }
+  ],
+  "settlement_source": "CF Benchmarks' Bitcoin Real-Time Index (BRTI)",
+  "settlement_time_iso": "2026-12-18T22:00:00Z",
+  "settlement_time_text": "5 PM EST on Dec 18, 2026",
+  "strike": 43999.99,
+  "strike_upper": null,
+  "underlying": "BTC"
+ },
+ "output_tokens": 490,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:07:27.179637+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.extract_settlement"
+}

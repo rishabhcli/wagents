@@ -1,0 +1,30 @@
+{
+ "fixture_version": 1,
+ "source": "1024ex",
+ "resource": "testnet:prediction:stats:990276066",
+ "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276066/stats",
+ "captured_at": "2026-12-18T10:34:12.257086Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "f8c788d9f032b6c26879db7e777b59cea767f634f9ee42d890125d1bf0a982a5",
+ "data": {
+  "success": true,
+  "data": {
+   "marketId": "990276066",
+   "marketType": "MULTI_OUTCOME",
+   "totalVolumeE6": 0,
+   "volume24hE6": 0,
+   "tradeCount": 0,
+   "liquidityE6": 0,
+   "openInterestE6": 0,
+   "totalMintedE6": 0,
+   "totalRedeemedE6": 0,
+   "vaultBalanceE6": 0
+  },
+  "meta": {
+   "requestId": "req_cc268283739242d5a9a45c7869f7f2ce",
+   "timestamp": 1797590052212
+  }
+ },
+ "notes": []
+}

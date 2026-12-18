@@ -1,0 +1,52 @@
+{
+ "_stored_at": "2026-12-18T10:07:22.348094+00:00",
+ "input_sha256": "b405a288d2c2c26773c0bdffa907e2b71573f996c7d01d910d74bd5a54aaf839",
+ "input_tokens": 1874,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "ambiguities": [
+   "No fixed numeric strike is specified; the threshold is a dynamic all-time high based on all prior Binance BTC/USDT 1-minute candle \"High\" prices, which is not determinable from the rules text alone.",
+   "The start time '16 December '25 10:30' does not specify AM or PM; it is ambiguous whether this means 10:30 AM ET or 10:30 PM ET on December 16, 2025.",
+   "The rules reference 'any prior date' for the all-time high comparison but do not specify how far back or the exact starting candle for prior history.",
+   "Binance data-source outages, delistings, or maintenance windows are not addressed by the rules.",
+   "No averaging window is specified; resolution is based on individual 1-minute candle high prints."
+  ],
+  "averaging_window_seconds": null,
+  "comparison": "above",
+  "outcome_condition": "The contract pays YES if any Binance 1-minute candle for BTC/USDT between 16 December 2025 10:30 ET and 11:59 PM ET on December 31, 2026 has a final \"High\" price that is higher than any previous Binance 1-minute candle's \"High\" price on any prior date (i.e., BTC/USDT sets a new all-time high on Binance).",
+  "quotes": [
+   {
+    "field": "settlement_source",
+    "text": "The resolution source for this market is Binance, specifically the BTC/USDT \"High\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar."
+   },
+   {
+    "field": "settlement_source",
+    "text": "Please note that this market is about the price according to Binance BTC/USDT, not according to other sources or spot markets."
+   },
+   {
+    "field": "settlement_time",
+    "text": "any Binance 1 minute candle for BTC/USDT between 16 December '25 10:30 and 11:59PM ET on the date specified in the title"
+   },
+   {
+    "field": "outcome_condition",
+    "text": "This market will resolve to \"Yes\" if any Binance 1 minute candle for BTC/USDT between 16 December '25 10:30 and 11:59PM ET on the date specified in the title has a final \"High\" price that is higher than any previous Binance 1 minute candle's \"High\" price on any prior date. Otherwise, this market will resolve to \"No\"."
+   },
+   {
+    "field": "strike",
+    "text": "has a final \"High\" price that is higher than any previous Binance 1 minute candle's \"High\" price on any prior date"
+   }
+  ],
+  "settlement_source": "Binance BTC/USDT",
+  "settlement_time_iso": null,
+  "settlement_time_text": "between 16 December '25 10:30 and 11:59PM ET on the date specified in the title",
+  "strike": null,
+  "strike_upper": null,
+  "underlying": "BTC/USDT"
+ },
+ "output_tokens": 705,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:07:22.347841+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.extract_settlement"
+}

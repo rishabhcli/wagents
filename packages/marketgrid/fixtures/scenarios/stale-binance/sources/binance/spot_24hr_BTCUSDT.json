@@ -1,0 +1,33 @@
+{
+ "fixture_version": 1,
+ "source": "binance",
+ "resource": "spot:24hr:BTCUSDT",
+ "endpoint": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT",
+ "captured_at": "2026-12-18T08:34:04.664478+00:00",
+ "capture_method": "synthetic",
+ "synthetic_reason": "scenario 'stale-binance': a real Binance recording re-dated two hours earlier to demonstrate stale-feed handling; it is not an observation of the market at that time",
+ "data": {
+  "symbol": "BTCUSDT",
+  "priceChange": "-1340.12000000",
+  "priceChangePercent": "-2.938",
+  "weightedAvgPrice": "45391.80217784",
+  "prevClosePrice": "45619.34000000",
+  "lastPrice": "44279.22000000",
+  "lastQty": "0.00075000",
+  "bidPrice": "44279.21000000",
+  "bidQty": "5.53455000",
+  "askPrice": "44279.22000000",
+  "askQty": "0.00330000",
+  "openPrice": "45619.34000000",
+  "highPrice": "46493.32000000",
+  "lowPrice": "44206.30000000",
+  "volume": "28232.66965000",
+  "quoteVolume": "1281531755.70512190",
+  "openTime": 1797496444004,
+  "closeTime": 1797582844004,
+  "firstId": 7043937096,
+  "lastId": 7048618635,
+  "count": 4681540
+ },
+ "notes": []
+}

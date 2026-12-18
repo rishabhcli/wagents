@@ -1,0 +1,32 @@
+{
+ "fixture_version": 1,
+ "source": "agentverse",
+ "resource": "insights:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:mainnet",
+ "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq?contract=mainnet",
+ "captured_at": "2026-12-18T10:34:04.779621Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "c499c8ba58c5ecceda09f3362290f9c174ad86b3aacc785837611a0524d13a28",
+ "data": {
+  "address": "agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+  "contract": "mainnet",
+  "asi1_total_interactions": 0,
+  "asi1_total_success_interactions": 0,
+  "asi1_recent_interactions": 0,
+  "asi1_recent_success_interactions": 0,
+  "asi1_recent_timedout_interactions": 0,
+  "recent_uptime": null,
+  "verifier_total_interactions": 0,
+  "verifier_total_success_interactions": 0,
+  "verifier_recent_interactions": 0,
+  "verifier_recent_success_interactions": 0,
+  "readme_uniqueness_score": 0.033442400000000205,
+  "readme_quality_score": 0.0,
+  "interactions_score": 0.0,
+  "rating": 0.3,
+  "avg_response_time": null,
+  "asi1_total_picks": 0,
+  "asi1_recent_picks": 0
+ },
+ "notes": []
+}

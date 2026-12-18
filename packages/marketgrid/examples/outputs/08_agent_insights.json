@@ -1,0 +1,1757 @@
+{
+  "schema_version": "marketgrid.v1",
+  "status": "complete",
+  "detail": "standard",
+  "question": "Which Agentverse agents serve Bitcoin price data, and how reliable are they (interactions, success rate, timeouts, response time)?",
+  "intent": {
+    "assets": [
+      "BTC"
+    ],
+    "venues": [
+      "agentverse"
+    ],
+    "fields": [
+      "agent_insights"
+    ],
+    "comparison": "cross_venue",
+    "decision_deadline": null,
+    "window_start": null,
+    "window_end": null,
+    "strike_hints": [],
+    "instrument_hints": [
+      "Agentverse agents serve Bitcoin price data"
+    ],
+    "unsupported": [],
+    "parsed_by": "model",
+    "inference_source": "fixture",
+    "notes": []
+  },
+  "instruments": [
+    {
+      "id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "asset": null,
+      "venue_symbol": "agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+      "title": "crypto-price-agent",
+      "status": "resolved",
+      "resolution": "explicit_request",
+      "requested_by": "agent search 'BTC price data'",
+      "note": null
+    },
+    {
+      "id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "asset": null,
+      "venue_symbol": "agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+      "title": "Crypto Pricer 2.0",
+      "status": "resolved",
+      "resolution": "explicit_request",
+      "requested_by": "agent search 'BTC price data'",
+      "note": null
+    },
+    {
+      "id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "asset": null,
+      "venue_symbol": "agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+      "title": "Price BTC Data Request Agent",
+      "status": "resolved",
+      "resolution": "explicit_request",
+      "requested_by": "agent search 'BTC price data'",
+      "note": null
+    }
+  ],
+  "snapshot": [
+    {
+      "id": "obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:asi1_recent_interactions",
+      "instrument_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "asi1_recent_interactions",
+      "value": 0.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "canonical_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.218,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.782298Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "asi1_recent_interactions",
+        "raw_value": "0",
+        "content_sha256": "27eecc972d9a4d85456c857fca8439a179d0db883a86ee788357e36b804b9e1b",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:asi1_recent_success_interactions",
+      "instrument_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "asi1_recent_success_interactions",
+      "value": 0.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "canonical_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.218,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.782298Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "asi1_recent_success_interactions",
+        "raw_value": "0",
+        "content_sha256": "27eecc972d9a4d85456c857fca8439a179d0db883a86ee788357e36b804b9e1b",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:asi1_recent_timedout_interactions",
+      "instrument_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "asi1_recent_timedout_interactions",
+      "value": 0.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "canonical_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.218,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.782298Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "asi1_recent_timedout_interactions",
+        "raw_value": "0",
+        "content_sha256": "27eecc972d9a4d85456c857fca8439a179d0db883a86ee788357e36b804b9e1b",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:asi1_total_interactions",
+      "instrument_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "asi1_total_interactions",
+      "value": 6.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "canonical_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.218,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.782298Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "asi1_total_interactions",
+        "raw_value": "6",
+        "content_sha256": "27eecc972d9a4d85456c857fca8439a179d0db883a86ee788357e36b804b9e1b",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:avg_response_time",
+      "instrument_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "avg_response_time",
+      "value": null,
+      "units": "unspecified units (undocumented)",
+      "symbol": {
+        "venue_symbol": "agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "canonical_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.218,
+      "freshness": "unknown",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.0,
+      "confidence_factors": [
+        "value missing in source payload"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.782298Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "avg_response_time",
+        "raw_value": null,
+        "content_sha256": "27eecc972d9a4d85456c857fca8439a179d0db883a86ee788357e36b804b9e1b",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:interactions_score",
+      "instrument_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "interactions_score",
+      "value": 0.0016946163830318555,
+      "units": "score",
+      "symbol": {
+        "venue_symbol": "agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "canonical_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.218,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.782298Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "interactions_score",
+        "raw_value": "0.0016946163830318555",
+        "content_sha256": "27eecc972d9a4d85456c857fca8439a179d0db883a86ee788357e36b804b9e1b",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:listing_rating",
+      "instrument_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "listing_rating",
+      "value": 2.7,
+      "units": "rating (0-5)",
+      "symbol": {
+        "venue_symbol": "agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "canonical_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "asset": null,
+        "quote": null,
+        "method": "discovery",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.541,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "POST https://agentverse.ai/v1/search/agents {\"limit\":5,\"search_text\":\"BTC price data\",\"sort\":\"relevancy\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.458865Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/search_btc_price_data_5.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "agents[address=agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg].rating",
+        "raw_value": "2.7",
+        "content_sha256": "35f71b91f1929aac661c9dd33cbaf42afa73ccd1ae9f1616ea4158fc39eb2c12",
+        "note": "Agentverse search listing; aggregate without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:listing_recent_interactions",
+      "instrument_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "listing_recent_interactions",
+      "value": 14.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "canonical_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "asset": null,
+        "quote": null,
+        "method": "discovery",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.541,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "POST https://agentverse.ai/v1/search/agents {\"limit\":5,\"search_text\":\"BTC price data\",\"sort\":\"relevancy\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.458865Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/search_btc_price_data_5.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "agents[address=agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg].recent_interactions",
+        "raw_value": "14",
+        "content_sha256": "35f71b91f1929aac661c9dd33cbaf42afa73ccd1ae9f1616ea4158fc39eb2c12",
+        "note": "Agentverse search listing; aggregate without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:listing_total_interactions",
+      "instrument_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "listing_total_interactions",
+      "value": 106070.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "canonical_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "asset": null,
+        "quote": null,
+        "method": "discovery",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.541,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "POST https://agentverse.ai/v1/search/agents {\"limit\":5,\"search_text\":\"BTC price data\",\"sort\":\"relevancy\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.458865Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/search_btc_price_data_5.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "agents[address=agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg].total_interactions",
+        "raw_value": "106070",
+        "content_sha256": "35f71b91f1929aac661c9dd33cbaf42afa73ccd1ae9f1616ea4158fc39eb2c12",
+        "note": "Agentverse search listing; aggregate without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:rating",
+      "instrument_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "rating",
+      "value": 2.7,
+      "units": "rating (0-5)",
+      "symbol": {
+        "venue_symbol": "agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "canonical_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.218,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.782298Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "rating",
+        "raw_value": "2.7",
+        "content_sha256": "27eecc972d9a4d85456c857fca8439a179d0db883a86ee788357e36b804b9e1b",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:recent_uptime",
+      "instrument_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "recent_uptime",
+      "value": 1.0,
+      "units": "ratio (non-timeout share)",
+      "symbol": {
+        "venue_symbol": "agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "canonical_id": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.218,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.782298Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "recent_uptime",
+        "raw_value": "1.0",
+        "content_sha256": "27eecc972d9a4d85456c857fca8439a179d0db883a86ee788357e36b804b9e1b",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:asi1_recent_interactions",
+      "instrument_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "asi1_recent_interactions",
+      "value": 0.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "canonical_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.205,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.794983Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "asi1_recent_interactions",
+        "raw_value": "0",
+        "content_sha256": "6a42e85875d7af8fe27a4acba8aa06e34f5ef5312ee0bc08dc37bd8f7985f6ce",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:asi1_recent_success_interactions",
+      "instrument_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "asi1_recent_success_interactions",
+      "value": 0.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "canonical_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.205,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.794983Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "asi1_recent_success_interactions",
+        "raw_value": "0",
+        "content_sha256": "6a42e85875d7af8fe27a4acba8aa06e34f5ef5312ee0bc08dc37bd8f7985f6ce",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:asi1_recent_timedout_interactions",
+      "instrument_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "asi1_recent_timedout_interactions",
+      "value": 0.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "canonical_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.205,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.794983Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "asi1_recent_timedout_interactions",
+        "raw_value": "0",
+        "content_sha256": "6a42e85875d7af8fe27a4acba8aa06e34f5ef5312ee0bc08dc37bd8f7985f6ce",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:asi1_total_interactions",
+      "instrument_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "asi1_total_interactions",
+      "value": 13.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "canonical_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.205,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.794983Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "asi1_total_interactions",
+        "raw_value": "13",
+        "content_sha256": "6a42e85875d7af8fe27a4acba8aa06e34f5ef5312ee0bc08dc37bd8f7985f6ce",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:avg_response_time",
+      "instrument_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "avg_response_time",
+      "value": null,
+      "units": "unspecified units (undocumented)",
+      "symbol": {
+        "venue_symbol": "agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "canonical_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.205,
+      "freshness": "unknown",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.0,
+      "confidence_factors": [
+        "value missing in source payload"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.794983Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "avg_response_time",
+        "raw_value": null,
+        "content_sha256": "6a42e85875d7af8fe27a4acba8aa06e34f5ef5312ee0bc08dc37bd8f7985f6ce",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:interactions_score",
+      "instrument_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "interactions_score",
+      "value": 0.0001250929576105237,
+      "units": "score",
+      "symbol": {
+        "venue_symbol": "agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "canonical_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.205,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.794983Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "interactions_score",
+        "raw_value": "0.0001250929576105237",
+        "content_sha256": "6a42e85875d7af8fe27a4acba8aa06e34f5ef5312ee0bc08dc37bd8f7985f6ce",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:listing_rating",
+      "instrument_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "listing_rating",
+      "value": 2.6,
+      "units": "rating (0-5)",
+      "symbol": {
+        "venue_symbol": "agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "canonical_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "asset": null,
+        "quote": null,
+        "method": "discovery",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.541,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "POST https://agentverse.ai/v1/search/agents {\"limit\":5,\"search_text\":\"BTC price data\",\"sort\":\"relevancy\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.458865Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/search_btc_price_data_5.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "agents[address=agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv].rating",
+        "raw_value": "2.6",
+        "content_sha256": "35f71b91f1929aac661c9dd33cbaf42afa73ccd1ae9f1616ea4158fc39eb2c12",
+        "note": "Agentverse search listing; aggregate without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:listing_recent_interactions",
+      "instrument_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "listing_recent_interactions",
+      "value": 8.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "canonical_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "asset": null,
+        "quote": null,
+        "method": "discovery",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.541,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "POST https://agentverse.ai/v1/search/agents {\"limit\":5,\"search_text\":\"BTC price data\",\"sort\":\"relevancy\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.458865Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/search_btc_price_data_5.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "agents[address=agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv].recent_interactions",
+        "raw_value": "8",
+        "content_sha256": "35f71b91f1929aac661c9dd33cbaf42afa73ccd1ae9f1616ea4158fc39eb2c12",
+        "note": "Agentverse search listing; aggregate without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:listing_total_interactions",
+      "instrument_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "listing_total_interactions",
+      "value": 448.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "canonical_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "asset": null,
+        "quote": null,
+        "method": "discovery",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.541,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "POST https://agentverse.ai/v1/search/agents {\"limit\":5,\"search_text\":\"BTC price data\",\"sort\":\"relevancy\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.458865Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/search_btc_price_data_5.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "agents[address=agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv].total_interactions",
+        "raw_value": "448",
+        "content_sha256": "35f71b91f1929aac661c9dd33cbaf42afa73ccd1ae9f1616ea4158fc39eb2c12",
+        "note": "Agentverse search listing; aggregate without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:rating",
+      "instrument_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "rating",
+      "value": 2.6,
+      "units": "rating (0-5)",
+      "symbol": {
+        "venue_symbol": "agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "canonical_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.205,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.794983Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "rating",
+        "raw_value": "2.6",
+        "content_sha256": "6a42e85875d7af8fe27a4acba8aa06e34f5ef5312ee0bc08dc37bd8f7985f6ce",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:recent_uptime",
+      "instrument_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "recent_uptime",
+      "value": 1.0,
+      "units": "ratio (non-timeout share)",
+      "symbol": {
+        "venue_symbol": "agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "canonical_id": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.205,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.794983Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "recent_uptime",
+        "raw_value": "1.0",
+        "content_sha256": "6a42e85875d7af8fe27a4acba8aa06e34f5ef5312ee0bc08dc37bd8f7985f6ce",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:asi1_recent_interactions",
+      "instrument_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "asi1_recent_interactions",
+      "value": 0.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "canonical_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.22,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.779621Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "asi1_recent_interactions",
+        "raw_value": "0",
+        "content_sha256": "c499c8ba58c5ecceda09f3362290f9c174ad86b3aacc785837611a0524d13a28",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:asi1_recent_success_interactions",
+      "instrument_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "asi1_recent_success_interactions",
+      "value": 0.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "canonical_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.22,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.779621Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "asi1_recent_success_interactions",
+        "raw_value": "0",
+        "content_sha256": "c499c8ba58c5ecceda09f3362290f9c174ad86b3aacc785837611a0524d13a28",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:asi1_recent_timedout_interactions",
+      "instrument_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "asi1_recent_timedout_interactions",
+      "value": 0.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "canonical_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.22,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.779621Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "asi1_recent_timedout_interactions",
+        "raw_value": "0",
+        "content_sha256": "c499c8ba58c5ecceda09f3362290f9c174ad86b3aacc785837611a0524d13a28",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:asi1_total_interactions",
+      "instrument_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "asi1_total_interactions",
+      "value": 0.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "canonical_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.22,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.779621Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "asi1_total_interactions",
+        "raw_value": "0",
+        "content_sha256": "c499c8ba58c5ecceda09f3362290f9c174ad86b3aacc785837611a0524d13a28",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:avg_response_time",
+      "instrument_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "avg_response_time",
+      "value": null,
+      "units": "unspecified units (undocumented)",
+      "symbol": {
+        "venue_symbol": "agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "canonical_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.22,
+      "freshness": "unknown",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.0,
+      "confidence_factors": [
+        "value missing in source payload"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.779621Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "avg_response_time",
+        "raw_value": null,
+        "content_sha256": "c499c8ba58c5ecceda09f3362290f9c174ad86b3aacc785837611a0524d13a28",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:interactions_score",
+      "instrument_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "interactions_score",
+      "value": 0.0,
+      "units": "score",
+      "symbol": {
+        "venue_symbol": "agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "canonical_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.22,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.779621Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "interactions_score",
+        "raw_value": "0.0",
+        "content_sha256": "c499c8ba58c5ecceda09f3362290f9c174ad86b3aacc785837611a0524d13a28",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:listing_rating",
+      "instrument_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "listing_rating",
+      "value": 0.3,
+      "units": "rating (0-5)",
+      "symbol": {
+        "venue_symbol": "agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "canonical_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "asset": null,
+        "quote": null,
+        "method": "discovery",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.541,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "POST https://agentverse.ai/v1/search/agents {\"limit\":5,\"search_text\":\"BTC price data\",\"sort\":\"relevancy\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.458865Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/search_btc_price_data_5.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "agents[address=agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq].rating",
+        "raw_value": "0.3",
+        "content_sha256": "35f71b91f1929aac661c9dd33cbaf42afa73ccd1ae9f1616ea4158fc39eb2c12",
+        "note": "Agentverse search listing; aggregate without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:listing_recent_interactions",
+      "instrument_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "listing_recent_interactions",
+      "value": 0.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "canonical_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "asset": null,
+        "quote": null,
+        "method": "discovery",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.541,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "POST https://agentverse.ai/v1/search/agents {\"limit\":5,\"search_text\":\"BTC price data\",\"sort\":\"relevancy\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.458865Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/search_btc_price_data_5.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "agents[address=agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq].recent_interactions",
+        "raw_value": "0",
+        "content_sha256": "35f71b91f1929aac661c9dd33cbaf42afa73ccd1ae9f1616ea4158fc39eb2c12",
+        "note": "Agentverse search listing; aggregate without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:listing_total_interactions",
+      "instrument_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "listing_total_interactions",
+      "value": 20158.0,
+      "units": "interactions",
+      "symbol": {
+        "venue_symbol": "agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "canonical_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "asset": null,
+        "quote": null,
+        "method": "discovery",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.541,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "POST https://agentverse.ai/v1/search/agents {\"limit\":5,\"search_text\":\"BTC price data\",\"sort\":\"relevancy\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.458865Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/search_btc_price_data_5.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "agents[address=agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq].total_interactions",
+        "raw_value": "20158",
+        "content_sha256": "35f71b91f1929aac661c9dd33cbaf42afa73ccd1ae9f1616ea4158fc39eb2c12",
+        "note": "Agentverse search listing; aggregate without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:rating",
+      "instrument_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "rating",
+      "value": 0.3,
+      "units": "rating (0-5)",
+      "symbol": {
+        "venue_symbol": "agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "canonical_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.22,
+      "freshness": "fresh",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.779621Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "rating",
+        "raw_value": "0.3",
+        "content_sha256": "c499c8ba58c5ecceda09f3362290f9c174ad86b3aacc785837611a0524d13a28",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    },
+    {
+      "id": "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:recent_uptime",
+      "instrument_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+      "venue": "agentverse",
+      "network": "mainnet",
+      "kind": "agent",
+      "field": "recent_uptime",
+      "value": null,
+      "units": "ratio (non-timeout share)",
+      "symbol": {
+        "venue_symbol": "agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "canonical_id": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+        "asset": null,
+        "quote": null,
+        "method": "explicit_request",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.22,
+      "freshness": "unknown",
+      "tolerance_seconds": 86400.0,
+      "confidence": 0.0,
+      "confidence_factors": [
+        "value missing in source payload"
+      ],
+      "provenance": {
+        "source": "agentverse",
+        "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq?contract=mainnet",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.779621Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "agentverse/insights_agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq_mainnet.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "recent_uptime",
+        "raw_value": null,
+        "content_sha256": "c499c8ba58c5ecceda09f3362290f9c174ad86b3aacc785837611a0524d13a28",
+        "note": "Agentverse analytics; values are aggregates without a source timestamp"
+      }
+    }
+  ],
+  "comparisons": [],
+  "derived": [],
+  "flags": [
+    {
+      "id": "flag:missing:obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:avg_response_time",
+      "kind": "missing_value",
+      "severity": "info",
+      "subject_ids": [
+        "obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:avg_response_time"
+      ],
+      "message": "agentverse returned no usable value for avg_response_time of agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg (avg_response_time=None); treated as missing, not zero",
+      "threshold": null,
+      "observed": null,
+      "units": null
+    },
+    {
+      "id": "flag:missing:obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:avg_response_time",
+      "kind": "missing_value",
+      "severity": "info",
+      "subject_ids": [
+        "obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:avg_response_time"
+      ],
+      "message": "agentverse returned no usable value for avg_response_time of agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv (avg_response_time=None); treated as missing, not zero",
+      "threshold": null,
+      "observed": null,
+      "units": null
+    },
+    {
+      "id": "flag:missing:obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:avg_response_time",
+      "kind": "missing_value",
+      "severity": "info",
+      "subject_ids": [
+        "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:avg_response_time"
+      ],
+      "message": "agentverse returned no usable value for avg_response_time of agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq (avg_response_time=None); treated as missing, not zero",
+      "threshold": null,
+      "observed": null,
+      "units": null
+    },
+    {
+      "id": "flag:missing:obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:recent_uptime",
+      "kind": "missing_value",
+      "severity": "info",
+      "subject_ids": [
+        "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:recent_uptime"
+      ],
+      "message": "agentverse returned no usable value for recent_uptime of agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq (recent_uptime=None); treated as missing, not zero",
+      "threshold": null,
+      "observed": null,
+      "units": null
+    }
+  ],
+  "settlement": [],
+  "settlement_comparisons": [],
+  "anomalies": [
+    {
+      "id": "anom:agent_unresponsive:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+      "kind": "agent_unresponsive",
+      "severity": "warning",
+      "description": "Agentverse marks crypto-price-agent as unresponsive (listing status 'active', last updated 2026-05-22T20:19:02Z)",
+      "evidence_ids": [
+        "obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:listing_total_interactions"
+      ],
+      "possible_explanations": [
+        "the agent process or its mailbox is offline",
+        "recent requests timed out",
+        "the listing flag lags a recovered agent"
+      ]
+    },
+    {
+      "id": "anom:agent_unresponsive:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+      "kind": "agent_unresponsive",
+      "severity": "warning",
+      "description": "Agentverse marks Crypto Pricer 2.0 as unresponsive (listing status 'active', last updated 2026-10-03T18:27:22Z)",
+      "evidence_ids": [
+        "obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:listing_total_interactions"
+      ],
+      "possible_explanations": [
+        "the agent process or its mailbox is offline",
+        "recent requests timed out",
+        "the listing flag lags a recovered agent"
+      ]
+    },
+    {
+      "id": "anom:agent_inactive:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+      "kind": "agent_inactive",
+      "severity": "info",
+      "description": "Agentverse lists Price BTC Data Request Agent as inactive (last updated 2025-10-25T11:10:23Z)",
+      "evidence_ids": [
+        "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:listing_total_interactions"
+      ],
+      "possible_explanations": [
+        "the agent is not currently running",
+        "the listing is abandoned"
+      ]
+    }
+  ],
+  "invalidation": [
+    {
+      "id": "inv:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:age",
+      "description": "agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg listing_total_interactions becomes stale at 2026-12-19T10:34:04Z (tolerance 86400s)",
+      "subject_id": "obs:agent:agentverse:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:listing_total_interactions",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 86400.0,
+      "lower": null,
+      "upper": null,
+      "current": 14.541,
+      "units": "seconds",
+      "deadline": "2026-12-19T10:34:04Z"
+    },
+    {
+      "id": "inv:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:age",
+      "description": "agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv listing_total_interactions becomes stale at 2026-12-19T10:34:04Z (tolerance 86400s)",
+      "subject_id": "obs:agent:agentverse:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:listing_total_interactions",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 86400.0,
+      "lower": null,
+      "upper": null,
+      "current": 14.541,
+      "units": "seconds",
+      "deadline": "2026-12-19T10:34:04Z"
+    },
+    {
+      "id": "inv:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:age",
+      "description": "agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq listing_total_interactions becomes stale at 2026-12-19T10:34:04Z (tolerance 86400s)",
+      "subject_id": "obs:agent:agentverse:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:listing_total_interactions",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 86400.0,
+      "lower": null,
+      "upper": null,
+      "current": 14.541,
+      "units": "seconds",
+      "deadline": "2026-12-19T10:34:04Z"
+    }
+  ],
+  "valid_until": "2026-12-19T10:34:04Z",
+  "evidence": {
+    "sufficient": true,
+    "summary": "Sufficient evidence: 1 requirement(s) met, 0 weak, 0 missing",
+    "satisfied": [
+      "agent insight metrics present"
+    ],
+    "missing": [],
+    "weak": []
+  },
+  "changes": [],
+  "compared_to": null,
+  "narrative": {
+    "text": "All three Bitcoin-price agents on Agentverse are currently unresponsive or inactive\n\nAs of 2026-12-18T10:34:19Z, three Agentverse agents were identified for Bitcoin price data: crypto-price-agent, Crypto Pricer 2.0, and Price BTC Data Request Agent. Both crypto-price-agent (rating 2.7, listing_total_interactions 106070) and Crypto Pricer 2.0 (rating 2.6, listing_total_interactions 448) are listed as active but flagged unresponsive. Price BTC Data Request Agent is inactive with a rating of 0.3 and was last updated 2025-10-25T11:10:23Z. None of the three agents show any recent successful ASI1 interactions (all at 0.0), and all three are missing average response time data. The evidence is marked as sufficient to answer the reliability question, but no live price data is obtainable from any of these agents right now.\n\nAll three agents are either unresponsive or inactive — no live Bitcoin price feed is available from these sources\n\nAverage response time is missing for all three agents (treated as missing, not zero)\n\nRecent uptime is missing for Price BTC Data Request Agent (treated as missing, not zero)\n\nRatings are low across the board: 2.7 for crypto-price-agent, 2.6 for Crypto Pricer 2.0, and 0.3 for Price BTC Data Request Agent",
+    "source": "fixture",
+    "grounding": "verified",
+    "ungrounded_numbers": [],
+    "note": null
+  },
+  "sources": [
+    {
+      "source": "agentverse",
+      "resource": "insights:agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg:mainnet",
+      "status": "fixture",
+      "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg?contract=mainnet",
+      "retrieved_at": "2026-12-18T10:34:04.782298Z",
+      "latency_ms": null,
+      "fixture_id": "agentverse/insights_agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg_mainnet.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "agentverse",
+      "resource": "insights:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:mainnet",
+      "status": "fixture",
+      "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv?contract=mainnet",
+      "retrieved_at": "2026-12-18T10:34:04.794983Z",
+      "latency_ms": null,
+      "fixture_id": "agentverse/insights_agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv_mainnet.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "agentverse",
+      "resource": "insights:agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq:mainnet",
+      "status": "fixture",
+      "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq?contract=mainnet",
+      "retrieved_at": "2026-12-18T10:34:04.779621Z",
+      "latency_ms": null,
+      "fixture_id": "agentverse/insights_agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq_mainnet.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "agentverse",
+      "resource": "search:btc price data:5",
+      "status": "fixture",
+      "endpoint": "POST https://agentverse.ai/v1/search/agents {\"limit\":5,\"search_text\":\"BTC price data\",\"sort\":\"relevancy\"}",
+      "retrieved_at": "2026-12-18T10:34:04.458865Z",
+      "latency_ms": null,
+      "fixture_id": "agentverse/search_btc_price_data_5.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    }
+  ],
+  "notices": [
+    {
+      "level": "info",
+      "code": "fixture_data",
+      "message": "data mode 'fixture': every value was replayed from recorded fixtures captured 2026-12-18T10:34:04.458865Z … 2026-12-18T10:34:04.794983Z; nothing here is live",
+      "related": []
+    }
+  ],
+  "metadata": {
+    "request_id": "mar-7b557d8344524f3ab13a",
+    "product": "marketgrid",
+    "product_version": "0.1.0",
+    "schema_version": "marketgrid.v1",
+    "started_at": "2026-12-18T10:37:22.263139Z",
+    "finished_at": "2026-12-18T10:37:22.267418Z",
+    "duration_ms": 4.3,
+    "as_of": "2026-12-18T10:34:19Z",
+    "data_mode": "fixture",
+    "inference": {
+      "configured_mode": "fixture",
+      "model_id": "us.anthropic.claude-opus-4-6-v1",
+      "calls": [
+        {
+          "task": "marketgrid.parse_request",
+          "prompt_version": "2026-12-18.1",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "1c8c2d30a4a5bfd0e76df8bd4c3d62c67d17b9da901ee3c4b2fd7912bd1e4d29",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:33:01.224849Z",
+          "latency_ms": null,
+          "input_tokens": 2220,
+          "output_tokens": 146,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "marketgrid.narrative",
+          "prompt_version": "2026-12-18.2",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "d385833bff3b5502ab285679f8a1452d03e0b6acb8e8e446d49ae5751a62cb4e",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:35:25.814639Z",
+          "latency_ms": null,
+          "input_tokens": 2242,
+          "output_tokens": 364,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        }
+      ]
+    },
+    "code_version": "a77a844ae6ce-dirty",
+    "config_fingerprint": "502be25d844af9e2",
+    "input_sha256": "38c1a3e870825dae18e4bc4e6bf5114673fcdcf950a47638f4672f9fd1996275",
+    "rng_seed": null
+  }
+}

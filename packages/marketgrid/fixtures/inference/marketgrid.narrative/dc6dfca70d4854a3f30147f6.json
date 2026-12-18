@@ -1,0 +1,23 @@
+{
+ "_stored_at": "2026-12-18T10:35:12.823823+00:00",
+ "input_sha256": "dc6dfca70d4854a3f30147f6cb392af547e2d81e74d6874193f4fb9aca568072",
+ "input_tokens": 5424,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "Chainlink oracle is 1640 seconds old and deviates -24.08 bps from consensus; treat it as stale.",
+   "1024ex index on both mainnet and testnet is self-referential (single internal component), not an independent external reference price.",
+   "All three Kalshi contracts note ambiguities: early-closure conditions are unspecified, latest_expiration_time (2026-12-25T22:00:00Z) differs from expected settlement (2026-12-18T22:00:00Z) allowing up to a week extension, and CF Benchmarks outage handling is undefined.",
+   "Binance futures feed is listed as unavailable, and Riverbit data is testnet-only (non-comparable to mainnet); trade-advice requests are unsupported."
+  ],
+  "headline": "BTC near 44277 with Kalshi contracts pricing ~29.5% chance of closing above $45K today",
+  "summary": "As of 2026-12-18T10:34:19Z, the cross-venue mainnet BTC consensus price is 44277.2 USD. Binance spot book-mid sits at 44279.215 (+0.5 bps from consensus), while Riverbit testnet mark price is 44305.7 (+6.4 bps), flagged as non-comparable testnet data. Chainlink's mainnet oracle reads 44170.5822, lagging consensus by -24.1 bps with 1640 seconds since its last update. On Kalshi, the contract for BTC ≥ $45,000 (KXBTCD-26DEC1817-T44999.99) has a yes-mid of 0.295 versus a lognormal reference of 0.2584, settling at 2026-12-18T22:00:00Z via CF Benchmarks BRTI with a 60-second averaging window. Mainnet funding runs at 5.475% APR on 1024ex and 3.41% APR on OKX, with consensus at 4.442% APR; Riverbit testnet funding is elevated at 10.95% APR but is non-comparable. Evidence is flagged as sufficient, though Binance futures data is unavailable.",
+  "what_changed": null
+ },
+ "output_tokens": 533,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:35:12.823744+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}

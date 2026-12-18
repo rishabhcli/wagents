@@ -1,0 +1,28 @@
+{
+ "input_sha256": "58c0504200eae8fcaf5439158f2e8c4ffc673d5dc9cda3a9f061ce02c09e3980",
+ "input_tokens": 1773,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "matches": [
+   {
+    "candidate_id": "testnet:990276065",
+    "reason": "This contract settles at 10:35 UTC (5:35 AM ET) on December 18, 2026, which is before 5pm ET today. It is a Bitcoin up/down prediction market on 1024EX testnet that closes within the requested window.",
+    "relevance": "direct"
+   },
+   {
+    "candidate_id": "testnet:990276066",
+    "reason": "This contract settles at 10:40 UTC (5:40 AM ET) on December 18, 2026, which is before 5pm ET today. It is a Bitcoin up/down prediction market on 1024EX testnet that closes within the requested window.",
+    "relevance": "direct"
+   }
+  ],
+  "unmatched_needs": [
+   "No Kalshi BTC ladder contracts are present among the candidates, so no comparison of odds between 1024EX and Kalshi can be provided from the available data."
+  ]
+ },
+ "output_tokens": 216,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:34:10.605440+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.match_contracts"
+}

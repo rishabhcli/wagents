@@ -1,0 +1,3117 @@
+{
+  "schema_version": "marketgrid.v1",
+  "status": "partial",
+  "detail": "standard",
+  "question": "Where is ETH perpetual funding richest right now, normalised to the same interval, and is the testnet funding usable as evidence?",
+  "intent": {
+    "assets": [
+      "ETH"
+    ],
+    "venues": [
+      "riverbit",
+      "1024ex",
+      "okx",
+      "binance",
+      "chainlink"
+    ],
+    "fields": [
+      "price",
+      "mark",
+      "funding",
+      "open_interest",
+      "volume"
+    ],
+    "comparison": "cross_venue",
+    "decision_deadline": null,
+    "window_start": null,
+    "window_end": null,
+    "strike_hints": [],
+    "instrument_hints": [
+      "ETH perpetual funding",
+      "testnet funding"
+    ],
+    "unsupported": [],
+    "parsed_by": "model",
+    "inference_source": "fixture",
+    "notes": [
+      "'is the testnet funding usable as evidence' is answered by per-value confidence, stale/conflict/non-comparable flags and the evidence verdict"
+    ]
+  },
+  "instruments": [
+    {
+      "id": "ETH-USD:oracle:chainlink-ethereum",
+      "venue": "chainlink",
+      "network": "mainnet",
+      "kind": "oracle",
+      "asset": "ETH",
+      "venue_symbol": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+      "title": "Chainlink ETH / USD (Ethereum mainnet, 0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419)",
+      "status": "resolved",
+      "resolution": "registry",
+      "requested_by": "asset ETH",
+      "note": null
+    },
+    {
+      "id": "ETH-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "asset": "ETH",
+      "venue_symbol": "ETH",
+      "title": "ETH perpetual (Riverbit testnet, max leverage 25x)",
+      "status": "resolved",
+      "resolution": "registry",
+      "requested_by": "asset ETH",
+      "note": null
+    },
+    {
+      "id": "ETH-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "asset": "ETH",
+      "venue_symbol": "ETH-USDC",
+      "title": "ETH-USDC perpetual (1024EX mainnet)",
+      "status": "resolved",
+      "resolution": "registry",
+      "requested_by": "asset ETH",
+      "note": null
+    },
+    {
+      "id": "ETH-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "asset": "ETH",
+      "venue_symbol": "ETH-USDC",
+      "title": "ETH-USDC perpetual (1024EX testnet)",
+      "status": "resolved",
+      "resolution": "registry",
+      "requested_by": "asset ETH",
+      "note": null
+    },
+    {
+      "id": "ETH-USDT:index:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "index",
+      "asset": "ETH",
+      "venue_symbol": "ETH-USDT",
+      "title": "ETH-USDT index (OKX)",
+      "status": "resolved",
+      "resolution": "registry",
+      "requested_by": "asset ETH",
+      "note": null
+    },
+    {
+      "id": "ETH-USDT:perp:binance",
+      "venue": "binance",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "asset": "ETH",
+      "venue_symbol": "ETHUSDT",
+      "title": null,
+      "status": "unavailable",
+      "resolution": "registry",
+      "requested_by": "asset ETH",
+      "note": "no fixture recorded for this resource (data mode: fixture); fapi.binance.com returned HTTP 451 (location restriction) when verified on 2026-12-18, so Binance funding is unavailable from this deployment"
+    },
+    {
+      "id": "ETH-USDT:perp:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "asset": "ETH",
+      "venue_symbol": "ETH-USDT-SWAP",
+      "title": "ETH-USDT-SWAP perpetual swap (OKX)",
+      "status": "resolved",
+      "resolution": "registry",
+      "requested_by": "asset ETH",
+      "note": null
+    },
+    {
+      "id": "ETH-USDT:spot:binance",
+      "venue": "binance",
+      "network": "mainnet",
+      "kind": "spot",
+      "asset": "ETH",
+      "venue_symbol": "ETHUSDT",
+      "title": "ETHUSDT spot (Binance, via data-api.binance.vision)",
+      "status": "resolved",
+      "resolution": "registry",
+      "requested_by": "asset ETH",
+      "note": null
+    }
+  ],
+  "snapshot": [
+    {
+      "id": "obs:ETH-USD:oracle:chainlink-ethereum:oracle_price",
+      "instrument_id": "ETH-USD:oracle:chainlink-ethereum",
+      "venue": "chainlink",
+      "network": "mainnet",
+      "kind": "oracle",
+      "field": "oracle_price",
+      "value": 1422.76,
+      "units": "USD",
+      "symbol": {
+        "venue_symbol": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+        "canonical_id": "ETH-USD:oracle:chainlink-ethereum",
+        "asset": "ETH",
+        "quote": "USD",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T09:55:47Z",
+      "timestamp_basis": "source",
+      "age_seconds": 2312.0,
+      "freshness": "fresh",
+      "tolerance_seconds": 3900.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "chainlink",
+        "endpoint": "POST https://ethereum-rpc.publicnode.com {\"id\":1,\"jsonrpc\":\"2.0\",\"method\":\"eth_call\",\"params\":[{\"data\":\"0xfeaf968c\",\"to\":\"0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419\"},\"latest\"]}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.490866Z",
+        "source_timestamp": "2026-12-18T09:55:47Z",
+        "data_status": "fixture",
+        "fixture_id": "chainlink/ethereum_0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419_latestRoundData.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "latestRoundData.answer",
+        "raw_value": "142276000000",
+        "content_sha256": "12068b5381850f102bf2dd9baf39ae96b21f055f9c655214b84512f9eab47819",
+        "note": "roundId 129127208515966899041; decimals 8; updates on deviation threshold or heartbeat"
+      }
+    },
+    {
+      "id": "obs:ETH-USD:perp:riverbit-testnet:best_ask",
+      "instrument_id": "ETH-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "best_ask",
+      "value": 1424.8,
+      "units": "USD (testnet collateral)",
+      "symbol": {
+        "venue_symbol": "ETH",
+        "canonical_id": "ETH-USD:perp:riverbit-testnet",
+        "asset": "ETH",
+        "quote": "USD",
+        "method": "registry",
+        "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
+      },
+      "source_timestamp": "2026-12-18T10:34:04.694000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.306,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "riverbit",
+        "endpoint": "POST https://pre-api.riverbit.io/info {\"coin\":\"ETH\",\"type\":\"l2Book\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:05.326977Z",
+        "source_timestamp": "2026-12-18T10:34:04.694000Z",
+        "data_status": "fixture",
+        "fixture_id": "riverbit/testnet_l2Book_ETH.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "levels[1][0].px",
+        "raw_value": "1424.8",
+        "content_sha256": "cca9e4d48e84975bc16804d6809c51b0ef9f3dbb14397448a7ef4e174dc904e6",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:ETH-USD:perp:riverbit-testnet:best_bid",
+      "instrument_id": "ETH-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "best_bid",
+      "value": 1424.5,
+      "units": "USD (testnet collateral)",
+      "symbol": {
+        "venue_symbol": "ETH",
+        "canonical_id": "ETH-USD:perp:riverbit-testnet",
+        "asset": "ETH",
+        "quote": "USD",
+        "method": "registry",
+        "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
+      },
+      "source_timestamp": "2026-12-18T10:34:04.694000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.306,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "riverbit",
+        "endpoint": "POST https://pre-api.riverbit.io/info {\"coin\":\"ETH\",\"type\":\"l2Book\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:05.326977Z",
+        "source_timestamp": "2026-12-18T10:34:04.694000Z",
+        "data_status": "fixture",
+        "fixture_id": "riverbit/testnet_l2Book_ETH.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "levels[0][0].px",
+        "raw_value": "1424.5",
+        "content_sha256": "cca9e4d48e84975bc16804d6809c51b0ef9f3dbb14397448a7ef4e174dc904e6",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:ETH-USD:perp:riverbit-testnet:funding_rate",
+      "instrument_id": "ETH-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "funding_rate",
+      "value": 1.25e-05,
+      "units": "rate per 1.0h interval",
+      "symbol": {
+        "venue_symbol": "ETH",
+        "canonical_id": "ETH-USD:perp:riverbit-testnet",
+        "asset": "ETH",
+        "quote": "USD",
+        "method": "registry",
+        "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.322,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.408,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "riverbit",
+        "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.677541Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "[1][2].funding",
+        "raw_value": "0.0000125",
+        "content_sha256": "5a4ed6c0d701c1c6197667be34e3cba53dab7e7eadf1898bdfbceac4097939cd",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:ETH-USD:perp:riverbit-testnet:mark_price",
+      "instrument_id": "ETH-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "mark_price",
+      "value": 1424.47,
+      "units": "USD (testnet collateral)",
+      "symbol": {
+        "venue_symbol": "ETH",
+        "canonical_id": "ETH-USD:perp:riverbit-testnet",
+        "asset": "ETH",
+        "quote": "USD",
+        "method": "registry",
+        "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.322,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.408,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "riverbit",
+        "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.677541Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "[1][2].markPx",
+        "raw_value": "1424.47",
+        "content_sha256": "5a4ed6c0d701c1c6197667be34e3cba53dab7e7eadf1898bdfbceac4097939cd",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:ETH-USD:perp:riverbit-testnet:mid_price",
+      "instrument_id": "ETH-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "mid_price",
+      "value": 1424.65,
+      "units": "USD (testnet collateral)",
+      "symbol": {
+        "venue_symbol": "ETH",
+        "canonical_id": "ETH-USD:perp:riverbit-testnet",
+        "asset": "ETH",
+        "quote": "USD",
+        "method": "registry",
+        "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.322,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.408,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "riverbit",
+        "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.677541Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "[1][2].midPx",
+        "raw_value": "1424.65",
+        "content_sha256": "5a4ed6c0d701c1c6197667be34e3cba53dab7e7eadf1898bdfbceac4097939cd",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:ETH-USD:perp:riverbit-testnet:open_interest",
+      "instrument_id": "ETH-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "open_interest",
+      "value": 1136.1229,
+      "units": "ETH (contracts)",
+      "symbol": {
+        "venue_symbol": "ETH",
+        "canonical_id": "ETH-USD:perp:riverbit-testnet",
+        "asset": "ETH",
+        "quote": "USD",
+        "method": "registry",
+        "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.322,
+      "freshness": "fresh",
+      "tolerance_seconds": 900.0,
+      "confidence": 0.408,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "riverbit",
+        "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.677541Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "[1][2].openInterest",
+        "raw_value": "1136.1229",
+        "content_sha256": "5a4ed6c0d701c1c6197667be34e3cba53dab7e7eadf1898bdfbceac4097939cd",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:ETH-USD:perp:riverbit-testnet:oracle_price",
+      "instrument_id": "ETH-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "oracle_price",
+      "value": 1425.04,
+      "units": "USD (testnet collateral)",
+      "symbol": {
+        "venue_symbol": "ETH",
+        "canonical_id": "ETH-USD:perp:riverbit-testnet",
+        "asset": "ETH",
+        "quote": "USD",
+        "method": "registry",
+        "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.322,
+      "freshness": "fresh",
+      "tolerance_seconds": 3900.0,
+      "confidence": 0.408,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "riverbit",
+        "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.677541Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "[1][2].oraclePx",
+        "raw_value": "1425.04",
+        "content_sha256": "5a4ed6c0d701c1c6197667be34e3cba53dab7e7eadf1898bdfbceac4097939cd",
+        "note": "Riverbit's oracle/index price for the perp"
+      }
+    },
+    {
+      "id": "obs:ETH-USD:perp:riverbit-testnet:volume_24h_notional",
+      "instrument_id": "ETH-USD:perp:riverbit-testnet",
+      "venue": "riverbit",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "volume_24h_notional",
+      "value": 4111977.62863,
+      "units": "USD (testnet collateral)",
+      "symbol": {
+        "venue_symbol": "ETH",
+        "canonical_id": "ETH-USD:perp:riverbit-testnet",
+        "asset": "ETH",
+        "quote": "USD",
+        "method": "registry",
+        "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.322,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.408,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "riverbit",
+        "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.677541Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "[1][2].dayNtlVlm",
+        "raw_value": "4111977.62863",
+        "content_sha256": "5a4ed6c0d701c1c6197667be34e3cba53dab7e7eadf1898bdfbceac4097939cd",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-mainnet:best_ask",
+      "instrument_id": "ETH-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "best_ask",
+      "value": 1425.3,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-mainnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.321000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.679,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.364852Z",
+        "source_timestamp": "2026-12-18T10:34:04.321000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/mainnet_perp_ticker_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.ask",
+        "raw_value": "1425.3",
+        "content_sha256": "f72f3b338b3030d464f8691a4cb4c9a4a6d6bf690be81edfd3fc751c57a3b5f6",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-mainnet:best_bid",
+      "instrument_id": "ETH-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "best_bid",
+      "value": 1424.8,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-mainnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.321000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.679,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.364852Z",
+        "source_timestamp": "2026-12-18T10:34:04.321000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/mainnet_perp_ticker_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.bid",
+        "raw_value": "1424.8",
+        "content_sha256": "f72f3b338b3030d464f8691a4cb4c9a4a6d6bf690be81edfd3fc751c57a3b5f6",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-mainnet:funding_rate",
+      "instrument_id": "ETH-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "funding_rate",
+      "value": 5e-05,
+      "units": "rate per 8.0h interval",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-mainnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.498000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.502,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/funding-rate",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.543331Z",
+        "source_timestamp": "2026-12-18T10:34:04.498000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/mainnet_perp_funding_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.fundingRate",
+        "raw_value": "0.00005",
+        "content_sha256": "763c9eee23f90fe2c179ca8d2f64ad3a4ba9dbf5dcc658cee74da3cc9ee49a4f",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-mainnet:funding_rate_daily",
+      "instrument_id": "ETH-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "funding_rate_daily",
+      "value": 0.00015,
+      "units": "rate per 24h",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-mainnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.498000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.502,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/funding-rate",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.543331Z",
+        "source_timestamp": "2026-12-18T10:34:04.498000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/mainnet_perp_funding_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.fundingRateDaily",
+        "raw_value": "0.00015",
+        "content_sha256": "763c9eee23f90fe2c179ca8d2f64ad3a4ba9dbf5dcc658cee74da3cc9ee49a4f",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-mainnet:index_price",
+      "instrument_id": "ETH-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "index_price",
+      "value": 1425.195,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-mainnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.321000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.679,
+      "freshness": "fresh",
+      "tolerance_seconds": 3900.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.364852Z",
+        "source_timestamp": "2026-12-18T10:34:04.321000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/mainnet_perp_ticker_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.indexPrice",
+        "raw_value": "1425.195",
+        "content_sha256": "f72f3b338b3030d464f8691a4cb4c9a4a6d6bf690be81edfd3fc751c57a3b5f6",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-mainnet:last_price",
+      "instrument_id": "ETH-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "last_price",
+      "value": 1426.0,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-mainnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.321000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.679,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.364852Z",
+        "source_timestamp": "2026-12-18T10:34:04.321000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/mainnet_perp_ticker_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.lastPrice",
+        "raw_value": "1426.00",
+        "content_sha256": "f72f3b338b3030d464f8691a4cb4c9a4a6d6bf690be81edfd3fc751c57a3b5f6",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-mainnet:mark_price",
+      "instrument_id": "ETH-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "mark_price",
+      "value": 1425.195,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-mainnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.321000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.679,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.364852Z",
+        "source_timestamp": "2026-12-18T10:34:04.321000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/mainnet_perp_ticker_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.markPrice",
+        "raw_value": "1425.195",
+        "content_sha256": "f72f3b338b3030d464f8691a4cb4c9a4a6d6bf690be81edfd3fc751c57a3b5f6",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-mainnet:open_interest",
+      "instrument_id": "ETH-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "open_interest",
+      "value": 5.1565,
+      "units": "ETH (base)",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-mainnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.321000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.679,
+      "freshness": "fresh",
+      "tolerance_seconds": 900.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.364852Z",
+        "source_timestamp": "2026-12-18T10:34:04.321000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/mainnet_perp_ticker_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.openInterest",
+        "raw_value": "5.1565",
+        "content_sha256": "f72f3b338b3030d464f8691a4cb4c9a4a6d6bf690be81edfd3fc751c57a3b5f6",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-mainnet:volume_24h",
+      "instrument_id": "ETH-USDC:perp:1024ex-mainnet",
+      "venue": "1024ex",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "volume_24h",
+      "value": 10.0918,
+      "units": "ETH (base)",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-mainnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.321000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.679,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.364852Z",
+        "source_timestamp": "2026-12-18T10:34:04.321000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/mainnet_perp_ticker_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.volume24h",
+        "raw_value": "10.0918",
+        "content_sha256": "f72f3b338b3030d464f8691a4cb4c9a4a6d6bf690be81edfd3fc751c57a3b5f6",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-testnet:best_ask",
+      "instrument_id": "ETH-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "best_ask",
+      "value": 1425.49,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-testnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.351000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.649,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.399250Z",
+        "source_timestamp": "2026-12-18T10:34:04.351000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_perp_ticker_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.ask",
+        "raw_value": "1425.49",
+        "content_sha256": "ee76d871b7003bdebf810c86adfecd4b619e96e0f1eafb4c5100e72cc60ea544",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-testnet:best_bid",
+      "instrument_id": "ETH-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "best_bid",
+      "value": 1424.87,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-testnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.351000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.649,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.399250Z",
+        "source_timestamp": "2026-12-18T10:34:04.351000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_perp_ticker_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.bid",
+        "raw_value": "1424.87",
+        "content_sha256": "ee76d871b7003bdebf810c86adfecd4b619e96e0f1eafb4c5100e72cc60ea544",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-testnet:funding_rate",
+      "instrument_id": "ETH-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "funding_rate",
+      "value": 5e-05,
+      "units": "rate per 8.0h interval",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-testnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.537000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.463,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/ETH-USDC/funding-rate",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.582153Z",
+        "source_timestamp": "2026-12-18T10:34:04.537000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_perp_funding_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.fundingRate",
+        "raw_value": "0.00005",
+        "content_sha256": "f568b635073982a0b10ab9711b16193eeab18bac49ee5c9580ad490be3d2b3a6",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-testnet:funding_rate_daily",
+      "instrument_id": "ETH-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "funding_rate_daily",
+      "value": 0.00015,
+      "units": "rate per 24h",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-testnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.537000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.463,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/ETH-USDC/funding-rate",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.582153Z",
+        "source_timestamp": "2026-12-18T10:34:04.537000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_perp_funding_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.fundingRateDaily",
+        "raw_value": "0.00015",
+        "content_sha256": "f568b635073982a0b10ab9711b16193eeab18bac49ee5c9580ad490be3d2b3a6",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-testnet:index_price",
+      "instrument_id": "ETH-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "index_price",
+      "value": 1425.195,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-testnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.351000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.649,
+      "freshness": "fresh",
+      "tolerance_seconds": 3900.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.399250Z",
+        "source_timestamp": "2026-12-18T10:34:04.351000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_perp_ticker_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.indexPrice",
+        "raw_value": "1425.195",
+        "content_sha256": "ee76d871b7003bdebf810c86adfecd4b619e96e0f1eafb4c5100e72cc60ea544",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-testnet:last_price",
+      "instrument_id": "ETH-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "last_price",
+      "value": 1429.83,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-testnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.351000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.649,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.399250Z",
+        "source_timestamp": "2026-12-18T10:34:04.351000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_perp_ticker_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.lastPrice",
+        "raw_value": "1429.83",
+        "content_sha256": "ee76d871b7003bdebf810c86adfecd4b619e96e0f1eafb4c5100e72cc60ea544",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-testnet:mark_price",
+      "instrument_id": "ETH-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "mark_price",
+      "value": 1425.195,
+      "units": "USDC",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-testnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.351000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.649,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.399250Z",
+        "source_timestamp": "2026-12-18T10:34:04.351000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_perp_ticker_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.markPrice",
+        "raw_value": "1425.195",
+        "content_sha256": "ee76d871b7003bdebf810c86adfecd4b619e96e0f1eafb4c5100e72cc60ea544",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-testnet:open_interest",
+      "instrument_id": "ETH-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "open_interest",
+      "value": 0.265633,
+      "units": "ETH (base)",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-testnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.351000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.649,
+      "freshness": "fresh",
+      "tolerance_seconds": 900.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.399250Z",
+        "source_timestamp": "2026-12-18T10:34:04.351000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_perp_ticker_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.openInterest",
+        "raw_value": "0.265633",
+        "content_sha256": "ee76d871b7003bdebf810c86adfecd4b619e96e0f1eafb4c5100e72cc60ea544",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDC:perp:1024ex-testnet:volume_24h",
+      "instrument_id": "ETH-USDC:perp:1024ex-testnet",
+      "venue": "1024ex",
+      "network": "testnet",
+      "kind": "perpetual",
+      "field": "volume_24h",
+      "value": 0.02,
+      "units": "ETH (base)",
+      "symbol": {
+        "venue_symbol": "ETH-USDC",
+        "canonical_id": "ETH-USDC:perp:1024ex-testnet",
+        "asset": "ETH",
+        "quote": "USDC",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.351000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.649,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.48,
+      "confidence_factors": [
+        "recorded fixture",
+        "testnet venue"
+      ],
+      "provenance": {
+        "source": "1024ex",
+        "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.399250Z",
+        "source_timestamp": "2026-12-18T10:34:04.351000Z",
+        "data_status": "fixture",
+        "fixture_id": "1024ex/testnet_perp_ticker_ETH-USDC.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data.volume24h",
+        "raw_value": "0.02",
+        "content_sha256": "ee76d871b7003bdebf810c86adfecd4b619e96e0f1eafb4c5100e72cc60ea544",
+        "note": "timestamp is the 1024EX response time (meta.timestamp)"
+      }
+    },
+    {
+      "id": "obs:ETH-USDT:index:okx:index_price",
+      "instrument_id": "ETH-USDT:index:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "index",
+      "field": "index_price",
+      "value": 1425.11,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "ETH-USDT",
+        "canonical_id": "ETH-USDT:index:okx",
+        "asset": "ETH",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:03.339000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 15.661,
+      "freshness": "fresh",
+      "tolerance_seconds": 3900.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "okx",
+        "endpoint": "https://www.okx.com/api/v5/market/index-tickers?instId=ETH-USDT",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.780435Z",
+        "source_timestamp": "2026-12-18T10:34:03.339000Z",
+        "data_status": "fixture",
+        "fixture_id": "okx/index_ETH-USDT.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[0].idxPx",
+        "raw_value": "1425.11",
+        "content_sha256": "9a579e7ff73ae2808a93e49b001ed5a002befc45a7f711267a99b6a0cf846241",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:ETH-USDT:perp:okx:best_ask",
+      "instrument_id": "ETH-USDT:perp:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "best_ask",
+      "value": 1424.53,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "ETH-USDT-SWAP",
+        "canonical_id": "ETH-USDT:perp:okx",
+        "asset": "ETH",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:03.465000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 15.535,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "okx",
+        "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=ETH-USDT-SWAP",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.263084Z",
+        "source_timestamp": "2026-12-18T10:34:03.465000Z",
+        "data_status": "fixture",
+        "fixture_id": "okx/ticker_ETH-USDT-SWAP.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[0].askPx",
+        "raw_value": "1424.53",
+        "content_sha256": "5bb98d50c623a4cd248d4f33ca6bc2a96fd4037142e7dea5d02040472c086795",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:ETH-USDT:perp:okx:best_bid",
+      "instrument_id": "ETH-USDT:perp:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "best_bid",
+      "value": 1424.52,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "ETH-USDT-SWAP",
+        "canonical_id": "ETH-USDT:perp:okx",
+        "asset": "ETH",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:03.465000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 15.535,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "okx",
+        "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=ETH-USDT-SWAP",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.263084Z",
+        "source_timestamp": "2026-12-18T10:34:03.465000Z",
+        "data_status": "fixture",
+        "fixture_id": "okx/ticker_ETH-USDT-SWAP.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[0].bidPx",
+        "raw_value": "1424.52",
+        "content_sha256": "5bb98d50c623a4cd248d4f33ca6bc2a96fd4037142e7dea5d02040472c086795",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:ETH-USDT:perp:okx:funding_rate",
+      "instrument_id": "ETH-USDT:perp:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "funding_rate",
+      "value": -3.84464487059e-05,
+      "units": "rate per 8.0h interval",
+      "symbol": {
+        "venue_symbol": "ETH-USDT-SWAP",
+        "canonical_id": "ETH-USDT:perp:okx",
+        "asset": "ETH",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:33:10.822000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 68.178,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "okx",
+        "endpoint": "https://www.okx.com/api/v5/public/funding-rate?instId=ETH-USDT-SWAP",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.560569Z",
+        "source_timestamp": "2026-12-18T10:33:10.822000Z",
+        "data_status": "fixture",
+        "fixture_id": "okx/funding_ETH-USDT-SWAP.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[0].fundingRate",
+        "raw_value": "-0.0000384464487059",
+        "content_sha256": "aed83a7ac5c6e42d0a5af6a5310d259919a2c15c5a557f64495a60944d7e37cf",
+        "note": "current-period rate; settles at fundingTime"
+      }
+    },
+    {
+      "id": "obs:ETH-USDT:perp:okx:last_price",
+      "instrument_id": "ETH-USDT:perp:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "last_price",
+      "value": 1424.53,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "ETH-USDT-SWAP",
+        "canonical_id": "ETH-USDT:perp:okx",
+        "asset": "ETH",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:03.465000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 15.535,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "okx",
+        "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=ETH-USDT-SWAP",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.263084Z",
+        "source_timestamp": "2026-12-18T10:34:03.465000Z",
+        "data_status": "fixture",
+        "fixture_id": "okx/ticker_ETH-USDT-SWAP.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[0].last",
+        "raw_value": "1424.53",
+        "content_sha256": "5bb98d50c623a4cd248d4f33ca6bc2a96fd4037142e7dea5d02040472c086795",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:ETH-USDT:perp:okx:mark_price",
+      "instrument_id": "ETH-USDT:perp:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "mark_price",
+      "value": 1424.4,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "ETH-USDT-SWAP",
+        "canonical_id": "ETH-USDT:perp:okx",
+        "asset": "ETH",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.350000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.65,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "okx",
+        "endpoint": "https://www.okx.com/api/v5/public/mark-price?instType=SWAP&instId=ETH-USDT-SWAP",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.413580Z",
+        "source_timestamp": "2026-12-18T10:34:04.350000Z",
+        "data_status": "fixture",
+        "fixture_id": "okx/mark_ETH-USDT-SWAP.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[0].markPx",
+        "raw_value": "1424.4",
+        "content_sha256": "c570467e20ecd7a47131d16882477ae827380628686ef2136ce790b5e64d8184",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:ETH-USDT:perp:okx:volume_24h_base",
+      "instrument_id": "ETH-USDT:perp:okx",
+      "venue": "okx",
+      "network": "mainnet",
+      "kind": "perpetual",
+      "field": "volume_24h_base",
+      "value": 5358413.753,
+      "units": "ETH (base)",
+      "symbol": {
+        "venue_symbol": "ETH-USDT-SWAP",
+        "canonical_id": "ETH-USDT:perp:okx",
+        "asset": "ETH",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:03.465000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 15.535,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "okx",
+        "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=ETH-USDT-SWAP",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.263084Z",
+        "source_timestamp": "2026-12-18T10:34:03.465000Z",
+        "data_status": "fixture",
+        "fixture_id": "okx/ticker_ETH-USDT-SWAP.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "data[0].volCcy24h",
+        "raw_value": "5358413.753",
+        "content_sha256": "5bb98d50c623a4cd248d4f33ca6bc2a96fd4037142e7dea5d02040472c086795",
+        "note": null
+      }
+    },
+    {
+      "id": "obs:ETH-USDT:spot:binance:best_ask",
+      "instrument_id": "ETH-USDT:spot:binance",
+      "venue": "binance",
+      "network": "mainnet",
+      "kind": "spot",
+      "field": "best_ask",
+      "value": 1425.19,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "ETHUSDT",
+        "canonical_id": "ETH-USDT:spot:binance",
+        "asset": "ETH",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.205,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "binance",
+        "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=ETHUSDT",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.795358Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "binance/spot_bookTicker_ETHUSDT.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "askPrice",
+        "raw_value": "1425.19000000",
+        "content_sha256": "e68d84ada4deeb791b3785c99307c7f8e155e978e21b878d33ba082123ace724",
+        "note": "bookTicker carries no timestamp"
+      }
+    },
+    {
+      "id": "obs:ETH-USDT:spot:binance:best_bid",
+      "instrument_id": "ETH-USDT:spot:binance",
+      "venue": "binance",
+      "network": "mainnet",
+      "kind": "spot",
+      "field": "best_bid",
+      "value": 1425.18,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "ETHUSDT",
+        "canonical_id": "ETH-USDT:spot:binance",
+        "asset": "ETH",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": null,
+      "timestamp_basis": "retrieval_proxy",
+      "age_seconds": 14.205,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.68,
+      "confidence_factors": [
+        "recorded fixture",
+        "no source timestamp"
+      ],
+      "provenance": {
+        "source": "binance",
+        "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=ETHUSDT",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.795358Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "binance/spot_bookTicker_ETHUSDT.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "bidPrice",
+        "raw_value": "1425.18000000",
+        "content_sha256": "e68d84ada4deeb791b3785c99307c7f8e155e978e21b878d33ba082123ace724",
+        "note": "bookTicker carries no timestamp"
+      }
+    },
+    {
+      "id": "obs:ETH-USDT:spot:binance:last_price",
+      "instrument_id": "ETH-USDT:spot:binance",
+      "venue": "binance",
+      "network": "mainnet",
+      "kind": "spot",
+      "field": "last_price",
+      "value": 1425.15,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "ETHUSDT",
+        "canonical_id": "ETH-USDT:spot:binance",
+        "asset": "ETH",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.007000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.993,
+      "freshness": "fresh",
+      "tolerance_seconds": 120.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "binance",
+        "endpoint": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=ETHUSDT",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.665560Z",
+        "source_timestamp": "2026-12-18T10:34:04.007000Z",
+        "data_status": "fixture",
+        "fixture_id": "binance/spot_24hr_ETHUSDT.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "lastPrice",
+        "raw_value": "1425.15000000",
+        "content_sha256": "5fe45b26391a29b0b7e9723591fd9e731e15606bc1823dd0a2b295cd180a6744",
+        "note": "24h ticker; closeTime used as source timestamp"
+      }
+    },
+    {
+      "id": "obs:ETH-USDT:spot:binance:volume_24h_quote",
+      "instrument_id": "ETH-USDT:spot:binance",
+      "venue": "binance",
+      "network": "mainnet",
+      "kind": "spot",
+      "field": "volume_24h_quote",
+      "value": 694429375.172666,
+      "units": "USDT",
+      "symbol": {
+        "venue_symbol": "ETHUSDT",
+        "canonical_id": "ETH-USDT:spot:binance",
+        "asset": "ETH",
+        "quote": "USDT",
+        "method": "registry",
+        "note": null
+      },
+      "source_timestamp": "2026-12-18T10:34:04.007000Z",
+      "timestamp_basis": "source",
+      "age_seconds": 14.993,
+      "freshness": "fresh",
+      "tolerance_seconds": 3600.0,
+      "confidence": 0.8,
+      "confidence_factors": [
+        "recorded fixture"
+      ],
+      "provenance": {
+        "source": "binance",
+        "endpoint": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=ETHUSDT",
+        "document": null,
+        "retrieved_at": "2026-12-18T10:34:04.665560Z",
+        "source_timestamp": "2026-12-18T10:34:04.007000Z",
+        "data_status": "fixture",
+        "fixture_id": "binance/spot_24hr_ETHUSDT.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": "quoteVolume",
+        "raw_value": "694429375.17266600",
+        "content_sha256": "5fe45b26391a29b0b7e9723591fd9e731e15606bc1823dd0a2b295cd180a6744",
+        "note": null
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "cmp:ETH:price_usd",
+      "asset": "ETH",
+      "measure": "price (USD-equivalent)",
+      "units": "USD/USDT/USDC",
+      "deviation_basis": "relative",
+      "consensus": 1425.11,
+      "consensus_method": "median of 5 fresh mainnet instruments (one value each)",
+      "dispersion_bps": 17.086,
+      "tolerance_bps": 50.0,
+      "entries": [
+        {
+          "observation_id": "obs:ETH-USD:oracle:chainlink-ethereum:oracle_price",
+          "venue": "chainlink",
+          "network": "mainnet",
+          "instrument_id": "ETH-USD:oracle:chainlink-ethereum",
+          "field": "oracle_price",
+          "value": 1422.76,
+          "deviation_bps": -16.49,
+          "robust_z": -18.648,
+          "included_in_consensus": true,
+          "status": "agrees",
+          "age_seconds": 2312.0,
+          "data_status": "fixture",
+          "note": null
+        },
+        {
+          "observation_id": "obs:ETH-USD:perp:riverbit-testnet:mark_price",
+          "venue": "riverbit",
+          "network": "testnet",
+          "instrument_id": "ETH-USD:perp:riverbit-testnet",
+          "field": "mark_price",
+          "value": 1424.47,
+          "deviation_bps": -4.491,
+          "robust_z": -5.079,
+          "included_in_consensus": false,
+          "status": "non_comparable",
+          "age_seconds": 14.322,
+          "data_status": "fixture",
+          "note": "testnet venue: shown for reference, excluded from consensus"
+        },
+        {
+          "observation_id": "obs:ETH-USD:perp:riverbit-testnet:oracle_price",
+          "venue": "riverbit",
+          "network": "testnet",
+          "instrument_id": "ETH-USD:perp:riverbit-testnet",
+          "field": "oracle_price",
+          "value": 1425.04,
+          "deviation_bps": -0.491,
+          "robust_z": -0.555,
+          "included_in_consensus": false,
+          "status": "non_comparable",
+          "age_seconds": 14.322,
+          "data_status": "fixture",
+          "note": "testnet venue: shown for reference, excluded from consensus"
+        },
+        {
+          "observation_id": "obs:ETH-USDC:perp:1024ex-mainnet:mark_price",
+          "venue": "1024ex",
+          "network": "mainnet",
+          "instrument_id": "ETH-USDC:perp:1024ex-mainnet",
+          "field": "mark_price",
+          "value": 1425.195,
+          "deviation_bps": 0.596,
+          "robust_z": 0.674,
+          "included_in_consensus": true,
+          "status": "agrees",
+          "age_seconds": 14.679,
+          "data_status": "fixture",
+          "note": null
+        },
+        {
+          "observation_id": "obs:ETH-USDC:perp:1024ex-mainnet:index_price",
+          "venue": "1024ex",
+          "network": "mainnet",
+          "instrument_id": "ETH-USDC:perp:1024ex-mainnet",
+          "field": "index_price",
+          "value": 1425.195,
+          "deviation_bps": 0.596,
+          "robust_z": 0.674,
+          "included_in_consensus": false,
+          "status": "agrees",
+          "age_seconds": 14.679,
+          "data_status": "fixture",
+          "note": "venue's own index shown for comparison; the instrument votes once (mark price)"
+        },
+        {
+          "observation_id": "obs:ETH-USDC:perp:1024ex-testnet:mark_price",
+          "venue": "1024ex",
+          "network": "testnet",
+          "instrument_id": "ETH-USDC:perp:1024ex-testnet",
+          "field": "mark_price",
+          "value": 1425.195,
+          "deviation_bps": 0.596,
+          "robust_z": 0.674,
+          "included_in_consensus": false,
+          "status": "non_comparable",
+          "age_seconds": 14.649,
+          "data_status": "fixture",
+          "note": "testnet venue: shown for reference, excluded from consensus"
+        },
+        {
+          "observation_id": "obs:ETH-USDC:perp:1024ex-testnet:index_price",
+          "venue": "1024ex",
+          "network": "testnet",
+          "instrument_id": "ETH-USDC:perp:1024ex-testnet",
+          "field": "index_price",
+          "value": 1425.195,
+          "deviation_bps": 0.596,
+          "robust_z": 0.674,
+          "included_in_consensus": false,
+          "status": "non_comparable",
+          "age_seconds": 14.649,
+          "data_status": "fixture",
+          "note": "testnet venue: shown for reference, excluded from consensus"
+        },
+        {
+          "observation_id": "obs:ETH-USDT:index:okx:index_price",
+          "venue": "okx",
+          "network": "mainnet",
+          "instrument_id": "ETH-USDT:index:okx",
+          "field": "index_price",
+          "value": 1425.11,
+          "deviation_bps": 0.0,
+          "robust_z": 0.0,
+          "included_in_consensus": true,
+          "status": "agrees",
+          "age_seconds": 15.661,
+          "data_status": "fixture",
+          "note": null
+        },
+        {
+          "observation_id": "obs:ETH-USDT:perp:okx:mark_price",
+          "venue": "okx",
+          "network": "mainnet",
+          "instrument_id": "ETH-USDT:perp:okx",
+          "field": "mark_price",
+          "value": 1424.4,
+          "deviation_bps": -4.982,
+          "robust_z": -5.634,
+          "included_in_consensus": true,
+          "status": "agrees",
+          "age_seconds": 14.65,
+          "data_status": "fixture",
+          "note": null
+        },
+        {
+          "observation_id": "mid:ETH-USDT:spot:binance",
+          "venue": "binance",
+          "network": "mainnet",
+          "instrument_id": "ETH-USDT:spot:binance",
+          "field": "book_mid",
+          "value": 1425.185,
+          "deviation_bps": 0.526,
+          "robust_z": 0.595,
+          "included_in_consensus": true,
+          "status": "agrees",
+          "age_seconds": 14.205,
+          "data_status": "fixture",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "cmp:ETH:funding_apr",
+      "asset": "ETH",
+      "measure": "annualised funding",
+      "units": "fraction per year",
+      "deviation_basis": "absolute",
+      "consensus": 0.006326,
+      "consensus_method": "median of 2 fresh mainnet venues",
+      "dispersion_bps": null,
+      "tolerance_bps": 1000.0,
+      "entries": [
+        {
+          "observation_id": "funding_apr:ETH-USD:perp:riverbit-testnet",
+          "venue": "riverbit",
+          "network": "testnet",
+          "instrument_id": "ETH-USD:perp:riverbit-testnet",
+          "field": "funding_apr",
+          "value": 0.1095,
+          "deviation_bps": 1031.74,
+          "robust_z": null,
+          "included_in_consensus": false,
+          "status": "non_comparable",
+          "age_seconds": 14.322,
+          "data_status": "fixture",
+          "note": "deviation is absolute, in bps of annualised funding"
+        },
+        {
+          "observation_id": "funding_apr:ETH-USDC:perp:1024ex-mainnet",
+          "venue": "1024ex",
+          "network": "mainnet",
+          "instrument_id": "ETH-USDC:perp:1024ex-mainnet",
+          "field": "funding_apr",
+          "value": 0.05475,
+          "deviation_bps": 484.24,
+          "robust_z": null,
+          "included_in_consensus": true,
+          "status": "agrees",
+          "age_seconds": 14.502,
+          "data_status": "fixture",
+          "note": "deviation is absolute, in bps of annualised funding"
+        },
+        {
+          "observation_id": "funding_apr:ETH-USDC:perp:1024ex-testnet",
+          "venue": "1024ex",
+          "network": "testnet",
+          "instrument_id": "ETH-USDC:perp:1024ex-testnet",
+          "field": "funding_apr",
+          "value": 0.05475,
+          "deviation_bps": 484.24,
+          "robust_z": null,
+          "included_in_consensus": false,
+          "status": "non_comparable",
+          "age_seconds": 14.463,
+          "data_status": "fixture",
+          "note": "deviation is absolute, in bps of annualised funding"
+        },
+        {
+          "observation_id": "funding_apr:ETH-USDT:perp:okx",
+          "venue": "okx",
+          "network": "mainnet",
+          "instrument_id": "ETH-USDT:perp:okx",
+          "field": "funding_apr",
+          "value": -0.042099,
+          "deviation_bps": -484.24,
+          "robust_z": null,
+          "included_in_consensus": true,
+          "status": "agrees",
+          "age_seconds": 68.178,
+          "data_status": "fixture",
+          "note": "deviation is absolute, in bps of annualised funding"
+        }
+      ]
+    }
+  ],
+  "derived": [
+    {
+      "id": "basis_vs_consensus:ETH-USD:perp:riverbit-testnet",
+      "name": "mark basis to cross-venue consensus",
+      "value": -4.491,
+      "units": "bps",
+      "formula": "(mark / consensus - 1) * 1e4",
+      "inputs": [
+        "obs:ETH-USD:perp:riverbit-testnet:mark_price",
+        "consensus:ETH:price_usd"
+      ],
+      "instrument_ids": [
+        "ETH-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [
+        "perpetuals have no expiry, so this basis is not annualised"
+      ],
+      "note": null
+    },
+    {
+      "id": "basis_vs_consensus:ETH-USDC:perp:1024ex-mainnet",
+      "name": "mark basis to cross-venue consensus",
+      "value": 0.596,
+      "units": "bps",
+      "formula": "(mark / consensus - 1) * 1e4",
+      "inputs": [
+        "obs:ETH-USDC:perp:1024ex-mainnet:mark_price",
+        "consensus:ETH:price_usd"
+      ],
+      "instrument_ids": [
+        "ETH-USDC:perp:1024ex-mainnet"
+      ],
+      "assumptions": [
+        "perpetuals have no expiry, so this basis is not annualised"
+      ],
+      "note": null
+    },
+    {
+      "id": "basis_vs_consensus:ETH-USDC:perp:1024ex-testnet",
+      "name": "mark basis to cross-venue consensus",
+      "value": 0.596,
+      "units": "bps",
+      "formula": "(mark / consensus - 1) * 1e4",
+      "inputs": [
+        "obs:ETH-USDC:perp:1024ex-testnet:mark_price",
+        "consensus:ETH:price_usd"
+      ],
+      "instrument_ids": [
+        "ETH-USDC:perp:1024ex-testnet"
+      ],
+      "assumptions": [
+        "perpetuals have no expiry, so this basis is not annualised"
+      ],
+      "note": null
+    },
+    {
+      "id": "basis_vs_consensus:ETH-USDT:perp:okx",
+      "name": "mark basis to cross-venue consensus",
+      "value": -4.982,
+      "units": "bps",
+      "formula": "(mark / consensus - 1) * 1e4",
+      "inputs": [
+        "obs:ETH-USDT:perp:okx:mark_price",
+        "consensus:ETH:price_usd"
+      ],
+      "instrument_ids": [
+        "ETH-USDT:perp:okx"
+      ],
+      "assumptions": [
+        "perpetuals have no expiry, so this basis is not annualised"
+      ],
+      "note": null
+    },
+    {
+      "id": "consensus:ETH:price_usd",
+      "name": "ETH consensus price",
+      "value": 1425.11,
+      "units": "USD-equivalent",
+      "formula": "median(included comparison entries)",
+      "inputs": [
+        "obs:ETH-USD:oracle:chainlink-ethereum:oracle_price",
+        "obs:ETH-USDC:perp:1024ex-mainnet:mark_price",
+        "obs:ETH-USDT:index:okx:index_price",
+        "obs:ETH-USDT:perp:okx:mark_price",
+        "mid:ETH-USDT:spot:binance"
+      ],
+      "instrument_ids": [],
+      "assumptions": [
+        "USD, USDT and USDC quotes are treated as equivalent; stablecoin basis is ignored"
+      ],
+      "note": null
+    },
+    {
+      "id": "depth_10bps:ETH-USD:perp:riverbit-testnet",
+      "name": "two-sided depth within 10 bps of mid",
+      "value": 81605.25,
+      "units": "USD (testnet collateral) notional",
+      "formula": "sum(price*size) for levels within mid*(1±10/1e4)",
+      "inputs": [
+        "obs:ETH-USD:perp:riverbit-testnet:best_bid",
+        "obs:ETH-USD:perp:riverbit-testnet:best_ask"
+      ],
+      "instrument_ids": [
+        "ETH-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "depth_50bps:ETH-USD:perp:riverbit-testnet",
+      "name": "two-sided depth within 50 bps of mid",
+      "value": 124568.45,
+      "units": "USD (testnet collateral) notional",
+      "formula": "sum(price*size) for levels within mid*(1±50/1e4)",
+      "inputs": [
+        "obs:ETH-USD:perp:riverbit-testnet:best_bid",
+        "obs:ETH-USD:perp:riverbit-testnet:best_ask"
+      ],
+      "instrument_ids": [
+        "ETH-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "funding_8h:ETH-USD:perp:riverbit-testnet",
+      "name": "funding normalised to 8h",
+      "value": 0.0001,
+      "units": "rate per 8h",
+      "formula": "rate * (8 / interval_hours)",
+      "inputs": [
+        "obs:ETH-USD:perp:riverbit-testnet:funding_rate"
+      ],
+      "instrument_ids": [
+        "ETH-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [
+        "interval 1.0h (fundingIntervalHours field)",
+        "simple (non-compounded) annualisation"
+      ],
+      "note": null
+    },
+    {
+      "id": "funding_8h:ETH-USDC:perp:1024ex-mainnet",
+      "name": "funding normalised to 8h",
+      "value": 5e-05,
+      "units": "rate per 8h",
+      "formula": "rate * (8 / interval_hours)",
+      "inputs": [
+        "obs:ETH-USDC:perp:1024ex-mainnet:funding_rate"
+      ],
+      "instrument_ids": [
+        "ETH-USDC:perp:1024ex-mainnet"
+      ],
+      "assumptions": [
+        "interval 8.0h (inferred from fundingRateDaily / fundingRate)",
+        "simple (non-compounded) annualisation"
+      ],
+      "note": null
+    },
+    {
+      "id": "funding_8h:ETH-USDC:perp:1024ex-testnet",
+      "name": "funding normalised to 8h",
+      "value": 5e-05,
+      "units": "rate per 8h",
+      "formula": "rate * (8 / interval_hours)",
+      "inputs": [
+        "obs:ETH-USDC:perp:1024ex-testnet:funding_rate"
+      ],
+      "instrument_ids": [
+        "ETH-USDC:perp:1024ex-testnet"
+      ],
+      "assumptions": [
+        "interval 8.0h (inferred from fundingRateDaily / fundingRate)",
+        "simple (non-compounded) annualisation"
+      ],
+      "note": null
+    },
+    {
+      "id": "funding_8h:ETH-USDT:perp:okx",
+      "name": "funding normalised to 8h",
+      "value": -3.845e-05,
+      "units": "rate per 8h",
+      "formula": "rate * (8 / interval_hours)",
+      "inputs": [
+        "obs:ETH-USDT:perp:okx:funding_rate"
+      ],
+      "instrument_ids": [
+        "ETH-USDT:perp:okx"
+      ],
+      "assumptions": [
+        "interval 8.0h (fundingTime - prevFundingTime)",
+        "simple (non-compounded) annualisation"
+      ],
+      "note": null
+    },
+    {
+      "id": "funding_apr:ETH-USD:perp:riverbit-testnet",
+      "name": "annualised funding rate",
+      "value": 0.1095,
+      "units": "fraction per year",
+      "formula": "rate * (8760 / interval_hours)",
+      "inputs": [
+        "obs:ETH-USD:perp:riverbit-testnet:funding_rate"
+      ],
+      "instrument_ids": [
+        "ETH-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [
+        "interval 1.0h (fundingIntervalHours field)",
+        "simple (non-compounded) annualisation"
+      ],
+      "note": null
+    },
+    {
+      "id": "funding_apr:ETH-USDC:perp:1024ex-mainnet",
+      "name": "annualised funding rate",
+      "value": 0.05475,
+      "units": "fraction per year",
+      "formula": "rate * (8760 / interval_hours)",
+      "inputs": [
+        "obs:ETH-USDC:perp:1024ex-mainnet:funding_rate"
+      ],
+      "instrument_ids": [
+        "ETH-USDC:perp:1024ex-mainnet"
+      ],
+      "assumptions": [
+        "interval 8.0h (inferred from fundingRateDaily / fundingRate)",
+        "simple (non-compounded) annualisation"
+      ],
+      "note": null
+    },
+    {
+      "id": "funding_apr:ETH-USDC:perp:1024ex-testnet",
+      "name": "annualised funding rate",
+      "value": 0.05475,
+      "units": "fraction per year",
+      "formula": "rate * (8760 / interval_hours)",
+      "inputs": [
+        "obs:ETH-USDC:perp:1024ex-testnet:funding_rate"
+      ],
+      "instrument_ids": [
+        "ETH-USDC:perp:1024ex-testnet"
+      ],
+      "assumptions": [
+        "interval 8.0h (inferred from fundingRateDaily / fundingRate)",
+        "simple (non-compounded) annualisation"
+      ],
+      "note": null
+    },
+    {
+      "id": "funding_apr:ETH-USDT:perp:okx",
+      "name": "annualised funding rate",
+      "value": -0.042099,
+      "units": "fraction per year",
+      "formula": "rate * (8760 / interval_hours)",
+      "inputs": [
+        "obs:ETH-USDT:perp:okx:funding_rate"
+      ],
+      "instrument_ids": [
+        "ETH-USDT:perp:okx"
+      ],
+      "assumptions": [
+        "interval 8.0h (fundingTime - prevFundingTime)",
+        "simple (non-compounded) annualisation"
+      ],
+      "note": null
+    },
+    {
+      "id": "mid:ETH-USD:perp:riverbit-testnet",
+      "name": "book mid price",
+      "value": 1424.65,
+      "units": "USD (testnet collateral)",
+      "formula": "(best_bid + best_ask) / 2",
+      "inputs": [
+        "obs:ETH-USD:perp:riverbit-testnet:best_bid",
+        "obs:ETH-USD:perp:riverbit-testnet:best_ask"
+      ],
+      "instrument_ids": [
+        "ETH-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "mid:ETH-USDC:perp:1024ex-mainnet",
+      "name": "quote mid price",
+      "value": 1425.05,
+      "units": "USDC",
+      "formula": "(best_bid + best_ask) / 2",
+      "inputs": [
+        "obs:ETH-USDC:perp:1024ex-mainnet:best_bid",
+        "obs:ETH-USDC:perp:1024ex-mainnet:best_ask"
+      ],
+      "instrument_ids": [
+        "ETH-USDC:perp:1024ex-mainnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "mid:ETH-USDC:perp:1024ex-testnet",
+      "name": "quote mid price",
+      "value": 1425.18,
+      "units": "USDC",
+      "formula": "(best_bid + best_ask) / 2",
+      "inputs": [
+        "obs:ETH-USDC:perp:1024ex-testnet:best_bid",
+        "obs:ETH-USDC:perp:1024ex-testnet:best_ask"
+      ],
+      "instrument_ids": [
+        "ETH-USDC:perp:1024ex-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "mid:ETH-USDT:perp:okx",
+      "name": "quote mid price",
+      "value": 1424.525,
+      "units": "USDT",
+      "formula": "(best_bid + best_ask) / 2",
+      "inputs": [
+        "obs:ETH-USDT:perp:okx:best_bid",
+        "obs:ETH-USDT:perp:okx:best_ask"
+      ],
+      "instrument_ids": [
+        "ETH-USDT:perp:okx"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "mid:ETH-USDT:spot:binance",
+      "name": "quote mid price",
+      "value": 1425.185,
+      "units": "USDT",
+      "formula": "(best_bid + best_ask) / 2",
+      "inputs": [
+        "obs:ETH-USDT:spot:binance:best_bid",
+        "obs:ETH-USDT:spot:binance:best_ask"
+      ],
+      "instrument_ids": [
+        "ETH-USDT:spot:binance"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "oracle_age:ETH-USD:oracle:chainlink-ethereum",
+      "name": "seconds since last oracle update",
+      "value": 2312.0,
+      "units": "seconds",
+      "formula": "as_of - updatedAt",
+      "inputs": [
+        "obs:ETH-USD:oracle:chainlink-ethereum:oracle_price"
+      ],
+      "instrument_ids": [
+        "ETH-USD:oracle:chainlink-ethereum"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "oracle_deviation:ETH-USD:oracle:chainlink-ethereum",
+      "name": "oracle deviation from consensus",
+      "value": -16.49,
+      "units": "bps",
+      "formula": "(oracle / consensus - 1) * 1e4",
+      "inputs": [
+        "obs:ETH-USD:oracle:chainlink-ethereum:oracle_price",
+        "consensus:ETH:price_usd"
+      ],
+      "instrument_ids": [
+        "ETH-USD:oracle:chainlink-ethereum"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "premium_mark_vs_index:ETH-USD:perp:riverbit-testnet",
+      "name": "mark premium to own index/oracle",
+      "value": -4.0,
+      "units": "bps",
+      "formula": "(mark / index - 1) * 1e4",
+      "inputs": [
+        "obs:ETH-USD:perp:riverbit-testnet:mark_price",
+        "obs:ETH-USD:perp:riverbit-testnet:oracle_price"
+      ],
+      "instrument_ids": [
+        "ETH-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "premium_mark_vs_index:ETH-USDC:perp:1024ex-mainnet",
+      "name": "mark premium to own index/oracle",
+      "value": 0.0,
+      "units": "bps",
+      "formula": "(mark / index - 1) * 1e4",
+      "inputs": [
+        "obs:ETH-USDC:perp:1024ex-mainnet:mark_price",
+        "obs:ETH-USDC:perp:1024ex-mainnet:index_price"
+      ],
+      "instrument_ids": [
+        "ETH-USDC:perp:1024ex-mainnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "premium_mark_vs_index:ETH-USDC:perp:1024ex-testnet",
+      "name": "mark premium to own index/oracle",
+      "value": 0.0,
+      "units": "bps",
+      "formula": "(mark / index - 1) * 1e4",
+      "inputs": [
+        "obs:ETH-USDC:perp:1024ex-testnet:mark_price",
+        "obs:ETH-USDC:perp:1024ex-testnet:index_price"
+      ],
+      "instrument_ids": [
+        "ETH-USDC:perp:1024ex-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "slippage_buy:ETH-USD:perp:riverbit-testnet",
+      "name": "market buy slippage for 10,000 USD",
+      "value": 2.485,
+      "units": "bps vs mid",
+      "formula": "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
+      "inputs": [
+        "obs:ETH-USD:perp:riverbit-testnet:best_bid",
+        "obs:ETH-USD:perp:riverbit-testnet:best_ask"
+      ],
+      "instrument_ids": [
+        "ETH-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [
+        "reference notional 10,000.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "slippage_sell:ETH-USD:perp:riverbit-testnet",
+      "name": "market sell slippage for 10,000 USD",
+      "value": 2.138,
+      "units": "bps vs mid",
+      "formula": "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
+      "inputs": [
+        "obs:ETH-USD:perp:riverbit-testnet:best_bid",
+        "obs:ETH-USD:perp:riverbit-testnet:best_ask"
+      ],
+      "instrument_ids": [
+        "ETH-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [
+        "reference notional 10,000.00; visible book only"
+      ],
+      "note": null
+    },
+    {
+      "id": "spread_bps:ETH-USD:perp:riverbit-testnet",
+      "name": "bid/ask spread",
+      "value": 2.106,
+      "units": "bps",
+      "formula": "(best_ask - best_bid) / mid * 1e4",
+      "inputs": [
+        "obs:ETH-USD:perp:riverbit-testnet:best_bid",
+        "obs:ETH-USD:perp:riverbit-testnet:best_ask"
+      ],
+      "instrument_ids": [
+        "ETH-USD:perp:riverbit-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "spread_bps:ETH-USDC:perp:1024ex-mainnet",
+      "name": "bid/ask spread",
+      "value": 3.509,
+      "units": "bps",
+      "formula": "(best_ask - best_bid) / mid * 1e4",
+      "inputs": [
+        "obs:ETH-USDC:perp:1024ex-mainnet:best_bid",
+        "obs:ETH-USDC:perp:1024ex-mainnet:best_ask"
+      ],
+      "instrument_ids": [
+        "ETH-USDC:perp:1024ex-mainnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "spread_bps:ETH-USDC:perp:1024ex-testnet",
+      "name": "bid/ask spread",
+      "value": 4.35,
+      "units": "bps",
+      "formula": "(best_ask - best_bid) / mid * 1e4",
+      "inputs": [
+        "obs:ETH-USDC:perp:1024ex-testnet:best_bid",
+        "obs:ETH-USDC:perp:1024ex-testnet:best_ask"
+      ],
+      "instrument_ids": [
+        "ETH-USDC:perp:1024ex-testnet"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "spread_bps:ETH-USDT:perp:okx",
+      "name": "bid/ask spread",
+      "value": 0.07,
+      "units": "bps",
+      "formula": "(best_ask - best_bid) / mid * 1e4",
+      "inputs": [
+        "obs:ETH-USDT:perp:okx:best_bid",
+        "obs:ETH-USDT:perp:okx:best_ask"
+      ],
+      "instrument_ids": [
+        "ETH-USDT:perp:okx"
+      ],
+      "assumptions": [],
+      "note": null
+    },
+    {
+      "id": "spread_bps:ETH-USDT:spot:binance",
+      "name": "bid/ask spread",
+      "value": 0.07,
+      "units": "bps",
+      "formula": "(best_ask - best_bid) / mid * 1e4",
+      "inputs": [
+        "obs:ETH-USDT:spot:binance:best_bid",
+        "obs:ETH-USDT:spot:binance:best_ask"
+      ],
+      "instrument_ids": [
+        "ETH-USDT:spot:binance"
+      ],
+      "assumptions": [],
+      "note": null
+    }
+  ],
+  "flags": [
+    {
+      "id": "flag:self_index:ETH-USDC:perp:1024ex-mainnet",
+      "kind": "self_referential_index",
+      "severity": "warning",
+      "subject_ids": [
+        "obs:ETH-USDC:perp:1024ex-mainnet:index_price"
+      ],
+      "message": "1024EX mainnet ETH-USDC index has a single component ['1024_internal']; it is not an external reference price",
+      "threshold": null,
+      "observed": null,
+      "units": null
+    },
+    {
+      "id": "flag:self_index:ETH-USDC:perp:1024ex-testnet",
+      "kind": "self_referential_index",
+      "severity": "warning",
+      "subject_ids": [
+        "obs:ETH-USDC:perp:1024ex-testnet:index_price"
+      ],
+      "message": "1024EX testnet ETH-USDC index has a single component ['1024_internal']; it is not an external reference price",
+      "threshold": null,
+      "observed": null,
+      "units": null
+    },
+    {
+      "id": "flag:unavailable:binance-futures:premiumIndex:ETHUSDT",
+      "kind": "unavailable_source",
+      "severity": "warning",
+      "subject_ids": [
+        "binance-futures:premiumIndex:ETHUSDT"
+      ],
+      "message": "binance-futures premiumIndex:ETHUSDT unavailable: no fixture recorded for this resource (data mode: fixture)",
+      "threshold": null,
+      "observed": null,
+      "units": null
+    },
+    {
+      "id": "flag:testnet:obs:ETH-USD:perp:riverbit-testnet:mark_price",
+      "kind": "non_comparable",
+      "severity": "info",
+      "subject_ids": [
+        "obs:ETH-USD:perp:riverbit-testnet:mark_price"
+      ],
+      "message": "riverbit testnet mark_price for ETH is -4.5 bps from the mainnet consensus; testnet prices are not mainnet evidence",
+      "threshold": null,
+      "observed": -4.49,
+      "units": "bps"
+    },
+    {
+      "id": "flag:testnet:obs:ETH-USD:perp:riverbit-testnet:oracle_price",
+      "kind": "non_comparable",
+      "severity": "info",
+      "subject_ids": [
+        "obs:ETH-USD:perp:riverbit-testnet:oracle_price"
+      ],
+      "message": "riverbit testnet oracle_price for ETH is -0.5 bps from the mainnet consensus; testnet prices are not mainnet evidence",
+      "threshold": null,
+      "observed": -0.49,
+      "units": "bps"
+    },
+    {
+      "id": "flag:testnet:obs:ETH-USDC:perp:1024ex-testnet:index_price",
+      "kind": "non_comparable",
+      "severity": "info",
+      "subject_ids": [
+        "obs:ETH-USDC:perp:1024ex-testnet:index_price"
+      ],
+      "message": "1024ex testnet index_price for ETH is +0.6 bps from the mainnet consensus; testnet prices are not mainnet evidence",
+      "threshold": null,
+      "observed": 0.6,
+      "units": "bps"
+    },
+    {
+      "id": "flag:testnet:obs:ETH-USDC:perp:1024ex-testnet:mark_price",
+      "kind": "non_comparable",
+      "severity": "info",
+      "subject_ids": [
+        "obs:ETH-USDC:perp:1024ex-testnet:mark_price"
+      ],
+      "message": "1024ex testnet mark_price for ETH is +0.6 bps from the mainnet consensus; testnet prices are not mainnet evidence",
+      "threshold": null,
+      "observed": 0.6,
+      "units": "bps"
+    }
+  ],
+  "settlement": [],
+  "settlement_comparisons": [],
+  "anomalies": [
+    {
+      "id": "anom:funding_divergence:ETH",
+      "kind": "funding_divergence",
+      "severity": "warning",
+      "description": "ETH funding disagrees across mainnet venues (opposite signs)",
+      "evidence_ids": [
+        "funding_apr:ETH-USD:perp:riverbit-testnet",
+        "funding_apr:ETH-USDC:perp:1024ex-mainnet",
+        "funding_apr:ETH-USDC:perp:1024ex-testnet",
+        "funding_apr:ETH-USDT:perp:okx"
+      ],
+      "possible_explanations": [
+        "different funding formulas, caps and intervals",
+        "venue-specific positioning and leverage",
+        "rates sampled at different points of their funding periods"
+      ]
+    }
+  ],
+  "invalidation": [
+    {
+      "id": "inv:ETH:consensus_band",
+      "description": "ETH consensus leaves [1,421.55, 1,428.67] (±25 bps (no volatility estimate))",
+      "subject_id": "consensus:ETH:price_usd",
+      "metric": "consensus price",
+      "operator": "outside",
+      "threshold": null,
+      "lower": 1421.5472,
+      "upper": 1428.6728,
+      "current": 1425.11,
+      "units": "USD-equivalent",
+      "deadline": null
+    },
+    {
+      "id": "inv:ETH-USD:oracle:chainlink-ethereum:age",
+      "description": "ETH-USD:oracle:chainlink-ethereum oracle_price becomes stale at 2026-12-18T11:00:47Z (tolerance 3900s)",
+      "subject_id": "obs:ETH-USD:oracle:chainlink-ethereum:oracle_price",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 3900.0,
+      "lower": null,
+      "upper": null,
+      "current": 2312.0,
+      "units": "seconds",
+      "deadline": "2026-12-18T11:00:47Z"
+    },
+    {
+      "id": "inv:ETH-USD:perp:riverbit-testnet:age",
+      "description": "ETH-USD:perp:riverbit-testnet mark_price becomes stale at 2026-12-18T10:36:04Z (tolerance 120s)",
+      "subject_id": "obs:ETH-USD:perp:riverbit-testnet:mark_price",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 120.0,
+      "lower": null,
+      "upper": null,
+      "current": 14.322,
+      "units": "seconds",
+      "deadline": "2026-12-18T10:36:04Z"
+    },
+    {
+      "id": "inv:ETH-USDC:perp:1024ex-mainnet:age",
+      "description": "ETH-USDC:perp:1024ex-mainnet last_price becomes stale at 2026-12-18T10:36:04Z (tolerance 120s)",
+      "subject_id": "obs:ETH-USDC:perp:1024ex-mainnet:last_price",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 120.0,
+      "lower": null,
+      "upper": null,
+      "current": 14.679,
+      "units": "seconds",
+      "deadline": "2026-12-18T10:36:04Z"
+    },
+    {
+      "id": "inv:ETH-USDC:perp:1024ex-testnet:age",
+      "description": "ETH-USDC:perp:1024ex-testnet last_price becomes stale at 2026-12-18T10:36:04Z (tolerance 120s)",
+      "subject_id": "obs:ETH-USDC:perp:1024ex-testnet:last_price",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 120.0,
+      "lower": null,
+      "upper": null,
+      "current": 14.649,
+      "units": "seconds",
+      "deadline": "2026-12-18T10:36:04Z"
+    },
+    {
+      "id": "inv:ETH-USDT:index:okx:age",
+      "description": "ETH-USDT:index:okx index_price becomes stale at 2026-12-18T11:39:03Z (tolerance 3900s)",
+      "subject_id": "obs:ETH-USDT:index:okx:index_price",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 3900.0,
+      "lower": null,
+      "upper": null,
+      "current": 15.661,
+      "units": "seconds",
+      "deadline": "2026-12-18T11:39:03Z"
+    },
+    {
+      "id": "inv:ETH-USDT:perp:okx:age",
+      "description": "ETH-USDT:perp:okx last_price becomes stale at 2026-12-18T10:36:03Z (tolerance 120s)",
+      "subject_id": "obs:ETH-USDT:perp:okx:last_price",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 120.0,
+      "lower": null,
+      "upper": null,
+      "current": 15.535,
+      "units": "seconds",
+      "deadline": "2026-12-18T10:36:03Z"
+    },
+    {
+      "id": "inv:ETH-USDT:spot:binance:age",
+      "description": "ETH-USDT:spot:binance last_price becomes stale at 2026-12-18T10:36:04Z (tolerance 120s)",
+      "subject_id": "obs:ETH-USDT:spot:binance:last_price",
+      "metric": "age",
+      "operator": "age_exceeds",
+      "threshold": 120.0,
+      "lower": null,
+      "upper": null,
+      "current": 14.993,
+      "units": "seconds",
+      "deadline": "2026-12-18T10:36:04Z"
+    },
+    {
+      "id": "inv:ETH-USDC:perp:1024ex-mainnet:funding_sign",
+      "description": "ETH-USDC:perp:1024ex-mainnet funding changes sign (now +0.0548 APR)",
+      "subject_id": "funding_apr:ETH-USDC:perp:1024ex-mainnet",
+      "metric": "funding APR",
+      "operator": "<",
+      "threshold": 0.0,
+      "lower": null,
+      "upper": null,
+      "current": 0.05475,
+      "units": "fraction per year",
+      "deadline": null
+    },
+    {
+      "id": "inv:ETH-USDT:perp:okx:funding_sign",
+      "description": "ETH-USDT:perp:okx funding changes sign (now -0.0421 APR)",
+      "subject_id": "funding_apr:ETH-USDT:perp:okx",
+      "metric": "funding APR",
+      "operator": ">",
+      "threshold": 0.0,
+      "lower": null,
+      "upper": null,
+      "current": -0.042099,
+      "units": "fraction per year",
+      "deadline": null
+    }
+  ],
+  "valid_until": "2026-12-18T10:36:03Z",
+  "evidence": {
+    "sufficient": true,
+    "summary": "Sufficient evidence: 2 requirement(s) met, 0 weak, 0 missing",
+    "satisfied": [
+      "ETH: 5 agreeing mainnet prices across 4 venues",
+      "ETH: 2 fresh mainnet funding rate(s)"
+    ],
+    "missing": [],
+    "weak": []
+  },
+  "changes": [],
+  "compared_to": null,
+  "narrative": {
+    "text": "ETH funding diverges across mainnet venues; testnet rates are not usable as mainnet evidence\n\nAs of 2026-12-18T10:34:19Z, the ETH price consensus across mainnet venues sits at 1425.11 USD with a dispersion of 17.09 bps. Mainnet annualised funding rates disagree sharply: 1024ex shows 5.475% APR while OKX shows -4.21% APR, an opposite-sign divergence flagged as an anomaly. Testnet funding on Riverbit (10.95% APR) and 1024ex testnet (5.475% APR) are marked non_comparable and cannot serve as mainnet evidence. The Chainlink oracle on mainnet reads 1422.76, deviating -16.5 bps from consensus and is 2312 seconds since its last update. The 1024ex index is flagged as self-referential, sourced only from an internal component rather than external price feeds. Evidence is marked sufficient, though Binance Futures data is unavailable.\n\nETH funding has opposite signs on mainnet: 1024ex at 5.475% APR vs OKX at -4.21% APR, flagged as a funding_divergence anomaly.\n\n1024ex mainnet and testnet ETH-USDC indices are self-referential, using only a single internal component ('1024_internal'), so they do not represent an independent external reference price.\n\nAll testnet entries (Riverbit, 1024ex testnet) are marked non_comparable and cannot be used as mainnet evidence for either price or funding.\n\nBinance Futures data is listed as unavailable, limiting the cross-venue funding comparison.",
+    "source": "fixture",
+    "grounding": "verified",
+    "ungrounded_numbers": [],
+    "note": null
+  },
+  "sources": [
+    {
+      "source": "1024ex",
+      "resource": "mainnet:perp:funding:ETH-USDC",
+      "status": "fixture",
+      "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/funding-rate",
+      "retrieved_at": "2026-12-18T10:34:04.543331Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/mainnet_perp_funding_ETH-USDC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "mainnet:perp:index:ETH-USDC",
+      "status": "fixture",
+      "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/index-price",
+      "retrieved_at": "2026-12-18T10:34:04.449149Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/mainnet_perp_index_ETH-USDC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "mainnet:perp:ticker:ETH-USDC",
+      "status": "fixture",
+      "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+      "retrieved_at": "2026-12-18T10:34:04.364852Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/mainnet_perp_ticker_ETH-USDC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:perp:funding:ETH-USDC",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/ETH-USDC/funding-rate",
+      "retrieved_at": "2026-12-18T10:34:04.582153Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_perp_funding_ETH-USDC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:perp:index:ETH-USDC",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/ETH-USDC/index-price",
+      "retrieved_at": "2026-12-18T10:34:04.492548Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_perp_index_ETH-USDC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "1024ex",
+      "resource": "testnet:perp:ticker:ETH-USDC",
+      "status": "fixture",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+      "retrieved_at": "2026-12-18T10:34:04.399250Z",
+      "latency_ms": null,
+      "fixture_id": "1024ex/testnet_perp_ticker_ETH-USDC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "spot:24hr:ETHUSDT",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=ETHUSDT",
+      "retrieved_at": "2026-12-18T10:34:04.665560Z",
+      "latency_ms": null,
+      "fixture_id": "binance/spot_24hr_ETHUSDT.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance",
+      "resource": "spot:bookTicker:ETHUSDT",
+      "status": "fixture",
+      "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=ETHUSDT",
+      "retrieved_at": "2026-12-18T10:34:04.795358Z",
+      "latency_ms": null,
+      "fixture_id": "binance/spot_bookTicker_ETHUSDT.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "binance-futures",
+      "resource": "premiumIndex:ETHUSDT",
+      "status": "unavailable",
+      "endpoint": null,
+      "retrieved_at": null,
+      "latency_ms": null,
+      "fixture_id": null,
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": "no fixture recorded for this resource (data mode: fixture)",
+      "fallback_from": null
+    },
+    {
+      "source": "chainlink",
+      "resource": "ethereum:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419:decimals",
+      "status": "fixture",
+      "endpoint": "POST https://ethereum-rpc.publicnode.com {\"id\":1,\"jsonrpc\":\"2.0\",\"method\":\"eth_call\",\"params\":[{\"data\":\"0x313ce567\",\"to\":\"0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419\"},\"latest\"]}",
+      "retrieved_at": "2026-12-18T10:34:04.379365Z",
+      "latency_ms": null,
+      "fixture_id": "chainlink/ethereum_0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419_decimals.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "chainlink",
+      "resource": "ethereum:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419:description",
+      "status": "fixture",
+      "endpoint": "POST https://ethereum-rpc.publicnode.com {\"id\":1,\"jsonrpc\":\"2.0\",\"method\":\"eth_call\",\"params\":[{\"data\":\"0x7284e416\",\"to\":\"0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419\"},\"latest\"]}",
+      "retrieved_at": "2026-12-18T10:34:04.259676Z",
+      "latency_ms": null,
+      "fixture_id": "chainlink/ethereum_0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419_description.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "chainlink",
+      "resource": "ethereum:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419:latestRoundData",
+      "status": "fixture",
+      "endpoint": "POST https://ethereum-rpc.publicnode.com {\"id\":1,\"jsonrpc\":\"2.0\",\"method\":\"eth_call\",\"params\":[{\"data\":\"0xfeaf968c\",\"to\":\"0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419\"},\"latest\"]}",
+      "retrieved_at": "2026-12-18T10:34:04.490866Z",
+      "latency_ms": null,
+      "fixture_id": "chainlink/ethereum_0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419_latestRoundData.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "okx",
+      "resource": "funding:ETH-USDT-SWAP",
+      "status": "fixture",
+      "endpoint": "https://www.okx.com/api/v5/public/funding-rate?instId=ETH-USDT-SWAP",
+      "retrieved_at": "2026-12-18T10:34:04.560569Z",
+      "latency_ms": null,
+      "fixture_id": "okx/funding_ETH-USDT-SWAP.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "okx",
+      "resource": "index:ETH-USDT",
+      "status": "fixture",
+      "endpoint": "https://www.okx.com/api/v5/market/index-tickers?instId=ETH-USDT",
+      "retrieved_at": "2026-12-18T10:34:04.780435Z",
+      "latency_ms": null,
+      "fixture_id": "okx/index_ETH-USDT.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "okx",
+      "resource": "mark:ETH-USDT-SWAP",
+      "status": "fixture",
+      "endpoint": "https://www.okx.com/api/v5/public/mark-price?instType=SWAP&instId=ETH-USDT-SWAP",
+      "retrieved_at": "2026-12-18T10:34:04.413580Z",
+      "latency_ms": null,
+      "fixture_id": "okx/mark_ETH-USDT-SWAP.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "okx",
+      "resource": "ticker:ETH-USDT-SWAP",
+      "status": "fixture",
+      "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=ETH-USDT-SWAP",
+      "retrieved_at": "2026-12-18T10:34:04.263084Z",
+      "latency_ms": null,
+      "fixture_id": "okx/ticker_ETH-USDT-SWAP.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "riverbit",
+      "resource": "testnet:l2Book:ETH",
+      "status": "fixture",
+      "endpoint": "POST https://pre-api.riverbit.io/info {\"coin\":\"ETH\",\"type\":\"l2Book\"}",
+      "retrieved_at": "2026-12-18T10:34:05.326977Z",
+      "latency_ms": null,
+      "fixture_id": "riverbit/testnet_l2Book_ETH.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "riverbit",
+      "resource": "testnet:metaAndAssetCtxs",
+      "status": "fixture",
+      "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
+      "retrieved_at": "2026-12-18T10:34:04.677541Z",
+      "latency_ms": null,
+      "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    }
+  ],
+  "notices": [
+    {
+      "level": "info",
+      "code": "fixture_data",
+      "message": "data mode 'fixture': every value was replayed from recorded fixtures captured 2026-12-18T10:34:04.259676Z … 2026-12-18T10:34:05.326977Z; nothing here is live",
+      "related": []
+    },
+    {
+      "level": "info",
+      "code": "intent_note",
+      "message": "'is the testnet funding usable as evidence' is answered by per-value confidence, stale/conflict/non-comparable flags and the evidence verdict",
+      "related": []
+    },
+    {
+      "level": "info",
+      "code": "testnet_venues",
+      "message": "testnet venues (Riverbit, 1024EX testnet) are shown for reference and excluded from mainnet consensus",
+      "related": []
+    }
+  ],
+  "metadata": {
+    "request_id": "mar-b2fcca3ddbbd4efbbf1f",
+    "product": "marketgrid",
+    "product_version": "0.1.0",
+    "schema_version": "marketgrid.v1",
+    "started_at": "2026-12-18T10:37:21.984358Z",
+    "finished_at": "2026-12-18T10:37:21.991043Z",
+    "duration_ms": 6.7,
+    "as_of": "2026-12-18T10:34:19Z",
+    "data_mode": "fixture",
+    "inference": {
+      "configured_mode": "fixture",
+      "model_id": "us.anthropic.claude-opus-4-6-v1",
+      "calls": [
+        {
+          "task": "marketgrid.parse_request",
+          "prompt_version": "2026-12-18.1",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "fca10bb0148a3acec33d6cc2ef926a2fa86b49495a1ffbf71198197b3dd0cf34",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:32:42.834991Z",
+          "latency_ms": null,
+          "input_tokens": 2222,
+          "output_tokens": 181,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        },
+        {
+          "task": "marketgrid.narrative",
+          "prompt_version": "2026-12-18.2",
+          "source": "fixture",
+          "model_id": "us.anthropic.claude-opus-4-6-v1",
+          "input_sha256": "584c61517342e68518047a71f4d9a5fb5222b463ab9e2b94e68dcee3bcd113a8",
+          "cache_key": null,
+          "recorded_at": "2026-12-18T10:35:02.989858Z",
+          "latency_ms": null,
+          "input_tokens": 3483,
+          "output_tokens": 417,
+          "attempts": 0,
+          "repaired": false,
+          "error": null
+        }
+      ]
+    },
+    "code_version": "a77a844ae6ce-dirty",
+    "config_fingerprint": "502be25d844af9e2",
+    "input_sha256": "6a4274a1d0c4090201e84e92e24fcb022fca6ee29d6a7c5afeb5a76640470fb2",
+    "rng_seed": null
+  }
+}

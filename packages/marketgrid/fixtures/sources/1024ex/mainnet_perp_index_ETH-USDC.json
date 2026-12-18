@@ -1,0 +1,30 @@
+{
+ "fixture_version": 1,
+ "source": "1024ex",
+ "resource": "mainnet:perp:index:ETH-USDC",
+ "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/index-price",
+ "captured_at": "2026-12-18T10:34:04.449149Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "cc746f32602a45f14c3bbc7e608ae6b2b32f06dafa9883c4838f1dc2b172d841",
+ "data": {
+  "success": true,
+  "data": {
+   "market": "ETH-USDC",
+   "indexPrice": "1425.195",
+   "components": [
+    {
+     "exchange": "1024_internal",
+     "price": "1425.195",
+     "weight": 1.0
+    }
+   ],
+   "timestamp": 1797590044405
+  },
+  "meta": {
+   "requestId": "req_0abb6a106c2b440fb94f0b8ba444808c",
+   "timestamp": 1797590044405
+  }
+ },
+ "notes": []
+}
