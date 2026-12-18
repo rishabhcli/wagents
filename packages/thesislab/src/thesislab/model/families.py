@@ -84,6 +84,19 @@ def periods_per_year(frequency: str) -> float:
     return {"hourly": HOURS_PER_YEAR, "daily": 365.25, "weekly": 52.18, "monthly": 12.0}[frequency]
 
 
+def observations_per_year(times: Sequence[datetime], fallback: float) -> float:
+    """Empirical sampling rate from timestamps over the last (up to) 500 observations.
+
+    Official daily series are business-daily (≈ 250 a year) while crypto trades every day (365) or hour
+    (8,766); annualising volatility or converting a calendar horizon into observation steps with the
+    nominal frequency would overstate business-daily variance by about 45%."""
+    window = list(times[-500:])
+    if len(window) < 20:
+        return fallback
+    span_years = (window[-1] - window[0]).total_seconds() / (365.25 * 86400)
+    return (len(window) - 1) / span_years if span_years > 0 else fallback
+
+
 # ----------------------------------------------------------------------------------------------
 # market model: driftless-to-shrunk-momentum lognormal with parameter uncertainty
 # ----------------------------------------------------------------------------------------------
@@ -114,11 +127,12 @@ def market_model(
     momentum_shrink: float = 0.25,
     n_draws: int = 4000,
     vol_scale: float = 1.0,
+    obs_per_year: float | None = None,
 ) -> EstimatorResult:
     rets = log_returns(prices)
     if rets.size < 20:
         raise ValueError(f"need at least 20 returns for the market model, have {rets.size}")
-    ppy = periods_per_year(frequency)
+    ppy = obs_per_year or periods_per_year(frequency)
     sigma_per = ewma_vol(rets[-250:]) * vol_scale
     sigma_ann = sigma_per * math.sqrt(ppy)
     window = rets[-momentum_lookback:]
@@ -154,6 +168,7 @@ def market_model(
             "tau_years": tau,
             "point_probability": point,
             "n_returns": float(rets.size),
+            "observations_per_year": ppy,
         },
     )
 
@@ -501,6 +516,26 @@ def fit_nowcast(ys: Sequence[float], xs: Sequence[float]) -> NowcastFit:
     return NowcastFit(intercept, slope, sd, len(y), xm, sxx)
 
 
+def driver_changes_first_k(
+    points: Sequence[tuple[datetime, float]], k: int
+) -> dict[tuple[int, int], tuple[float, int]]:
+    """Month-over-month % change of the average of the first ``k`` observations of each month against the
+    full average of the previous month: what a forecaster knows ``k`` observations into a month."""
+    if k < 1:
+        raise ValueError("need at least one driver observation in the month")
+    rows: dict[tuple[int, int], list[tuple[datetime, float]]] = {}
+    for t, v in points:
+        rows.setdefault((t.year, t.month), []).append((t, v))
+    full = monthly_average(points)
+    out = {}
+    for key, values in rows.items():
+        first = [v for _, v in sorted(values)[:k]]
+        prev = full.get(_prev(key))
+        if prev and prev[0] != 0 and first:
+            out[key] = (100.0 * (sum(first) / len(first) / prev[0] - 1.0), len(first))
+    return out
+
+
 def macro_nowcast(
     target: dict[tuple[int, int], float],
     driver: dict[tuple[int, int], tuple[float, int]],
@@ -510,38 +545,44 @@ def macro_nowcast(
     rng: np.random.Generator,
     *,
     window: int = 60,
-    expected_obs: int = 4,
+    min_train: int = 36,
     n_draws: int = 4000,
-) -> tuple[EstimatorResult, list[tuple[float, int]]]:
-    """Returns the estimator and walk-forward pairs (probability, outcome) over recent months."""
+) -> tuple[EstimatorResult, list[tuple[float, float, int]]]:
+    """Nowcast estimator plus walk-forward triples (probability, expanding base rate, outcome).
+
+    ``driver`` must hold the same information set for every month (e.g. :func:`driver_changes_first_k` with the
+    number of observations available in the reference month), so the fit, the walk-forward and the live nowcast
+    are like for like. Every walk-forward case refits on the ``window`` months strictly before it (at least
+    ``min_train``)."""
     if ref not in driver:
         raise ValueError(f"no driver observations in the reference month {ref[0]}-{ref[1]:02d}")
-    months = sorted(k for k in target if k in driver and k != ref)[-window:]
+    history = sorted(k for k in target if k in driver and k < ref)
+    months = history[-window:]
     fit = fit_nowcast([target[k] for k in months], [driver[k][0] for k in months])
     x_ref, count = driver[ref]
     mean, se = fit.predict(x_ref)
-    partial = count < expected_obs
-    if partial:
-        se *= 1.0 + 0.15 * (expected_obs - count) / expected_obs
     n = fit.n
     sd_draws = se * np.sqrt(rng.chisquare(n - 2, n_draws) / (n - 2))
     mean_draws = rng.normal(mean, fit.resid_sd / math.sqrt(n), n_draws)
     above = 1.0 - 0.5 * (1 + np.vectorize(math.erf)((threshold_eff - mean_draws) / (sd_draws * math.sqrt(2))))
     p = above if comparator in (">", ">=") else 1.0 - above
     m, s = _logit_summary(p)
-    # walk-forward: refit on data strictly before each case month
-    pairs: list[tuple[float, int]] = []
-    for i in range(36, len(months)):
-        train = months[:i]
+    triples: list[tuple[float, float, int]] = []
+    for i in range(min_train, len(history)):
+        case = history[i]
+        train = history[max(0, i - window) : i]
         try:
             f = fit_nowcast([target[k] for k in train], [driver[k][0] for k in train])
         except ValueError:
             continue
-        mu, sd = f.predict(driver[months[i]][0])
-        pairs.append(
+        mu, sd = f.predict(driver[case][0])
+        earlier = [1 if compare(v, comparator, threshold_eff) else 0 for k, v in target.items() if k < case]
+        base = (sum(earlier) + 0.5) / (len(earlier) + 1.0)
+        triples.append(
             (
                 prob_normal_event(mu, sd, comparator, threshold_eff),
-                1 if compare(target[months[i]], comparator, threshold_eff) else 0,
+                base,
+                1 if compare(target[case], comparator, threshold_eff) else 0,
             )
         )
     return (
@@ -549,10 +590,10 @@ def macro_nowcast(
             family="macro_model",
             logit_mean=m,
             logit_sd=s,
-            method=f"nowcast regression: target change = a + b × driver change (same month), last {fit.n} months; "
-            "prediction-interval and parameter uncertainty sampled",
+            method=f"nowcast regression: target change = a + b × driver change (same month, first {count} driver "
+            f"observation(s) of each month), last {fit.n} months; prediction-interval and parameter uncertainty sampled",
             rationale=(
-                f"driver change {x_ref:+.2f}% in {ref[0]}-{ref[1]:02d} ({count} obs{', partial month' if partial else ''}) → "
+                f"driver change {x_ref:+.2f}% in {ref[0]}-{ref[1]:02d} (first {count} obs) → "
                 f"nowcast {mean:+.3f} (slope {fit.slope:.4f}, residual sd {fit.resid_sd:.3f}) vs effective threshold "
                 f"{threshold_eff:.3f}"
             ),
@@ -566,5 +607,5 @@ def macro_nowcast(
                 "point_probability": prob_normal_event(mean, se, comparator, threshold_eff),
             },
         ),
-        pairs,
+        triples,
     )

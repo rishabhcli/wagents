@@ -327,6 +327,7 @@ class EvidenceItem(StrictModel):
     assumptions: list[str] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)
     interpretation: str | None = Field(default=None, description="Model interpretation, kept separate from evidence")
+    caveat: str | None = Field(default=None, description="Deterministic check that limited this item's weight")
     provenance: Provenance
     inference_source: InferenceSource
 
@@ -358,6 +359,10 @@ class WalkForwardSummary(StrictModel):
     baseline_log_loss: float
     brier_skill: float = Field(description="1 - brier / baseline_brier")
     positives: int
+    effective_cases: float = Field(description="cases / horizon steps (overlapping forecasts are correlated)")
+    brier_difference: float = Field(description="model Brier minus baseline Brier (negative is better)")
+    brier_difference_se: float | None = Field(description="overlap-adjusted standard error of the difference")
+    skill_significant: bool = Field(description="difference + 1.645·SE < 0 (one-sided Diebold–Mariano style)")
 
 
 class SignalFamilyResult(StrictModel):

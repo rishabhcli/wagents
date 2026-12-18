@@ -46,7 +46,7 @@ def run(args: list[str], env: dict[str, str] | None = None, timeout: int = 900) 
 def record_glasser(stems: list[str]) -> None:
     """Record only the Glasser news resources of the given examples (paid; capped and budget-limited)."""
     from snowbank_core.config import DataMode, load_settings
-    from thesislab.adapters import glasser_news
+    from thesislab.adapters.glasser import glasser_news
     from thesislab.service import ThesisLabService
 
     os.environ["SNOWBANK_GLASSER_ALLOW_RUNS"] = "1"

@@ -212,10 +212,10 @@ Settlement terms: _If the Consumer Price Index (CPI) increases by more than -0.1
 - ⚠️ **feed_unparseable**: ECB working papers: ECB working papers feed is not valid XML: not well-formed (invalid token): line 7, column 299
 
 ## Run metadata
-- Request `the-0443972ab5524a4eba80` · thesislab 0.1.0 · schema thesislab.v1
-- As of 2026-12-18T10:46:42Z · started 2026-12-18T10:50:48.521404Z · 46 ms
+- Request `the-4b75c45a9fb14c39a8d9` · thesislab 0.1.0 · schema thesislab.v1
+- As of 2026-12-18T10:46:42Z · started 2026-12-18T10:57:23.813704Z · 46 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=5)
-- Code `f5bcb07bc0b3-dirty` · config `ab2b91f7f25b70ca` · input sha256 `39c36c3ebaeeebb1…`
+- Code `7067ba3555ae-dirty` · config `856835e37f6d0fbd` · input sha256 `39c36c3ebaeeebb1…`
 - Simulation seed `969108542`
   - inference `thesislab.dossier_narrative` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:50:47.873087Z
   - inference `thesislab.extract_evidence` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:50:28.478109Z

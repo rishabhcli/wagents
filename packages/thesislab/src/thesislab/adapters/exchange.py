@@ -101,9 +101,19 @@ def riverbit_funding(ctx: RunContext, coin: str, as_of: datetime) -> FundingSnap
 
     def live() -> LiveFetch:
         meta, res = ctx.http.post_json(RIVERBIT, source="riverbit", json_body={"type": "metaAndAssetCtxs"})
-        hist, _ = ctx.http.post_json(
-            RIVERBIT, source="riverbit", json_body={"type": "fundingHistory", "coin": coin, "startTime": start_ms}
-        )
+        # fundingHistory returns at most 500 rows from startTime: page forward until the window reaches as_of
+        hist: list[Any] = []
+        cursor = start_ms
+        for _ in range(4):
+            page, _res = ctx.http.post_json(
+                RIVERBIT, source="riverbit", json_body={"type": "fundingHistory", "coin": coin, "startTime": cursor}
+            )
+            rows = page if isinstance(page, list) else []
+            hist.extend(rows)
+            times = [int(r["time"]) for r in rows if isinstance(r, dict) and str(r.get("time", "")).isdigit()]
+            if len(rows) < 500 or not times or max(times) >= as_of.timestamp() * 1000 - 2 * 3600 * 1000:
+                break
+            cursor = max(times) + 1
         return LiveFetch(
             data={"ctx": meta, "history": hist},
             endpoint=f"{res.url} (POST metaAndAssetCtxs, fundingHistory)",

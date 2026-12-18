@@ -138,6 +138,27 @@ def test_walk_forward_market_scores_out_of_sample() -> None:
         walk_forward_market(times[:70], prices[:70], "hourly", 1.0, ">", 12, 12.0)
 
 
+def test_walk_forward_market_prices_the_same_event_it_scores() -> None:
+    # regression: cases were priced at a strike of S_t / ratio while outcomes test S_t · ratio. With tiny
+    # volatility a +20% move never happens, so a correct model forecasts ~0 and scores a Brier of ~0.
+    times, prices = _series(400, 0.0005, 5)
+    up = walk_forward_market(times, prices, "hourly", 1.2, ">", 12, 12.0, cases=100)
+    assert up.positives == 0 and up.brier < 1e-6
+    down = walk_forward_market(times, prices, "hourly", 0.8, "<", 12, 12.0, cases=100)
+    assert down.positives == 0 and down.brier < 1e-6
+    sure = walk_forward_market(times, prices, "hourly", 0.8, ">", 12, 12.0, cases=100)
+    assert sure.positives == 100 and sure.brier < 1e-6
+
+
+def test_walk_forward_market_is_calibrated_on_simulated_gbm() -> None:
+    # on a driftless lognormal path the vol-only model should beat or match the base rate for a near-the-money
+    # event; with the strike bug it scored far worse than the base rate
+    times, prices = _series(3000, 0.01, 17)
+    wf = walk_forward_market(times, prices, "hourly", 1.02, ">", 24, 24.0, cases=2000)
+    assert wf.brier < 0.25
+    assert wf.skill > -0.1
+
+
 def test_walk_forward_macro_and_zero_baseline() -> None:
     times = [datetime(2015, 1, 1, tzinfo=UTC) + timedelta(days=31 * i) for i in range(120)]
     rng = np.random.default_rng(2)

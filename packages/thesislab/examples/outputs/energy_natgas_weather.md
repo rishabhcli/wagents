@@ -4,8 +4,8 @@
 **Hypothesis:** A heating-demand shock over the next two weeks tightens storage enough to lift Henry Hub spot above $3.50/MMBtu by year end.
 
 ## Forecast
-**P(target resolves YES): 17.8% – 46.4% (median 30.3%, 90% interval)** — interval width 28.5%, within the acceptable width.
-Model-averaging alternative (linear pool): 18.6% – 46.2% (median 30.4%, 90% interval).
+**P(target resolves YES): 16.9% – 44.8% (median 28.9%, 90% interval)** — interval width 27.9%, within the acceptable width.
+Model-averaging alternative (linear pool): 17.6% – 44.6% (median 29.1%, 90% interval).
 Method: Weighted logarithmic pooling of estimator families (weights = declared base × walk-forward skill, Dirichlet-perturbed), then Bayesian log-likelihood-ratio updates from adjustment families; 20000 seeded Monte Carlo draws (seed 3636159153).
 
 ## Paper decision
@@ -13,27 +13,27 @@ Method: Weighted logarithmic pooling of estimator families (weights = declared b
 
 | Check | Passed | Detail |
 | --- | --- | --- |
-| interval_width | yes | width 0.285 vs acceptable 0.350 |
+| interval_width | yes | width 0.279 vs acceptable 0.350 |
 | decision_deadline | yes | as_of 2026-12-18T10:46:42+00:00 vs deadline 2026-12-18T21:00:00+00:00 |
 | same_event | **no** | market closes 2026-12-18T22:00:00+00:00 vs target resolution 2026-12-31T23:00:00+00:00; market strike 3.499 ≠ target threshold 3.5; The Kalshi market resolves on December 18, 2026 at 5:00 PM EST, whereas the target resolves on December 31, 2026—a 13-day difference.; The Kalshi market uses the Pyth NATGAS feed as its settlement source, whereas the target uses the EIA Henry Hub spot price series NG.RNGWHHD.D.; The Kalshi threshold is 3.499 USD/MMBtu (strictly above), whereas the target threshold is 3.50 USD/MMBtu—a minor but nonzero difference. |
 | market_open | yes | closes 2026-12-18T22:00:00+00:00 |
-| edge_after_costs | yes | best conservative edge 0.1575 vs required 0.03 |
+| edge_after_costs | yes | best conservative edge 0.1483 vs required 0.03 |
 | demonstrated_skill | **no** | no non-market estimator beats the base rate out of sample; ThesisLab does not trade against a market on unproven models: market_model BSS -0.341 |
 
 ## Analyst summary (model-written, every number checked against computed facts)
-The probability that the EIA Henry Hub natural gas spot price exceeds $3.50/MMBtu on December 31, 2026 is estimated at roughly 18%–46% (median ~30%). Current spot is $3.29 with annualized volatility of ~1.24 and a horizon of ~407 hours. Historical analogues show 72 of 187 windows meeting the condition (effective n 11). Physical constraints are bearish: HDD anomaly is −25% and storage surplus is +6.2% vs. the 5-year average. The related Kalshi contract (KXNATGASW-26DEC1817-T3.499) is not the same event due to differing resolution dates, price feeds, and thresholds. No position is recommended because no non-market estimator beats the base rate out of sample (market model BSS −0.341).
+The probability that the EIA Henry Hub spot price exceeds $3.50/MMBtu on December 31, 2026 is estimated at roughly 17%–45% (median ~29%). The spot price currently sits at $3.29 with annualised volatility of ~1.24 and only ~407 hours to resolution. Historical analogues (72 of 187 windows met the condition) anchor the estimate at ~38%, while the market model yields ~41%. Physical constraints are bearish: heating-degree-day anomaly is −25% and storage is +6.2% above the five-year average (E10, E11). The Kalshi contract (mid $0.005) is not the same event—it resolves 13 days earlier, uses a different feed, and a slightly different strike. No position is recommended because no non-market model beats the base rate out of sample.
 
-The root scenario encompasses all simulated states, yielding a 90% credible interval of 17.8%–46.4% (median 30.3%) for the price exceeding $3.50. This blends the market model (weight 0.389, point probability ~41.0%) with historical analogues (weight 0.611, median ~38.4%), adjusted downward by bearish physical constraints (log-LR −0.41).
+The root node encompasses all simulated states and produces a 90% credible interval of 16.9%–44.8% (median 28.95%). This blends the historical-analogues family (weight 0.611) and the market model (weight 0.389), adjusted by physical-constraints and company/industry log-likelihood ratios.
 
-The low historical-analogue branch (1/3 probability) represents outcomes where historical patterns most unfavorable to price appreciation apply. The probability range narrows to 15.1%–29.8% (median ~22.7%), reflecting periods where similar spot-to-strike gaps and volatility regimes rarely produced an upside breach.
+The low historical-analogues branch (one-third weight) reflects periods where fewer analogous windows breached the threshold. The probability range narrows to 14.3%–28.6% (median ~21.6%), representing a scenario where current bearish fundamentals—warm weather (E9, E11) and above-average storage (E10)—persist through year-end.
 
-The base historical-analogue branch (1/3 probability) represents the central historical tendency. The range is 24.2%–37.4% (median ~30.3%), closely matching the overall median and reflecting typical seasonal and volatility conditions.
+The base historical-analogues branch (one-third weight) uses the central estimate from 72/187 historical windows meeting the condition. The range is 23.0%–36.0% (median ~29.0%), reflecting a continuation of mixed signals: some cold-weather support (E11, E12) offset by storage overhang (E10).
 
-The high historical-analogue branch (1/3 probability) captures scenarios where historical analogues most favorable to price appreciation apply. The range widens to 30.6%–51.2% (median ~39.3%), reflecting episodes of tighter supply, colder weather, or demand shocks that pushed prices above comparable thresholds.
+The high historical-analogues branch (one-third weight) represents scenarios where colder weather materialises more forcefully. The range widens to 29.3%–49.7% (median ~37.8%). This aligns with evidence E11 (colder forecasts providing upward support) and E12 (signs of recovery and demand growth in the heating season).
 
-The strongest bearish signals come from physical constraints: the weighted NOAA heating-degree-day anomaly stands at −25% (evidence from family physical_constraints, log-LR −0.41), indicating substantially warmer-than-normal conditions that suppress heating demand. Storage is +6.2% above the 5-year average, further easing supply-side pressure. Evidence E2 (grade B) confirms that spot prices are more responsive to fundamentals when storage is low—the current surplus works against a price spike. Additionally, the market model's walk-forward Brier Skill Score is −0.341 over 150 cases (53 positives), meaning it underperforms the expanding-window base rate out of sample, providing no demonstrated forecasting edge. The Kalshi market prices YES at only $0.01 (mid $0.005), suggesting the market assigns very low probability to breaching $3.499 by December 18.
+The strongest opposing evidence comes from current physical conditions and near-term market dynamics. Evidence E9 notes a sell-off driven by abundant supplies and warm temperatures. Evidence E10 highlights above-normal U.S. storage levels weighing on prices (+6.2% above the five-year average per the physical-constraints family). The HDD anomaly stands at −25%, indicating significantly warmer-than-normal conditions that suppress heating demand. Additionally, the walk-forward test shows the market model has a Brier skill score of −0.341 over 150 cases, meaning it underperforms a simple expanding-window base rate—providing no demonstrated forecasting edge.
 
-The view would shift bullish if: (1) the weighted HDD anomaly turns positive (invalidation condition I3, current −25%, threshold >0%), signaling a return to colder-than-normal weather that would boost heating demand; (2) the spot price moves materially toward the $3.50 strike—the market model alone would match the Kalshi mid only if spot fell below ~$1.76 (I1), which is extremely unlikely, so upward spot movement toward $3.50 would narrow the gap; (3) the Kalshi YES bid rises above ~0.46 (I2), indicating the market is repricing toward the model range; or (4) storage surplus reverses to a deficit versus the 5-year average, which per evidence E2 would make spot prices more responsive to bullish fundamentals. Any combination of a cold snap plus storage draws could meaningfully raise the probability above the current 30% median.
+Three specific observations (invalidation conditions) would materially change the view: (I3) If the weighted NOAA heating-degree-day anomaly flips from the current −25% to above 0%, signalling a genuine cold snap that would boost demand and tighten supply. (I2) If the Kalshi YES bid rises above ~0.448, indicating the market is pricing the event much higher than our model upper bound and the model-market gap has reversed. (I1) If the spot price drops below ~$1.76, the market model alone would match the near-zero market mid. More broadly, a substantial drawdown in storage inventories below the five-year average or a sustained cold front through late December would shift the probability range materially upward.
 
 ## Target definition
 | Field | Value |
@@ -59,8 +59,8 @@ Competing hypotheses: Storage 6% above the five-year average absorbs the weather
 | historical_analogues | estimator | used | 0.611 | 18.3% – 63.5% (median 38.4%, 90% interval) | 72 of 187 historical windows met the condition (effective n 11.0) | Beta-Jeffreys posterior on the frequency of the same relative move over the same horizon (overlapping windows, effective n = n/steps) restricted to the same calendar months |
 | funding_liquidity | adjustment | not_applicable | — | — | no perpetual venues supplied | — |
 | physical_constraints | adjustment | used | — | log LR -0.406 (range -0.608…-0.203) | HDD anomaly -25.0%; storage vs 5-yr avg +6.2% | log LR = 0.25·(HDD anomaly/10%) − 0.2·(storage surplus/5%), capped at ±ln 1.5; range 0.5×–1.5× of the point effect (judgmental coefficients, no walk-forward) |
-| literature | adjustment | unavailable | — | — | 4 evidence item(s) extracted but none graded above D with a direction | — |
-| company_industry | adjustment | not_applicable | — | — | no relevant evidence extracted | — |
+| literature | adjustment | unavailable | — | — | 8 evidence item(s) extracted but none graded above D with a direction | — |
+| company_industry | adjustment | used | — | log LR -0.064 (range -0.096…-0.032) | 4 directional evidence item(s) from E9, E10, E11, E12 | Σ graded log LRs with geometric discount 0.5^rank for correlated studies, capped at ±0.5 |
 | prior | estimator | not_applicable | 0.000 | — | no prior supplied | — |
 
 ### Data inputs and provenance
@@ -91,39 +91,58 @@ Competing hypotheses: Storage 6% above the five-year average absorbs the weather
 | E2 | literature | B | neutral | causal / time_series_econometric | Underground natural gas storage levels have a significant impact on price dynamics, with spot prices more responsive to fundamentals when storage is low. | “They concluded that spot prices were more responsive to economic fundamentals when storage was low, and that the level of underground natural gas storage had a significant impact on the relationship between spot and future prices.” | Stochastic Path-Dependent Volatility Models for Price-Storage Dynamics in Natural Gas Markets and Discrete-Time Swing Option Pricing (2024) https://arxiv.org/abs/2406.16400v2 [full_text] |
 | E3 | literature | C | neutral | descriptive / structural_model | The proposed stochastic path-dependent volatility model incorporates mean-reversion in log-prices and path-dependent volatility driven by storage dynamics, capturing price-storage interplay in natural gas markets. | “A possible mean-reverting behaviour is embedded into the log-price if λ > 0.” | Stochastic Path-Dependent Volatility Models for Price-Storage Dynamics in Natural Gas Markets and Discrete-Time Swing Option Pricing (2024) https://arxiv.org/abs/2406.16400v2 [full_text] |
 | E4 | literature | C | neutral | descriptive / descriptive_statistics | U.S. natural gas prices have been on an upward trend with crude oil prices but with considerably independent movements, and the relationship is conditioned by weather, seasonality, storage, and Gulf of Mexico production shut-ins. | “U.S. natural gas prices have been on an upward trend with crude oil prices but with considerably independent movements. Natural gas analysts generally rely on weather and inventories as main drivers of natural gas prices.” | Stochastic Path-Dependent Volatility Models for Price-Storage Dynamics in Natural Gas Markets and Discrete-Time Swing Option Pricing (2024) https://arxiv.org/abs/2406.16400v2 [full_text] |
+| E5 | literature | C | neutral | descriptive / descriptive_statistics | Natural gas price first differences exhibit very heavy tails (tail index τ ≈ 2.26 for Day-Ahead, 2.86 for Month-Ahead), indicating that the second moment hardly exists and standard least-squares methods are unreliable. | “The tail-index estimate of the Day-Ahead time series is particularly low, with a value merely larger than 2. This indicates that the second moment hardly exists. Therefore standard least-squares methods likely lead to unreliable results due to the considerable inﬂuence of particular observations.” | Distributional Modeling and Forecasting of Natural Gas Prices (2020) https://arxiv.org/abs/2010.06227v2 [full_text] |
+| E6 | literature | B | neutral | predictive_correlation / time_series_econometric | The proposed state-space models with skewed heavy-tailed distributions achieve a 13% (Day-Ahead) and 9% (Month-Ahead) reduction in out-of-sample CRPS compared to the best benchmark, mainly due to adequate modeling of volatility and heavy tails. | “The proposed Day-Ahead (Month-Ahead) model leads to a 13% (9%) reduction in out-of-sample continuous ranked probability score (CRPS) compared to the best performing benchmark model, mainly due to adequate modeling of the volatility and heavy tails.” | Distributional Modeling and Forecasting of Natural Gas Prices (2020) https://arxiv.org/abs/2010.06227v2 [full_text] |
+| E7 | literature | C | neutral | descriptive / descriptive_statistics | Both Day-Ahead and Month-Ahead natural gas price series exhibit conditional heteroscedasticity, asymmetric behavior in differences, and volatility clustering. | “Extensive descriptive data analysis shows that both time series feature heavy tails, conditional heteroscedasticity, and show asymmetric behavior in their diﬀerences.” | Distributional Modeling and Forecasting of Natural Gas Prices (2020) https://arxiv.org/abs/2010.06227v2 [full_text] |
+| E8 | literature | D | neutral | descriptive / time_series_econometric | Fundamental factors like demand, supply, and weather have become increasingly important determinants of natural gas prices, while the impact of oil has declined from 2001 to 2018. | _not verified — not presented as sourced fact_ | Distributional Modeling and Forecasting of Natural Gas Prices (2020) https://arxiv.org/abs/2010.06227v2 [full_text] |
+| E9 | company_industry | C | opposes | descriptive / none | Natural gas prices are experiencing a sell-off driven by abundant supplies and warm temperatures, which pressures prices downward. | “Nat-Gas Prices Plummet on Abundant Supplies and Warm US Temps (Barchart.com, 2026-12-17)” | Industry news headlines for "US natural gas prices cold weather storage December 2026" (8 articles) (2026) https://app.glasser.ai/runs/a738c02d-c8f8-4800-9e67-d3861aa258fb [summary] |
+| E10 | company_industry | C | opposes | descriptive / none | Above-normal US storage levels are weighing on natural gas prices, creating a storage overhang. | “Above-Normal US Storage Weighs on Nat-Gas Prices (Barchart.com, 2026-12-16)” | Industry news headlines for "US natural gas prices cold weather storage December 2026" (8 articles) (2026) https://app.glasser.ai/runs/a738c02d-c8f8-4800-9e67-d3861aa258fb [summary] |
+| E11 | company_industry | C | supports | descriptive / none | Colder US weather forecasts are providing some upward support to natural gas prices. | “Colder US Weather Forecasts Boost Nat-Gas Prices (Barchart.com, 2026-12-17)” | Industry news headlines for "US natural gas prices cold weather storage December 2026" (8 articles) (2026) https://app.glasser.ai/runs/a738c02d-c8f8-4800-9e67-d3861aa258fb [summary] |
+| E12 | company_industry | C | supports | descriptive / none | Natural gas futures are showing signs of recovery despite the bearish storage overhang, and both supply and demand growth are forecast for the winter heating season. | “Despite Storage Overhang, Natural Gas Futures Show Signs of Life (Natural Gas Intelligence, 2026-12-17)” | Industry news headlines for "US natural gas prices cold weather storage December 2026" (8 articles) (2026) https://app.glasser.ai/runs/a738c02d-c8f8-4800-9e67-d3861aa258fb [summary] |
 
 Interpretation (model, kept separate from the evidence):
 - E1: High volatility and roughness in natural gas prices implies wide distributional tails, meaning the probability of being above or below a given threshold like $3.50 is subject to substantial uncertainty. This informs distributional modeling but does not indicate a directional effect.
 - E2: Storage levels are a key driver of natural gas price dynamics. When storage is low, prices tend to be more sensitive to supply/demand fundamentals, which could push prices higher. This identifies a mechanism relevant to whether Henry Hub exceeds $3.50 but does not predict a specific direction for end-2026.
 - E3: Mean-reversion in log-prices suggests prices tend to revert toward a long-run level, which is relevant for modeling the probability of exceeding a threshold at a future date. However, the paper does not estimate or report what that mean-reversion level is for Henry Hub.
 - E4: This identifies the key fundamental drivers (oil prices, weather, storage, seasonality) of U.S. natural gas prices. These drivers determine whether Henry Hub will be above $3.50 at end-2026, but the paper provides no forecasts of these drivers.
+- E5: Heavy-tailed distributions in natural gas prices imply that extreme price movements are more likely than a normal distribution would suggest, which is relevant for modeling the probability of exceeding a specific threshold like $3.50/MMBtu.
+- E6: Demonstrates that probabilistic models capturing volatility clustering and heavy tails significantly improve natural gas price forecasting, which is relevant methodology for assessing the probability distribution of future gas prices at any threshold.
+- E7: Volatility clustering and asymmetric effects are important distributional features to account for when modeling the probability that gas prices exceed a given threshold at a future date.
+- E8: Suggests that for forecasting whether Henry Hub gas exceeds $3.50/MMBtu in Dec 2026, fundamental supply-demand factors and weather are more important drivers than oil price co-movement.
+- E9: Plummeting prices due to abundant supplies and warm temperatures suggest downward pressure on Henry Hub prices, reducing the probability of exceeding $3.50/MMBtu by Dec 31.
+- E10: A storage overhang implies bearish supply fundamentals, which would tend to keep prices suppressed and reduce the likelihood of Henry Hub exceeding $3.50/MMBtu.
+- E11: Colder weather forecasts could increase heating demand and push prices higher, supporting the possibility of reaching $3.50/MMBtu, but conflicting headlines suggest the effect may be limited.
+- E12: Signs of life in futures and forecast demand growth offer some bullish counterbalance, but the persistent storage overhang theme across multiple headlines suggests bearish fundamentals dominate.
 
-**Strongest opposing evidence:** none identified
+**Strongest opposing evidence:** E11, E12
 
 ## Scenario tree
-- **S1 all simulated states** — branch probability 100.0%; P(event) 17.8% – 46.4% (median 30.3%, 90% interval); condition: unconditional posterior
-  - **S1.1 low historical analogues** — branch probability 33.3%; P(event) 15.1% – 29.8% (median 22.7%, 90% interval); condition: historical_analogues draw in its lowest tercile
-  - **S1.2 base historical analogues** — branch probability 33.3%; P(event) 24.2% – 37.4% (median 30.3%, 90% interval); condition: historical_analogues draw in its middle tercile
-  - **S1.3 high historical analogues** — branch probability 33.3%; P(event) 30.6% – 51.2% (median 39.3%, 90% interval); condition: historical_analogues draw in its highest tercile
+- **S1 all simulated states** — branch probability 100.0%; P(event) 16.9% – 44.8% (median 28.9%, 90% interval); condition: unconditional posterior
+  - **S1.1 low historical analogues** — branch probability 33.3%; P(event) 14.3% – 28.5% (median 21.6%, 90% interval); condition: historical_analogues draw in its lowest tercile
+  - **S1.2 base historical analogues** — branch probability 33.3%; P(event) 23.0% – 36.0% (median 28.9%, 90% interval); condition: historical_analogues draw in its middle tercile
+  - **S1.3 high historical analogues** — branch probability 33.3%; P(event) 29.3% – 49.7% (median 37.8%, 90% interval); condition: historical_analogues draw in its highest tercile
 
 ## Ablation (remove one family at a time)
 | Removed | Median | Interval | Width | Δ width | Decision | Changed |
 | --- | --- | --- | --- | --- | --- | --- |
-| market_model | 29.1% | 12.8%–53.9% | 41.2% | +12.6% | no_position | no |
-| historical_analogues | 31.5% | 21.3%–44.1% | 22.8% | -5.8% | no_position | no |
-| physical_constraints | 39.6% | 25.1%–55.6% | 30.6% | +2.1% | no_position | no |
+| market_model | 27.8% | 12.1%–52.2% | 40.2% | +12.3% | no_position | no |
+| historical_analogues | 30.2% | 20.2%–42.6% | 22.3% | -5.5% | no_position | no |
+| physical_constraints | 38.1% | 23.8%–54.2% | 30.5% | +2.6% | no_position | no |
+| company_industry | 30.4% | 17.8%–46.4% | 28.6% | +0.7% | no_position | no |
 
 ## Sensitivity
 | Parameter | Change | Median | Interval |
 | --- | --- | --- | --- |
-| weight[market_model] | ×0.5 | 30.1% | 15.9%–49.3% |
-| weight[market_model] | ×2 | 30.8% | 19.8%–44.1% |
-| weight[historical_analogues] | ×0.5 | 30.8% | 19.8%–44.1% |
-| weight[historical_analogues] | ×2 | 30.1% | 15.9%–49.3% |
-| log_lr[physical_constraints] | ×0 | 39.6% | 25.1%–55.6% |
-| log_lr[physical_constraints] | ×2 | 22.4% | 11.8%–38.2% |
-| market_model volatility | ×0.75 | 30.4% | 17.8%–46.5% |
-| market_model volatility | ×1.25 | 30.2% | 17.7%–46.2% |
+| weight[market_model] | ×0.5 | 28.8% | 15.0%–47.6% |
+| weight[market_model] | ×2 | 29.4% | 18.8%–42.5% |
+| weight[historical_analogues] | ×0.5 | 29.4% | 18.8%–42.5% |
+| weight[historical_analogues] | ×2 | 28.8% | 15.0%–47.6% |
+| log_lr[physical_constraints] | ×0 | 38.1% | 23.8%–54.2% |
+| log_lr[physical_constraints] | ×2 | 21.3% | 11.1%–36.7% |
+| log_lr[company_industry] | ×0 | 30.4% | 17.8%–46.4% |
+| log_lr[company_industry] | ×2 | 27.8% | 16.0%–43.1% |
+| market_model volatility | ×0.75 | 29.1% | 16.9%–44.9% |
+| market_model volatility | ×1.25 | 28.9% | 16.8%–44.6% |
 
 ## Market vs model
 | Field | Value |
@@ -132,11 +151,11 @@ Interpretation (model, kept separate from the evidence):
 | Same event as the target | **no** — market closes 2026-12-18T22:00:00+00:00 vs target resolution 2026-12-31T23:00:00+00:00; market strike 3.499 ≠ target threshold 3.5; The Kalshi market resolves on December 18, 2026 at 5:00 PM EST, whereas the target resolves on December 31, 2026—a 13-day difference.; The Kalshi market uses the Pyth NATGAS feed as its settlement source, whereas the target uses the EIA Henry Hub spot price series NG.RNGWHHD.D.; The Kalshi threshold is 3.499 USD/MMBtu (strictly above), whereas the target threshold is 3.50 USD/MMBtu—a minor but nonzero difference. |
 | YES bid / ask / mid / last | 0.0000 / 0.0100 / 0.0050 / 0.0100 |
 | Depth at best ask | 200.00 |
-| Model lower / median / upper | 0.1782 / 0.3028 / 0.4635 |
+| Model lower / median / upper | 0.1690 / 0.2895 / 0.4476 |
 | Fees per contract (YES / NO) | 0.0007 / 0.0000 |
 | Slippage | 0.0100 |
 | All-in cost YES / NO | 0.0207 / n/a |
-| Conservative edge YES / NO | +0.1575 / n/a |
+| Conservative edge YES / NO | +0.1483 / n/a |
 | Quote provenance | kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets/KXNATGASW-26DEC1817-T3.499 · KXNATGASW-26DEC1817-T3.499 · source ts 2026-12-11T22:00:02.632802Z · retrieved 2026-12-18T10:46:49.504145Z · fixture kalshi/market_KXNATGASW-26DEC1817-T3.499.json |
 
 Settlement terms: _If the close price of the 1-minute candlestick for natural gas on December 18, 2026 at 5:00 PM EST is above 3.499 USD/MMBtu, then the market resolves to Yes. The settlement value is rounded to the nearest 3 decimal places. When confirming the settlement value, note the close price for the 1-minute candlestick at a given time is the price at the end of the immediately preceding one-minute interval. For example, the candlestick timestamped 4:59 PM reflects trading during 4:59:00 PM to 4:59:59 PM and closes at 5:00:00 PM. If no data is published by the specified source agency for the specified ti_
@@ -149,8 +168,9 @@ Settlement terms: _If the close price of the 1-minute candlestick for natural ga
 | M3 | model | `P(S_T > K) = Φ((ln(S₀/K) + (μ − σ²/2)τ) / (σ√τ))` | lognormal price model; σ from EWMA(0.94), μ = 0.25 × trailing 30-period drift | — | — |
 | M4 | model | `p ~ Beta(k_eff + ½, n_eff − k_eff + ½), n_eff = n / h` | base rate of the same relative move over the same horizon | — | — |
 | M5 | model | `ℓ_phys = 0.25·(ΔHDD%/10) − 0.20·(storage surplus%/5), \|ℓ\| ≤ ln 1.5` | weather-driven demand and storage tightness (sign flips for downside targets) | — | — |
-| M6 | model | `f* = (p − c)/(1 − c), f = min(k·f*, f_max)` | fractional Kelly at the conservative probability bound | — | — |
-| M7 | model | `CE = u⁻¹(p·u(W + n(1−c)) + (1−p)·u(W − n·c)) − W, u CRRA(γ)` | expected-utility check | — | — |
+| M6 | model | `ℓ_lit = Σ_r 0.5^r·sign·g(grade)·rel, \|ℓ_lit\| ≤ 0.5` | graded evidence: A 0.20, B 0.12, C 0.05, D 0; relevance weights 1/0.6/0.3 | — | — |
+| M7 | model | `f* = (p − c)/(1 − c), f = min(k·f*, f_max)` | fractional Kelly at the conservative probability bound | — | — |
+| M8 | model | `CE = u⁻¹(p·u(W + n(1−c)) + (1−p)·u(W − n·c)) − W, u CRRA(γ)` | expected-utility check | — | — |
 | Q1 | extracted | `dS(t) = (µ(t) − λS(t))dt + σ(t)dW(t), σ(t) = f(t, X(t), h((S)_t) + S(t) − S(0))` | The log-price S(t) follows mean-reverting dynamics with drift depending on a mean-reversion parameter λ and stochastic path-dependent volatility σ(t) that depends on time, a storage deviation process X(t), and a path-dependent function h of past log-prices. | arxiv:2406.16400v2 | yes |
 | Q2 | extracted | `S^α_t := ∫_0^t k_α(t, u) S(u) du 1_{t>0} + S(0) 1_{t=0}` | A weighted moving average of past log-prices using an α-parameterized power-law kernel, which introduces path-dependence and captures both short and long memory in price dynamics. | arxiv:2406.16400v2 | **no** |
 | Q3 | extracted | `h(S_t) := (1 − α) ∫_0^t (S(u) − S(t)) / (t^{1−α}(t − u)^α) du` | The relative log-price level function that measures how far the current log-price is from its weighted historical average, serving as the source of path-dependence in the volatility model. | arxiv:2406.16400v2 | **no** |
@@ -165,6 +185,12 @@ Settlement terms: _If the close price of the 1-minute candlestick for natural ga
 - **A7** (extracted, arxiv:2406.16400v2): Log-price follows mean-reverting dynamics with path-dependent volatility
 - **A8** (extracted, arxiv:2406.16400v2): Storage dynamics and price volatility are interlinked
 - **A9** (extracted, arxiv:2406.16400v2): Multiple fundamental factors jointly determine natural gas prices
+- **A10** (extracted, arxiv:2010.06227v2): Generalized student-t distribution fitted to differenced time series
+- **A11** (extracted, arxiv:2010.06227v2): State-space model with skewed heavy-tailed error distributions
+- **A12** (extracted, arxiv:2010.06227v2): Inclusion of temperature, storage levels, EUA prices, oil, coal, and electricity prices as regressors
+- **A13** (extracted, arxiv:2010.06227v2): Dynamic model averaging framework from cited study
+- **A14** (extracted, glasser:a738c02d-c8f8-4800-9e67-d3861aa258fb:headlines): Colder weather materializes as forecast
+- **A15** (extracted, glasser:a738c02d-c8f8-4800-9e67-d3861aa258fb:headlines): Demand growth materializes sufficiently to offset supply growth
 
 ## Limitations
 - 5 document(s) had metadata only (no abstract or text) and were not used as evidence: Natural Gas Price Elasticities and Optimal Cost Recovery Under Consumer Heteroge; The Allocative Cost of Price Ceilings in the U.S. Residential Market for Natural; Responses to Extreme Price Changes: Evidence from the Residential Demand for Nat
@@ -174,7 +200,7 @@ Settlement terms: _If the close price of the 1-minute candlestick for natural ga
 | Id | Condition | Metric | Rule | Current |
 | --- | --- | --- | --- | --- |
 | I1 | Spot crosses the level at which the market model alone matches the market mid probability (0.005). | NG.RNGWHHD.D price | < 1.7573 | 3.2900 |
-| I2 | Market YES ask falls below the model's lower bound minus costs, or YES bid rises above the upper bound: the model–market gap that motivates the view has changed sign. | kalshi KXNATGASW-26DEC1817-T3.499 yes_bid | > 0.4635 | 0.0000 |
+| I2 | Market YES ask falls below the model's lower bound minus costs, or YES bid rises above the upper bound: the model–market gap that motivates the view has changed sign. | kalshi KXNATGASW-26DEC1817-T3.499 yes_bid | > 0.4476 | 0.0000 |
 | I3 | The weighted NOAA heating-degree-day anomaly changes sign on the next forecast update. | weighted HDD anomaly (%) | > 0.0000 | -25.0000 |
 
 ## Monitoring triggers
@@ -190,9 +216,9 @@ Settlement terms: _If the close price of the 1-minute candlestick for natural ga
 | --- | --- |
 | Forecast id | `tl-529b1c4a9110ed3ca42a` |
 | Issued / resolves | 2026-12-18T10:46:42Z → 2026-12-31T23:00:00Z |
-| Range / scoring probability | 17.8%–46.4% / 0.3028 |
+| Range / scoring probability | 16.9%–44.8% / 0.2895 |
 | Market probability at issue | 0.0050 |
-| Model version / evidence hash | thesislab-model-2026.12.18 / `68e962934e2b24a3…` |
+| Model version / evidence hash | thesislab-model-2026.12.18 / `46188f779f12ca26…` |
 
 ## Sources
 | Source | Resource | Status | Retrieved | Detail |
@@ -209,7 +235,7 @@ Settlement terms: _If the close price of the 1-minute candlestick for natural ga
 | central_bank_research | feed:nyfed_lse | FIXTURE | 2026-12-18T10:47:02.480897Z | https://libertystreeteconomics.newyorkfed.org/feed/ |
 | eia | series:NG.RNGWHHD.D:len=2500 | FIXTURE | 2026-12-18T10:46:49.827699Z | https://api.eia.gov/v2/seriesid/NG.RNGWHHD.D?api_key=[REDACTED]&length=2500 |
 | eia | storage:weekly:lower48 | FIXTURE | 2026-12-18T10:46:49.573498Z | https://ir.eia.gov/ngs/wngsr.json |
-| glasser | news:US natural gas prices cold weather storage December 2026:limit=8 | UNAVAILABLE | n/a | no fixture recorded for this resource (data mode: fixture) |
+| glasser | serper_news:US natural gas prices cold weather storage December 2026 | FIXTURE | 2026-12-18T10:56:07.598695Z | https://api.glasser.ai/v1/runs |
 | kalshi | market:KXNATGASW-26DEC1817-T3.499 | FIXTURE | 2026-12-18T10:46:49.504145Z | https://api.elections.kalshi.com/trade-api/v2/markets/KXNATGASW-26DEC1817-T3.499 |
 | nber | search:natural gas price weather heating degree days natural gas storage surprise price:rows=5 | FIXTURE | 2026-12-18T10:46:51.292285Z | https://api.crossref.org/works?filter=prefix:10.3386&query=natural+gas+price+weather+heating+degree+days+natural+gas+storage+surprise+price&rows=5&select=DOI,title,abstract,published,issued,author,URL |
 | ncei | normals-daily:USW00013739 | FIXTURE | 2026-12-18T10:46:50.087035Z | https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-daily-1991-2020&stations=USW00013739&startDate=2010-01-01&endDate=2010-12-31&dataTypes=DLY-HTDD-NORMAL,DLY-TAVG-NORMAL&format=json |
@@ -228,19 +254,19 @@ Settlement terms: _If the close price of the 1-minute candlestick for natural ga
 
 ## Notices
 - ⚠️ **feed_unparseable**: ECB working papers: ECB working papers feed is not valid XML: not well-formed (invalid token): line 7, column 299
-- ⚠️ **extraction_unavailable**: evidence extraction unavailable for arxiv:2010.06227v2
-- ⚠️ **extraction_unavailable**: evidence extraction unavailable for arxiv:2503.21666v1
+- ℹ️ **passage_unverified**: E8: the model's quoted passage was not found verbatim in arxiv:2010.06227v2; graded D and not presented as sourced fact
 - ⚠️ **stale_price**: latest NG.RNGWHHD.D observation is 82.8 h old at as_of
 
 ## Run metadata
-- Request `the-54e3b21cfcb14a0e8953` · thesislab 0.1.0 · schema thesislab.v1
-- As of 2026-12-18T10:46:42Z · started 2026-12-18T10:50:48.374393Z · 79 ms
-- Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=5, unavailable=2)
-- Code `f5bcb07bc0b3-dirty` · config `ab2b91f7f25b70ca` · input sha256 `d8bb62b1db184b32…`
+- Request `the-203b067bda1b4323b3ed` · thesislab 0.1.0 · schema thesislab.v1
+- As of 2026-12-18T10:46:42Z · started 2026-12-18T10:57:23.647871Z · 87 ms
+- Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=8)
+- Code `7067ba3555ae-dirty` · config `856835e37f6d0fbd` · input sha256 `d8bb62b1db184b32…`
 - Simulation seed `3636159153`
-  - inference `thesislab.dossier_narrative` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:49:54.373436Z
-  - inference `thesislab.extract_evidence` → unavailable (us.anthropic.claude-opus-4-6-v1); note: no recorded fixture for this exact input (inference mode: fixture)
-  - inference `thesislab.extract_evidence` → unavailable (us.anthropic.claude-opus-4-6-v1); note: no recorded fixture for this exact input (inference mode: fixture)
+  - inference `thesislab.dossier_narrative` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:57:23.070997Z
+  - inference `thesislab.extract_evidence` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:57:00.808566Z
+  - inference `thesislab.extract_evidence` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:57:06.728783Z
+  - inference `thesislab.extract_evidence` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:56:52.564833Z
   - inference `thesislab.extract_evidence` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:49:15.800959Z
   - inference `thesislab.extract_evidence` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:49:14.684081Z
   - inference `thesislab.extract_evidence` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:49:37.522168Z

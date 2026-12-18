@@ -77,9 +77,9 @@ _None computable from the available families._
 - ⛔ **insufficient_evidence**: No estimator family could produce a probability from the allowed sources; ThesisLab does not guess. Allow more source families or supply an observable or a market.
 
 ## Run metadata
-- Request `the-a0393749cac746ef8d6d` · thesislab 0.1.0 · schema thesislab.v1
-- As of 2026-12-18T10:46:42Z · started 2026-12-18T10:50:48.508325Z · 3 ms
+- Request `the-1e5c85ee7487444b9c3a` · thesislab 0.1.0 · schema thesislab.v1
+- As of 2026-12-18T10:46:42Z · started 2026-12-18T10:57:23.801364Z · 3 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=1)
-- Code `f5bcb07bc0b3-dirty` · config `ab2b91f7f25b70ca` · input sha256 `7e167580442a4b05…`
+- Code `7067ba3555ae-dirty` · config `856835e37f6d0fbd` · input sha256 `7e167580442a4b05…`
 - Simulation seed `2115401088`
   - inference `thesislab.frame_question` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:50:06.410534Z

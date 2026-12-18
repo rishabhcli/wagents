@@ -4,6 +4,7 @@ ablation/sensitivity/scenarios → market comparison → paper decision → doss
 from __future__ import annotations
 
 import math
+import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -33,8 +34,8 @@ from thesislab.model.decision import (
     kalshi_fee,
     size_position,
 )
-from thesislab.model.stats import compare, effective_threshold, sigmoid
-from thesislab.model.walkforward import WalkForwardResult, walk_forward_macro, walk_forward_market
+from thesislab.model.stats import compare, effective_threshold, mean_scores, sigmoid
+from thesislab.model.walkforward import WalkForwardResult, paired_brier_se, walk_forward_macro, walk_forward_market
 from thesislab.prompts import (
     ExtractionOutput,
     FrameOutput,
@@ -157,9 +158,10 @@ class Pipeline:
             sensitivity_rows = self._sensitivity(estimators, adjustments, weights)
             scenario_nodes = self._scenarios(posterior)
         self._model_assumptions_and_equations()
-        invalidation = self._invalidation(posterior, comparison)
+        invalidation = self._invalidation(posterior, comparison, decision)
         triggers = self._triggers(comparison)
         status = self._status(posterior)
+        opposing = self._opposing(adjustments, posterior)
         response_core = {
             "prob_range": prob_range,
             "comparison": comparison,
@@ -167,6 +169,7 @@ class Pipeline:
             "scenarios": scenario_nodes,
             "ablation": ablation_rows,
             "invalidation": invalidation,
+            "opposing": opposing,
         }
         narrative = self._narrative(response_core, posterior)
         if narrative.text is None and narrative.grounding == "not_applicable" and status is ResultStatus.COMPLETE:
@@ -192,7 +195,7 @@ class Pipeline:
             else None,
             signal_families=self._family_results(),
             evidence=self.evidence,
-            strongest_opposing_evidence=self._opposing(adjustments, posterior),
+            strongest_opposing_evidence=opposing,
             assumptions=self.assumptions,
             equations=self.equations,
             scenario_tree=scenario_nodes,
@@ -502,8 +505,18 @@ class Pipeline:
             grade = fam.grade_evidence(
                 claim.evidence_type, claim.identification, claim.out_of_sample, verified, doc.text_basis
             )
-            llr = fam.evidence_log_lr(grade, claim.direction, claim.relevance)
             eid = f"E{len(self.evidence) + 1}"
+            caveat = None
+            added = _years(claim.claim) - _years(claim.passage) - _years(doc.title)
+            if verified and added:
+                # a claim must not date its finding more precisely than its quoted passage does
+                grade = "D"
+                caveat = (
+                    f"the claim states {', '.join(sorted(added))}, which the quoted passage does not; "
+                    "graded D (no weight) because the period it describes is not established by the source text"
+                )
+                self.ctx.notice("info", "claim_period_unsupported", f"{eid}: {caveat}", [eid])
+            llr = fam.evidence_log_lr(grade, claim.direction, claim.relevance)
             self.evidence.append(
                 EvidenceItem(
                     evidence_id=eid,
@@ -521,6 +534,7 @@ class Pipeline:
                     assumptions=claim.assumptions[:4],
                     limitations=claim.limitations[:4],
                     interpretation=claim.interpretation,
+                    caveat=caveat,
                     provenance=doc.provenance(note=f"claim {i + 1} extracted by model; passage verified={verified}"),
                     inference_source=source,
                 )
@@ -663,11 +677,18 @@ class Pipeline:
         # the diffusion runs from the last observed print, not from as_of (official series publish with a lag)
         horizon_eff = max((self.req.target.resolution_time - last_t).total_seconds() / 3600.0, 0.0)
         self._market_horizon = horizon_eff
-        result = fam.market_model(prices, freq, strike, self.comparator, horizon_eff, self.rng)
+        times = [t for t, _ in pts]
+        ppy = fam.observations_per_year(times, fam.periods_per_year(freq))
+        result = fam.market_model(prices, freq, strike, self.comparator, horizon_eff, self.rng, obs_per_year=ppy)
         age_h = (self.as_of - last_t).total_seconds() / 3600
         inputs = [
             ObservedInput(name="spot", value=last_v, unit=series.unit, provenance=series.provenance_at(last_t, last_v))
         ]
+        result.rationale = (
+            f"spot {last_v:.6g} at the last print ({last_t:%Y-%m-%d %H:%MZ}) vs strike {strike:.6g}; "
+            f"{horizon_eff:.1f} h from that print to resolution ({self.horizon_hours:.1f} h from as_of); "
+            f"annualised vol {result.details['sigma_annual']:.3f}"
+        )
         row = self._row("market_model", "estimator", "used", result.method, result.rationale, inputs=inputs)
         row["details"] = result.details
         if age_h > (2 if freq == "hourly" else 48):
@@ -678,8 +699,7 @@ class Pipeline:
                 [series.series_id],
             )
         try:
-            steps = max(1, round(horizon_eff / (1 if freq == "hourly" else 24)))
-            times = [t for t, _ in pts]
+            steps = max(1, round(horizon_eff * ppy / fam.HOURS_PER_YEAR))
             wf = walk_forward_market(
                 times,
                 prices,
@@ -689,6 +709,7 @@ class Pipeline:
                 steps,
                 horizon_eff,
                 cases=self.req.options.walk_forward_cases,
+                obs_per_year=ppy,
             )
             self.walk_forward["market_model"] = wf
             row["walk_forward"] = wf
@@ -706,15 +727,20 @@ class Pipeline:
             self._skip("historical_analogues", "estimator", "not_applicable", "no observable threshold target")
             return None
         if self._level_target():
-            series = self.g.observable
-            if series is None or not series.ok:
-                raise ValueError("daily history unavailable for analogues")
+            # the same series as the market model (hourly for short horizons), so both start from the same print
+            series, freq = self._price_series()
+            if series is None:
+                raise ValueError("price history unavailable for analogues")
             pts = series.upto(self.as_of)
+            if len(pts) < 25:
+                raise ValueError(f"only {len(pts)} observations at or before as_of")
             prices = [v for _, v in pts]
             times = [t for t, _ in pts]
             strike = effective_threshold(self.threshold, self.comparator, self.req.target.rounding_decimals)
             ratio = strike / prices[-1]
-            steps = max(1, round((self.req.target.resolution_time - times[-1]).total_seconds() / 86400))
+            ppy = fam.observations_per_year(times, fam.periods_per_year(freq))
+            hours = (self.req.target.resolution_time - times[-1]).total_seconds() / 3600
+            steps = max(1, round(hours * ppy / fam.HOURS_PER_YEAR))
             months = None
             if obs.source in ("fred", "eia"):
                 start_month = self.as_of.month
@@ -847,60 +873,59 @@ class Pipeline:
             if not series.ok or series.frequency not in ("daily", "weekly"):
                 continue
             pts = series.upto(self.as_of)
-            drivers = fam.driver_changes(pts)
+            k = sum(1 for t, _ in pts if (t.year, t.month) == ref)
             try:
-                est, pairs = fam.macro_nowcast(
-                    target,
-                    drivers,
-                    ref,
-                    self.comparator,
-                    thr,
-                    self.rng,
-                    expected_obs=4 if series.frequency == "weekly" else 20,
-                )
+                drivers = fam.driver_changes_first_k(pts, k)
+                est, triples = fam.macro_nowcast(target, drivers, ref, self.comparator, thr, self.rng)
             except ValueError as exc:
                 self.limitations.append(f"nowcast with {series.series_id} unavailable: {exc}")
                 continue
-            if len(pairs) < 12:
+            if len(triples) < 12:
+                self.limitations.append(
+                    f"nowcast with {series.series_id} has only {len(triples)} walk-forward case(s); not used"
+                )
                 continue
-            probs = [min(max(p, 1e-4), 1 - 1e-4) for p, _ in pairs]
-            outs = [o for _, o in pairs]
-            from thesislab.model.stats import mean_scores
-
+            probs = [min(max(p, 1e-4), 1 - 1e-4) for p, _, _ in triples]
+            base = [b for _, b, _ in triples]
+            outs = [o for _, _, o in triples]
             b, ll = mean_scores(probs, outs)
-            hist = [1 if compare(v, self.comparator, thr) else 0 for v in changes]
-            base_rate = (sum(hist) + 0.5) / (len(hist) + 1.0)
-            bb, bll = mean_scores([base_rate] * len(outs), outs)
+            bb, bll = mean_scores(base, outs)
+            se, n_eff = paired_brier_se(probs, base, outs, 1)
+            cases = sorted(m for m in target if m < ref)[-len(triples) :]
             nowcast_wf = WalkForwardResult(
                 family="macro_model",
                 n_cases=len(outs),
-                window=f"last {len(outs)} months, nowcast driver {series.series_id} (full-month driver data)",
+                window=f"{cases[0][0]}-{cases[0][1]:02d} → {cases[-1][0]}-{cases[-1][1]:02d} (monthly prints; rolling "
+                f"60-month refit; driver {series.series_id} limited to the first {k} observation(s) of each month, "
+                "as at as_of)",
                 brier=b,
                 log_loss=ll,
-                baseline="full-sample base rate",
+                baseline="expanding-window base rate",
                 baseline_brier=bb,
                 baseline_log_loss=bll,
                 positives=sum(outs),
+                brier_diff_se=se,
+                effective_cases=n_eff,
             )
-            if best_wf is None or nowcast_wf.brier < best_wf.brier:
+            if best_wf is None or nowcast_wf.skill > best_wf.skill:
                 last_t, last_v = pts[-1]
                 best, best_wf = est, nowcast_wf
                 best_inputs = [
                     ObservedInput(
-                        name=f"{series.series_id} change in {ref[0]}-{ref[1]:02d} (month to date)",
+                        name=f"{series.series_id} change in {ref[0]}-{ref[1]:02d} (first {k} observation(s))",
                         value=round(est.details["driver_change"], 4),
                         unit="percent",
-                        provenance=series.provenance_at(last_t, last_v, note="monthly average vs prior month average"),
+                        provenance=series.provenance_at(
+                            last_t,
+                            last_v,
+                            note=f"average of the month's first {k} observation(s) vs prior month average",
+                        ),
                     )
                 ]
-                self.limitations.append(
-                    f"nowcast walk-forward uses full-month {series.series_id} data; in real time the reference month is "
-                    "partial, so out-of-sample skill is somewhat overstated"
-                )
             else:
                 self.limitations.append(
                     f"nowcast with {series.series_id} did not beat the trend model out of sample "
-                    f"(Brier {nowcast_wf.brier:.4f} vs {best_wf.brier:.4f}); trend model kept"
+                    f"(Brier skill {nowcast_wf.skill:+.3f} vs {best_wf.skill:+.3f}); trend model kept"
                 )
         return best, best_wf, best_inputs
 
@@ -953,7 +978,8 @@ class Pipeline:
                 reasons.append("model's rule quotation could not be verified; structural checks only")
         elif self.frame is None:
             reasons.append("rules comparison unavailable (no inference); structural checks only")
-        return ok, "; ".join(reasons) if reasons else "strike, comparator, close time and rules text match the target"
+        cleaned = [r.strip().rstrip(".;").strip() for r in reasons if r.strip()]
+        return ok, "; ".join(cleaned) if cleaned else "strike, comparator, close time and rules text match the target"
 
     def _prediction_market_scale(self) -> float:
         """½ for a market that settles on a different definition; × clip(log10(volume + 1)/4, 0.5, 1.5) for liquidity."""
@@ -1057,8 +1083,23 @@ class Pipeline:
         inputs = []
         errors = []
         for snap in self.g.funding:
-            hist = [r for _, r in snap.history]
-            current = snap.current_rate if snap.current_rate is not None else (hist[-1] if hist else None)
+            # never use an observation made after as_of: history is cut at as_of, and the venue's "current"
+            # rate (which has no timestamp of its own) is used only if it was retrieved within 15 min of as_of
+            history = [(t, r) for t, r in snap.history if t <= self.as_of]
+            hist = [r for _, r in history]
+            retrieved = snap.payload.retrieved_at
+            ctx_fresh = retrieved is not None and retrieved <= self.as_of + timedelta(minutes=15)
+            current: float | None = None
+            ts: datetime | None = None
+            if snap.current_rate is not None and ctx_fresh:
+                current = snap.current_rate
+            elif history:
+                ts, current = history[-1]
+            if history and (self.as_of - history[-1][0]) > timedelta(hours=max(2 * (snap.interval_hours or 8), 24)):
+                self.limitations.append(
+                    f"{snap.venue} {snap.symbol} funding history ends {history[-1][0]:%Y-%m-%d %H:%MZ}, "
+                    f"{(self.as_of - history[-1][0]).total_seconds() / 3600:.0f} h before as_of"
+                )
             if current is None or len(hist) < 10:
                 errors.append(
                     f"{snap.venue} {snap.symbol}: funding {'missing' if current is None else 'history too short'}"
@@ -1070,7 +1111,6 @@ class Pipeline:
             except ValueError as exc:
                 errors.append(f"{snap.venue} {snap.symbol}: {exc}")
                 continue
-            ts = snap.history[-1][0] if snap.history else None
             inputs.append(
                 ObservedInput(
                     name=f"{snap.venue} {snap.symbol} funding rate",
@@ -1268,13 +1308,20 @@ class Pipeline:
             return None
         directional = [e.log_likelihood_ratio for e in items if e.log_likelihood_ratio != 0.0]
         if not directional:
-            self._skip(
-                family,
-                "adjustment",
-                "unavailable",
-                f"{len(items)} evidence item(s) extracted but none graded above D with a direction",
+            neutral = sum(1 for e in items if e.direction == "neutral")
+            result = fam.AdjustmentResult(
+                family=family,
+                log_lr=0.0,
+                log_lr_lo=0.0,
+                log_lr_hi=0.0,
+                method="Σ graded log LRs with geometric discount 0.5^rank for correlated studies, capped at ±0.5",
+                rationale=f"{len(items)} evidence item(s) considered ({neutral} neutral, "
+                f"{len(items) - neutral} directional but grade D or unverified): no update (log LR 0)",
+                details={"items": 0.0},
             )
-            return None
+            row = self._row(family, "adjustment", "used", result.method, result.rationale)
+            self._set_adjustment(row, result)
+            return result
         result = fam.combine_evidence(directional, family)
         row = self._row(
             family,
@@ -1346,6 +1393,10 @@ class Pipeline:
             baseline_log_loss=round(w.baseline_log_loss, 4),
             brier_skill=round(w.skill, 4),
             positives=w.positives,
+            effective_cases=round(w.effective_cases, 1),
+            brier_difference=round(w.brier - w.baseline_brier, 4),
+            brier_difference_se=round(w.brier_diff_se, 4) if math.isfinite(w.brier_diff_se) else None,
+            skill_significant=w.significant,
         )
 
     # ------------------------------------------------------------------------------------------
@@ -1635,20 +1686,26 @@ class Pipeline:
                 f"vs required {d.min_edge}",
             )
         )
-        skilled = {k: w.skill for k, w in self.walk_forward.items()}
-        has_skill = any(v > 0 for v in skilled.values())
+        evaluated = dict(sorted(self.walk_forward.items()))
+        has_skill = any(w.significant for w in evaluated.values())
         detail = (
-            ", ".join(f"{k} BSS {v:+.3f}" for k, v in sorted(skilled.items())) or "no walk-forward evaluation available"
+            ", ".join(
+                f"{k} BSS {w.skill:+.3f} (Brier {w.brier:.4f} vs {w.baseline_brier:.4f}, difference "
+                f"{w.brier - w.baseline_brier:+.4f} ± {w.brier_diff_se:.4f} SE over ~{w.effective_cases:.0f} "
+                f"effective cases; {'significant' if w.significant else 'not significant'})"
+                for k, w in evaluated.items()
+            )
+            or "no walk-forward evaluation available"
         )
         checks.append(
             ConstraintCheck(
                 name="demonstrated_skill",
                 passed=has_skill,
                 detail=(
-                    "a non-market estimator beats the base rate out of sample: "
+                    "a non-market estimator beats the base rate out of sample, beyond noise: "
                     if has_skill
-                    else "no non-market estimator beats the base rate out of sample; ThesisLab does "
-                    "not trade against a market on unproven models: "
+                    else "no non-market estimator beats the base rate out of sample beyond noise (one-sided "
+                    "Diebold–Mariano test at ~95%); ThesisLab does not trade against a market on unproven models: "
                 )
                 + detail,
             )
@@ -1730,8 +1787,10 @@ class Pipeline:
                 "log likelihood ratios of adjustment families",
             ),
             (
-                "wᵢ ∝ w₀ᵢ·clip(1 + BSSᵢ, 0.25, 2), w ~ Dirichlet(60·w)",
-                "weights from declared base weights and walk-forward Brier skill, with weight uncertainty",
+                "wᵢ ∝ w₀ᵢ·clip(1 + 2·BSSᵢ, 0.1, 2)·sᵢ, w ~ Dirichlet(60·w)",
+                "declared base weight × walk-forward Brier-skill multiplier (losses penalised twice as hard as gains "
+                "are rewarded) × market scale sᵢ (prediction markets only: same-event factor × liquidity "
+                "clip(log₁₀(volume+1)/4, 0.5, 1.5)), with Dirichlet weight uncertainty",
             ),
         ]
         used = {k for k, r in self.family_rows.items() if r["status"] == "used"}
@@ -1739,13 +1798,23 @@ class Pipeline:
             model_eqs.append(
                 (
                     "P(S_T > K) = Φ((ln(S₀/K) + (μ − σ²/2)τ) / (σ√τ))",
-                    "lognormal price model; σ from EWMA(0.94), μ = 0.25 × trailing 30-period drift",
+                    "lognormal price model from the last print; σ from EWMA(0.94) annualised at the series' "
+                    "empirical observation rate, μ = 0.25 × trailing 30-period drift, τ in years",
                 )
             )
         if "macro_model" in used:
-            model_eqs.append(
-                ("x_{t+h} ~ N(mean(x_{t−5..t}), σ_ε²·h)", "next print equals the 6-period trend plus noise")
-            )
+            if "nowcast" in str(self.family_rows["macro_model"].get("method", "")):
+                model_eqs.append(
+                    (
+                        "Δy_m = a + b·Δx_m + ε, ε ~ N(0, s²)",
+                        "nowcast: the target's change regressed on the same-month change of a higher-frequency "
+                        "driver; prediction-interval and parameter uncertainty sampled",
+                    )
+                )
+            else:
+                model_eqs.append(
+                    ("x_{t+h} ~ N(mean(x_{t−5..t}), σ_ε²·h)", "next print equals the 6-period trend plus noise")
+                )
         if "historical_analogues" in used:
             model_eqs.append(
                 (
@@ -1785,8 +1854,9 @@ class Pipeline:
             ),
             (
                 "model",
-                "Prediction markets are one prior among several, never ground truth; a market that settles on a "
-                "different definition gets half weight and wider uncertainty and is never traded.",
+                "Prediction markets are one prior among several, never ground truth; a market that resolves at a "
+                "different time is context only, and one that settles on a different definition at the same time "
+                "gets half weight and wider uncertainty; neither is ever traded.",
             ),
             (
                 "model",
@@ -1834,43 +1904,96 @@ class Pipeline:
             ]
         )
 
-    def _invalidation(self, post: Posterior | None, comparison: MarketComparison | None) -> list[InvalidationCondition]:
+    def _invalidation(
+        self, post: Posterior | None, comparison: MarketComparison | None, decision: PaperDecision
+    ) -> list[InvalidationCondition]:
         out: list[InvalidationCondition] = []
+        # only a market that settles on the same event is a meaningful anchor; others are context only
+        same_market = comparison if comparison is not None and comparison.market.same_event else None
         mm = self.family_rows.get("market_model")
         if post is not None and mm and mm["status"] == "used" and self.comparator and self.threshold is not None:
             det = mm.get("details", {})
-            anchor = comparison.market.mid if comparison and comparison.market.mid is not None else 0.5
+            mid = same_market.market.mid if same_market is not None else None
+            anchor = mid if mid is not None and 0 < mid < 1 else 0.5
             ratio = fam.strike_for_probability(
                 det["spot"], det["sigma_annual"], det["mu_annual_shrunk"], det["tau_years"], self.comparator, anchor
             )
             if ratio is not None:
                 level = ratio * det["strike"]
-                cmp = "<" if post.median > anchor else ">"
-                if self.comparator in ("<", "<="):
-                    cmp = ">" if post.median > anchor else "<"
+                # the view is invalidated when spot moves to where the market model alone agrees with the anchor
+                more_likely_than_anchor = post.median > anchor
+                upside_target = self.comparator in (">", ">=")
+                cmp = "<" if more_likely_than_anchor == upside_target else ">"
+                what = f"same-event market mid ({anchor:.3f})" if mid is not None else "a coin flip (0.500)"
                 out.append(
                     InvalidationCondition(
                         condition_id="I1",
-                        description=f"Spot crosses the level at which the market model alone matches the "
-                        f"{'market mid' if comparison else 'coin-flip'} probability ({anchor:.3f}).",
+                        description=f"Spot crosses the level at which the market model alone gives {what}.",
                         metric=f"{self.req.target.observable.series if self.req.target.observable else 'spot'} price",
                         comparator=cmp,
                         threshold=round(level, 4),
                         current_value=round(det["spot"], 4),
                     )
                 )
-        if comparison is not None and post is not None and comparison.market.yes_ask is not None:
-            out.append(
-                InvalidationCondition(
-                    condition_id=f"I{len(out) + 1}",
-                    description="Market YES ask falls below the model's lower bound minus costs, or YES bid rises above the "
-                    "upper bound: the model–market gap that motivates the view has changed sign.",
-                    metric=f"{comparison.market.venue} {comparison.market.market_id} yes_bid",
-                    comparator=">",
-                    threshold=round(post.upper, 4),
-                    current_value=comparison.market.yes_bid,
+        if same_market is not None and post is not None:
+            q = same_market.market
+            min_edge = self.req.decision.min_edge if self.req.decision is not None else 0.0
+            # per-contract frictions (fees + slippage) at the current quote
+            fr_yes = same_market.cost_yes - q.yes_ask if same_market.cost_yes is not None and q.yes_ask else None
+            fr_no = same_market.cost_no - (1 - q.yes_bid) if same_market.cost_no is not None and q.yes_bid else None
+            rules: list[tuple[str, str, str, float, float | None]] = []
+            if decision.action == "buy_yes" and fr_yes is not None:
+                rules.append(
+                    (
+                        "The YES edge after costs falls below the required minimum.",
+                        "yes_ask",
+                        ">",
+                        post.lower - min_edge - fr_yes,
+                        q.yes_ask,
+                    )
                 )
-            )
+            elif decision.action == "buy_no" and fr_no is not None:
+                rules.append(
+                    (
+                        "The NO edge after costs falls below the required minimum.",
+                        "yes_bid",
+                        "<",
+                        post.upper + min_edge + fr_no,
+                        q.yes_bid,
+                    )
+                )
+            else:
+                if fr_yes is not None:
+                    rules.append(
+                        (
+                            "A YES edge after costs opens: the ask falls far enough below the model's lower bound.",
+                            "yes_ask",
+                            "<",
+                            post.lower - min_edge - fr_yes,
+                            q.yes_ask,
+                        )
+                    )
+                if fr_no is not None:
+                    rules.append(
+                        (
+                            "A NO edge after costs opens: the bid rises far enough above the model's upper bound.",
+                            "yes_bid",
+                            ">",
+                            post.upper + min_edge + fr_no,
+                            q.yes_bid,
+                        )
+                    )
+            for description, field_name, cmp, threshold, current in rules:
+                out.append(
+                    InvalidationCondition(
+                        condition_id=f"I{len(out) + 1}",
+                        description=description + " (current fees and slippage, required edge included)",
+                        metric=f"{q.venue} {q.market_id} {field_name}",
+                        comparator=cmp,  # type: ignore[arg-type]
+                        threshold=round(threshold, 4),
+                        current_value=current,
+                    )
+                )
         phys = self.family_rows.get("physical_constraints")
         if phys and phys["status"] == "used":
             hdd = phys.get("details", {}).get("hdd_anomaly_pct")
@@ -2094,6 +2217,8 @@ class Pipeline:
             if core["comparison"]
             else None,
             "invalidation": [i.model_dump(mode="json") for i in core["invalidation"]],
+            "forecast_lean": "YES" if pr.median >= 0.5 else "NO",
+            "strongest_evidence_against_the_lean": core["opposing"],
         }
         grounded = run_grounded(
             self.engine,
@@ -2101,7 +2226,21 @@ class Pipeline:
             _narrative_texts,
             [*_fact_numbers(facts), float(self.req.options.interval_level) * 100],
         )
-        return grounded.narrative
+        narrative = grounded.narrative
+        if narrative.text:
+            known = {e.evidence_id for e in self.evidence} | {i.condition_id for i in core["invalidation"]}
+            known |= _node_ids(core["scenarios"])
+            unknown = sorted(set(_ID_PATTERN.findall(narrative.text)) - known)
+            if unknown:
+                return Narrative(
+                    text=None,
+                    source=narrative.source,
+                    grounding="withheld",
+                    note="the draft cited identifiers that are not in this dossier ("
+                    + ", ".join(unknown)
+                    + "); withheld rather than shown with unsupported references",
+                )
+        return narrative
 
     def _forecast_record(self, pr: ProbabilityRange, comparison: MarketComparison | None) -> ForecastRecord:
         t = self.req.target
@@ -2124,6 +2263,24 @@ class Pipeline:
             model_version=MODEL_VERSION,
             evidence_sha256=evidence_hash,
         )
+
+
+_YEAR_PATTERN = re.compile(r"\b(?:19|20)\d{2}\b")
+
+
+def _years(text: str | None) -> set[str]:
+    return set(_YEAR_PATTERN.findall(text or ""))
+
+
+_ID_PATTERN = re.compile(r"\b([EIS]\d+(?:\.\d+)*)\b")
+
+
+def _node_ids(nodes: list[ScenarioNode]) -> set[str]:
+    out: set[str] = set()
+    for node in nodes:
+        out.add(node.node_id)
+        out |= _node_ids(node.children)
+    return out
 
 
 def _loose_in_source(passage: str, text: str, min_chars: int = 24) -> bool:
@@ -2172,6 +2329,7 @@ def _doc_payload(d: Document) -> dict[str, Any]:
         "title": d.title,
         "authors": d.authors[:6],
         "year": d.year,
+        "published": d.published.date().isoformat() if d.published else None,
         "venue": d.venue,
         "text_basis": d.text_basis,
         "text": d.text[:16_000],

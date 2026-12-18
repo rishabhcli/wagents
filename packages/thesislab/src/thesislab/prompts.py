@@ -12,8 +12,8 @@ from pydantic import BaseModel, Field
 from snowbank_core.inference import InferenceTask
 
 FRAME_VERSION = "thesislab.frame.2026-12-18.1"
-EXTRACT_VERSION = "thesislab.extract.2026-12-18.2"
-NARRATIVE_VERSION = "thesislab.narrative.2026-12-18.1"
+EXTRACT_VERSION = "thesislab.extract.2026-12-18.3"
+NARRATIVE_VERSION = "thesislab.narrative.2026-12-18.2"
 
 SYSTEM = (
     "You are ThesisLab's research analyst. You work only from the material in the user's <input>. "
@@ -153,7 +153,10 @@ def extraction_task(document: dict[str, Any], target: dict[str, Any]) -> Inferen
             "variable, its drivers or mechanism, or how to model its distribution (volatility, tails, seasonality), "
             "even when it implies no direction for this specific target; use direction=neutral for such claims. "
             "Only if it informs none of these set document_relevant=false and return no claims. Never cite anything "
-            "outside this document."
+            "outside this document. Dates: read month names and relative dates ('December', 'last quarter') "
+            "relative to the document's publication date, and never give a claim a year the passage does not "
+            "state; findings about a period other than the target's are context (usually neutral), not a "
+            "measurement of the target period."
         ),
         input={"target": target, "document": document},
         output_model=ExtractionOutput,
@@ -176,10 +179,16 @@ def narrative_task(facts: dict[str, Any], feedback: list[str]) -> InferenceTask[
         instructions=(
             "Write the narrative sections of a research dossier for an investment committee from the computed "
             "facts. Every number you write must appear in the facts (you may round, never compute new numbers). "
-            "Present the probability as a range, never as a single confident point. Keep evidence and "
+            "Present the probability as a range, never as a single confident point. Explain only with "
+            "relationships the facts state (family outputs, weights, rationales, checks); do not add causal "
+            "claims of your own. Keep evidence and "
             "interpretation separate: refer to evidence by its evidence_id. Explain each scenario node by id. "
-            "Summarise the strongest opposing evidence and what observation would change the view. Be specific "
-            "and brief (executive summary ≤ 120 words)." + extra
+            "Summarise the strongest evidence against the forecast's lean (facts.forecast_lean; the computed list is "
+            "facts.strongest_evidence_against_the_lean) and what observation would change the view; cite only "
+            "evidence, scenario and invalidation ids that appear in the facts, and only where the cited item says "
+            "what you attribute to it. Horizons: facts.horizon_hours runs from as_of to resolution; "
+            "model_horizon_hours_from_last_print runs from the last observed print. Be specific and brief "
+            "(executive summary ≤ 120 words)." + extra
         ),
         input={"facts": facts},
         output_model=NarrativeOutput,
