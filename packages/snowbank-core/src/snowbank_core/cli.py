@@ -234,9 +234,13 @@ def build_cli(
                 from snowbank_core.agent import build_agent
 
                 agent = build_agent(service, port=args.port, host=args.host)
+                where = (
+                    "Agentverse mailbox mode; connect it once with `snowbank agents connect`"
+                    if settings.published
+                    else "local only; not registered on Agentverse"
+                )
                 print(
-                    f"{product} uAgent address {agent.address} on http://{args.host}:{args.port}/submit "
-                    "(local only; not registered on Agentverse)",
+                    f"{product} uAgent address {agent.address} on http://{args.host}:{args.port}/submit ({where})",
                     file=sys.stderr,
                 )
                 agent.run()
