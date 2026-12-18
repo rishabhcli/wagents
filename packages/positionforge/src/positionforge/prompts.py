@@ -204,8 +204,7 @@ def narrative_task(facts: dict[str, Any], feedback: list[str]) -> InferenceTask[
             "Name the execution mode. Describe each leg by its stated role: hedge legs are protection bought at an "
             "expected cost, not bets on their own. Write plain trading prose: never mention field names, arrays, "
             "JSON or 'the facts'. When no hedge was requested, say so in one sentence. Keep each key risk distinct "
-            "and do not repeat the summary."
-            + extra
+            "and do not repeat the summary." + extra
         ),
         input={"facts": facts},
         output_model=PortfolioNarrative,
