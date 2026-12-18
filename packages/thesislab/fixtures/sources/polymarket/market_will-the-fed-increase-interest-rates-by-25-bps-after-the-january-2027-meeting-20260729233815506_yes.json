@@ -1,0 +1,519 @@
+{
+ "fixture_version": 1,
+ "source": "polymarket",
+ "resource": "market:will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506:yes",
+ "endpoint": "https://gamma-api.polymarket.com/markets?slug=will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
+ "captured_at": "2026-12-18T11:14:17.656138Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "e78699f82026faf06abeff98d4e16c3ccfe2562057ac41b4be9827895639c6f5",
+ "data": {
+  "gamma": [
+   {
+    "id": "3215013",
+    "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+    "conditionId": "0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4",
+    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
+    "resolutionSource": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "endDate": "2027-01-28T04:59:00Z",
+    "liquidity": "863031.48703691",
+    "startDate": "2026-07-30T00:49:40.350956Z",
+    "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg",
+    "description": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's January 2027 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for January 26-27, 2027 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their January meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.815\", \"0.185\"]",
+    "volume": "5580674.502186",
+    "active": true,
+    "closed": false,
+    "createdAt": "2026-07-30T00:37:28.228314Z",
+    "updatedAt": "2026-12-18T11:08:16.581784Z",
+    "new": false,
+    "featured": false,
+    "submitted_by": "0xF43d55F3A8B7484Ed4B6931f93CB6F9eF5Dd369D",
+    "archived": false,
+    "resolvedBy": "0x69c47De9D4D3Dad79590d61b9e05918E03775f24",
+    "restricted": true,
+    "groupItemTitle": "25 bps increase",
+    "groupItemThreshold": "3",
+    "questionID": "0x2f5b09591c9aca3a466286d56eb29c2ef4e43e86fcb8b7d298b87adb81517603",
+    "enableOrderBook": true,
+    "orderPriceMinTickSize": 0.01,
+    "orderMinSize": 5,
+    "volumeNum": 5580674.502186,
+    "liquidityNum": 863031.48703691,
+    "endDateIso": "2027-01-28",
+    "startDateIso": "2026-07-30",
+    "hasReviewedDates": true,
+    "volume24hr": 758363.194366,
+    "volume1wk": 2440041.973473,
+    "volume1mo": 4674585.400109,
+    "volume1yr": 5580674.502186,
+    "clobTokenIds": "[\"58421987972100586826330616250690474504359298033602990223828098109695719571344\", \"63396423986062034636625373404202970920080078602349826866595954726582462497358\"]",
+    "comboStatus": "disabled",
+    "umaBond": "500",
+    "umaReward": "5",
+    "volume24hrClob": 758363.194366,
+    "volume1wkClob": 2440041.973473,
+    "volume1moClob": 4674585.400109,
+    "volume1yrClob": 5580674.502186,
+    "volumeClob": 5580674.502186,
+    "liquidityClob": 863031.48703691,
+    "makerBaseFee": 1000,
+    "takerBaseFee": 1000,
+    "customLiveness": 0,
+    "acceptingOrders": true,
+    "negRisk": true,
+    "negRiskMarketID": "0x2f5b09591c9aca3a466286d56eb29c2ef4e43e86fcb8b7d298b87adb81517600",
+    "negRiskRequestID": "0x1cffad4ac430f1b1bf5e6142a9e87194365cc1825b4f157ad61ed91d7ce2cea3",
+    "events": [
+     {
+      "id": "770451",
+      "ticker": "fed-decision-in-january-20260729233815502",
+      "slug": "fed-decision-in-january-20260729233815502",
+      "title": "Fed Decision in January?",
+      "description": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's January 2027 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for January 26-27, 2027 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their January meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+      "resolutionSource": "",
+      "startDate": "2026-07-30T00:48:09.895382Z",
+      "creationDate": "2026-07-30T01:01:14.704907Z",
+      "endDate": "2027-01-28T04:59:00Z",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg",
+      "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg",
+      "active": true,
+      "closed": false,
+      "archived": false,
+      "new": false,
+      "featured": true,
+      "restricted": true,
+      "liquidity": 3102379.564258398,
+      "volume": 20304183.842735,
+      "openInterest": 3059357.501305,
+      "sortBy": "ascending",
+      "createdAt": "2026-07-30T00:37:27.049177Z",
+      "updatedAt": "2026-12-18T11:08:28.169753Z",
+      "competitive": 0.9097318565352862,
+      "volume24hr": 1417480.68651,
+      "volume1wk": 8553941.498576,
+      "volume1mo": 16405746.701198,
+      "volume1yr": 20304183.842735,
+      "enableOrderBook": true,
+      "liquidityClob": 3102379.564258398,
+      "negRisk": true,
+      "negRiskMarketID": "0x2f5b09591c9aca3a466286d56eb29c2ef4e43e86fcb8b7d298b87adb81517600",
+      "commentCount": 3,
+      "series": [
+       {
+        "id": "35",
+        "ticker": "fomc",
+        "slug": "fomc",
+        "title": "FOMC",
+        "seriesType": "single",
+        "recurrence": "monthly",
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/jerome+powel+stern.png",
+        "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/jerome+powel+stern.png",
+        "layout": "default",
+        "active": true,
+        "closed": false,
+        "archived": false,
+        "new": false,
+        "featured": false,
+        "restricted": true,
+        "publishedAt": "2023-03-22 19:17:35.835+00",
+        "createdBy": "15",
+        "updatedBy": "15",
+        "createdAt": "2023-02-03T22:02:38.864Z",
+        "updatedAt": "2026-12-18T11:08:41.219166Z",
+        "commentsEnabled": false,
+        "competitive": "0",
+        "volume24hr": 1492683.794002,
+        "volume": 22020305.13808,
+        "liquidity": 4520902.888657272,
+        "startDate": "2021-01-01T17:00:00Z",
+        "commentCount": 10031
+       }
+      ],
+      "cyom": false,
+      "showAllOutcomes": true,
+      "showMarketImages": false,
+      "enableNegRisk": true,
+      "automaticallyActive": true,
+      "seriesSlug": "fomc",
+      "gmpChartMode": "default",
+      "negRiskAugmented": false,
+      "featuredOrder": 2,
+      "estimateValue": false,
+      "cumulativeMarkets": false,
+      "pendingDeployment": false,
+      "deploying": false,
+      "deployingTimestamp": "2026-07-30T00:37:35.154853Z",
+      "eventMetadata": {
+       "context_requires_regen": true
+      },
+      "version": "v1"
+     }
+    ],
+    "ready": false,
+    "funded": false,
+    "acceptingOrdersTimestamp": "2026-07-30T00:48:41Z",
+    "cyom": false,
+    "competitive": 0.9097318565352862,
+    "approved": true,
+    "clobRewards": [
+     {
+      "id": "1086480",
+      "conditionId": "0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4",
+      "assetAddress": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+      "rewardsAmount": 0,
+      "rewardsDailyRate": 1040,
+      "startDate": "2026-12-18",
+      "endDate": "2500-12-31"
+     }
+    ],
+    "rewardsMinSize": 200,
+    "rewardsMaxSpread": 3.5,
+    "spread": 0.01,
+    "oneDayPriceChange": 0.03,
+    "oneWeekPriceChange": 0.15,
+    "oneMonthPriceChange": 0.2,
+    "lastTradePrice": 0.81,
+    "bestBid": 0.81,
+    "bestAsk": 0.82,
+    "automaticallyActive": true,
+    "clearBookOnStart": true,
+    "showGmpSeries": false,
+    "showGmpOutcome": false,
+    "manualActivation": false,
+    "negRiskOther": false,
+    "umaResolutionStatuses": "[]",
+    "pendingDeployment": false,
+    "deploying": false,
+    "deployingTimestamp": "2026-07-30T00:39:12.692525Z",
+    "rfqEnabled": false,
+    "holdingRewardsEnabled": false,
+    "feesEnabled": true,
+    "feeType": "economics_fees",
+    "feeSchedule": {
+     "exponent": 1,
+     "rate": 0.01,
+     "takerOnly": true,
+     "rebateRate": 0.25
+    },
+    "fallbackResolutionType": "none",
+    "resolutionMechanism": "oracle",
+    "tradingEligible": true,
+    "version": "v1"
+   }
+  ],
+  "book": {
+   "market": "0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4",
+   "asset_id": "58421987972100586826330616250690474504359298033602990223828098109695719571344",
+   "timestamp": "1797592456757",
+   "hash": "6fba365c34f99622cadc4a21827ea6363f229307",
+   "bids": [
+    {
+     "price": "0.01",
+     "size": "3119731.18"
+    },
+    {
+     "price": "0.02",
+     "size": "12356"
+    },
+    {
+     "price": "0.03",
+     "size": "92855"
+    },
+    {
+     "price": "0.04",
+     "size": "3800"
+    },
+    {
+     "price": "0.05",
+     "size": "32006.06"
+    },
+    {
+     "price": "0.06",
+     "size": "11934.29"
+    },
+    {
+     "price": "0.07",
+     "size": "999.99"
+    },
+    {
+     "price": "0.08",
+     "size": "1010"
+    },
+    {
+     "price": "0.09",
+     "size": "1000"
+    },
+    {
+     "price": "0.1",
+     "size": "1015"
+    },
+    {
+     "price": "0.11",
+     "size": "6190"
+    },
+    {
+     "price": "0.12",
+     "size": "350"
+    },
+    {
+     "price": "0.13",
+     "size": "10"
+    },
+    {
+     "price": "0.14",
+     "size": "36"
+    },
+    {
+     "price": "0.16",
+     "size": "5273"
+    },
+    {
+     "price": "0.17",
+     "size": "11.6"
+    },
+    {
+     "price": "0.21",
+     "size": "300"
+    },
+    {
+     "price": "0.22",
+     "size": "15"
+    },
+    {
+     "price": "0.25",
+     "size": "905"
+    },
+    {
+     "price": "0.26",
+     "size": "934.29"
+    },
+    {
+     "price": "0.38",
+     "size": "26.32"
+    },
+    {
+     "price": "0.39",
+     "size": "13485.58"
+    },
+    {
+     "price": "0.4",
+     "size": "769.23"
+    },
+    {
+     "price": "0.41",
+     "size": "350"
+    },
+    {
+     "price": "0.42",
+     "size": "10000"
+    },
+    {
+     "price": "0.43",
+     "size": "11119.19"
+    },
+    {
+     "price": "0.45",
+     "size": "10000"
+    },
+    {
+     "price": "0.46",
+     "size": "11"
+    },
+    {
+     "price": "0.47",
+     "size": "10172.87"
+    },
+    {
+     "price": "0.49",
+     "size": "319"
+    },
+    {
+     "price": "0.5",
+     "size": "154"
+    },
+    {
+     "price": "0.51",
+     "size": "7650"
+    },
+    {
+     "price": "0.52",
+     "size": "4915"
+    },
+    {
+     "price": "0.53",
+     "size": "9.43"
+    },
+    {
+     "price": "0.54",
+     "size": "218.51"
+    },
+    {
+     "price": "0.58",
+     "size": "8.62"
+    },
+    {
+     "price": "0.6",
+     "size": "1000"
+    },
+    {
+     "price": "0.61",
+     "size": "200"
+    },
+    {
+     "price": "0.64",
+     "size": "1541.35"
+    },
+    {
+     "price": "0.65",
+     "size": "2254"
+    },
+    {
+     "price": "0.66",
+     "size": "1355"
+    },
+    {
+     "price": "0.67",
+     "size": "2534"
+    },
+    {
+     "price": "0.68",
+     "size": "1409"
+    },
+    {
+     "price": "0.69",
+     "size": "800"
+    },
+    {
+     "price": "0.7",
+     "size": "2377.5"
+    },
+    {
+     "price": "0.71",
+     "size": "3230"
+    },
+    {
+     "price": "0.72",
+     "size": "4475"
+    },
+    {
+     "price": "0.73",
+     "size": "3800.62"
+    },
+    {
+     "price": "0.74",
+     "size": "4292.77"
+    },
+    {
+     "price": "0.75",
+     "size": "9731"
+    },
+    {
+     "price": "0.76",
+     "size": "14422.47"
+    },
+    {
+     "price": "0.77",
+     "size": "19941"
+    },
+    {
+     "price": "0.78",
+     "size": "33706.81"
+    },
+    {
+     "price": "0.79",
+     "size": "83143.64"
+    },
+    {
+     "price": "0.8",
+     "size": "248337.25"
+    },
+    {
+     "price": "0.81",
+     "size": "6778.35"
+    }
+   ],
+   "asks": [
+    {
+     "price": "0.99",
+     "size": "1178200.34"
+    },
+    {
+     "price": "0.98",
+     "size": "42775.72"
+    },
+    {
+     "price": "0.97",
+     "size": "19234.91"
+    },
+    {
+     "price": "0.96",
+     "size": "13162.12"
+    },
+    {
+     "price": "0.95",
+     "size": "27783.14"
+    },
+    {
+     "price": "0.94",
+     "size": "22355.3"
+    },
+    {
+     "price": "0.93",
+     "size": "8914.77"
+    },
+    {
+     "price": "0.92",
+     "size": "20729.81"
+    },
+    {
+     "price": "0.91",
+     "size": "16256.2"
+    },
+    {
+     "price": "0.9",
+     "size": "6265"
+    },
+    {
+     "price": "0.89",
+     "size": "6130"
+    },
+    {
+     "price": "0.88",
+     "size": "5415.25"
+    },
+    {
+     "price": "0.87",
+     "size": "11915.83"
+    },
+    {
+     "price": "0.86",
+     "size": "20324.05"
+    },
+    {
+     "price": "0.85",
+     "size": "28933.62"
+    },
+    {
+     "price": "0.84",
+     "size": "1440587.22"
+    },
+    {
+     "price": "0.83",
+     "size": "963431.371605"
+    },
+    {
+     "price": "0.82",
+     "size": "6795.351467"
+    }
+   ],
+   "min_order_size": "5",
+   "tick_size": "0.01",
+   "neg_risk": true,
+   "last_trade_price": "0.810"
+  }
+ },
+ "notes": []
+}
