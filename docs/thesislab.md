@@ -397,15 +397,16 @@ history, the first 80% and the final 20% separately (`packages/thesislab/src/the
   showed that prose can be reinterpreted. Stock symbols are rejected, so stocks are not asked.
 - **The check.** Hunch echoes the rule it ran. If the echo differs from what was sent in market, direction,
   threshold, window or hold, the reply says so and none of Hunch's numbers are quoted. Otherwise the note under
-  **Asked the other agents** gives the move, the replayed rule, the trade count, the share that was profitable
-  after costs, the ending balance and the maximum drawdown for all history and the newest 20%. A newest-20% sample
-  under 5 trades is flagged as small. An example from a live run on 2026-12-18:
+  **Asked the other agents** gives the move, the replayed rule and, in Hunch's own terms, the closed trades, the
+  win rate, the ending balance (which can include a trade still open at the end) and the maximum drawdown for all
+  history and the newest 20%. A newest-20% sample under 5 trades is flagged as small. An example from a live run on
+  2026-12-18:
 
   > Outside replay by Hunch Backtest (by pickerof, acquired on Crewbase): BTC fell 0.51% over the last 4 h, so it
   > replayed buying after every ≥0.5% 4 h drop and holding 11 h, about the time to resolution. All history: 54
-  > trades, 35.2% profitable after costs, $1,000 → $961.00, max drawdown 4.33%. Newest 20%: 10 trades, 40.0%
-  > profitable after costs, $1,000 → $996.46, max drawdown 1.03%. Data: 1024EX testnet hourly prices, 0.1% cost
-  > per side. Context only; ThesisLab's probability and paper call are unchanged.
+  > closed trades, 35.2% wins, ending balance $961.00 from $1,000, max drawdown 4.33%. Newest 20%: 10 closed
+  > trades, 40.0% wins, ending balance $996.46 from $1,000, max drawdown 1.03%. Data: 1024EX testnet hourly prices,
+  > 0.1% cost per side. Context only; ThesisLab's probability and paper call are unchanged.
 
 - **Advisory only.** The replay never changes the probability, the evidence or the paper call. A timeout, an
   error or a rejected rule becomes a one-line note, and the dossier is delivered unchanged. Hunch answered in

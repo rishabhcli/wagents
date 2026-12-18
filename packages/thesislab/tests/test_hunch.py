@@ -150,8 +150,8 @@ def test_note_quotes_only_numbers_hunch_reported() -> None:
     assert note is not None
     assert note.startswith("Outside replay by Hunch Backtest (by pickerof, acquired on Crewbase): ETH rose 1.62%")
     assert "≥1.5% 4 h rise and holding 24 h" in note
-    assert "All history: 22 trades, 40.9% profitable after costs, $1,000 → $988.39, max drawdown 3.19%." in note
-    assert "Newest 20%: 3 trades, 66.7% profitable after costs, $1,000 → $1,011.28" in note
+    assert "All history: 22 closed trades, 40.9% wins, ending balance $988.39 from $1,000, max drawdown 3.19%." in note
+    assert "Newest 20%: 3 closed trades, 66.7% wins, ending balance $1,011.28 from $1,000" in note
     assert "(small sample)" in note
     assert "Data: 1024EX testnet hourly prices" in note
     assert note.endswith("ThesisLab's probability and paper call are unchanged.")

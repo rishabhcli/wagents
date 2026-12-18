@@ -189,9 +189,11 @@ def _usd(value: float) -> str:
 
 
 def _sample(s: Sample) -> str:
+    # Hunch's own terms: its ending balance can include a trade still open at the end of the sample,
+    # so "wins" (closed trades) and the balance are quoted side by side, not combined.
     return (
-        f"{s.trades} trade{'s' if s.trades != 1 else ''}, {s.win_pct:.1f}% profitable after costs, "
-        f"$1,000 → {_usd(s.ending_usd)}, max drawdown {s.max_drawdown_pct:.2f}%"
+        f"{s.trades} closed trade{'s' if s.trades != 1 else ''}, {s.win_pct:.1f}% wins, "
+        f"ending balance {_usd(s.ending_usd)} from $1,000, max drawdown {s.max_drawdown_pct:.2f}%"
     )
 
 
