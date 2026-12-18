@@ -286,7 +286,12 @@ class Pipeline:
         refs = {r.id: r for r in req.instruments}
         out: dict[tuple[str, Side], Leg] = {}
         for s in snaps.values():
-            if s.kind is InstrumentKind.REFERENCE or s.data_status is DataStatus.UNAVAILABLE or s.id in model.excluded:
+            if (
+                s.kind is InstrumentKind.REFERENCE
+                or s.data_status is DataStatus.UNAVAILABLE
+                or s.id in model.excluded
+                or not s.tradable  # stale book, expired contract or marked non-tradable: never sized
+            ):
                 continue
             if s.venue not in eff.allowed_venues:
                 continue
@@ -486,7 +491,9 @@ class Pipeline:
             leg = best(s.id)
             if leg is None:
                 if s.kind is not InstrumentKind.REFERENCE:
-                    plan.no_edge[s.id] = "not tradable or no usable book"
+                    plan.no_edge[s.id] = (
+                        s.issues[-1] if (not s.tradable and s.issues) else "not tradable or no usable book"
+                    )
                 continue
             edge = ev(leg) / max(leg.unit_notional, 1e-12)
             if edge <= min_edge:
