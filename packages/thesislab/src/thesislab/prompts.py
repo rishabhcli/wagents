@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 from snowbank_core.inference import InferenceTask
 
 FRAME_VERSION = "thesislab.frame.2026-12-18.1"
-EXTRACT_VERSION = "thesislab.extract.2026-12-18.1"
+EXTRACT_VERSION = "thesislab.extract.2026-12-18.2"
 NARRATIVE_VERSION = "thesislab.narrative.2026-12-18.1"
 
 SYSTEM = (
@@ -149,8 +149,11 @@ def extraction_task(document: dict[str, Any], target: dict[str, Any]) -> Inferen
             "type and identification strategy, say whether out-of-sample validation is reported, state the "
             "direction of the effect on the probability that the target resolves YES, and list stated "
             "assumptions, sample definitions and limitations. Extract up to 3 equations only if they appear "
-            "in the text, with the verbatim passage around them. If the document is not relevant to the target "
-            "set document_relevant=false and return no claims. Never cite anything outside this document."
+            "in the text, with the verbatim passage around them. A document is relevant if it informs the target "
+            "variable, its drivers or mechanism, or how to model its distribution (volatility, tails, seasonality), "
+            "even when it implies no direction for this specific target; use direction=neutral for such claims. "
+            "Only if it informs none of these set document_relevant=false and return no claims. Never cite anything "
+            "outside this document."
         ),
         input={"target": target, "document": document},
         output_model=ExtractionOutput,

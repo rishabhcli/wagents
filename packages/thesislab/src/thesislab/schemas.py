@@ -11,7 +11,7 @@ forecast record that can be scored later.
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal
+from typing import Final, Literal, cast
 
 from pydantic import Field, HttpUrl, field_validator, model_validator
 from snowbank_core.schemas import (
@@ -27,7 +27,7 @@ from snowbank_core.schemas import (
 )
 from snowbank_core.timeutil import ensure_utc
 
-SCHEMA_VERSION = "thesislab.v1"
+SCHEMA_VERSION: Final = "thesislab.v1"
 
 SourceFamily = Literal[
     "papers",
@@ -170,7 +170,7 @@ class ExchangeSymbol(StrictModel):
 
 
 class SourceSelection(StrictModel):
-    families: list[SourceFamily] = Field(default_factory=lambda: list(ALL_SOURCE_FAMILIES))
+    families: list[SourceFamily] = Field(default_factory=lambda: cast(list[SourceFamily], list(ALL_SOURCE_FAMILIES)))
     search_terms: list[str] = Field(default_factory=list, max_length=8)
     arxiv_ids: list[str] = Field(default_factory=list, max_length=10)
     dois: list[str] = Field(default_factory=list, max_length=10)
@@ -223,7 +223,15 @@ class PaperDecisionRequest(StrictModel):
 
 class AnalysisOptions(StrictModel):
     n_simulations: int = Field(default=20_000, ge=2_000, le=200_000)
-    interval_level: Literal[0.8, 0.9, 0.95] = 0.9
+    interval_level: float = Field(default=0.9, description="Credible level of the reported range: 0.8, 0.9 or 0.95")
+
+    @field_validator("interval_level")
+    @classmethod
+    def allowed_level(cls, v: float) -> float:
+        if not any(abs(v - lvl) < 1e-9 for lvl in (0.8, 0.9, 0.95)):
+            raise ValueError("interval_level must be one of 0.8, 0.9, 0.95")
+        return v
+
     max_documents: int = Field(default=6, ge=0, le=12)
     walk_forward_cases: int = Field(default=120, ge=20, le=500)
 

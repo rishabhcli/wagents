@@ -14,7 +14,7 @@ def kalshi_fee(price: float, contracts: int = 1) -> float:
     if contracts <= 0:
         return 0.0
     raw = 0.07 * contracts * price * (1 - price)
-    return math.ceil(raw * 100 - 1e-9) / 100
+    return float(math.ceil(raw * 100 - 1e-9)) / 100
 
 
 def fee_per_contract(model: str, price: float, flat: float = 0.0) -> float:
@@ -37,7 +37,7 @@ def crra_utility(wealth: float, gamma: float) -> float:
         return -math.inf
     if abs(gamma - 1.0) < 1e-9:
         return math.log(wealth)
-    return (wealth ** (1 - gamma) - 1) / (1 - gamma)
+    return float((wealth ** (1 - gamma) - 1) / (1 - gamma))
 
 
 def crra_inverse(u: float, gamma: float) -> float:
@@ -46,7 +46,7 @@ def crra_inverse(u: float, gamma: float) -> float:
     base = u * (1 - gamma) + 1
     if base <= 0:
         return 0.0
-    return base ** (1 / (1 - gamma))
+    return float(base ** (1 / (1 - gamma)))
 
 
 def certainty_equivalent_gain(p: float, cost: float, contracts: int, wealth: float, gamma: float) -> float:
@@ -93,11 +93,11 @@ def size_position(
     if max_loss is not None and stake > max_loss:
         stake = max_loss
         binding.append("max_loss")
-    contracts = int(math.floor(stake / cost + 1e-9)) if cost > 0 else 0
+    contracts = math.floor(stake / cost + 1e-9) if cost > 0 else 0
     if max_contracts is not None and contracts > max_contracts:
         contracts = max_contracts
         binding.append("max_contracts")
     if depth is not None and contracts > depth:
-        contracts = int(math.floor(depth))
+        contracts = math.floor(depth)
         binding.append("displayed_depth")
     return Sizing(contracts=contracts, stake=contracts * cost, kelly_full=full, kelly_applied=applied, binding=binding)

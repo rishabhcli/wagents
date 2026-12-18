@@ -112,10 +112,16 @@ def glasser_news(ctx: RunContext, query: str, limit: int = 8) -> tuple[list[Docu
         )
         run_id = str((data or {}).get("id") or "")
         deadline = time.monotonic() + 45
-        while isinstance(data, dict) and data.get("status") in {"QUEUED", "RUNNING"} and run_id and time.monotonic() < deadline:
+        while (
+            isinstance(data, dict)
+            and data.get("status") in {"QUEUED", "RUNNING"}
+            and run_id
+            and time.monotonic() < deadline
+        ):
             time.sleep(2)
             data, _ = ctx.http.get_json(
-                f"{GLASSER}/v1/runs/{run_id}", source="glasser",
+                f"{GLASSER}/v1/runs/{run_id}",
+                source="glasser",
                 headers={"Authorization": f"Bearer {key.get_secret_value()}"},
             )
         charge = as_float((data or {}).get("charge_usd")) or 0.0

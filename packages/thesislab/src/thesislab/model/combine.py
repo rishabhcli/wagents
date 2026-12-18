@@ -81,15 +81,9 @@ def simulate(
     names = [e.family for e in estimators]
     base_w = np.array([weights[nm] for nm in names], dtype=float)
     base_w = base_w / base_w.sum()
-    if len(names) > 1:
-        w = rng.dirichlet(base_w * DIRICHLET_CONCENTRATION, n)
-    else:
-        w = np.ones((n, 1))
+    w = rng.dirichlet(base_w * DIRICHLET_CONCENTRATION, n) if len(names) > 1 else np.ones((n, 1))
     z = np.column_stack([rng.normal(e.logit_mean, e.logit_sd, n) for e in estimators])
-    if pool == "log":
-        pooled = np.sum(w * z, axis=1)
-    else:
-        pooled = logit_arr(np.sum(w * sigmoid_arr(z), axis=1))
+    pooled = np.sum(w * z, axis=1) if pool == "log" else logit_arr(np.sum(w * sigmoid_arr(z), axis=1))
     for adj in adjustments:
         lo, hi = sorted((adj.log_lr_lo, adj.log_lr_hi))
         pooled = pooled + (rng.uniform(lo, hi, n) if hi > lo else np.full(n, adj.log_lr))

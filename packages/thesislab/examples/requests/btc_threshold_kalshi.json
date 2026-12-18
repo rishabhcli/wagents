@@ -1,12 +1,12 @@
 {
-  "question": "Will bitcoin be above $45,000 at 5:00 PM EST on December 18, 2026, as Kalshi market KXBTCD-26DEC1817-T44999.99 resolves, and is the market price justified?",
+  "question": "Will bitcoin be above $44,500 at 5:00 PM EST on December 18, 2026, as Kalshi market KXBTCD-26DEC1817-T44499.99 resolves, and is the market price justified?",
   "hypothesis": "Short-horizon BTC volatility makes the market's implied probability for a near-the-money strike roughly fair after fees.",
   "target": {
     "kind": "threshold",
-    "description": "The simple average of the 60 seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5:00 PM EST on December 18, 2026 is above 44,999.99 USD (Kalshi KXBTCD-26DEC1817-T44999.99).",
+    "description": "The simple average of the 60 seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5:00 PM EST on December 18, 2026 is above 44,499.99 USD (Kalshi KXBTCD-26DEC1817-T44499.99).",
     "observable": {"source": "binance", "series": "BTCUSDT", "transform": "level", "frequency": "hourly"},
     "comparator": ">",
-    "threshold": 44999.99,
+    "threshold": 44499.99,
     "unit": "USD",
     "resolution_time": "2026-12-18T22:00:00Z",
     "resolution_source": "CF Benchmarks BRTI 60-second average (Kalshi KXBTCD); Binance BTCUSDT used as the observable proxy"
@@ -16,7 +16,7 @@
   "sources": {
     "families": ["exchange", "prediction_markets", "historical_analogues", "papers"],
     "search_terms": ["bitcoin realized volatility forecasting", "prediction market calibration"],
-    "markets": [{"venue": "kalshi", "market_id": "KXBTCD-26DEC1817-T44999.99"}],
+    "markets": [{"venue": "kalshi", "market_id": "KXBTCD-26DEC1817-T44499.99"}],
     "exchange_symbols": [
       {"venue": "okx", "symbol": "BTC-USDT-SWAP"},
       {"venue": "riverbit", "symbol": "BTC"},
@@ -25,7 +25,7 @@
   },
   "acceptable_uncertainty": 0.3,
   "decision": {
-    "market": {"venue": "kalshi", "market_id": "KXBTCD-26DEC1817-T44999.99"},
+    "market": {"venue": "kalshi", "market_id": "KXBTCD-26DEC1817-T44499.99"},
     "capital": 5000,
     "max_position_fraction": 0.04,
     "max_loss": 200,

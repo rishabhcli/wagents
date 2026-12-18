@@ -347,7 +347,7 @@ def funding_adjustment(current: float, history: Sequence[float], comparator: str
 # ----------------------------------------------------------------------------------------------
 HDD_COEF = 0.25  # log-LR per +10% heating-degree-day anomaly (declared)
 STORAGE_COEF = 0.20  # log-LR per +5% storage surplus vs 5-year average (declared)
-PHYSICAL_CAP = math.log(1.8)
+PHYSICAL_CAP = math.log(1.5)
 
 
 def physical_adjustment(
@@ -368,10 +368,10 @@ def physical_adjustment(
     return AdjustmentResult(
         family="physical_constraints",
         log_lr=log_lr,
-        log_lr_lo=min(0.0, log_lr * 2.0) if log_lr < 0 else 0.0,
-        log_lr_hi=max(0.0, log_lr * 2.0) if log_lr > 0 else 0.0,
-        method=f"log LR = {HDD_COEF}·(HDD anomaly/10%) − {STORAGE_COEF}·(storage surplus/5%), capped at ±ln 1.8; "
-        "range spans zero effect to double effect",
+        log_lr_lo=min(0.5 * log_lr, 1.5 * log_lr),
+        log_lr_hi=max(0.5 * log_lr, 1.5 * log_lr),
+        method=f"log LR = {HDD_COEF}·(HDD anomaly/10%) − {STORAGE_COEF}·(storage surplus/5%), capped at ±ln 1.5; "
+        "range 0.5×–1.5× of the point effect (judgmental coefficients, no walk-forward)",
         rationale="; ".join(parts),
         details={
             "hdd_anomaly_pct": hdd_anomaly_pct if hdd_anomaly_pct is not None else float("nan"),

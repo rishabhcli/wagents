@@ -219,7 +219,9 @@ def bea_table(ctx: RunContext, table: str, years: list[int]) -> Series:
         if err:
             text = str(err)
             if "userid" in text.lower() or "user id" in text.lower() or "not activated" in text.lower():
-                raise SourceNotConfigured(f"BEA rejected the UserID (activation may be pending): {text[:160]}", source="bea")
+                raise SourceNotConfigured(
+                    f"BEA rejected the UserID (activation may be pending): {text[:160]}", source="bea"
+                )
             raise SourceFetchError(f"BEA error: {text[:200]}", source="bea", endpoint=res.url)
         return LiveFetch(data=data, endpoint=res.url, latency_ms=res.latency_ms)
 

@@ -75,7 +75,7 @@ def parse_kalshi(market_data: Any, book_data: Any, series_data: Any, payload: So
     market = (market_data or {}).get("market") if isinstance(market_data, dict) else None
     if not isinstance(market, dict):
         raise ValueError("Kalshi payload has no 'market' object")
-    yes_bids, no_bids = parse_kalshi_book(book_data)
+    _yes_bids, no_bids = parse_kalshi_book(book_data)
     depth = no_bids[0][1] if no_bids else None
     rules = " ".join(x for x in (market.get("rules_primary"), market.get("rules_secondary")) if x)
     series = (series_data or {}).get("series") if isinstance(series_data, dict) else None
