@@ -200,6 +200,9 @@ class InferenceEngine:
         output = self._validate(task, entry.get("output"))
         if output is None:
             return None
+        if self.settings.record_fixtures and self.fixtures is not None:
+            # A recording run must persist outputs even when an identical live call is cached.
+            self.fixtures.save({k: v for k, v in entry.items() if not k.startswith("_")})
         record = InferenceCallRecord(
             task=task.name,
             prompt_version=task.prompt_version,

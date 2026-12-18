@@ -58,7 +58,8 @@ def quote_in_source(quote: str, source_text: str, *, min_chars: int = 12) -> boo
 
 _DATE_PATTERNS = [
     re.compile(r"\b\d{4}-\d{2}-\d{2}(?:[t ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:z|[+-]\d{2}:?\d{2})?)?\b", re.I),
-    re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?\s*(?:am|pm|utc|et|pt|gmt)?\b", re.I),
+    re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?(?:z\b|\s*(?:am|pm|utc|et|est|edt|pt|pst|pdt|gmt)\b)?", re.I),
+    re.compile(r"\b\d{1,2}\s?(?:am|pm)\b", re.I),
     re.compile(
         r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?"
         r"(?:,?\s+\d{4})?\b",
