@@ -70,7 +70,36 @@ def _badge_text(segment: str) -> str:
     return _BADGE_RE.sub(lambda m: f'<span class="badge badge-{_BADGES[m.group(1)]}">{m.group(1)}</span>', segment)
 
 
+_TABLE_ROW_RE = re.compile(r"^\s*\|.*\|\s*$")
+_CELL_BADGE_RE = re.compile(
+    r"<td>(live|cached|fixture|synthetic|unavailable|stale|fresh|conflict|agrees|non_comparable|paper|testnet)"
+    r"( \([^<]*\))?</td>"
+)
+_CELL_CLASS = {"agrees": "fresh", "non_comparable": "cached"}
+
+
+def _separate_tables(md_text: str) -> str:
+    """Python-Markdown needs a blank line before a table; GitHub-style reports often omit it."""
+    lines = md_text.splitlines()
+    out: list[str] = []
+    in_fence = False
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+        starts_table = (
+            not in_fence
+            and _TABLE_ROW_RE.match(line)
+            and i + 1 < len(lines)
+            and re.match(r"^\s*\|?\s*:?-{3,}", lines[i + 1])
+        )
+        if starts_table and out and out[-1].strip() and not _TABLE_ROW_RE.match(out[-1]):
+            out.append("")
+        out.append(line)
+    return "\n".join(out)
+
+
 def markdown_to_html(md_text: str) -> str:
+    md_text = _separate_tables(md_text)
     body = markdown.markdown(
         md_text,
         extensions=["tables", "fenced_code", "sane_lists", _EscapeRawHtml()],
@@ -83,7 +112,15 @@ def markdown_to_html(md_text: str) -> str:
         if part.startswith(("<pre>", "<code>")):
             out.append(part)
         else:
-            out.append(_TEXT_NODE_RE.sub(lambda m: ">" + _badge_text(m.group(1)) + "<", part))
+            part = _TEXT_NODE_RE.sub(lambda m: ">" + _badge_text(m.group(1)) + "<", part)
+            part = _CELL_BADGE_RE.sub(
+                lambda m: (
+                    f'<td><span class="badge badge-{_CELL_CLASS.get(m.group(1), m.group(1))}">'
+                    f"{m.group(1).upper()}</span>{_html.escape(m.group(2) or '')}</td>"
+                ),
+                part,
+            )
+            out.append(part)
     return "".join(out)
 
 

@@ -208,3 +208,14 @@ def test_cli_unhandled_error_exit_code(
     main = build_cli(Broken, default_http_port=8199, default_agent_port=8099)
     assert main(["--home", str(tmp_path / "h"), "run", "--json", '{"value": 1}']) == 1
     assert "internal error: RuntimeError: kaboom" in capsys.readouterr().err
+
+
+def test_html_tables_without_blank_line_and_cell_badges() -> None:
+    """Regression: a table directly under a caption line must render as a table; status cells get badges."""
+    from snowbank_core.html import markdown_to_html
+
+    md = "**BTC price**: consensus 44,474\n| venue | data |\n| --- | --- |\n| okx | live |\n| riverbit | non_comparable (not counted) |"
+    out = markdown_to_html(md)
+    assert "<table>" in out
+    assert '<span class="badge badge-live">LIVE</span>' in out
+    assert "NON_COMPARABLE</span> (not counted)" in out
