@@ -99,6 +99,7 @@ class PositionBook:
     fees: float = 0.0
     funding: float = 0.0
     realized_price_pnl: float = 0.0
+    realized_spread: float = 0.0  # entry spread/slippage of quantity already closed
     settlement_pnl: float = 0.0
     settled: bool = False
     outcome: str | None = None
@@ -119,7 +120,7 @@ class PositionBook:
 
     @property
     def spread_slippage(self) -> float:
-        return abs(self.paid - self.entry_mid_cost)
+        return abs(self.paid - self.entry_mid_cost) + self.realized_spread
 
     @property
     def price_pnl(self) -> float:
@@ -242,6 +243,7 @@ def replay(events: list[dict[str, Any]]) -> LedgerState:
                 else:
                     pos.realized_price_pnl += float(p["price"]) * closed - pos.entry_mid_avg * closed
                 frac = closed / pos.qty if pos.qty else 0.0
+                pos.realized_spread += abs(pos.paid - pos.entry_mid_cost) * frac
                 pos.paid -= pos.paid * frac
                 pos.entry_mid_cost -= pos.entry_mid_cost * frac
                 pos.qty -= closed
