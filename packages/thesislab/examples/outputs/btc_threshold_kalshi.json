@@ -2,14 +2,14 @@
   "schema_version": "thesislab.v1",
   "status": "partial",
   "metadata": {
-    "request_id": "the-1f9f5ed0cd4c4dbeaa89",
+    "request_id": "the-3e2ef209874a4a10b7ed",
     "product": "thesislab",
     "product_version": "0.1.0",
     "schema_version": "thesislab.v1",
-    "started_at": "2026-12-18T10:57:23.564490Z",
-    "finished_at": "2026-12-18T10:57:23.599004Z",
-    "duration_ms": 34.5,
-    "as_of": "2026-12-18T10:46:42Z",
+    "started_at": "2026-12-18T11:12:41.376050Z",
+    "finished_at": "2026-12-18T11:12:41.412487Z",
+    "duration_ms": 36.4,
+    "as_of": "2026-12-18T11:07:32Z",
     "data_mode": "fixture",
     "inference": {
       "configured_mode": "fixture",
@@ -17,90 +17,90 @@
       "calls": [
         {
           "task": "thesislab.dossier_narrative",
-          "prompt_version": "thesislab.narrative.2026-12-18.1",
+          "prompt_version": "thesislab.narrative.2026-12-18.2",
           "source": "fixture",
           "model_id": "us.anthropic.claude-opus-4-6-v1",
-          "input_sha256": "841bc759aeae2825c5eed334b3200d4ca5aeda5b422adeed45661c84c6299f05",
+          "input_sha256": "8c3f9c823dcb9cfe4c49db26e463217cd12c046681dfcff0c3685c7299cd72a2",
           "cache_key": null,
-          "recorded_at": "2026-12-18T10:48:55.573842Z",
+          "recorded_at": "2026-12-18T11:09:38.618389Z",
           "latency_ms": null,
-          "input_tokens": 4875,
-          "output_tokens": 999,
+          "input_tokens": 5449,
+          "output_tokens": 1055,
           "attempts": 0,
           "repaired": false,
           "error": null
         },
         {
           "task": "thesislab.dossier_narrative",
-          "prompt_version": "thesislab.narrative.2026-12-18.1",
+          "prompt_version": "thesislab.narrative.2026-12-18.2",
           "source": "fixture",
           "model_id": "us.anthropic.claude-opus-4-6-v1",
-          "input_sha256": "8fa6f25ecd519753e3334eaffe7ae947a8769819e1cf6a1f26ba27d48587e8be",
+          "input_sha256": "e6039c4281d043b4931307809096269748c6fbea1a52fa0f9d8abd71063be68e",
           "cache_key": null,
-          "recorded_at": "2026-12-18T10:48:39.969183Z",
+          "recorded_at": "2026-12-18T11:09:56.270968Z",
           "latency_ms": null,
-          "input_tokens": 4845,
-          "output_tokens": 1017,
+          "input_tokens": 5476,
+          "output_tokens": 951,
           "attempts": 0,
           "repaired": false,
           "error": null
         },
         {
           "task": "thesislab.extract_evidence",
-          "prompt_version": "thesislab.extract.2026-12-18.2",
+          "prompt_version": "thesislab.extract.2026-12-18.3",
           "source": "fixture",
           "model_id": "us.anthropic.claude-opus-4-6-v1",
-          "input_sha256": "6a4a871fb10776c3bd067a98a5e0c25ce996060a0dab6957a8340b7fc2f15ce7",
+          "input_sha256": "2a854a0f0fd96e88950d13cdaab1423161965c9d00cda6cfbe44c19a0f42ac5a",
           "cache_key": null,
-          "recorded_at": "2026-12-18T10:48:22.548714Z",
+          "recorded_at": "2026-12-18T11:08:10.910183Z",
           "latency_ms": null,
-          "input_tokens": 2310,
-          "output_tokens": 848,
+          "input_tokens": 2448,
+          "output_tokens": 864,
           "attempts": 0,
           "repaired": false,
           "error": null
         },
         {
           "task": "thesislab.extract_evidence",
-          "prompt_version": "thesislab.extract.2026-12-18.2",
+          "prompt_version": "thesislab.extract.2026-12-18.3",
           "source": "fixture",
           "model_id": "us.anthropic.claude-opus-4-6-v1",
-          "input_sha256": "7e34c374d97cd0084c7451f6361612fc62228e04e33db2386b0f52c897e4c8e7",
+          "input_sha256": "cea38d36974a726e1c5e8c64c3b639c5a6843d0fa8b6202caa179654a40f0a25",
           "cache_key": null,
-          "recorded_at": "2026-12-18T10:47:28.073616Z",
+          "recorded_at": "2026-12-18T11:09:16.632446Z",
           "latency_ms": null,
-          "input_tokens": 2165,
-          "output_tokens": 508,
+          "input_tokens": 2384,
+          "output_tokens": 795,
           "attempts": 0,
           "repaired": false,
           "error": null
         },
         {
           "task": "thesislab.extract_evidence",
-          "prompt_version": "thesislab.extract.2026-12-18.2",
+          "prompt_version": "thesislab.extract.2026-12-18.3",
           "source": "fixture",
           "model_id": "us.anthropic.claude-opus-4-6-v1",
-          "input_sha256": "bd3cd18b7c8eb9887b54dfa884bf833f4361684aeb8e26e17091966a3a404007",
+          "input_sha256": "ded8f4bd19dba5dcbb6a49dc5b9c6df496e49484ccd8ce7ba18cb699b9c101ea",
           "cache_key": null,
-          "recorded_at": "2026-12-18T10:47:30.634764Z",
+          "recorded_at": "2026-12-18T11:08:06.242838Z",
           "latency_ms": null,
-          "input_tokens": 2374,
-          "output_tokens": 789,
+          "input_tokens": 2239,
+          "output_tokens": 465,
           "attempts": 0,
           "repaired": false,
           "error": null
         },
         {
           "task": "thesislab.extract_evidence",
-          "prompt_version": "thesislab.extract.2026-12-18.2",
+          "prompt_version": "thesislab.extract.2026-12-18.3",
           "source": "fixture",
           "model_id": "us.anthropic.claude-opus-4-6-v1",
-          "input_sha256": "f52ef2bb668258b5221626d1ae605e08524ec6bac9c890092db64af5d20dacd9",
+          "input_sha256": "e536e51b25a15e9ca643fb615f1f5984874f2e559faa4365cc0e63e53ea078a5",
           "cache_key": null,
-          "recorded_at": "2026-12-18T10:48:22.223526Z",
+          "recorded_at": "2026-12-18T11:09:18.583909Z",
           "latency_ms": null,
-          "input_tokens": 2289,
-          "output_tokens": 784,
+          "input_tokens": 2363,
+          "output_tokens": 943,
           "attempts": 0,
           "repaired": false,
           "error": null
@@ -110,22 +110,22 @@
           "prompt_version": "thesislab.frame.2026-12-18.1",
           "source": "fixture",
           "model_id": "us.anthropic.claude-opus-4-6-v1",
-          "input_sha256": "8e27a414d622a92c5d05491c420cb3463e39cf00f4823afd599936cf7af8e54c",
+          "input_sha256": "6f789e19050c1c957b051729302eea4bcb90b4c9247eba2f60a5dadc541060fc",
           "cache_key": null,
-          "recorded_at": "2026-12-18T10:48:11.173653Z",
+          "recorded_at": "2026-12-18T11:09:04.475853Z",
           "latency_ms": null,
           "input_tokens": 2644,
-          "output_tokens": 1012,
+          "output_tokens": 961,
           "attempts": 0,
           "repaired": false,
           "error": null
         }
       ]
     },
-    "code_version": "7067ba3555ae-dirty",
-    "config_fingerprint": "856835e37f6d0fbd",
-    "input_sha256": "957340ad14770d7c3615a642433b495ed7d5088ae406509e8c88ab172cf46c0e",
-    "rng_seed": 2507358381
+    "code_version": "1e754bde557a-dirty",
+    "config_fingerprint": "adbb92ccd5046d09",
+    "input_sha256": "6d5be317f2220c29dadb92b85944a0ec57840c1f9ecbd77832b15be6b1a9ef99",
+    "rng_seed": 1834738455
   },
   "question": "Will bitcoin be above $44,500 at 5:00 PM EST on December 18, 2026, as Kalshi market KXBTCD-26DEC1817-T44499.99 resolves, and is the market price justified?",
   "hypothesis": "Short-horizon BTC volatility makes the market's implied probability for a near-the-money strike roughly fair after fees.",
@@ -145,38 +145,39 @@
     "unit": "USD",
     "resolution_time": "2026-12-18T22:00:00Z",
     "resolution_source": "CF Benchmarks BRTI 60-second average (Kalshi KXBTCD); Binance BTCUSDT used as the observable proxy",
-    "horizon_hours": 11.22,
+    "horizon_hours": 10.87,
     "filled_by_model": [],
     "ambiguities": [
-      "The observable proxy is Binance BTCUSDT, but the resolution source is CF Benchmarks BRTI — these can diverge due to exchange-specific liquidity, latency, and index methodology differences.",
-      "The threshold text says 'above 44499.99' which is effectively > $44,499.99; the question restates this as 'above $44,500' — a rounding difference of $0.01 that could matter at the boundary.",
-      "CF Benchmarks BRTI methodology (which constituent exchanges, weighting) may differ from a single-exchange spot price.",
-      "'Simple average of the sixty seconds of CF Benchmarks' BRTI before 5 PM EST' — it is unclear whether the 60 observations are sampled at exactly one-second intervals or whether the index itself has sub-second updates that are aggregated."
+      "The observable proxy is Binance BTCUSDT, but actual resolution uses CF Benchmarks BRTI — these can diverge due to different constituent exchanges and methodology",
+      "The threshold text says 'above 44499.99' which is effectively > $44,499.99, while the question text says 'above $44,500' — a $0.01 difference that is practically negligible but technically distinct",
+      "CF Benchmarks BRTI methodology (which exchanges are included, weighting) may differ from a single-exchange spot price",
+      "Exact 60-second averaging window: 'sixty seconds of CF Benchmarks' BRTI before 5 PM EST' — it is unclear whether this means 4:59:00–4:59:59 PM EST or 4:59:01–5:00:00 PM EST",
+      "Current BTC price as of the as_of date (2026-12-18) is not provided in the input, making it impossible to assess how far BTC is from the strike"
     ]
   },
   "competing_hypotheses": [
     "A scheduled macro release moves BTC beyond diffusion-implied ranges before 5 PM EST",
-    "(model-suggested) Short-horizon BTC volatility makes the market's implied probability for a near-the-money strike roughly fair after fees (the stated hypothesis).",
-    "(model-suggested) A scheduled macro release (e.g., FOMC decision, CPI) moves BTC beyond diffusion-implied ranges before 5 PM EST, making the binary mispriced.",
-    "(model-suggested) BTC is already far above or far below $44,500 by December 2026, rendering the strike deep in- or out-of-the-money and the contract near 0 or 1 regardless of intraday vol.",
-    "(model-suggested) Structural demand shifts (ETF flows, halving cycle effects) place BTC on a strong trend that dominates any short-horizon volatility considerations."
+    "(model-suggested) A scheduled macro release (e.g., FOMC decision) moves BTC beyond diffusion-implied ranges before 5 PM EST",
+    "(model-suggested) BTC is already far above the $44,500 strike by as_of date, making resolution near-certain regardless of intraday volatility",
+    "(model-suggested) BTC is far below the $44,500 strike, making resolution near-impossible on the intraday horizon",
+    "(model-suggested) Short-horizon BTC volatility makes the market's implied probability for a near-the-money strike roughly fair after fees"
   ],
   "probability": {
-    "lower": 0.4931,
-    "median": 0.5393,
-    "upper": 0.5798,
+    "lower": 0.4892,
+    "median": 0.534,
+    "upper": 0.5773,
     "level": 0.9,
-    "width": 0.0866,
+    "width": 0.0882,
     "method": "log-pool + Bayesian LR update; Monte Carlo credible interval",
     "within_acceptable_uncertainty": true
   },
-  "combination_method": "Weighted logarithmic pooling of estimator families (weights = declared base × walk-forward skill, Dirichlet-perturbed), then Bayesian log-likelihood-ratio updates from adjustment families; 20000 seeded Monte Carlo draws (seed 2507358381).",
+  "combination_method": "Weighted logarithmic pooling of estimator families (weights = declared base × walk-forward skill, Dirichlet-perturbed), then Bayesian log-likelihood-ratio updates from adjustment families; 20000 seeded Monte Carlo draws (seed 1834738455).",
   "model_averaging_alternative": {
-    "lower": 0.4932,
-    "median": 0.538,
-    "upper": 0.5784,
+    "lower": 0.4894,
+    "median": 0.5337,
+    "upper": 0.5768,
     "level": 0.9,
-    "width": 0.0852,
+    "width": 0.0874,
     "method": "linear pool (model averaging) + same LR updates",
     "within_acceptable_uncertainty": true
   },
@@ -186,52 +187,56 @@
       "role": "estimator",
       "status": "used",
       "probability": {
-        "lower": 0.3411,
-        "median": 0.4397,
-        "upper": 0.5432,
+        "lower": 0.428,
+        "median": 0.5281,
+        "upper": 0.6259,
         "level": 0.9,
-        "width": 0.2021,
+        "width": 0.1978,
         "method": "family logit-normal 90% interval",
         "within_acceptable_uncertainty": true
       },
       "log_likelihood_ratio": null,
       "log_lr_range": null,
-      "weight": 0.3165,
+      "weight": 0.3438,
       "method": "lognormal (GBM) with EWMA(0.94) volatility and 25%-shrunk momentum drift; parameter uncertainty sampled",
       "inputs": [
         {
           "name": "spot",
-          "value": 44414.95,
+          "value": 44622.94,
           "unit": "USDT",
           "provenance": {
             "source": "binance",
             "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000",
             "document": null,
-            "retrieved_at": "2026-12-18T10:46:46.731131Z",
-            "source_timestamp": "2026-12-18T09:59:59.999000Z",
+            "retrieved_at": "2026-12-18T11:07:37.241406Z",
+            "source_timestamp": "2026-12-18T10:59:59.999000Z",
             "data_status": "fixture",
             "fixture_id": "binance/klines_BTCUSDT_1h_1000.json",
             "synthetic": false,
             "cache_age_seconds": null,
             "raw_field": "BTCUSDT:1h.close",
-            "raw_value": "44414.95",
-            "content_sha256": "9a79744be9606d5a87cf5331fe2d2c9528d1122c7e41b30db8289f93277e3312",
+            "raw_value": "44622.94",
+            "content_sha256": "ad0fa9b8a46a81034e2276b187f4fa02ddc82b0495a298c79bb6fa93ade7ab70",
             "note": null
           }
         }
       ],
-      "rationale": "spot 44414.9 vs strike 44500 over 12.0 h with annualised vol 0.683",
+      "rationale": "spot 44622.9 at the last print (2026-12-18 10:59Z) vs strike 44500; 11.0 h from that print to resolution (10.9 h from as_of); annualised vol 0.671",
       "walk_forward": {
         "family": "market_model",
         "n_cases": 150,
-        "window": "2026-12-11 → 2026-12-17 (hourly, horizon 12 step(s))",
-        "brier": 0.2622,
-        "log_loss": 0.7176,
+        "window": "2026-12-11 → 2026-12-17 (hourly, horizon 11 step(s))",
+        "brier": 0.2591,
+        "log_loss": 0.7115,
         "baseline": "expanding-window base rate",
-        "baseline_brier": 0.2425,
-        "baseline_log_loss": 0.6791,
-        "brier_skill": -0.0812,
-        "positives": 58
+        "baseline_brier": 0.2525,
+        "baseline_log_loss": 0.6982,
+        "brier_skill": -0.0259,
+        "positives": 71,
+        "effective_cases": 13.6,
+        "brier_difference": 0.0065,
+        "brier_difference_se": 0.021,
+        "skill_significant": false
       },
       "reason": null
     },
@@ -254,41 +259,41 @@
       "role": "estimator",
       "status": "used",
       "probability": {
-        "lower": 0.5141,
-        "median": 0.555,
-        "upper": 0.5952,
+        "lower": 0.5242,
+        "median": 0.565,
+        "upper": 0.6049,
         "level": 0.9,
-        "width": 0.0811,
+        "width": 0.0807,
         "method": "family logit-normal 90% interval",
         "within_acceptable_uncertainty": true
       },
       "log_likelihood_ratio": null,
       "log_lr_range": null,
-      "weight": 0.4945,
+      "weight": 0.4749,
       "method": "market-implied probability (mid); spread mapped to logit uncertainty; treated as one prior, not truth",
       "inputs": [
         {
           "name": "kalshi KXBTCD-26DEC1817-T44499.99 mid",
-          "value": 0.555,
+          "value": 0.565,
           "unit": "probability",
           "provenance": {
             "source": "kalshi",
             "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXBTCD-26DEC1817-T44499.99",
             "document": "KXBTCD-26DEC1817-T44499.99",
-            "retrieved_at": "2026-12-18T10:46:46.151172Z",
-            "source_timestamp": "2026-12-11T21:00:00.905272Z",
+            "retrieved_at": "2026-12-18T11:07:36.580590Z",
+            "source_timestamp": null,
             "data_status": "fixture",
             "fixture_id": "kalshi/market_KXBTCD-26DEC1817-T44499.99.json",
             "synthetic": false,
             "cache_age_seconds": null,
             "raw_field": "yes_bid/yes_ask",
-            "raw_value": "0.55/0.56",
-            "content_sha256": "384e2cd3f259945fa7ddda82f511c67d4c8df91f12d4afd038ee97c9a0e973ff",
+            "raw_value": "0.56/0.57",
+            "content_sha256": "a3ce352dfa19b5023432d3eeb34b18938c91d908fa831dfea37de8ddc575d867",
             "note": null
           }
         }
       ],
-      "rationale": "mid of bid 0.550 / ask 0.560 [kalshi KXBTCD-26DEC1817-T44499.99; same event: True — strike, comparator, close time and rules text match the target]",
+      "rationale": "mid of bid 0.560 / ask 0.570 [kalshi KXBTCD-26DEC1817-T44499.99; same event: True — strike, comparator, close time and rules text match the target]",
       "walk_forward": null,
       "reason": null
     },
@@ -297,17 +302,17 @@
       "role": "estimator",
       "status": "used",
       "probability": {
-        "lower": 0.6489,
-        "median": 0.6741,
-        "upper": 0.6983,
+        "lower": 0.3881,
+        "median": 0.4728,
+        "upper": 0.5591,
         "level": 0.9,
-        "width": 0.0494,
+        "width": 0.171,
         "method": "family logit-normal 90% interval",
         "within_acceptable_uncertainty": true
       },
       "log_likelihood_ratio": null,
       "log_lr_range": null,
-      "weight": 0.1889,
+      "weight": 0.1813,
       "method": "Beta-Jeffreys posterior on the frequency of the same relative move over the same horizon (overlapping windows, effective n = n/steps)",
       "inputs": [
         {
@@ -316,22 +321,22 @@
           "unit": "observations",
           "provenance": {
             "source": "binance",
-            "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000",
+            "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000",
             "document": null,
-            "retrieved_at": "2026-12-18T10:46:46.720563Z",
-            "source_timestamp": "2026-12-17T23:59:59.999000Z",
+            "retrieved_at": "2026-12-18T11:07:37.241406Z",
+            "source_timestamp": "2026-12-18T10:59:59.999000Z",
             "data_status": "fixture",
-            "fixture_id": "binance/klines_BTCUSDT_1d_1000.json",
+            "fixture_id": "binance/klines_BTCUSDT_1h_1000.json",
             "synthetic": false,
             "cache_age_seconds": null,
-            "raw_field": "BTCUSDT:1d.close",
-            "raw_value": "44843.37",
-            "content_sha256": "a3e4ab8a1d9e63530f5c6b36858bb3ec9bd7ae236194f32fe56492d50d2cb11c",
+            "raw_field": "BTCUSDT:1h.close",
+            "raw_value": "44622.94",
+            "content_sha256": "ad0fa9b8a46a81034e2276b187f4fa02ddc82b0495a298c79bb6fa93ade7ab70",
             "note": "full history used"
           }
         }
       ],
-      "rationale": "673 of 998 historical windows met the condition (effective n 998.0)",
+      "rationale": "466 of 988 historical windows met the condition (effective n 89.8)",
       "walk_forward": null,
       "reason": null
     },
@@ -340,31 +345,31 @@
       "role": "adjustment",
       "status": "used",
       "probability": null,
-      "log_likelihood_ratio": -0.013,
+      "log_likelihood_ratio": -0.0051,
       "log_lr_range": [
-        -0.0303,
-        -0.0029
+        -0.0324,
+        0.017
       ],
       "weight": 0.0,
       "method": "log LR = ∓0.05 × clip(z_funding, ±3); positive funding (crowded longs) weighs on upside targets",
       "inputs": [
         {
           "name": "okx BTC-USDT-SWAP funding rate",
-          "value": 3.17650358321e-05,
+          "value": 3.27940418334e-05,
           "unit": "rate per 8.0 h",
           "provenance": {
             "source": "okx",
             "endpoint": "https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP",
             "document": null,
-            "retrieved_at": "2026-12-18T10:46:46.248625Z",
-            "source_timestamp": "2026-12-18T08:00:00Z",
+            "retrieved_at": "2026-12-18T11:07:36.593156Z",
+            "source_timestamp": null,
             "data_status": "fixture",
             "fixture_id": "okx/funding_BTC-USDT-SWAP.json",
             "synthetic": false,
             "cache_age_seconds": null,
             "raw_field": "funding",
-            "raw_value": "3.17650358321e-05",
-            "content_sha256": "c041df10815b36c780f39e231211fd9f47c025ed14177173888868b9442e636b",
+            "raw_value": "3.27940418334e-05",
+            "content_sha256": "784163f533a74ba3b7627e4f72a23500f8bfa74aa4dc0b79bcd93e2dafc18238",
             "note": null
           }
         },
@@ -376,20 +381,20 @@
             "source": "riverbit",
             "endpoint": "https://pre-api.riverbit.io/info (POST metaAndAssetCtxs, fundingHistory)",
             "document": null,
-            "retrieved_at": "2026-12-18T10:46:47.100314Z",
-            "source_timestamp": "2026-12-11T10:00:00.036000Z",
+            "retrieved_at": "2026-12-18T11:07:37.813464Z",
+            "source_timestamp": null,
             "data_status": "fixture",
             "fixture_id": "riverbit/funding_BTC_from=1794960000000.json",
             "synthetic": false,
             "cache_age_seconds": null,
             "raw_field": "funding",
             "raw_value": "1.25e-05",
-            "content_sha256": "1a41bb9e68332dc98d5a89a5d2be9986a4419b5726cb3ebe75ff4627d6acdac5",
+            "content_sha256": "3358b50c4c040a9c09daaf59f2e6fb0314ded8ebaf0ce3f7d12f90c34c0b936b",
             "note": null
           }
         }
       ],
-      "rationale": "current funding 0.000032 is z = 0.40 vs 100 historical prints; current funding 0.000013 is z = 0.12 vs 500 historical prints",
+      "rationale": "current funding 0.000033 is z = 0.43 vs 100 historical prints; current funding 0.000013 is z = -0.23 vs 669 historical prints",
       "walk_forward": null,
       "reason": null
     },
@@ -410,16 +415,19 @@
     {
       "family": "literature",
       "role": "adjustment",
-      "status": "unavailable",
+      "status": "used",
       "probability": null,
-      "log_likelihood_ratio": null,
-      "log_lr_range": null,
+      "log_likelihood_ratio": 0.0,
+      "log_lr_range": [
+        0.0,
+        0.0
+      ],
       "weight": 0.0,
-      "method": "—",
+      "method": "Σ graded log LRs with geometric discount 0.5^rank for correlated studies, capped at ±0.5",
       "inputs": [],
-      "rationale": "",
+      "rationale": "11 evidence item(s) considered (11 neutral, 0 directional but grade D or unverified): no update (log LR 0)",
       "walk_forward": null,
-      "reason": "10 evidence item(s) extracted but none graded above D with a direction"
+      "reason": null
     },
     {
       "family": "company_industry",
@@ -469,25 +477,31 @@
         "arxiv_id": "2508.15922v1",
         "text_basis": "abstract"
       },
-      "claim": "Cryptocurrency markets are characterized by extreme volatility, making probabilistic forecasting approaches superior to deterministic point forecasts for capturing the full spectrum of potential volatility outcomes.",
-      "passage": "Cryptocurrency markets are characterized by extreme volatility, making accurate forecasts essential for effective risk management and informed trading strategies. Traditional deterministic (point) forecasting methods are inadequate for capturing the full spectrum of potential volatility outcomes, underscoring the importance of probabilistic approaches.",
+      "claim": "The Quantile Estimation through Residual Simulation (QRS) method applied to linear base models on log-transformed realized volatility data consistently outperforms more sophisticated alternatives for probabilistic forecasting of Bitcoin variance.",
+      "passage": "Our empirical results for Bitcoin demonstrate that the Quantile Estimation through Residual Simulation (QRS) method, particularly when applied to linear base models operating on log-transformed realized volatility data, consistently outperforms more sophisticated alternatives.",
       "passage_verified": true,
-      "evidence_type": "descriptive",
-      "identification": "none",
+      "evidence_type": "predictive_correlation",
+      "identification": "machine_learning",
       "direction": "neutral",
       "grade": "C",
       "log_likelihood_ratio": 0.0,
-      "sample": null,
-      "assumptions": [],
-      "limitations": [
-        "Only the abstract is available; no detailed methodology or numerical results are provided"
+      "sample": "Bitcoin realized variance; specific period not stated in abstract",
+      "assumptions": [
+        "Log-transformation of realized volatility improves quantile estimation",
+        "Linear base models are sufficient for capturing volatility dynamics"
       ],
-      "interpretation": "The characterization of extreme volatility in crypto markets is relevant to modeling the distribution of Bitcoin price, which affects the probability of crossing any given threshold. However, it does not indicate a directional effect on whether BTC will be above or below $44,500.",
+      "limitations": [
+        "Only the abstract is available; sample period and out-of-sample details are not specified",
+        "Results are for variance/volatility forecasting, not price level forecasting",
+        "Specific forecast horizons are not stated in the abstract"
+      ],
+      "interpretation": "The paper provides methodology for probabilistic volatility forecasting of Bitcoin, which informs how to model the distribution (especially tails and uncertainty) of Bitcoin price movements. However, it does not directly predict price levels or direction, so it is relevant to modeling the distribution around the target but does not indicate whether Bitcoin will be above or below the threshold.",
+      "caveat": null,
       "provenance": {
         "source": "arxiv",
         "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:bitcoin+AND+all:realized+AND+all:volatility+AND+all:forecasting%29+OR+%28all:prediction+AND+all:market+AND+all:calibration%29&start=0&max_results=6&sortBy=relevance",
         "document": "https://arxiv.org/abs/2508.15922v1",
-        "retrieved_at": "2026-12-18T10:46:47.205735Z",
+        "retrieved_at": "2026-12-18T11:07:37.902416Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "arxiv/search_all_bitcoin_AND_all_realized_AND_all_volatility_AND_all_forecasting_OR_all_prediction_AND_all_market_AND_all_calibration_max=6.json",
@@ -518,29 +532,29 @@
         "arxiv_id": "2508.15922v1",
         "text_basis": "abstract"
       },
-      "claim": "The Quantile Estimation through Residual Simulation (QRS) method applied to linear base models on log-transformed realized volatility data consistently outperforms more sophisticated alternatives for Bitcoin volatility forecasting.",
-      "passage": "Our empirical results for Bitcoin demonstrate that the Quantile Estimation through Residual Simulation (QRS) method, particularly when applied to linear base models operating on log-transformed realized volatility data, consistently outperforms more sophisticated alternatives.",
+      "claim": "Probabilistic stacking framework is robust for cryptocurrency volatility forecasting, providing comprehensive insights into uncertainty and risk.",
+      "passage": "Additionally, we highlight the robustness of the probabilistic stacking framework, providing comprehensive insights into uncertainty and risk inherent in cryptocurrency volatility forecasting.",
       "passage_verified": true,
       "evidence_type": "predictive_correlation",
       "identification": "machine_learning",
       "direction": "neutral",
       "grade": "C",
       "log_likelihood_ratio": 0.0,
-      "sample": "Bitcoin realized variance (specific period not stated in abstract)",
+      "sample": "Bitcoin; specific period not stated in abstract",
       "assumptions": [
-        "Log-transformation of realized volatility improves quantile estimation",
-        "Linear base models are sufficient for capturing volatility dynamics"
+        "Combining multiple base model forecasts via stacking improves probabilistic calibration"
       ],
       "limitations": [
-        "Abstract only; no details on sample period, out-of-sample testing design, or specific performance metrics",
-        "Only Bitcoin is studied"
+        "Abstract-level description only; no quantitative details provided",
+        "Applies to volatility forecasting rather than price level prediction"
       ],
-      "interpretation": "This finding is relevant to modeling the volatility distribution of Bitcoin, which informs uncertainty around future price levels and thus the probability of crossing any threshold. It does not directly predict price direction.",
+      "interpretation": "The robustness of ensemble probabilistic methods for Bitcoin volatility forecasting is relevant to understanding how to model uncertainty in Bitcoin price distributions, but does not inform the direction of price movement toward or away from the $44,500 threshold.",
+      "caveat": null,
       "provenance": {
         "source": "arxiv",
         "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:bitcoin+AND+all:realized+AND+all:volatility+AND+all:forecasting%29+OR+%28all:prediction+AND+all:market+AND+all:calibration%29&start=0&max_results=6&sortBy=relevance",
         "document": "https://arxiv.org/abs/2508.15922v1",
-        "retrieved_at": "2026-12-18T10:46:47.205735Z",
+        "retrieved_at": "2026-12-18T11:07:37.902416Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "arxiv/search_all_bitcoin_AND_all_realized_AND_all_volatility_AND_all_forecasting_OR_all_prediction_AND_all_market_AND_all_calibration_max=6.json",
@@ -571,25 +585,26 @@
         "arxiv_id": "2508.15922v1",
         "text_basis": "abstract"
       },
-      "claim": "Probabilistic stacking framework is robust for providing comprehensive insights into uncertainty and risk in cryptocurrency volatility forecasting.",
-      "passage": "Additionally, we highlight the robustness of the probabilistic stacking framework, providing comprehensive insights into uncertainty and risk inherent in cryptocurrency volatility forecasting.",
+      "claim": "Cryptocurrency markets are characterized by extreme volatility, making deterministic point forecasts inadequate for capturing the full spectrum of potential outcomes.",
+      "passage": "Cryptocurrency markets are characterized by extreme volatility, making accurate forecasts essential for effective risk management and informed trading strategies. Traditional deterministic (point) forecasting methods are inadequate for capturing the full spectrum of potential volatility outcomes, underscoring the importance of probabilistic approaches.",
       "passage_verified": true,
       "evidence_type": "descriptive",
-      "identification": "machine_learning",
+      "identification": "none",
       "direction": "neutral",
       "grade": "C",
       "log_likelihood_ratio": 0.0,
-      "sample": "Bitcoin (specific period not stated in abstract)",
+      "sample": null,
       "assumptions": [],
       "limitations": [
-        "Only abstract available; no quantitative evidence on stacking performance provided"
+        "General statement without quantitative evidence in the abstract"
       ],
-      "interpretation": "The robustness of ensemble probabilistic methods for volatility forecasting is relevant to modeling BTC price uncertainty, but provides no directional information about price levels relative to the $44,500 threshold.",
+      "interpretation": "The characterization of extreme volatility in cryptocurrency markets suggests wide confidence intervals around any Bitcoin price forecast at the December 2026 horizon, which is relevant to assessing the probability of the target threshold being crossed but does not indicate a direction.",
+      "caveat": null,
       "provenance": {
         "source": "arxiv",
         "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:bitcoin+AND+all:realized+AND+all:volatility+AND+all:forecasting%29+OR+%28all:prediction+AND+all:market+AND+all:calibration%29&start=0&max_results=6&sortBy=relevance",
         "document": "https://arxiv.org/abs/2508.15922v1",
-        "retrieved_at": "2026-12-18T10:46:47.205735Z",
+        "retrieved_at": "2026-12-18T11:07:37.902416Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "arxiv/search_all_bitcoin_AND_all_realized_AND_all_volatility_AND_all_forecasting_OR_all_prediction_AND_all_market_AND_all_calibration_max=6.json",
@@ -620,7 +635,7 @@
         "arxiv_id": "1802.04065v3",
         "text_basis": "abstract"
       },
-      "claim": "The paper studies short-term prediction of Bitcoin/USD exchange price fluctuations using realized volatility data and order information from 2016-2017, evaluating statistical and machine learning approaches.",
+      "claim": "Statistical and machine learning approaches can be used for short-term prediction of Bitcoin exchange price fluctuations and realized volatility.",
       "passage": "In this paper, we study the ability to make the short-term prediction of the exchange price fluctuations towards the United States dollar for the Bitcoin market. We use the data of realized volatility collected from one of the largest Bitcoin digital trading offices in 2016 and 2017 as well as order information. Experiments are performed to evaluate a variety of statistical and machine learning approaches.",
       "passage_verified": true,
       "evidence_type": "descriptive",
@@ -628,21 +643,22 @@
       "direction": "neutral",
       "grade": "C",
       "log_likelihood_ratio": 0.0,
-      "sample": "Bitcoin/USD realized volatility and order data from a major digital trading office, 2016-2017",
+      "sample": "Bitcoin/USD realized volatility and order data from 2016–2017",
       "assumptions": [
-        "Short-term price fluctuation patterns from 2016-2017 data may generalize to future periods"
+        "Short-term price fluctuation patterns from 2016-2017 data may generalize to other periods"
       ],
       "limitations": [
-        "Only abstract is available; no results, accuracy metrics, or model details are provided",
+        "Only an abstract is available; no results, accuracy metrics, or model details are provided",
         "Data is from 2016-2017, far removed from the 2026 target resolution date",
-        "No information on long-term level forecasting capability; focuses on short-term volatility"
+        "No directional price level forecasts are reported, only volatility forecasting methodology"
       ],
-      "interpretation": "The paper is about Bitcoin volatility forecasting methodology, which is relevant to modeling the distribution of BTC prices. However, the abstract alone provides no directional evidence about whether BTC will be above ~$44,500 in December 2026. The methods studied could inform how to model short-term BTC price uncertainty but the historical sample is distant from the target date.",
+      "interpretation": "The paper studies Bitcoin volatility forecasting methods, which is relevant to modeling the distribution of Bitcoin prices (volatility structure), but the abstract alone provides no specific findings, accuracy metrics, or directional information about future Bitcoin price levels. It offers no evidence for or against BTC being above $44,499.99 in December 2026.",
+      "caveat": null,
       "provenance": {
         "source": "arxiv",
         "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:bitcoin+AND+all:realized+AND+all:volatility+AND+all:forecasting%29+OR+%28all:prediction+AND+all:market+AND+all:calibration%29&start=0&max_results=6&sortBy=relevance",
         "document": "https://arxiv.org/abs/1802.04065v3",
-        "retrieved_at": "2026-12-18T10:46:47.205735Z",
+        "retrieved_at": "2026-12-18T11:07:37.902416Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "arxiv/search_all_bitcoin_AND_all_realized_AND_all_volatility_AND_all_forecasting_OR_all_prediction_AND_all_market_AND_all_calibration_max=6.json",
@@ -673,7 +689,7 @@
         "arxiv_id": "2511.20105v1",
         "text_basis": "abstract"
       },
-      "claim": "LGBM models using 69 predictors (market, behavioral, macroeconomic) can effectively capture nonlinear and high-variance characteristics of cryptocurrency markets for volatility forecasting.",
+      "claim": "LGBM models using 69 predictors (market, behavioral, macroeconomic) effectively capture nonlinear and high-variance characteristics of cryptocurrency markets for Bitcoin realized volatility forecasting.",
       "passage": "The results demonstrate that LGBM models effectively capture the nonlinear and high-variance characteristics of cryptocurrency markets while providing interpretable insights into the underlying volatility dynamics.",
       "passage_verified": true,
       "evidence_type": "descriptive",
@@ -683,20 +699,19 @@
       "log_likelihood_ratio": 0.0,
       "sample": null,
       "assumptions": [
-        "69 predictors encompassing market, behavioral, and macroeconomic indicators are sufficient to capture volatility dynamics",
-        "LGBM architecture is suitable for the nonlinear relationships in crypto markets"
+        "69 predictors encompassing market, behavioral, and macroeconomic indicators are sufficient to capture volatility dynamics"
       ],
       "limitations": [
-        "Abstract only; no details on sample period, forecast horizon, or out-of-sample evaluation methodology provided",
-        "Forecasts realized volatility rather than price levels",
-        "No specific performance metrics reported in the abstract"
+        "Abstract only; no details on sample period, forecast horizon, or out-of-sample performance metrics",
+        "Focuses on realized volatility, not price level forecasting"
       ],
-      "interpretation": "The study addresses Bitcoin realized volatility modeling, which is relevant to understanding the distribution (volatility, tails) of Bitcoin price. However, it forecasts volatility rather than price levels, so it does not directly inform whether BTC will be above $44,499.99. It could inform the uncertainty around price forecasts.",
+      "interpretation": "This study informs how to model Bitcoin volatility distributions using gradient boosting methods, which is relevant for understanding the uncertainty around future Bitcoin price levels, but it does not directly predict whether Bitcoin will be above or below a specific price threshold.",
+      "caveat": null,
       "provenance": {
         "source": "arxiv",
         "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:bitcoin+AND+all:realized+AND+all:volatility+AND+all:forecasting%29+OR+%28all:prediction+AND+all:market+AND+all:calibration%29&start=0&max_results=6&sortBy=relevance",
         "document": "https://arxiv.org/abs/2511.20105v1",
-        "retrieved_at": "2026-12-18T10:46:47.205735Z",
+        "retrieved_at": "2026-12-18T11:07:37.902416Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "arxiv/search_all_bitcoin_AND_all_realized_AND_all_volatility_AND_all_forecasting_OR_all_prediction_AND_all_market_AND_all_calibration_max=6.json",
@@ -727,7 +742,7 @@
         "arxiv_id": "2511.20105v1",
         "text_basis": "abstract"
       },
-      "claim": "Trading volume, lagged volatility measures, investor attention, and market capitalization are the main drivers of Bitcoin realized volatility.",
+      "claim": "Trading volume, lagged volatility measures, investor attention, and market capitalization are consistently identified as the main drivers of Bitcoin realized volatility.",
       "passage": "To identify the main drivers of volatility, we employ gain-based and permutation feature importance techniques, consistently highlighting the significance of trading volume, lagged volatility measures, investor attention, and market capitalization.",
       "passage_verified": true,
       "evidence_type": "predictive_correlation",
@@ -737,19 +752,19 @@
       "log_likelihood_ratio": 0.0,
       "sample": null,
       "assumptions": [
-        "Feature importance from LGBM (gain-based and permutation) accurately reflects causal or predictive relevance of features"
+        "Feature importance rankings from LGBM models reflect genuine predictive relationships"
       ],
       "limitations": [
-        "Feature importance does not establish causation",
-        "Abstract does not detail the magnitude or direction of these features' effects on volatility",
-        "Applies to volatility, not price direction"
+        "Abstract only; no quantification of feature importance magnitudes or robustness checks reported",
+        "Drivers of volatility are not direct drivers of price direction"
       ],
-      "interpretation": "Identifying volatility drivers is relevant for modeling the distribution of Bitcoin returns but does not directly indicate the direction of price movement toward or away from the $44,499.99 threshold.",
+      "interpretation": "Identifying key volatility drivers (volume, lagged volatility, attention, market cap) informs which variables to monitor when assessing the likelihood of Bitcoin reaching a price threshold, though volatility drivers do not directly indicate price direction.",
+      "caveat": null,
       "provenance": {
         "source": "arxiv",
         "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:bitcoin+AND+all:realized+AND+all:volatility+AND+all:forecasting%29+OR+%28all:prediction+AND+all:market+AND+all:calibration%29&start=0&max_results=6&sortBy=relevance",
         "document": "https://arxiv.org/abs/2511.20105v1",
-        "retrieved_at": "2026-12-18T10:46:47.205735Z",
+        "retrieved_at": "2026-12-18T11:07:37.902416Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "arxiv/search_all_bitcoin_AND_all_realized_AND_all_volatility_AND_all_forecasting_OR_all_prediction_AND_all_market_AND_all_calibration_max=6.json",
@@ -780,7 +795,7 @@
         "arxiv_id": "2511.20105v1",
         "text_basis": "abstract"
       },
-      "claim": "Two quantile-based approaches — direct quantile regression using the pinball loss function and a residual simulation method — are used for probabilistic forecasting of Bitcoin realized volatility.",
+      "claim": "Two quantile-based approaches are explored for probabilistic forecasting of Bitcoin realized volatility: direct quantile regression using pinball loss and a residual simulation method transforming point forecasts into predictive distributions.",
       "passage": "For probabilistic forecasting, we explore two quantile-based approaches: direct quantile regression using the pinball loss function, and a residual simulation method that transforms point forecasts into predictive distributions.",
       "passage_verified": true,
       "evidence_type": "descriptive",
@@ -789,19 +804,18 @@
       "grade": "C",
       "log_likelihood_ratio": 0.0,
       "sample": null,
-      "assumptions": [
-        "Quantile regression and residual simulation adequately capture the distribution of realized volatility"
-      ],
+      "assumptions": [],
       "limitations": [
-        "Abstract only; no evaluation of probabilistic calibration or coverage reported",
-        "Methods target volatility distributions, not price level distributions"
+        "No performance comparison results available from the abstract alone",
+        "Probabilistic volatility forecasts are not directly translatable to price-level probability estimates"
       ],
-      "interpretation": "These probabilistic methods for volatility forecasting are relevant methodologically for modeling the uncertainty/distribution of BTC prices, but they do not directly inform the probability of BTC exceeding $44,499.99.",
+      "interpretation": "The probabilistic forecasting methodology could inform how to construct prediction intervals for Bitcoin volatility, which is a component of modeling the distribution of future Bitcoin prices, but the abstract provides no results on accuracy or calibration.",
+      "caveat": null,
       "provenance": {
         "source": "arxiv",
         "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:bitcoin+AND+all:realized+AND+all:volatility+AND+all:forecasting%29+OR+%28all:prediction+AND+all:market+AND+all:calibration%29&start=0&max_results=6&sortBy=relevance",
         "document": "https://arxiv.org/abs/2511.20105v1",
-        "retrieved_at": "2026-12-18T10:46:47.205735Z",
+        "retrieved_at": "2026-12-18T11:07:37.902416Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "arxiv/search_all_bitcoin_AND_all_realized_AND_all_volatility_AND_all_forecasting_OR_all_prediction_AND_all_market_AND_all_calibration_max=6.json",
@@ -832,25 +846,29 @@
         "arxiv_id": "1912.05228v3",
         "text_basis": "abstract"
       },
-      "claim": "The Bitcoin market exhibits extremely high risk characterized by significant volatility, entangled jumps, and extensive consecutive jumps reflecting major worldwide incidents.",
-      "passage": "The Bitcoin market is extremely risky in the sense of volatility, entangled jumps, and extensive consecutive jumps, which reflect the major incidents worldwide.",
+      "claim": "Lagged realized variance of Bitcoin increases future realized variance, indicating volatility clustering and persistence in the Bitcoin market.",
+      "passage": "Empirical study shows that the lagged realized variance increases the future realized variance, while the jumps, especially positive ones, significantly reduce future realized variance.",
       "passage_verified": true,
-      "evidence_type": "descriptive",
-      "identification": "descriptive_statistics",
+      "evidence_type": "predictive_correlation",
+      "identification": "time_series_econometric",
       "direction": "neutral",
       "grade": "C",
       "log_likelihood_ratio": 0.0,
       "sample": null,
-      "assumptions": [],
-      "limitations": [
-        "Abstract only; no details on sample period or data frequency provided in this excerpt"
+      "assumptions": [
+        "Realized variance measures from high-frequency Bitcoin data"
       ],
-      "interpretation": "Characterizes Bitcoin's risk dynamics (high volatility, jump behavior) which informs how to model the distribution and tail risks of Bitcoin price, relevant to assessing the probability of crossing any price threshold.",
+      "limitations": [
+        "Abstract does not specify sample period or frequency",
+        "Results are from 2019 or earlier and market microstructure may have changed"
+      ],
+      "interpretation": "Volatility clustering in Bitcoin means that periods of high volatility beget further high volatility. This informs the distribution (volatility dynamics) of Bitcoin but does not directly indicate whether the price will be above or below a specific threshold in December 2026.",
+      "caveat": null,
       "provenance": {
         "source": "arxiv",
         "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:bitcoin+AND+all:realized+AND+all:volatility+AND+all:forecasting%29+OR+%28all:prediction+AND+all:market+AND+all:calibration%29&start=0&max_results=6&sortBy=relevance",
         "document": "https://arxiv.org/abs/1912.05228v3",
-        "retrieved_at": "2026-12-18T10:46:47.205735Z",
+        "retrieved_at": "2026-12-18T11:07:37.902416Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "arxiv/search_all_bitcoin_AND_all_realized_AND_all_volatility_AND_all_forecasting_OR_all_prediction_AND_all_market_AND_all_calibration_max=6.json",
@@ -881,8 +899,8 @@
         "arxiv_id": "1912.05228v3",
         "text_basis": "abstract"
       },
-      "claim": "Lagged realized variance increases future realized variance, while jumps (especially positive ones) significantly reduce future realized variance.",
-      "passage": "Empirical study shows that the lagged realized variance increases the future realized variance, while the jumps, especially positive ones, significantly reduce future realized variance.",
+      "claim": "Positive jumps in Bitcoin significantly reduce future realized variance.",
+      "passage": "the jumps, especially positive ones, significantly reduce future realized variance.",
       "passage_verified": true,
       "evidence_type": "predictive_correlation",
       "identification": "time_series_econometric",
@@ -891,17 +909,19 @@
       "log_likelihood_ratio": 0.0,
       "sample": null,
       "assumptions": [
-        "Realized variance framework applies to Bitcoin high-frequency data"
+        "Jump decomposition methodology applied to Bitcoin returns"
       ],
       "limitations": [
-        "Abstract-level summary; no coefficient magnitudes, confidence intervals, or sample details provided"
+        "No detail on sample period or methodology in the abstract alone",
+        "Asymmetric jump effects may change over time"
       ],
-      "interpretation": "Describes the autoregressive structure of Bitcoin realized variance and the dampening effect of jumps on future variance. This informs volatility modeling but does not directly indicate a directional price movement toward or away from the $44,500 threshold.",
+      "interpretation": "The asymmetric effect of jumps on future volatility is relevant for modeling the distribution of Bitcoin returns and tail risk, but does not directly indicate the direction of price movement toward or away from the $44,500 threshold.",
+      "caveat": null,
       "provenance": {
         "source": "arxiv",
         "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:bitcoin+AND+all:realized+AND+all:volatility+AND+all:forecasting%29+OR+%28all:prediction+AND+all:market+AND+all:calibration%29&start=0&max_results=6&sortBy=relevance",
         "document": "https://arxiv.org/abs/1912.05228v3",
-        "retrieved_at": "2026-12-18T10:46:47.205735Z",
+        "retrieved_at": "2026-12-18T11:07:37.902416Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "arxiv/search_all_bitcoin_AND_all_realized_AND_all_volatility_AND_all_forecasting_OR_all_prediction_AND_all_market_AND_all_calibration_max=6.json",
@@ -932,7 +952,7 @@
         "arxiv_id": "1912.05228v3",
         "text_basis": "abstract"
       },
-      "claim": "For long-term realized variance forecasting, explicitly modelling jumps and signed estimators improves forecasting accuracy and utility gain, but this is unnecessary for short-term forecasts.",
+      "claim": "Out-of-sample forecasting shows that explicitly modelling jumps and signed estimators improves long-term realized variance forecasts for Bitcoin, but not short-term ones.",
       "passage": "The out-of-sample forecasting model reveals that, in terms of forecasting accuracy and utility gain, investors interested in the long-term realized variance benefit from explicitly modelling the jumps and signed estimators, which is unnecessary for the short-term realized variance forecast.",
       "passage_verified": true,
       "evidence_type": "predictive_correlation",
@@ -942,17 +962,20 @@
       "log_likelihood_ratio": 0.0,
       "sample": null,
       "assumptions": [
-        "Out-of-sample evaluation metric is based on forecasting accuracy and utility gain"
+        "Out-of-sample evaluation framework for realized variance forecasting",
+        "Distinction between short-term and long-term forecast horizons"
       ],
       "limitations": [
-        "No specifics on forecast horizon definitions (short-term vs long-term) or the out-of-sample period provided in the abstract"
+        "Abstract does not define short-term vs long-term horizons precisely",
+        "Data and sample period not specified in abstract"
       ],
-      "interpretation": "Provides guidance on volatility forecasting methodology for Bitcoin. Modeling jumps improves long-horizon variance forecasts, which is relevant for assessing the uncertainty (width of confidence intervals) around Bitcoin's price level at a future date like December 2026, but does not indicate the direction of price movement.",
+      "interpretation": "This finding is relevant for anyone modeling the volatility distribution of Bitcoin over a longer horizon (such as to December 2026). Better volatility forecasts help calibrate the probability distribution around price thresholds, but do not by themselves indicate the direction of price.",
+      "caveat": null,
       "provenance": {
         "source": "arxiv",
         "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:bitcoin+AND+all:realized+AND+all:volatility+AND+all:forecasting%29+OR+%28all:prediction+AND+all:market+AND+all:calibration%29&start=0&max_results=6&sortBy=relevance",
         "document": "https://arxiv.org/abs/1912.05228v3",
-        "retrieved_at": "2026-12-18T10:46:47.205735Z",
+        "retrieved_at": "2026-12-18T11:07:37.902416Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "arxiv/search_all_bitcoin_AND_all_realized_AND_all_volatility_AND_all_forecasting_OR_all_prediction_AND_all_market_AND_all_calibration_max=6.json",
@@ -964,11 +987,62 @@
         "note": "claim 3 extracted by model; passage verified=True"
       },
       "inference_source": "fixture"
+    },
+    {
+      "evidence_id": "E11",
+      "family": "literature",
+      "citation": {
+        "source_id": "arxiv:1912.05228v3",
+        "title": "Risk of Bitcoin Market: Volatility, Jumps, and Forecasts",
+        "authors": [
+          "Junjie Hu",
+          "Wolfgang Karl Härdle",
+          "Weiyu Kuo"
+        ],
+        "year": 2019,
+        "venue": "arXiv q-fin.RM",
+        "url": "https://arxiv.org/abs/1912.05228v3",
+        "doi": null,
+        "arxiv_id": "1912.05228v3",
+        "text_basis": "abstract"
+      },
+      "claim": "The Bitcoin market is extremely risky, exhibiting high volatility, entangled jumps, and extensive consecutive jumps reflecting major worldwide incidents.",
+      "passage": "The Bitcoin market is extremely risky in the sense of volatility, entangled jumps, and extensive consecutive jumps, which reflect the major incidents worldwide.",
+      "passage_verified": true,
+      "evidence_type": "descriptive",
+      "identification": "descriptive_statistics",
+      "direction": "neutral",
+      "grade": "C",
+      "log_likelihood_ratio": 0.0,
+      "sample": null,
+      "assumptions": [],
+      "limitations": [
+        "Descriptive characterization without quantitative thresholds provided in abstract",
+        "Based on data available up to 2019"
+      ],
+      "interpretation": "High volatility and jump risk in Bitcoin imply wide uncertainty bands around any future price forecast. This is relevant to modeling the distribution of outcomes for the December 2026 threshold question, as fat tails increase the probability mass in both directions.",
+      "caveat": null,
+      "provenance": {
+        "source": "arxiv",
+        "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:bitcoin+AND+all:realized+AND+all:volatility+AND+all:forecasting%29+OR+%28all:prediction+AND+all:market+AND+all:calibration%29&start=0&max_results=6&sortBy=relevance",
+        "document": "https://arxiv.org/abs/1912.05228v3",
+        "retrieved_at": "2026-12-18T11:07:37.902416Z",
+        "source_timestamp": null,
+        "data_status": "fixture",
+        "fixture_id": "arxiv/search_all_bitcoin_AND_all_realized_AND_all_volatility_AND_all_forecasting_OR_all_prediction_AND_all_market_AND_all_calibration_max=6.json",
+        "synthetic": false,
+        "cache_age_seconds": null,
+        "raw_field": null,
+        "raw_value": null,
+        "content_sha256": "06ccab28f294fa3a87512abd6f7639f0f4c79a148d78c6392d67c226b4bcfedc",
+        "note": "claim 4 extracted by model; passage verified=True"
+      },
+      "inference_source": "fixture"
     }
   ],
   "strongest_opposing_evidence": [
     "funding_liquidity",
-    "market_model"
+    "historical_analogues"
   ],
   "assumptions": [
     {
@@ -979,7 +1053,7 @@
     },
     {
       "assumption_id": "A2",
-      "text": "Prediction markets are one prior among several, never ground truth; a market that settles on a different definition gets half weight and wider uncertainty and is never traded.",
+      "text": "Prediction markets are one prior among several, never ground truth; a market that resolves at a different time is context only, and one that settles on a different definition at the same time gets half weight and wider uncertainty; neither is ever traded.",
       "kind": "model",
       "source_id": null
     },
@@ -1015,43 +1089,49 @@
     },
     {
       "assumption_id": "A8",
-      "text": "Short-term price fluctuation patterns from 2016-2017 data may generalize to future periods",
+      "text": "Combining multiple base model forecasts via stacking improves probabilistic calibration",
+      "kind": "extracted",
+      "source_id": "arxiv:2508.15922v1"
+    },
+    {
+      "assumption_id": "A9",
+      "text": "Short-term price fluctuation patterns from 2016-2017 data may generalize to other periods",
       "kind": "extracted",
       "source_id": "arxiv:1802.04065v3"
     },
     {
-      "assumption_id": "A9",
+      "assumption_id": "A10",
       "text": "69 predictors encompassing market, behavioral, and macroeconomic indicators are sufficient to capture volatility dynamics",
       "kind": "extracted",
       "source_id": "arxiv:2511.20105v1"
     },
     {
-      "assumption_id": "A10",
-      "text": "LGBM architecture is suitable for the nonlinear relationships in crypto markets",
-      "kind": "extracted",
-      "source_id": "arxiv:2511.20105v1"
-    },
-    {
       "assumption_id": "A11",
-      "text": "Feature importance from LGBM (gain-based and permutation) accurately reflects causal or predictive relevance of features",
+      "text": "Feature importance rankings from LGBM models reflect genuine predictive relationships",
       "kind": "extracted",
       "source_id": "arxiv:2511.20105v1"
     },
     {
       "assumption_id": "A12",
-      "text": "Quantile regression and residual simulation adequately capture the distribution of realized volatility",
+      "text": "Realized variance measures from high-frequency Bitcoin data",
       "kind": "extracted",
-      "source_id": "arxiv:2511.20105v1"
+      "source_id": "arxiv:1912.05228v3"
     },
     {
       "assumption_id": "A13",
-      "text": "Realized variance framework applies to Bitcoin high-frequency data",
+      "text": "Jump decomposition methodology applied to Bitcoin returns",
       "kind": "extracted",
       "source_id": "arxiv:1912.05228v3"
     },
     {
       "assumption_id": "A14",
-      "text": "Out-of-sample evaluation metric is based on forecasting accuracy and utility gain",
+      "text": "Out-of-sample evaluation framework for realized variance forecasting",
+      "kind": "extracted",
+      "source_id": "arxiv:1912.05228v3"
+    },
+    {
+      "assumption_id": "A15",
+      "text": "Distinction between short-term and long-term forecast horizons",
       "kind": "extracted",
       "source_id": "arxiv:1912.05228v3"
     }
@@ -1067,8 +1147,8 @@
     },
     {
       "equation_id": "M2",
-      "expression": "wᵢ ∝ w₀ᵢ·clip(1 + BSSᵢ, 0.25, 2), w ~ Dirichlet(60·w)",
-      "meaning": "weights from declared base weights and walk-forward Brier skill, with weight uncertainty",
+      "expression": "wᵢ ∝ w₀ᵢ·clip(1 + 2·BSSᵢ, 0.1, 2)·sᵢ, w ~ Dirichlet(60·w)",
+      "meaning": "declared base weight × walk-forward Brier-skill multiplier (losses penalised twice as hard as gains are rewarded) × market scale sᵢ (prediction markets only: same-event factor × liquidity clip(log₁₀(volume+1)/4, 0.5, 1.5)), with Dirichlet weight uncertainty",
       "kind": "model",
       "citation_id": null,
       "passage_verified": null
@@ -1076,7 +1156,7 @@
     {
       "equation_id": "M3",
       "expression": "P(S_T > K) = Φ((ln(S₀/K) + (μ − σ²/2)τ) / (σ√τ))",
-      "meaning": "lognormal price model; σ from EWMA(0.94), μ = 0.25 × trailing 30-period drift",
+      "meaning": "lognormal price model from the last print; σ from EWMA(0.94) annualised at the series' empirical observation rate, μ = 0.25 × trailing 30-period drift, τ in years",
       "kind": "model",
       "citation_id": null,
       "passage_verified": null
@@ -1091,6 +1171,14 @@
     },
     {
       "equation_id": "M5",
+      "expression": "ℓ_lit = Σ_r 0.5^r·sign·g(grade)·rel, |ℓ_lit| ≤ 0.5",
+      "meaning": "graded evidence: A 0.20, B 0.12, C 0.05, D 0; relevance weights 1/0.6/0.3",
+      "kind": "model",
+      "citation_id": null,
+      "passage_verified": null
+    },
+    {
+      "equation_id": "M6",
       "expression": "f* = (p − c)/(1 − c), f = min(k·f*, f_max)",
       "meaning": "fractional Kelly at the conservative probability bound",
       "kind": "model",
@@ -1098,7 +1186,7 @@
       "passage_verified": null
     },
     {
-      "equation_id": "M6",
+      "equation_id": "M7",
       "expression": "CE = u⁻¹(p·u(W + n(1−c)) + (1−p)·u(W − n·c)) − W, u CRRA(γ)",
       "meaning": "expected-utility check",
       "kind": "model",
@@ -1113,11 +1201,11 @@
       "condition": "unconditional posterior",
       "branch_probability": 1.0,
       "event_probability": {
-        "lower": 0.4931,
-        "median": 0.5393,
-        "upper": 0.5798,
+        "lower": 0.4892,
+        "median": 0.534,
+        "upper": 0.5773,
         "level": 0.9,
-        "width": 0.0866,
+        "width": 0.0882,
         "method": "posterior",
         "within_acceptable_uncertainty": true
       },
@@ -1129,11 +1217,11 @@
           "condition": "market_model draw in its lowest tercile",
           "branch_probability": 0.3333,
           "event_probability": {
-            "lower": 0.4783,
-            "median": 0.5166,
-            "upper": 0.5513,
+            "lower": 0.4759,
+            "median": 0.5118,
+            "upper": 0.5426,
             "level": 0.9,
-            "width": 0.073,
+            "width": 0.0667,
             "method": "posterior draws within the branch",
             "within_acceptable_uncertainty": true
           },
@@ -1146,11 +1234,11 @@
           "condition": "market_model draw in its middle tercile",
           "branch_probability": 0.3333,
           "event_probability": {
-            "lower": 0.5093,
-            "median": 0.5388,
-            "upper": 0.5678,
+            "lower": 0.5054,
+            "median": 0.5343,
+            "upper": 0.5625,
             "level": 0.9,
-            "width": 0.0585,
+            "width": 0.0571,
             "method": "posterior draws within the branch",
             "within_acceptable_uncertainty": true
           },
@@ -1163,11 +1251,11 @@
           "condition": "market_model draw in its highest tercile",
           "branch_probability": 0.3333,
           "event_probability": {
-            "lower": 0.5302,
-            "median": 0.5593,
-            "upper": 0.591,
+            "lower": 0.5241,
+            "median": 0.5558,
+            "upper": 0.5897,
             "level": 0.9,
-            "width": 0.0607,
+            "width": 0.0656,
             "method": "posterior draws within the branch",
             "within_acceptable_uncertainty": true
           },
@@ -1180,41 +1268,51 @@
   "ablation": [
     {
       "removed_family": "market_model",
-      "median": 0.585,
-      "lower": 0.5513,
-      "upper": 0.6165,
-      "width": 0.0652,
-      "width_change": -0.0214,
+      "median": 0.5385,
+      "lower": 0.498,
+      "upper": 0.5771,
+      "width": 0.0791,
+      "width_change": -0.0091,
       "decision": "no_position",
       "decision_changed": false
     },
     {
       "removed_family": "historical_analogues",
-      "median": 0.5065,
-      "lower": 0.4558,
-      "upper": 0.5553,
-      "width": 0.0995,
-      "width_change": 0.0129,
+      "median": 0.5477,
+      "lower": 0.4978,
+      "upper": 0.5949,
+      "width": 0.0971,
+      "width_change": 0.0089,
       "decision": "no_position",
       "decision_changed": false
     },
     {
       "removed_family": "prediction_market",
-      "median": 0.5276,
-      "lower": 0.4535,
-      "upper": 0.5949,
-      "width": 0.1414,
-      "width_change": 0.0547,
+      "median": 0.5065,
+      "lower": 0.4343,
+      "upper": 0.5774,
+      "width": 0.1431,
+      "width_change": 0.0549,
       "decision": "no_position",
       "decision_changed": false
     },
     {
       "removed_family": "funding_liquidity",
-      "median": 0.5433,
-      "lower": 0.4988,
-      "upper": 0.5835,
-      "width": 0.0847,
-      "width_change": -0.0019,
+      "median": 0.536,
+      "lower": 0.4923,
+      "upper": 0.5791,
+      "width": 0.0868,
+      "width_change": -0.0014,
+      "decision": "no_position",
+      "decision_changed": false
+    },
+    {
+      "removed_family": "literature",
+      "median": 0.5339,
+      "lower": 0.49,
+      "upper": 0.578,
+      "width": 0.088,
+      "width_change": -0.0001,
       "decision": "no_position",
       "decision_changed": false
     }
@@ -1223,86 +1321,104 @@
     {
       "parameter": "weight[market_model]",
       "change": "×0.5",
-      "median": 0.5576,
-      "lower": 0.5188,
-      "upper": 0.5919
+      "median": 0.5356,
+      "lower": 0.4977,
+      "upper": 0.5743
     },
     {
       "parameter": "weight[market_model]",
       "change": "×2",
-      "median": 0.5142,
-      "lower": 0.4559,
-      "upper": 0.5679
+      "median": 0.5321,
+      "lower": 0.4765,
+      "upper": 0.5872
     },
     {
       "parameter": "weight[historical_analogues]",
       "change": "×0.5",
-      "median": 0.5247,
-      "lower": 0.4761,
-      "upper": 0.5687
+      "median": 0.5404,
+      "lower": 0.4951,
+      "upper": 0.5855
     },
     {
       "parameter": "weight[historical_analogues]",
       "change": "×2",
-      "median": 0.561,
-      "lower": 0.5195,
-      "upper": 0.5976
+      "median": 0.5245,
+      "lower": 0.4802,
+      "upper": 0.5689
     },
     {
       "parameter": "weight[prediction_market]",
       "change": "×0.5",
-      "median": 0.535,
-      "lower": 0.4799,
-      "upper": 0.5833
+      "median": 0.5249,
+      "lower": 0.4722,
+      "upper": 0.5775
     },
     {
       "parameter": "weight[prediction_market]",
       "change": "×2",
-      "median": 0.543,
-      "lower": 0.503,
-      "upper": 0.5801
+      "median": 0.5439,
+      "lower": 0.5049,
+      "upper": 0.5824
     },
     {
       "parameter": "log_lr[funding_liquidity]",
       "change": "×0",
-      "median": 0.5433,
-      "lower": 0.4988,
-      "upper": 0.5835
+      "median": 0.536,
+      "lower": 0.4923,
+      "upper": 0.5791
     },
     {
       "parameter": "log_lr[funding_liquidity]",
       "change": "×2",
-      "median": 0.5344,
-      "lower": 0.4892,
-      "upper": 0.5762
+      "median": 0.532,
+      "lower": 0.4865,
+      "upper": 0.5771
+    },
+    {
+      "parameter": "log_lr[literature]",
+      "change": "×0",
+      "median": 0.5339,
+      "lower": 0.49,
+      "upper": 0.578
+    },
+    {
+      "parameter": "log_lr[literature]",
+      "change": "×2",
+      "median": 0.5339,
+      "lower": 0.49,
+      "upper": 0.578
     },
     {
       "parameter": "market_model volatility",
       "change": "×0.75",
-      "median": 0.5337,
-      "lower": 0.4883,
-      "upper": 0.5745
+      "median": 0.538,
+      "lower": 0.4938,
+      "upper": 0.5819
     },
     {
       "parameter": "market_model volatility",
       "change": "×1.25",
-      "median": 0.5418,
-      "lower": 0.4975,
-      "upper": 0.5819
+      "median": 0.5315,
+      "lower": 0.4873,
+      "upper": 0.5753
     }
   ],
   "walk_forward": [
     {
       "family": "market_model",
       "n_cases": 150,
-      "window": "2026-12-11 → 2026-12-17 (hourly, horizon 12 step(s))",
-      "brier": 0.2622,
-      "log_loss": 0.7176,
+      "window": "2026-12-11 → 2026-12-17 (hourly, horizon 11 step(s))",
+      "brier": 0.2591,
+      "log_loss": 0.7115,
       "baseline": "expanding-window base rate",
-      "baseline_brier": 0.2425,
-      "baseline_log_loss": 0.6791,
-      "brier_skill": -0.0812,
-      "positives": 58
+      "baseline_brier": 0.2525,
+      "baseline_log_loss": 0.6982,
+      "brier_skill": -0.0259,
+      "positives": 71,
+      "effective_cases": 13.6,
+      "brier_difference": 0.0065,
+      "brier_difference_se": 0.021,
+      "skill_significant": false
     }
   ],
   "market_comparison": {
@@ -1313,39 +1429,39 @@
       "settlement_text": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 44499.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes. Not all cryptocurrency price data is the same. While checking a source like Google or Coinbase may help guide your decision, the price used to determine this market is based on CF Benchmarks' corresponding Real Time Index (RTI). At the last minute before expiration, 60 RTI prices are collected. The official and final value is the average of these prices.",
       "same_event": true,
       "same_event_reason": "strike, comparator, close time and rules text match the target",
-      "yes_bid": 0.55,
-      "yes_ask": 0.56,
-      "mid": 0.555,
-      "last": 0.5,
-      "volume": 171548.56,
-      "depth_at_ask": 252.0,
+      "yes_bid": 0.56,
+      "yes_ask": 0.57,
+      "mid": 0.565,
+      "last": 0.54,
+      "volume": 173655.35,
+      "depth_at_ask": 992.0,
       "close_time": "2026-12-18T22:00:00Z",
       "provenance": {
         "source": "kalshi",
         "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXBTCD-26DEC1817-T44499.99",
         "document": "KXBTCD-26DEC1817-T44499.99",
-        "retrieved_at": "2026-12-18T10:46:46.151172Z",
-        "source_timestamp": "2026-12-11T21:00:00.905272Z",
+        "retrieved_at": "2026-12-18T11:07:36.580590Z",
+        "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "kalshi/market_KXBTCD-26DEC1817-T44499.99.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "yes_bid/yes_ask",
-        "raw_value": "0.55/0.56",
-        "content_sha256": "384e2cd3f259945fa7ddda82f511c67d4c8df91f12d4afd038ee97c9a0e973ff",
+        "raw_value": "0.56/0.57",
+        "content_sha256": "a3ce352dfa19b5023432d3eeb34b18938c91d908fa831dfea37de8ddc575d867",
         "note": null
       }
     },
-    "model_lower": 0.4931,
-    "model_median": 0.5393,
-    "model_upper": 0.5798,
+    "model_lower": 0.4892,
+    "model_median": 0.534,
+    "model_upper": 0.5773,
     "fee_per_contract_yes": 0.0172,
-    "fee_per_contract_no": 0.0173,
+    "fee_per_contract_no": 0.0172,
     "slippage": 0.01,
-    "cost_yes": 0.5872,
-    "cost_no": 0.4773,
-    "edge_yes_conservative": -0.0941,
-    "edge_no_conservative": -0.0571
+    "cost_yes": 0.5972,
+    "cost_no": 0.4672,
+    "edge_yes_conservative": -0.108,
+    "edge_no_conservative": -0.0446
   },
   "decision": {
     "action": "no_position",
@@ -1363,19 +1479,19 @@
     "kelly_fraction_applied": null,
     "probability_used": null,
     "reasons": [
-      "edge_after_costs: best conservative edge -0.0571 vs required 0.03",
-      "demonstrated_skill: no non-market estimator beats the base rate out of sample; ThesisLab does not trade against a market on unproven models: market_model BSS -0.081"
+      "edge_after_costs: best conservative edge -0.0446 vs required 0.03",
+      "demonstrated_skill: no non-market estimator beats the base rate out of sample beyond noise (one-sided Diebold–Mariano test at ~95%); ThesisLab does not trade against a market on unproven models: market_model BSS -0.026 (Brier 0.2591 vs 0.2525, difference +0.0065 ± 0.0210 SE over ~14 effective cases; not significant)"
     ],
     "checks": [
       {
         "name": "interval_width",
         "passed": true,
-        "detail": "width 0.087 vs acceptable 0.300"
+        "detail": "width 0.088 vs acceptable 0.300"
       },
       {
         "name": "decision_deadline",
         "passed": true,
-        "detail": "as_of 2026-12-18T10:46:42+00:00 vs deadline 2026-12-18T21:30:00+00:00"
+        "detail": "as_of 2026-12-18T11:07:32+00:00 vs deadline 2026-12-18T21:30:00+00:00"
       },
       {
         "name": "same_event",
@@ -1390,12 +1506,12 @@
       {
         "name": "edge_after_costs",
         "passed": false,
-        "detail": "best conservative edge -0.0571 vs required 0.03"
+        "detail": "best conservative edge -0.0446 vs required 0.03"
       },
       {
         "name": "demonstrated_skill",
         "passed": false,
-        "detail": "no non-market estimator beats the base rate out of sample; ThesisLab does not trade against a market on unproven models: market_model BSS -0.081"
+        "detail": "no non-market estimator beats the base rate out of sample beyond noise (one-sided Diebold–Mariano test at ~95%); ThesisLab does not trade against a market on unproven models: market_model BSS -0.026 (Brier 0.2591 vs 0.2525, difference +0.0065 ± 0.0210 SE over ~14 effective cases; not significant)"
       }
     ]
   },
@@ -1406,19 +1522,27 @@
   "invalidation_conditions": [
     {
       "condition_id": "I1",
-      "description": "Spot crosses the level at which the market model alone matches the market mid probability (0.555).",
+      "description": "Spot crosses the level at which the market model alone gives same-event market mid (0.565).",
       "metric": "BTCUSDT price",
       "comparator": ">",
-      "threshold": 44739.1472,
-      "current_value": 44414.95
+      "threshold": 44722.0373,
+      "current_value": 44622.94
     },
     {
       "condition_id": "I2",
-      "description": "Market YES ask falls below the model's lower bound minus costs, or YES bid rises above the upper bound: the model–market gap that motivates the view has changed sign.",
+      "description": "A YES edge after costs opens: the ask falls far enough below the model's lower bound. (current fees and slippage, required edge included)",
+      "metric": "kalshi KXBTCD-26DEC1817-T44499.99 yes_ask",
+      "comparator": "<",
+      "threshold": 0.432,
+      "current_value": 0.57
+    },
+    {
+      "condition_id": "I3",
+      "description": "A NO edge after costs opens: the bid rises far enough above the model's upper bound. (current fees and slippage, required edge included)",
       "metric": "kalshi KXBTCD-26DEC1817-T44499.99 yes_bid",
       "comparator": ">",
-      "threshold": 0.5798,
-      "current_value": 0.55
+      "threshold": 0.6345,
+      "current_value": 0.56
     }
   ],
   "monitoring_triggers": [
@@ -1440,24 +1564,24 @@
     }
   ],
   "forecast_record": {
-    "forecast_id": "tl-18ea32cf72a98cfe00d8",
-    "issued_at": "2026-12-18T10:46:42Z",
+    "forecast_id": "tl-ce495268dd7e34c87b28",
+    "issued_at": "2026-12-18T11:07:32Z",
     "question": "Will bitcoin be above $44,500 at 5:00 PM EST on December 18, 2026, as Kalshi market KXBTCD-26DEC1817-T44499.99 resolves, and is the market price justified?",
     "resolution_definition": "The simple average of the 60 seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5:00 PM EST on December 18, 2026 is above 44,499.99 USD (Kalshi KXBTCD-26DEC1817-T44499.99).",
     "resolution_time": "2026-12-18T22:00:00Z",
     "resolution_source": "CF Benchmarks BRTI 60-second average (Kalshi KXBTCD); Binance BTCUSDT used as the observable proxy",
-    "lower": 0.4931,
-    "median": 0.5393,
-    "upper": 0.5798,
+    "lower": 0.4892,
+    "median": 0.534,
+    "upper": 0.5773,
     "level": 0.9,
-    "scoring_probability": 0.5393,
-    "market_probability_at_issue": 0.555,
+    "scoring_probability": 0.534,
+    "market_probability_at_issue": 0.565,
     "model_version": "thesislab-model-2026.12.18",
-    "evidence_sha256": "dd8b9e1689bffebe7b6135c299ae7ac8e7267812e326c5d21dde9cdce05a2828",
+    "evidence_sha256": "5e2e6406b31f8536a4739df18e318796f41ffaafa1b887ee0da5f0294f30910d",
     "status": "open"
   },
   "narrative": {
-    "text": "The question is whether Bitcoin will exceed $44,500 at 5:00 PM EST on December 18, 2026. Our model estimates the probability in the range of 49.3% to 58.0% (median 53.9%), closely aligned with the Kalshi market mid of 55.5%. With spot at 44,414.95 versus a strike of 44,499.99, annualized volatility of 0.683, and a 12-hour horizon, there is no actionable edge: the best conservative edge is −5.7% versus the required 3%. Walk-forward testing shows the market model underperforms the base rate (Brier skill −0.081). The recommendation is no position.\n\nThe root node encompasses all simulated states, producing a probability range of 49.3% to 58.0% (median 53.9%) at the 90% confidence level, with a width of 0.0866—well within the acceptable width of 0.3. This aggregates the prediction market (weight 0.495, mid 0.555), market model (weight 0.317, point probability 0.44), and historical analogues (weight 0.189, median 0.674).\n\nThe 'low market model' branch (one-third weight) reflects bearish drift scenarios. Here the probability range is 47.8% to 55.1% (median 51.7%). Even in this branch, the probability remains above 50%, consistent with spot (44,414.95) being only slightly below the strike (44,499.99).\n\nThe 'base market model' branch (one-third weight) represents the central drift estimate, yielding a probability range of 50.9% to 56.8% (median 53.9%). This aligns closely with the prediction market mid of 55.5%.\n\nThe 'high market model' branch (one-third weight) captures bullish drift scenarios, with a probability range of 53.0% to 59.1% (median 55.9%). Even at the top of this range, the edge over market pricing remains insufficient to justify a position after costs.\n\nThe strongest opposing signal comes from the historical analogues family (E_id implicit in family data): 673 of 998 historical windows met the threshold condition, implying a base rate of roughly 67.4%—substantially higher than both the market mid (55.5%) and the model median (53.9%). This suggests the market may be underpricing the YES outcome. However, no non-market estimator has demonstrated out-of-sample skill: the market model's Brier skill score is −0.081 over 150 walk-forward cases (evidence from walk_forward data), meaning it performs worse than a naive expanding-window base rate (Brier 0.2622 vs baseline 0.2425). The academic literature (E1–E10) uniformly characterizes Bitcoin volatility as extreme (E8) and notes that short-term forecasting gains from sophisticated models are limited (E10), supporting a neutral stance rather than a directional bet. Funding rates are near zero (z-scores of 0.40 and 0.12), offering no directional signal (funding_liquidity log-LR of −0.013).\n\nTwo specific invalidation conditions would change the view: (I1) If BTCUSDT spot price rises above 44,739.15, the market model alone would match the prediction market mid probability of 55.5%, potentially opening an edge on the NO side. (I2) If the Kalshi YES bid rises above 0.5798 (the model's upper bound minus costs), or the YES ask falls below the model's lower bound, the model–market gap would flip sign. Additionally, if a non-market estimator demonstrated positive out-of-sample skill (Brier skill > 0), that would provide grounds to trust divergent signals such as the historical analogue base rate of 67.4%. Currently, with the best conservative edge at −5.7% versus the required 3% threshold, no position is warranted.",
+    "text": "Bitcoin (BTCUSDT) last printed at 44,622.94 with ~11 hours to resolution against a 44,500 strike. The blended model estimates a 53.4% probability (90% range: 48.9%–57.7%) that BTC finishes above the strike, leaning YES. The Kalshi market mid is 56.5%, above the model's upper bound. After fees and slippage, no tradeable edge exists (best conservative edge −4.5% vs required 3%). Walk-forward testing shows the market model has not demonstrated skill over the base rate (BSS −0.026, not significant over ~14 effective cases). Decision: no position.\n\nThe root node encompasses all simulated states. The blended median probability is 53.4% (range 48.9%–57.7%), reflecting contributions from the prediction market (weight 0.475, median 56.5%), market model (weight 0.344, median 52.8%), and historical analogues (weight 0.181, median 47.3%). Literature and funding liquidity families contributed zero effective weight.\n\nLow market-model branch (1/3 probability). Under a pessimistic vol/drift draw, the median probability drops to 51.2% (range 47.6%–54.3%). Even here, the estimate remains slightly above 50%, reflecting BTC's modest buffer above the 44,500 strike.\n\nBase market-model branch (1/3 probability). The median probability is 53.4% (range 50.5%–56.3%), closely tracking the root node. Spot is 44,622.94 vs strike 44,499.99 with annualised vol of 0.671, leaving approximately a coin-flip outcome over the short horizon.\n\nHigh market-model branch (1/3 probability). The median probability rises to 55.6% (range 52.4%–59.0%), the most optimistic scenario. Even here, the probability remains well within the prediction market's current mid of 56.5%, offering no exploitable edge.\n\nThe two strongest evidence sources against the YES lean are funding_liquidity and historical_analogues. The funding_liquidity family shows current funding rates near neutral (z-scores of 0.43 and −0.23 vs historical distributions), producing a slightly negative log-likelihood ratio of −0.0051—mildly bearish rather than supportive of a YES outcome. The historical_analogues family estimates a median probability of only 47.3% (466 of 988 historical windows met the condition, effective n 89.8), which is below 50% and argues against BTC staying above the strike. All 11 literature evidence items (E1–E11) were neutral and provided no directional update (log LR 0). Walk-forward validation (market_model BSS −0.026, Brier 0.2591 vs baseline 0.2525, difference +0.0065 ± 0.0210 SE) further undermines confidence in the model's directional lean, as the model has not demonstrated statistically significant skill.\n\nThree invalidation conditions (I1, I2, I3) would alter the current no-position stance. Per I1, if BTCUSDT price rises above 44,722.04, the market model alone would match the prediction market mid of 56.5%, strengthening the YES lean. Per I2, if the Kalshi YES ask falls below 0.432, a YES edge after costs would open. Per I3, if the Kalshi YES bid rises above 0.6345, a NO edge after costs would open. Additionally, if walk-forward skill metrics became statistically significant (currently not, per the Diebold-Mariano test at ~95%), the model's estimates would warrant greater confidence relative to the market price.",
     "source": "fixture",
     "grounding": "verified",
     "ungrounded_numbers": [],
@@ -1469,7 +1593,7 @@
       "resource": "perp-funding:BTC-USDC",
       "status": "fixture",
       "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
-      "retrieved_at": "2026-12-18T10:46:46.338038Z",
+      "retrieved_at": "2026-12-18T11:07:36.631581Z",
       "latency_ms": null,
       "fixture_id": "1024ex/perp-funding_BTC-USDC.json",
       "synthetic": false,
@@ -1482,7 +1606,7 @@
       "resource": "search:(all:bitcoin AND all:realized AND all:volatility AND all:forecasting) OR (all:prediction AND all:market AND all:calibration):max=6",
       "status": "fixture",
       "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:bitcoin+AND+all:realized+AND+all:volatility+AND+all:forecasting%29+OR+%28all:prediction+AND+all:market+AND+all:calibration%29&start=0&max_results=6&sortBy=relevance",
-      "retrieved_at": "2026-12-18T10:46:47.205735Z",
+      "retrieved_at": "2026-12-18T11:07:37.902416Z",
       "latency_ms": null,
       "fixture_id": "arxiv/search_all_bitcoin_AND_all_realized_AND_all_volatility_AND_all_forecasting_OR_all_prediction_AND_all_market_AND_all_calibration_max=6.json",
       "synthetic": false,
@@ -1495,7 +1619,7 @@
       "resource": "klines:BTCUSDT:1d:1000",
       "status": "fixture",
       "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000",
-      "retrieved_at": "2026-12-18T10:46:46.720563Z",
+      "retrieved_at": "2026-12-18T11:07:37.249047Z",
       "latency_ms": null,
       "fixture_id": "binance/klines_BTCUSDT_1d_1000.json",
       "synthetic": false,
@@ -1508,7 +1632,7 @@
       "resource": "klines:BTCUSDT:1h:1000",
       "status": "fixture",
       "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000",
-      "retrieved_at": "2026-12-18T10:46:46.731131Z",
+      "retrieved_at": "2026-12-18T11:07:37.241406Z",
       "latency_ms": null,
       "fixture_id": "binance/klines_BTCUSDT_1h_1000.json",
       "synthetic": false,
@@ -1521,7 +1645,7 @@
       "resource": "market:KXBTCD-26DEC1817-T44499.99",
       "status": "fixture",
       "endpoint": "https://api.elections.kalshi.com/trade-api/v2/markets/KXBTCD-26DEC1817-T44499.99",
-      "retrieved_at": "2026-12-18T10:46:46.151172Z",
+      "retrieved_at": "2026-12-18T11:07:36.580590Z",
       "latency_ms": null,
       "fixture_id": "kalshi/market_KXBTCD-26DEC1817-T44499.99.json",
       "synthetic": false,
@@ -1534,7 +1658,7 @@
       "resource": "search:bitcoin realized volatility forecasting prediction market calibration:rows=5",
       "status": "fixture",
       "endpoint": "https://api.crossref.org/works?filter=prefix:10.3386&query=bitcoin+realized+volatility+forecasting+prediction+market+calibration&rows=5&select=DOI,title,abstract,published,issued,author,URL",
-      "retrieved_at": "2026-12-18T10:46:48.146296Z",
+      "retrieved_at": "2026-12-18T11:07:38.284046Z",
       "latency_ms": null,
       "fixture_id": "nber/search_bitcoin_realized_volatility_forecasting_prediction_market_calibration_rows=5.json",
       "synthetic": false,
@@ -1547,7 +1671,7 @@
       "resource": "funding:BTC-USDT-SWAP",
       "status": "fixture",
       "endpoint": "https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP",
-      "retrieved_at": "2026-12-18T10:46:46.248625Z",
+      "retrieved_at": "2026-12-18T11:07:36.593156Z",
       "latency_ms": null,
       "fixture_id": "okx/funding_BTC-USDT-SWAP.json",
       "synthetic": false,
@@ -1560,7 +1684,7 @@
       "resource": "funding:BTC:from=1794960000000",
       "status": "fixture",
       "endpoint": "https://pre-api.riverbit.io/info (POST metaAndAssetCtxs, fundingHistory)",
-      "retrieved_at": "2026-12-18T10:46:47.100314Z",
+      "retrieved_at": "2026-12-18T11:07:37.813464Z",
       "latency_ms": null,
       "fixture_id": "riverbit/funding_BTC_from=1794960000000.json",
       "synthetic": false,

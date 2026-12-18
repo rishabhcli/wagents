@@ -66,13 +66,6 @@ class ThesisLabService(ProductService[ThesisRequest, ThesisResponse]):
                     value=t.observable.transform,
                 )
             )
-        if (
-            t.observable is not None
-            and t.observable.source == "bls"
-            and t.observable.transform == "level"
-            and t.threshold
-        ):
-            pass
         if t.resolution_time <= now:
             issues.append(
                 issue(

@@ -469,7 +469,8 @@ class Pipeline:
         tasks = [(d, "literature") for d in selected] + [(d, "company_industry") for d in company]
         if not tasks:
             return
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        # two concurrent extraction calls: Bedrock throttles bursts of large requests (429) on modest quotas
+        with ThreadPoolExecutor(max_workers=2) as pool:
             futures = [
                 (d, fam_name, pool.submit(self.engine.run, extraction_task(_doc_payload(d), target)))
                 for d, fam_name in tasks

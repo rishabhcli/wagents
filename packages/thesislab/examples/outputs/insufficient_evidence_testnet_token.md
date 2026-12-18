@@ -6,7 +6,8 @@
 **Insufficient evidence.** No estimator family could form a probability from the allowed sources. ThesisLab does not guess; see notices for what is missing.
 
 ## Paper decision
-**No position.** no paper decision was requested
+**No position.**
+- no paper decision was requested
 
 ## Analyst summary
 _Narrative not_applicable: no probability was formed, so no narrative was written_
@@ -16,8 +17,8 @@ _Narrative not_applicable: no probability was formed, so no narrative was writte
 | --- | --- |
 | Resolution definition | Riverbit testnet RBT mark price exceeds 150 at any time before 2027-01-08T00:00:00Z. |
 | Observable | none |
-| Comparator / threshold | > 150.000000 testnet USD |
-| Effective threshold (after reported rounding) | 150.000000 |
+| Comparator / threshold | > 150 testnet USD |
+| Effective threshold (after reported rounding) | 150 |
 | Resolution time / source | 2027-01-08T00:00:00Z · Riverbit testnet metaAndAssetCtxs markPx |
 | Horizon | 493.2 h |
 | Fields proposed by the model (code-verified) | none |
@@ -42,17 +43,16 @@ Competing hypotheses: (model-suggested) Low liquidity on the testnet allows a si
 ## Evidence table
 _No literature or company evidence was extracted._
 
-**Strongest opposing evidence:** none identified
 
 ## Equations
 | Id | Kind | Expression | Meaning | Citation | Passage verified |
 | --- | --- | --- | --- | --- | --- |
 | M1 | model | `logit P = Σᵢ wᵢ·logit pᵢ + Σⱼ ℓⱼ` | posterior log-odds: weighted log pool of estimator families plus log likelihood ratios of adjustment families | — | — |
-| M2 | model | `wᵢ ∝ w₀ᵢ·clip(1 + BSSᵢ, 0.25, 2), w ~ Dirichlet(60·w)` | weights from declared base weights and walk-forward Brier skill, with weight uncertainty | — | — |
+| M2 | model | `wᵢ ∝ w₀ᵢ·clip(1 + 2·BSSᵢ, 0.1, 2)·sᵢ, w ~ Dirichlet(60·w)` | declared base weight × walk-forward Brier-skill multiplier (losses penalised twice as hard as gains are rewarded) × market scale sᵢ (prediction markets only: same-event factor × liquidity clip(log₁₀(volume+1)/4, 0.5, 1.5)), with Dirichlet weight uncertainty | — | — |
 
 ## Assumptions
 - **A1** (model): Signal families are conditionally independent given the target after declared weighting; correlated literature is discounted geometrically.
-- **A2** (model): Prediction markets are one prior among several, never ground truth; a market that settles on a different definition gets half weight and wider uncertainty and is never traded.
+- **A2** (model): Prediction markets are one prior among several, never ground truth; a market that resolves at a different time is context only, and one that settles on a different definition at the same time gets half weight and wider uncertainty; neither is ever traded.
 - **A3** (model): The probability range is the central credible interval of the Monte Carlo posterior, not a frequentist confidence interval.
 
 ## Limitations
@@ -77,9 +77,9 @@ _None computable from the available families._
 - ⛔ **insufficient_evidence**: No estimator family could produce a probability from the allowed sources; ThesisLab does not guess. Allow more source families or supply an observable or a market.
 
 ## Run metadata
-- Request `the-1e5c85ee7487444b9c3a` · thesislab 0.1.0 · schema thesislab.v1
-- As of 2026-12-18T10:46:42Z · started 2026-12-18T10:57:23.801364Z · 3 ms
+- Request `the-d2e74be6b25448548db8` · thesislab 0.1.0 · schema thesislab.v1
+- As of 2026-12-18T10:46:42Z · started 2026-12-18T11:12:41.617641Z · 3 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=1)
-- Code `7067ba3555ae-dirty` · config `856835e37f6d0fbd` · input sha256 `7e167580442a4b05…`
+- Code `1e754bde557a-dirty` · config `adbb92ccd5046d09` · input sha256 `7e167580442a4b05…`
 - Simulation seed `2115401088`
   - inference `thesislab.frame_question` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:50:06.410534Z

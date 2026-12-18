@@ -2,13 +2,13 @@
   "schema_version": "thesislab.v1",
   "status": "insufficient_evidence",
   "metadata": {
-    "request_id": "the-1e5c85ee7487444b9c3a",
+    "request_id": "the-d2e74be6b25448548db8",
     "product": "thesislab",
     "product_version": "0.1.0",
     "schema_version": "thesislab.v1",
-    "started_at": "2026-12-18T10:57:23.801364Z",
-    "finished_at": "2026-12-18T10:57:23.804308Z",
-    "duration_ms": 2.9,
+    "started_at": "2026-12-18T11:12:41.617641Z",
+    "finished_at": "2026-12-18T11:12:41.620662Z",
+    "duration_ms": 3.0,
     "as_of": "2026-12-18T10:46:42Z",
     "data_mode": "fixture",
     "inference": {
@@ -32,8 +32,8 @@
         }
       ]
     },
-    "code_version": "7067ba3555ae-dirty",
-    "config_fingerprint": "856835e37f6d0fbd",
+    "code_version": "1e754bde557a-dirty",
+    "config_fingerprint": "adbb92ccd5046d09",
     "input_sha256": "7e167580442a4b05ae35a1df826f2de298205f9163193a292ff7aee02fcf49b3",
     "rng_seed": 2115401088
   },
@@ -207,7 +207,7 @@
     },
     {
       "assumption_id": "A2",
-      "text": "Prediction markets are one prior among several, never ground truth; a market that settles on a different definition gets half weight and wider uncertainty and is never traded.",
+      "text": "Prediction markets are one prior among several, never ground truth; a market that resolves at a different time is context only, and one that settles on a different definition at the same time gets half weight and wider uncertainty; neither is ever traded.",
       "kind": "model",
       "source_id": null
     },
@@ -229,8 +229,8 @@
     },
     {
       "equation_id": "M2",
-      "expression": "wᵢ ∝ w₀ᵢ·clip(1 + BSSᵢ, 0.25, 2), w ~ Dirichlet(60·w)",
-      "meaning": "weights from declared base weights and walk-forward Brier skill, with weight uncertainty",
+      "expression": "wᵢ ∝ w₀ᵢ·clip(1 + 2·BSSᵢ, 0.1, 2)·sᵢ, w ~ Dirichlet(60·w)",
+      "meaning": "declared base weight × walk-forward Brier-skill multiplier (losses penalised twice as hard as gains are rewarded) × market scale sᵢ (prediction markets only: same-event factor × liquidity clip(log₁₀(volume+1)/4, 0.5, 1.5)), with Dirichlet weight uncertainty",
       "kind": "model",
       "citation_id": null,
       "passage_verified": null

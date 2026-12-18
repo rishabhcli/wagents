@@ -1,0 +1,34 @@
+{
+ "input_sha256": "025576a61a5ba1063e4d9e0e5c55f80be1df92045b8424678b0c558cd51f48cc",
+ "input_tokens": 4893,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "executive_summary": "BTC spot at 44,622.94 sits modestly above the 44,500 strike with ~11 hours to resolution. The model median probability of YES is 0.5061 (90% range 0.4343–0.5773, width 0.1429). The Kalshi mid is 0.565, implying the market is slightly more confident than our model. No position is recommended: the best conservative edge is −0.0445 versus a required 0.03, and the market_model has not demonstrated out-of-sample skill (BSS −0.026, Brier difference +0.0065 ± 0.021 SE over ~14 effective cases). The forecast leans YES but the edge is insufficient to trade.",
+  "opposing_evidence_summary": "The forecast leans YES, but two evidence families push back. First, the funding_liquidity family: current funding rates are near-neutral (z-scores of 0.43 and −0.23 relative to historical distributions), contributing a slightly negative log likelihood ratio of −0.0051. This suggests no directional funding pressure supporting BTC upside. Second, historical_analogues: 466 of 988 analogous windows met the condition (effective n 89.8), yielding a median probability of 0.4726—below 0.50 and below the market_model's 0.5275. This historical base rate mildly favors NO. All seven literature evidence items (E1–E7) are neutral, providing no directional support. E6 notes that cryptocurrency markets exhibit extreme volatility, underscoring the uncertainty around any directional lean over short horizons.",
+  "scenario_explanations": [
+   {
+    "explanation": "The root node encompasses all simulated states. The median probability is 0.5061 with a 90% credible interval of 0.4343–0.5773 (width 0.1429), well within the acceptable width of 0.3. This reflects a near-coin-flip with a slight YES lean given spot (44,622.94) is above the strike (44,500).",
+    "node_id": "S1"
+   },
+   {
+    "explanation": "The low market model branch (probability 0.3333) captures scenarios where drift or volatility push BTC down. The median here is 0.4648 (range 0.4125–0.5044), meaning even in the bearish branch the probability of YES does not collapse, since spot is only ~0.3% above the strike.",
+    "node_id": "S1.1"
+   },
+   {
+    "explanation": "The base market model branch (probability 0.3333) uses the central vol and drift estimate. Median is 0.5069 (range 0.4694–0.542), very close to the overall median, consistent with annualised vol of 0.671 and tau of 0.001255 years.",
+    "node_id": "S1.2"
+   },
+   {
+    "explanation": "The high market model branch (probability 0.3333) captures favorable drift or reduced vol scenarios. Median is 0.5473 (range 0.5049–0.6001), the most bullish branch, yet still below the Kalshi mid of 0.565.",
+    "node_id": "S1.3"
+   }
+  ],
+  "what_would_change_the_view": "Three invalidation conditions (I1, I2, I3) would alter the assessment. Per I1, if BTC spot rises above 44,722.04, the market model alone would match the same-event Kalshi mid of 0.565, strengthening the YES case. Per I2, if the Kalshi YES ask falls below 0.3771 (currently 0.57), a YES edge after costs would open. Per I3, if the Kalshi YES bid rises above 0.6345 (currently 0.56), a NO edge after costs would open. Additionally, demonstrated out-of-sample forecasting skill would change the view: the walk-forward test shows market_model BSS of −0.026 with a Brier difference of +0.0065 ± 0.021 SE over ~14 effective cases, which is not statistically significant. If the model achieved significant positive BSS, the committee could consider trading the lean."
+ },
+ "output_tokens": 967,
+ "prompt_version": "thesislab.narrative.2026-12-18.2",
+ "recorded_at": "2026-12-18T11:08:48.564816+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.dossier_narrative"
+}

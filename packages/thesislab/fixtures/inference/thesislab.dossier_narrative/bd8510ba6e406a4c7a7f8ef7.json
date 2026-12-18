@@ -1,0 +1,34 @@
+{
+ "input_sha256": "bd8510ba6e406a4c7a7f8ef71ff4b0948c9d25e43551fd9fde8f7bf4e1ba1743",
+ "input_tokens": 4866,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "executive_summary": "BTC spot at 44,622.94 sits ~123 above the 44,500 strike with ~11 hours to resolution. The model median probability is 50.6% (90% range 43.4%–57.7%), leaning YES but offering no actionable edge against the Kalshi mid of 56.5%. The best conservative edge is −4.5%, well below the 3% threshold. Walk-forward testing shows the market model has negative Brier skill (−2.6%) and is not statistically significant over ~14 effective cases. Decision: no position. The historical-analogues family (466/988 windows met condition) pulls probability below 50%, partially offsetting the market model's slight YES lean.",
+  "opposing_evidence_summary": "The strongest evidence against the YES lean comes from the funding_liquidity and historical_analogues families. The funding-liquidity family reports a near-zero log-likelihood-ratio (−0.005), with current funding rates showing z-scores of 0.43 and −0.23 versus historical distributions—essentially neutral, providing no directional support for YES. The historical-analogues family estimates a median probability of 47.3% (466 of 988 historical windows met the condition, effective n 89.8), pulling below 50% and directly opposing the YES lean. In ablation, removing historical_analogues widens the interval the most (+5.9 pp to width 20.2%) and shifts the median up to 52.4%, confirming it is the primary counterweight to the market model's YES signal. All seven literature evidence items (E1–E7) are graded C and neutral, providing no directional update (log LR = 0). Walk-forward results further undermine confidence: the market model's Brier score of 0.259 is worse than the base-rate benchmark of 0.253 (difference +0.007 ± 0.021 SE, not significant), yielding a Brier skill score of −2.6%.",
+  "scenario_explanations": [
+   {
+    "explanation": "Aggregate scenario encompassing all simulated states. Median probability 50.6%, 90% CI 43.4%–57.7%, width 14.3%. This reflects a near-coin-flip outcome, dominated by the market model (weight 65.5%) and historical analogues (weight 34.5%).",
+    "node_id": "S1"
+   },
+   {
+    "explanation": "Low market-model branch (probability 33.3%). Median drops to 46.5% (range 41.3%–50.4%), reflecting scenarios where drift or vol assumptions push the probability below 50%. In this branch the event more likely resolves NO.",
+    "node_id": "S1.1"
+   },
+   {
+    "explanation": "Base market-model branch (probability 33.3%). Median 50.7% (range 46.9%–54.2%), essentially a toss-up consistent with spot being only slightly above strike with elevated annualised vol of 67.1%.",
+    "node_id": "S1.2"
+   },
+   {
+    "explanation": "High market-model branch (probability 33.3%). Median rises to 54.7% (range 50.5%–60.0%), the most YES-favourable scenario, still not far enough from the market's 56.5% mid to generate a tradeable edge.",
+    "node_id": "S1.3"
+   }
+  ],
+  "what_would_change_the_view": "Three invalidation conditions would alter the view. (I1) If BTCUSDT rises above 44,722.04, the market model alone would match the same-event market mid of 56.5%, strengthening the YES case. (I2) If the Kalshi YES ask falls below 37.7%, a YES edge after costs would open. (I3) If the Kalshi YES bid rises above 63.5%, a NO edge after costs would open. Currently spot is 44,622.94 (vs I1 threshold 44,722.04), the YES ask is 0.57 (vs I2 threshold 0.377), and the YES bid is 0.56 (vs I3 threshold 0.635)—none are triggered. Additionally, demonstration of statistically significant out-of-sample skill by any non-market estimator (the market_model BSS is currently −2.6%, not significant at ~95%) would be needed before trading against the market price."
+ },
+ "output_tokens": 1003,
+ "prompt_version": "thesislab.narrative.2026-12-18.2",
+ "recorded_at": "2026-12-18T11:08:31.691364+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.dossier_narrative"
+}

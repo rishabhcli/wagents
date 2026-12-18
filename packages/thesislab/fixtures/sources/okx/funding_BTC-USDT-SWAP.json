@@ -3,17 +3,17 @@
  "source": "okx",
  "resource": "funding:BTC-USDT-SWAP",
  "endpoint": "https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP",
- "captured_at": "2026-12-18T10:46:46.248625Z",
+ "captured_at": "2026-12-18T11:07:36.593156Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "c041df10815b36c780f39e231211fd9f47c025ed14177173888868b9442e636b",
+ "content_sha256": "784163f533a74ba3b7627e4f72a23500f8bfa74aa4dc0b79bcd93e2dafc18238",
  "data": {
   "ctx": {
    "code": "0",
    "data": [
     {
      "formulaType": "withRate",
-     "fundingRate": "0.0000317650358321",
+     "fundingRate": "0.0000327940418334",
      "fundingTime": "1797609600000",
      "impactValue": "20000.0000000000000000",
      "instId": "BTC-USDT-SWAP",
@@ -24,11 +24,11 @@
      "minFundingRate": "-0.00375",
      "nextFundingRate": "",
      "nextFundingTime": "1797638400000",
-     "premium": "-0.0004237221638078",
+     "premium": "-0.0003735290894166",
      "prevFundingTime": "1797580800000",
      "settFundingRate": "-0.0000131120806986",
      "settState": "settled",
-     "ts": "1797590762868"
+     "ts": "1797592029617"
     }
    ],
    "msg": ""

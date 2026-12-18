@@ -3,7 +3,7 @@
  "source": "nber",
  "resource": "search:bitcoin realized volatility forecasting prediction market calibration:rows=5",
  "endpoint": "https://api.crossref.org/works?filter=prefix:10.3386&query=bitcoin+realized+volatility+forecasting+prediction+market+calibration&rows=5&select=DOI,title,abstract,published,issued,author,URL",
- "captured_at": "2026-12-18T10:46:48.146296Z",
+ "captured_at": "2026-12-18T11:07:38.284046Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
  "content_sha256": "be1ae11b1689e8ca5343e23f41b3ed54642457fe6c7d7f9599a22bc95634b205",

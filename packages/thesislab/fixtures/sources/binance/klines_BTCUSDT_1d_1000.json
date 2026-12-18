@@ -3,10 +3,10 @@
  "source": "binance",
  "resource": "klines:BTCUSDT:1d:1000",
  "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000",
- "captured_at": "2026-12-18T10:46:46.720563Z",
+ "captured_at": "2026-12-18T11:07:37.249047Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "a3e4ab8a1d9e63530f5c6b36858bb3ec9bd7ae236194f32fe56492d50d2cb11c",
+ "content_sha256": "4d85b4d2b018077b60f3956b1e16aa8f1a8b40f84b3dcc65a18b1ec1edda51bc",
  "data": [
   [
    1711238400000,
@@ -13999,13 +13999,13 @@
    "44843.36000000",
    "45534.30000000",
    "44206.30000000",
-   "44678.36000000",
-   "10917.78750000",
+   "44683.38000000",
+   "11159.46889000",
    1797638399999,
-   "489728172.54414250",
-   1824181,
-   "5157.59364000",
-   "231491027.45845970",
+   "500512296.49822570",
+   1872112,
+   "5282.16868000",
+   "237050130.70876010",
    "0"
   ]
  ],
