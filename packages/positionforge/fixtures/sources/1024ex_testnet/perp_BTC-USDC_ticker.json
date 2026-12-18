@@ -3,19 +3,19 @@
  "source": "1024ex_testnet",
  "resource": "perp:BTC-USDC:ticker",
  "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker",
- "captured_at": "2026-12-18T10:04:26.413012Z",
+ "captured_at": "2026-12-18T14:56:44.832988Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "36e7229ef5bb9eca21ecdce413c2d0ce84fe0aa849ab973c2ad15f19f95d7540",
+ "content_sha256": "20c6dca615715a36e2e533e119b61550bca2dcccb52e877f6c3903aa073e1a06",
  "data": {
   "success": true,
   "data": {
    "market": "BTC-USDC",
-   "lastPrice": "44299.05",
-   "markPrice": "44295.05",
-   "indexPrice": "44295.05",
-   "bid": "44272.647",
-   "ask": "44292.607",
+   "lastPrice": "44730.75",
+   "markPrice": "44701.35",
+   "indexPrice": "44701.35",
+   "bid": "44686.079",
+   "ask": "44707.6",
    "high24h": "0.00",
    "low24h": "0.00",
    "volume24h": "0.00",
@@ -23,12 +23,12 @@
    "openInterest": "0.0084",
    "fundingRate": "0.00005000",
    "nextFundingTime": 1797609600000,
-   "priceChange24h": "-756.8",
-   "priceChangePercent24h": "-1.68"
+   "priceChange24h": "-1400.2",
+   "priceChangePercent24h": "-3.04"
   },
   "meta": {
-   "requestId": "req_989ab8890e25416ba384061af117c313",
-   "timestamp": 1797588266365
+   "requestId": "req_963c874b26c44b8eb76e1528eda0a84d",
+   "timestamp": 1797605804787
   }
  },
  "notes": []

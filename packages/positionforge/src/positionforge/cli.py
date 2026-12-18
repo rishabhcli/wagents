@@ -6,6 +6,8 @@ Standard Snowbank verbs (run, ask, demo, serve, agent, call, chat, schema, healt
     positionforge ledger show <portfolio_id>
     positionforge ledger replay <portfolio_id>      # verify the hash chain and rebuild state
     positionforge ledger mark <portfolio_id> [--execute-exits]
+    positionforge testnet status                    # 1024EX testnet auth, balance and faucet allowance
+    positionforge testnet faucet [--amount USDC]    # claim free testnet USDC (testnet only)
 """
 
 from __future__ import annotations
@@ -65,6 +67,33 @@ def _ledger_main(argv: list[str]) -> int:
     return 0
 
 
+def _testnet_main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="positionforge testnet")
+    parser.add_argument("--home", type=Path)
+    sub = parser.add_subparsers(dest="action", required=True)
+    sub.add_parser("status", help="verify HMAC auth and show permissions, balance and faucet allowance")
+    p_faucet = sub.add_parser("faucet", help="claim free testnet USDC into this key's own testnet account")
+    p_faucet.add_argument("--amount", type=float, default=None, help="USDC to mint (default: the venue default)")
+    p_faucet.add_argument("--client-request-id", default=None, help="idempotency key (default: generated)")
+    args = parser.parse_args(argv)
+    from positionforge import testnet_ops
+
+    try:
+        settings = load_settings(home=args.home)
+        if args.action == "status":
+            result = testnet_ops.status(settings)
+        else:
+            import uuid
+
+            rid = args.client_request_id or f"pf-faucet-{uuid.uuid4().hex[:16]}"
+            result = testnet_ops.faucet(settings, args.amount, rid)
+    except SnowbankError as exc:
+        print(f"testnet error: {getattr(exc, 'message', exc)}", file=sys.stderr)
+        return 1
+    print(json.dumps(result, indent=2, default=str))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     globals_ = []
@@ -89,6 +118,9 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             passthrough.append(g)
         return _ledger_main(passthrough + args[i + 1 :])
+    if i < len(args) and args[i] == "testnet":
+        home = [g for j, g in enumerate(globals_) if j > 0 and globals_[j - 1] == "--home"]
+        return _testnet_main((["--home", home[0]] if home else []) + args[i + 1 :])
     return _core_main(args)
 
 

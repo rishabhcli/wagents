@@ -168,6 +168,7 @@ def render_markdown(r: PositionForgeResponse) -> str:
                     "Limit",
                     "Size",
                     "TIF",
+                    "Sent",
                     "Status",
                 ],
                 [
@@ -182,6 +183,7 @@ def render_markdown(r: PositionForgeResponse) -> str:
                         num(o.limit_price, 6),
                         f"{o.size:,.6g}",
                         o.time_in_force,
+                        o.submission or "-",
                         o.status + (f" ({o.reject_reason})" if o.reject_reason else ""),
                     ]
                     for o in r.orders
@@ -189,6 +191,16 @@ def render_markdown(r: PositionForgeResponse) -> str:
             )
         )
         out.append("")
+        sent = [o for o in r.orders if o.submission in ("sent", "replayed")]
+        for o in sent:
+            how = "sent to" if o.submission == "sent" else "replayed from the recording of"
+            out.append(
+                f"- `{o.client_order_id}` was {how} the 1024EX testnet (api-testnet-stable.1024ex.com): "
+                f"{o.status}{f', venue order id {o.venue_order_id}' if o.venue_order_id else ''}"
+                f"{f' - venue reply: {esc(o.reject_reason)}' if o.reject_reason else ''}."
+            )
+        if sent:
+            out.append("")
     if r.fills:
         out += ["## Fill ledger", ""]
         out.append(

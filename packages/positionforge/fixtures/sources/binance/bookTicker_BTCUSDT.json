@@ -3,16 +3,16 @@
  "source": "binance",
  "resource": "bookTicker:BTCUSDT",
  "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
- "captured_at": "2026-12-18T10:04:26.692506Z",
+ "captured_at": "2026-12-18T14:56:45.063600Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "9cc97c7c398949888c69dea719cd8958b21be8b7ce417921806b97547cd61a69",
+ "content_sha256": "f6a04115b2a4173ab54e142e327a90598abe351c49b053020570ce1d5942102b",
  "data": {
   "symbol": "BTCUSDT",
-  "bidPrice": "44301.11000000",
-  "bidQty": "7.89675000",
-  "askPrice": "44301.12000000",
-  "askQty": "0.00491000"
+  "bidPrice": "44697.13000000",
+  "bidQty": "0.60923000",
+  "askPrice": "44697.14000000",
+  "askQty": "10.76012000"
  },
  "notes": []
 }
