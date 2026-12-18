@@ -41,8 +41,8 @@ uv run thesislab --data-mode fixture --inference-mode fixture run \
 jq 'del(.as_of)' packages/thesislab/examples/requests/macro_cpi_kalshi.json > /tmp/cpi_now.json
 uv run thesislab --data-mode live --inference-mode live run --request /tmp/cpi_now.json
 
-# Plain-text entry point (only one narrow, unambiguous pattern is accepted; anything else needs JSON)
-uv run thesislab --data-mode live --inference-mode live ask "Will BTC be above \$46k by 2027-01-31 16:00?"
+# Plain-text entry point (Claude parses the question; without inference only "Will BTC be above $X by DATE" works)
+uv run thesislab --data-mode live --inference-mode live ask "Is Kalshi mispricing this CPI contract? https://kalshi.com/markets/kxcpi/cpi/KXCPI-26DEC-T-0.1"
 
 # Score stored forecasts later
 uv run thesislab score                                   # open records and scorecards
@@ -86,7 +86,7 @@ Top level (`ThesisRequest`, strict: unknown fields are rejected):
 | `target` | `TargetSpec` | **required**; must be falsifiable |
 | `context` | `ResearchContext` | asset, market, company, macro, `physical_system`, notes |
 | `event_window` | `{start, end}`, optional | must end by the resolution time |
-| `decision_deadline` | UTC datetime | **required**; between `as_of` and the resolution time |
+| `decision_deadline` | UTC datetime | between `as_of` and the resolution time; omitted means `target.resolution_time` |
 | `sources` | `SourceSelection` | which source families and identifiers may be used |
 | `acceptable_uncertainty` | float (0, 1], default 0.3 | widest acceptable probability interval; a decision needs the interval within it |
 | `decision` | `PaperDecisionRequest`, optional | asks for a paper position on one contract |
@@ -324,10 +324,42 @@ Model: Claude Opus 4.6 (`us.anthropic.claude-opus-4-6-v1`) through the core Bedr
 | `thesislab.frame_question` | `thesislab.frame.2026-12-18.1` | question, target, context, market rules | ambiguities, hypotheses, search terms, physical mechanism, rule alignment with a verbatim quote |
 | `thesislab.extract_evidence` | `thesislab.extract.2026-12-18.3` | one document (with publication date) and the target | ≤ 4 claims with verbatim passages, ≤ 3 equations |
 | `thesislab.dossier_narrative` | `thesislab.narrative.2026-12-18.2` | computed facts only | summary, scenario explanations, opposing evidence, what would change the view |
+| `thesislab.parse_request` | `thesislab.parse.2026-12-18.1` | chat message, `as_of`, market links found by code | target (series, comparator, threshold, time), decision market, search terms, families, missing information |
 
 Extraction runs two documents at a time (larger bursts were throttled). Fixture replay covers every
 model call in every example. The build used 84 successful live model calls, including the live demo; another 9 attempts
 failed (an expired AWS session and throttling).
+
+## Chat (Agent Chat Protocol)
+
+The chat layer in `snowbank_core.chat` calls these hooks (`packages/thesislab/src/thesislab/chat.py`):
+
+- **Natural-language entry** (`draft_from_text`). JSON passes through. Otherwise `thesislab.parse_request` reads the
+  message with any Kalshi/Polymarket links found by code. Code then checks the draft: a threshold or time is kept
+  only if its quote is in the message, and a market id only if it is written in the message. A Kalshi contract's own
+  fields (close time, strike) fill a missing resolution time or threshold. Anything still missing stays missing, so
+  validation names it and the chat layer asks for it with a form card (`form_fields`: threshold, comparator,
+  resolution time, price/data series select, decision deadline, decision market). Form answers may use shorthand
+  (`bls:CUSR0000SA0:pct_change_mom`, a link or ticker as text, `2027-01-31 21:00`). Without inference only the BTC
+  pattern above works. Recorded parses for the starter prompts are in `examples/chat/parse_messages.json`
+  (re-record with `scripts/record_parse_fixtures.py`).
+- **Summary** (`chat_summary`): the range against the market's all-in YES/NO prices, the paper call, edge after
+  costs, walk-forward skill, the top evidence for and against the lean, the first invalidation rule, verification
+  counts, caveats (proxies, judgmental adjustments that move the median, unavailable sources) and sponsor credits
+  (Glasser news, Riverbit and 1024EX funding). Every number is read from the response.
+- **Next steps**: "Size it with PositionForge" hands over a PositionForge request (the market as a binary
+  instrument restricted to the leaning side, the conservative bound as the view, `source: ThesisLab forecast <id>`,
+  capital and limits left for PositionForge's form), only when the market settles on the same event; "Watch
+  triggers"; "Full report".
+- **Watches** (`watch_spec`): invalidation conditions map one to one, the quote-move trigger becomes ±step around
+  the mid, and the deadline trigger counts down hours. Ids come from metric and comparator, so re-checks match. The
+  re-check request drops `as_of`, document families and Glasser (nothing to extract with inference off).
+- **Consultation** (`plan_consultations` / `apply_consultations`): with a decision market, ThesisLab asks MarketGrid
+  for a cross-venue consensus and settlement comparison. The answer goes into `context.notes` (shown as a dossier
+  notice and given to the framing model), never into the arithmetic; the seed is pinned so the Monte Carlo draws
+  match. Without an answer ThesisLab goes ahead alone and says so.
+- **Estimates and chat defaults**: `estimate_seconds` models framing (≈18 s), extraction rounds (≈12 s per two
+  documents), narrative (≈24 s) and data fetches; `chat_defaults` trims only a defaulted `max_documents` 6 → 4.
 
 ## Examples
 
