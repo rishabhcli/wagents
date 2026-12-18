@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: lint, types, tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.13", "3.14"]
+    env:
+      # CI is offline and deterministic: recorded fixtures and recorded model outputs only.
+      SNOWBANK_DATA_MODE: fixture
+      SNOWBANK_INFERENCE_MODE: fixture
+      SNOWBANK_HOME: ${{ github.workspace }}/.snowbank-ci
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --all-packages --group dev
+      - run: uv run ruff format --check packages scripts
+      - run: uv run ruff check packages scripts
+      - run: uv run mypy packages/snowbank-core/src packages/marketgrid/src packages/thesislab/src packages/positionforge/src
+      - run: uv run pytest -q
