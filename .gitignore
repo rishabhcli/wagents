@@ -27,3 +27,6 @@ var/
 .DS_Store
 .idea/
 .vscode/
+
+# Parallel build worktrees
+.worktrees/
