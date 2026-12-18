@@ -7,6 +7,7 @@ engine for one request, and produces the :class:`RunMetadata` attached to the re
 from __future__ import annotations
 
 import contextlib
+import re
 import uuid
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
@@ -169,16 +170,102 @@ def run_grounded(
                 ),
             )
         bad = bad2
+    # Last resort before withholding: keep the sentences whose numbers all match computed facts.
+    draft, source = (second.output, second.source) if second.output is not None else (first.output, first.source)
+    pruned = _prune_output(draft, texts, fact_list)
+    if pruned is not None:
+        output, removed_sentences, removed_numbers = pruned
+        return Grounded(
+            output=output,
+            narrative=Narrative(
+                text=_join(texts(output)),
+                source=source,
+                grounding="verified",
+                ungrounded_numbers=removed_numbers,
+                note=(
+                    f"{removed_sentences} sentence(s) removed because they contained numbers that match no "
+                    f"computed fact ({', '.join(removed_numbers)}); every number left in the text is verified"
+                ),
+            ),
+        )
     return Grounded(
         output=None,
         narrative=Narrative(
             text=None,
-            source=(second.source if second.output is not None else first.source),
+            source=source,
             grounding="withheld",
             ungrounded_numbers=bad,
             note="narrative withheld: the model referenced numbers that do not match any computed fact",
         ),
     )
+
+
+_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+(?=[\"'(\[A-Z0-9*_])")
+
+
+def _prune_text(text: str, facts: list[float]) -> tuple[str, int, int, list[str]]:
+    """Drop sentences containing ungrounded numbers. Returns (text, kept, removed, numbers)."""
+    kept_total = removed_total = 0
+    numbers: list[str] = []
+    paragraphs_out: list[str] = []
+    for paragraph in re.split(r"(\n\s*\n)", text):
+        if not paragraph.strip() or re.fullmatch(r"\n\s*\n", paragraph):
+            paragraphs_out.append(paragraph)
+            continue
+        kept: list[str] = []
+        for sentence in _SENTENCE_RE.split(paragraph):
+            bad = ungrounded_numbers(sentence, facts)
+            if bad:
+                removed_total += 1
+                numbers.extend(bad)
+            else:
+                kept.append(sentence)
+                kept_total += 1
+        paragraphs_out.append(" ".join(kept))
+    cleaned = re.sub(r"(\n\s*\n){2,}", "\n\n", "".join(paragraphs_out)).strip()
+    return cleaned, kept_total, removed_total, numbers
+
+
+def _prune_output(
+    output: T | None, texts: Callable[[T], Iterable[str | None]], facts: list[float]
+) -> tuple[T, int, list[str]] | None:
+    """Prune ungrounded sentences from the narrative fields of ``output``.
+
+    Only strings returned by ``texts`` are touched. Returns None when more than half of the
+    sentences would go, nothing would remain, or the pruned object no longer validates.
+    """
+    if output is None:
+        return None
+    replacements: dict[str, str] = {}
+    kept = removed = 0
+    numbers: list[str] = []
+    for text in texts(output):
+        if not text or text in replacements:
+            continue
+        cleaned, k, r, nums = _prune_text(text, facts)
+        replacements[text] = cleaned
+        kept += k
+        removed += r
+        numbers.extend(nums)
+    if removed == 0 or kept == 0 or removed > kept:
+        return None
+
+    def walk(value: Any) -> Any:
+        if isinstance(value, str):
+            return replacements.get(value, value)
+        if isinstance(value, dict):
+            return {k: walk(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [walk(v) for v in value]
+        return value
+
+    try:
+        pruned = type(output).model_validate(walk(output.model_dump(mode="python")))
+    except ValueError:
+        return None
+    if _ungrounded(texts(pruned), facts):
+        return None
+    return pruned, removed, sorted(set(numbers))
 
 
 def _ungrounded(texts: Iterable[str | None], facts: list[float]) -> list[str]:

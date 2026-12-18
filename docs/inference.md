@@ -64,8 +64,10 @@ Every response lists every inference call with its label in `metadata.inference.
 - Extracted passages must occur verbatim in the source (`quote_in_source`, whitespace/quote/dash
   normalised; ellipses allowed as gaps). Unverified passages are never shown as sourced facts.
 - Prose runs through `run_grounded`: every number in the text must match a computed fact (formatting,
-  percent/fraction and rounding tolerant). One corrective round is allowed; if invented numbers remain,
-  the narrative is withheld and the response lists the offending numbers.
+  percent/fraction and rounding tolerant; clock times and identifiers are not numbers). One corrective
+  round is allowed. If invented numbers remain, the sentences containing them are removed (from the text
+  and from the structured output) and listed in `narrative.ungrounded_numbers`; if more than half of the
+  sentences would go, the whole narrative is withheld instead.
 
 ## Cost control
 
