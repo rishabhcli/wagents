@@ -46,7 +46,7 @@ and rules (Kalshi, Polymarket, 1024EX), and turns them into a range you can hold
 
 - **Agent Chat Protocol 0.3.0** (`AgentChatProtocol`): text in, a chat-sized summary out. This is
   how ASI:One talks to it.
-- **`SnowbankThesislab`** (typed, version `thesislab.v1`): `SnowbankRequest{schema_version,
+- **`SnowbankThesislab`** (typed protocol `1.0.0`, payload schema `thesislab.v1`) uses `SnowbankRequest{schema_version,
   payload_json, response_format}` in, `SnowbankResponse{status, request_id, payload_json,
   report_markdown}` out.
 

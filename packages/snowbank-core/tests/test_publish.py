@@ -219,12 +219,15 @@ def test_build_agent_in_local_mode_publishes_nothing(tmp_path: Path, monkeypatch
 # config/agents.toml
 # --------------------------------------------------------------------------------------------
 def test_committed_listings_are_valid_and_match_the_readmes() -> None:
+    from snowbank_core.agent import TYPED_PROTOCOL_VERSION
     from uagents_core.registration import AgentProfile, RegistrationRequest
 
     listings = load_agent_listings(AGENTS_TOML)
     assert set(listings) == {"marketgrid", "thesislab", "positionforge"}
     ports = {listing.port for listing in listings.values()}
     assert ports == {8001, 8002, 8003}
+    assert len({listing.address for listing in listings.values()}) == len(listings)
+    project_readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for product, listing in listings.items():
         readme = listing.readme_file(ROOT)
         text = readme.read_text(encoding="utf-8")
@@ -233,13 +236,17 @@ def test_committed_listings_are_valid_and_match_the_readmes() -> None:
         assert "![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1)" in text
         assert "Agent Chat Protocol 0.3.0" in text
         assert f"Snowbank{product.capitalize()}" in text
+        assert f"typed protocol `{TYPED_PROTOCOL_VERSION}`, payload schema `{product}.v1`" in text
         assert len(listing.starter_prompts) == 4
         for prompt in listing.starter_prompts:
             assert prompt in text, f"{product} README is missing starter prompt {prompt!r}"
         # the registration models accept every field as written
         AgentProfile(description=listing.description, readme=text, starter_prompts=list(listing.starter_prompts))
-        RegistrationRequest(address=_address(product), name=listing.agent_name, handle=listing.handle)
-        assert listing.address == ""
+        RegistrationRequest(address=listing.address, name=listing.agent_name, handle=listing.handle)
+        assert listing.handle == f"snowbank-{product}"
+        assert listing.address
+        assert f"[`{listing.address}`]({listing.profile_url()})" in project_readme
+    assert listings["thesislab"].address in listings["marketgrid"].starter_prompts[2]
 
 
 def test_listing_loader_rejects_bad_files(tmp_path: Path) -> None:
@@ -267,7 +274,7 @@ def test_write_addresses_keeps_layout(tmp_path: Path) -> None:
     listings = load_agent_listings(path)
     assert listings["marketgrid"].address == mg
     assert listings["positionforge"].address == pf
-    assert listings["thesislab"].address == ""
+    assert listings["thesislab"].address == load_agent_listings(AGENTS_TOML)["thesislab"].address
     after = path.read_text(encoding="utf-8")
     assert after.count("\n") == before.count("\n")
     assert after.splitlines()[0] == before.splitlines()[0]  # comments kept
@@ -427,7 +434,7 @@ def test_profile_pushes_starter_prompts_readme_and_metadata(
     assert body["endpoints"][0]["url"] == "https://agentverse.ai/v2/agents/mailbox/submit"
     assert body["metadata"]["is_public"] == "True"
     assert "profile updated: 4 starter prompts" in text
-    assert "handle 'snowbank_positionforge' not accepted: handle already taken" in text
+    assert f"handle '{listing.handle}' not accepted: handle already taken" in text
 
 
 def test_profile_requires_a_connected_agent(cli_env: dict[str, Any], capsys: pytest.CaptureFixture[str]) -> None:
@@ -476,7 +483,8 @@ def test_addresses_write_in_local_mode_needs_set(
 
     code, text = _run(["agents", "addresses", "--write"], handler, capsys)
     assert code == 1 and "nothing to write" in text
-    assert load_agent_listings(cli_env["config"])["marketgrid"].address == ""  # laptop addresses not recorded
+    # Local agents must never overwrite the published deployment identities.
+    assert load_agent_listings(cli_env["config"]) == load_agent_listings(AGENTS_TOML)
     remote = _address("remote-thesislab")
     code, text = _run(["agents", "addresses", "--write", "--set", f"thesislab={remote}"], handler, capsys)
     assert code == 0 and remote in text

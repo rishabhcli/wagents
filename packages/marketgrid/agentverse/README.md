@@ -56,7 +56,7 @@ together and says:
 
 - **Agent Chat Protocol 0.3.0** (`AgentChatProtocol`): text in, a chat-sized summary out. This is
   how ASI:One talks to it.
-- **`SnowbankMarketgrid`** (typed, version `marketgrid.v1`): `SnowbankRequest{schema_version,
+- **`SnowbankMarketgrid`** (typed protocol `1.0.0`, payload schema `marketgrid.v1`) uses `SnowbankRequest{schema_version,
   payload_json, response_format}` in, `SnowbankResponse{status, request_id, payload_json,
   report_markdown}` out, for agents that want the full structured response.
 

@@ -1,7 +1,46 @@
 # Snowbank
 
-Three independent finance agents for live market research and paper/testnet execution, built for the
-AgentVerse Winterhack Finance track.
+![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3)
+![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1)
+
+Three Fetch.ai agents for live market research and paper/testnet execution, built for the AgentVerse
+Winterhack Finance track. Each one is a uAgent registered on Agentverse, speaks the Agent Chat Protocol and
+runs its whole workflow inside an ASI:One conversation. They also consult each other.
+
+## The problem
+
+Trading agents and desks act on numbers they can't trace. Feeds go stale or disagree. Two prediction-market
+contracts that look identical settle on different data at different times. A "hedge" can be a basis bet.
+LLM prose can invent the number that tips a decision. Snowbank's agents return answers in which **every
+number has a source, a timestamp and a freshness check**. Each one says when the evidence is not good enough
+to act on, and the model never sets a price, probability, size or fill.
+
+## Use it on ASI:One
+
+| Agent | Ask it | Address |
+| --- | --- | --- |
+| **MarketGrid**: verified multi-venue market snapshots | "Compare BTC on Riverbit testnet, Binance, OKX and the nearest Kalshi contract" · "Normalize this contract: <Kalshi/Polymarket link>" · "Check this agent before I hire it: agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f" | [`agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa`](https://agentverse.ai/agents/details/agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa/profile) |
+| **ThesisLab**: falsifiable research dossiers with a paper call | "Will BTC be above $95k by Friday 5 PM ET?" · "<Kalshi link>: is the market mispriced?" · "Will the next CPI print come in above 3%?" | [`agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f`](https://agentverse.ai/agents/details/agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f/profile) |
+| **PositionForge**: your thesis, sized and hedged | "BTC holds 44.5k into the US close; hedge with the nearest Kalshi contract; $5k, max 8% drawdown" | [`agent1qtqd5m60mcxz4xhleqkqwu4cyccd4d2k987udgxkjufrkvm58m33w0l58wk`](https://agentverse.ai/agents/details/agent1qtqd5m60mcxz4xhleqkqwu4cyccd4d2k987udgxkjufrkvm58m33w0l58wk/profile) |
+
+What happens in the chat:
+
+- **Asks for what's missing.** An incomplete request gets an interactive form card (capital, drawdown limit,
+  resolution date…) instead of an error. Follow-ups such as "same for ETH" or "cap drawdown at 5%" edit the
+  previous request.
+- **Shows progress, then a short answer.** A progress message arrives right away. The final reply leads with
+  a 3-line answer and a compact table, then states what was machine-checked (numbers against computed results,
+  quotes verbatim), then offers next-step buttons.
+- **Confirms before acting.** PositionForge shows a review card with the exact orders before any paper or
+  1024EX-testnet execution.
+- **Consults the other agents.** PositionForge asks ThesisLab for a probability when you give none and asks
+  MarketGrid for a pre-trade check of the feeds and settlement terms. ThesisLab asks MarketGrid for
+  cross-venue consensus on the market it compares against. Every consultation is shown in the chat, and each
+  agent still works alone if a sibling doesn't answer.
+- **Keeps watching.** "Watch this" re-checks the response's own invalidation conditions and monitoring
+  triggers (with no model calls) and messages you when one fires.
+
+## Agents in more detail
 
 | Product | What a buyer gets | Docs | Ports (HTTP / agent) |
 | --- | --- | --- | --- |

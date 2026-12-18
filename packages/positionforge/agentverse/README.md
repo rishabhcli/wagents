@@ -50,7 +50,7 @@ it shows the orders for review before any paper or testnet execution.
 
 - **Agent Chat Protocol 0.3.0** (`AgentChatProtocol`): text in, a chat-sized summary out. This is
   how ASI:One talks to it.
-- **`SnowbankPositionforge`** (typed, version `positionforge.v1`): `SnowbankRequest{schema_version,
+- **`SnowbankPositionforge`** (typed protocol `1.0.0`, payload schema `positionforge.v1`) uses `SnowbankRequest{schema_version,
   payload_json, response_format}` in, `SnowbankResponse{status, request_id, payload_json,
   report_markdown}` out.
 

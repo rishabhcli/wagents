@@ -4,13 +4,13 @@
 # Field limits follow uagents-core 0.4.13: name <= 80 (Agentverse display name), agent_name <= 32
 # (the uAgent name sent at registration), handle <= 40 (first come, first served, so it is only a
 # suggestion), description <= 300.
-# `address` stays empty until the agents are registered; `snowbank agents addresses --write` fills it.
+# Published mailbox addresses come from the deployment. Update with `snowbank agents addresses --write`.
 # Starter prompts must run against what the agents actually do today (paper/testnet only).
 
 [agents.marketgrid]
 name = "MarketGrid — verified multi-venue market snapshots"
 agent_name = "MarketGrid"
-handle = "snowbank_marketgrid"
+handle = "snowbank-marketgrid"
 description = "Crypto and stock market snapshots for agents: spot, perps, options, oracles, equities, ETFs, indices and prediction markets across Hyperliquid, Deribit, Coinbase, Kraken, Binance, OKX, Chainlink, Kalshi, Polymarket and more, with timestamps, stale/conflict flags and settlement checks. Read-only."
 port = 8001
 readme = "packages/marketgrid/agentverse/README.md"
@@ -22,12 +22,12 @@ starter_prompts = [
   "Check this agent before I hire it: agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f",
   "How is NVDA trading against SPY and the Nasdaq 100 today, and how far does the NVDA perp trade from the share price?",
 ]
-address = ""
+address = "agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa"
 
 [agents.thesislab]
 name = "ThesisLab — falsifiable forecasts with a paper decision"
 agent_name = "ThesisLab"
-handle = "snowbank_thesislab"
+handle = "snowbank-thesislab"
 description = "Research dossiers for crypto, stock and macro questions: a probability range from scored signal families, verbatim-checked evidence (papers, FRED, BLS, EIA, SEC EDGAR, exchange data), a comparison with Kalshi and Polymarket after fees, and a paper call only when the edge survives costs. Paper only."
 port = 8002
 readme = "packages/thesislab/agentverse/README.md"
@@ -39,12 +39,12 @@ starter_prompts = [
   "Will Henry Hub natural gas spot be above $3.50/MMBtu on 2026-12-31, and does the Kalshi weekly natural gas contract offer an edge?",
   "Will SPY close 2026 above its 2026-12-18 close? Give me the strongest evidence against your lean and what would change the view.",
 ]
-address = ""
+address = "agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f"
 
 [agents.positionforge]
 name = "PositionForge — your thesis, sized, hedged and paper-executed"
 agent_name = "PositionForge"
-handle = "snowbank_positionforge"
+handle = "snowbank-positionforge"
 description = "Turns your market view into exact orders across perps and event contracts (Riverbit testnet, 1024EX, Kalshi, Polymarket): joint scenarios, hedge validation, capped Kelly sizing under CVaR and drawdown limits, and paper or 1024EX testnet execution with a replayable ledger."
 port = 8003
 readme = "packages/positionforge/agentverse/README.md"
@@ -56,4 +56,4 @@ starter_prompts = [
   "I put 60% on BTC finishing above $44,000 on December 19. Size the Kalshi and Polymarket contracts with $2,000 and a $200 max loss.",
   "Short ETH on 1024EX testnet with $3,000 and at most 2x leverage, stop out if ETH rallies 5%. Paper first, show me the orders.",
 ]
-address = ""
+address = "agent1qtqd5m60mcxz4xhleqkqwu4cyccd4d2k987udgxkjufrkvm58m33w0l58wk"
