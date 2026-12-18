@@ -19,7 +19,7 @@ from functools import cache
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, SecretStr
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 
 from snowbank_core.errors import ConfigError
 from snowbank_core.hashing import short_hash
@@ -41,6 +41,40 @@ class InferenceMode(StrEnum):
 
 
 BedrockAuth = Literal["auto", "profile", "bearer", "default_chain"]
+# Per-lane credential restriction recorded by `snowbank models lanes --probe --write`:
+# profile = signed AWS credentials (the named profile; the default chain, e.g. an EC2 instance role,
+# where no profile is configured), api_key = the Bedrock API key only, default = the default chain only.
+LaneAuth = Literal["profile", "api_key", "default"]
+_LANE_AUTH_ALIASES = {"bearer": "api_key", "default_chain": "default", "iam": "profile"}
+
+
+class BedrockLane(BaseModel):
+    """One (region, invoke id) route to the same Claude model.
+
+    Bedrock quotas are per region and inference profile, so spreading calls over several lanes
+    raises throughput without changing the model.
+    """
+
+    model_config = ConfigDict(frozen=True, extra="ignore")
+
+    region: str = Field(min_length=1)
+    model_id: str = Field(min_length=1, description="InvokeModel id: us./eu./apac./global. profile or a regional id")
+    auth: LaneAuth | None = Field(
+        default=None, description="credential restriction; None follows SNOWBANK_BEDROCK_AUTH"
+    )
+
+    @field_validator("auth", mode="before")
+    @classmethod
+    def _normalise_auth(cls, value: Any) -> Any:
+        if isinstance(value, str):
+            value = value.strip().lower()
+            return _LANE_AUTH_ALIASES.get(value, value) or None
+        return value
+
+    @property
+    def key(self) -> str:
+        """Limiter identity: quotas are per region and invoke id, whatever the credentials."""
+        return f"{self.region}/{self.model_id}"
 
 
 def _parse_env_file(path: Path) -> dict[str, str]:
@@ -114,20 +148,26 @@ class InferenceDefaults(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     model_id: str | None = None
+    base_model_id: str | None = None
     region: str | None = None
     selection_reason: str | None = None
     discovered_at: str | None = None
     fallback_model_ids: list[str] = Field(default_factory=list)
+    lanes: list[BedrockLane] = Field(default_factory=list)
+
+
+def inference_config_path() -> Path | None:
+    """The inference config in use: ``SNOWBANK_INFERENCE_CONFIG``, else the repo's config/inference.toml."""
+    override = os.environ.get("SNOWBANK_INFERENCE_CONFIG")
+    if override:
+        return Path(override).expanduser()
+    root = find_repo_root()
+    return root / "config" / "inference.toml" if root else None
 
 
 def load_inference_defaults(path: Path | None = None) -> InferenceDefaults:
     if path is None:
-        override = os.environ.get("SNOWBANK_INFERENCE_CONFIG")
-        if override:
-            path = Path(override)
-        else:
-            root = find_repo_root()
-            path = root / "config" / "inference.toml" if root else None
+        path = inference_config_path()
     if path is None or not path.is_file():
         return InferenceDefaults()
     try:
@@ -135,7 +175,10 @@ def load_inference_defaults(path: Path | None = None) -> InferenceDefaults:
     except (OSError, tomllib.TOMLDecodeError) as exc:
         raise ConfigError(f"cannot read inference config {path}: {exc}") from exc
     bedrock = data.get("bedrock", {})
-    return InferenceDefaults.model_validate(bedrock)
+    try:
+        return InferenceDefaults.model_validate(bedrock)
+    except ValueError as exc:
+        raise ConfigError(f"invalid [bedrock] section in {path}: {exc}") from exc
 
 
 class Settings(BaseModel):
@@ -151,6 +194,11 @@ class Settings(BaseModel):
     aws_region: str | None = None
     aws_profile: str | None = None
     bedrock_auth: BedrockAuth = "auto"
+    # Lanes for the primary model (config/inference.toml [[bedrock.lanes]]). Empty = the single
+    # (aws_region, bedrock_model_id) lane, exactly as before lanes existed.
+    bedrock_lanes: tuple[BedrockLane, ...] = ()
+    bedrock_lane_rpm: int = Field(default=5, ge=1, description="requests per 60 s allowed per lane")
+    bedrock_lane_wait_s: float = Field(default=120.0, ge=0, description="max wait for a free lane")
     inference_timeout_s: float = 180.0
     inference_max_retries: int = 4
     http_timeout_s: float = 12.0
@@ -204,6 +252,11 @@ class Settings(BaseModel):
     @property
     def chat_dir(self) -> Path:
         return self.home / "chat"
+
+    @property
+    def locks_dir(self) -> Path:
+        """Cross-process coordination files (e.g. the Bedrock lane limiter)."""
+        return self.home / "locks"
 
     @property
     def published(self) -> bool:
@@ -274,6 +327,9 @@ def load_settings(**overrides: Any) -> Settings:
         else tuple(defaults.fallback_model_ids)
     )
 
+    lanes_switch = (get("SNOWBANK_BEDROCK_LANES") or "").strip().lower()
+    lanes = () if lanes_switch in {"off", "0", "false", "no", "none"} else tuple(defaults.lanes)
+
     values: dict[str, Any] = {
         "home": home,
         "data_mode": data_mode,
@@ -283,6 +339,9 @@ def load_settings(**overrides: Any) -> Settings:
         "aws_region": _first(get("SNOWBANK_AWS_REGION"), get("AWS_REGION"), get("AWS_DEFAULT_REGION"), defaults.region),
         "aws_profile": _first(get("SNOWBANK_AWS_PROFILE"), get("AWS_PROFILE")),
         "bedrock_auth": get("SNOWBANK_BEDROCK_AUTH") or "auto",
+        "bedrock_lanes": lanes,
+        "bedrock_lane_rpm": int(get("SNOWBANK_BEDROCK_LANE_RPM") or 5),
+        "bedrock_lane_wait_s": float(get("SNOWBANK_BEDROCK_LANE_WAIT_S") or 120.0),
         "inference_timeout_s": float(get("SNOWBANK_INFERENCE_TIMEOUT_S") or 180.0),
         "inference_max_retries": int(get("SNOWBANK_INFERENCE_MAX_RETRIES") or 4),
         "http_timeout_s": float(get("SNOWBANK_HTTP_TIMEOUT_S") or 12.0),

@@ -10,7 +10,7 @@ from typing import Any, Generic, Protocol, TypeVar
 from pydantic import BaseModel
 
 from snowbank_core.hashing import content_hash
-from snowbank_core.schemas import InferenceCallRecord, InferenceSource
+from snowbank_core.schemas import InferenceCallRecord, InferenceLane, InferenceSource
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -85,6 +85,7 @@ class ProviderResponse:
     attempts: int
     request_id: str | None = None
     raw_usage: dict[str, Any] = field(default_factory=dict)
+    lane: InferenceLane | None = None
 
 
 class LLMProvider(Protocol):
