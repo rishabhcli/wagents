@@ -108,6 +108,7 @@ def metadata_section(meta: RunMetadata) -> str:
         lines.append(
             f"  - inference `{call.task}` → {call.source.value}"
             + (f" ({call.model_id})" if call.model_id else "")
+            + (f"; lane `{call.lane.label}`" if call.lane else "")
             + (f"; recorded {ts(call.recorded_at)}" if call.recorded_at else "")
             + (f"; note: {esc(call.error)}" if call.error else "")
         )

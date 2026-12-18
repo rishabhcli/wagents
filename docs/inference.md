@@ -42,11 +42,86 @@ Pydantic output model. The engine:
    here). On failure it sends one repair turn with the exact validation errors; if that also fails the
    result is `unavailable` with the reason. Nothing is invented to fill the gap.
 3. Retries throttling (429), timeouts, connection errors and 5xx with exponential backoff and jitter,
-   honouring `Retry-After`. Refusals, truncation, auth and bad-request errors are reported, not retried
+   honouring `Retry-After`. With lanes configured (next section), a throttle first moves the call to
+   another lane; backoff starts only when every lane is resting. Refusals, truncation, auth and bad-request errors are reported, not retried
    blindly (truncation retries once with a larger `max_tokens`).
 4. Caches the validated output under `sha256(model, task, prompt_version, input hash, source snapshot)`.
 5. Logs every live call to `$SNOWBANK_HOME/logs/inference.jsonl`: model, task, prompt version, input
-   hash, token usage, latency, stop reason, attempts and redacted content per `SNOWBANK_LOG_CONTENT`.
+   hash, token usage, latency, stop reason, attempts, the lane (`{"region", "model_id", "auth"}`) and
+   redacted content per `SNOWBANK_LOG_CONTENT`. Live call records in `metadata.inference.calls` carry
+   the same `lane` (omitted for cached, fixture and unavailable records).
+
+## Bedrock lanes (rate limits)
+
+**Why.** This account allows **5 Claude Opus 4.6 requests per minute per region and inference
+profile** (Service Quotas in us-east-2 lists 5/min for "Cross-region model inference" (`us.`) and 5/min,
+separately, for "Global cross-region model inference" (`global.`); only AWS Support can raise them).
+Three agents on one box share that budget. A *lane* is one `(region, invoke id)` route to the **same
+model**, and each lane has its own quota, so rotating lanes multiplies throughput. Rotating lanes is
+not model switching: the fallback-model rule above (model-not-found or access-denied only, never to
+dodge throttling) is unchanged, and the cache key ignores the lane because every lane gives the same
+answer.
+
+**Configuration.** `config/inference.toml` holds `[[bedrock.lanes]]` tables (`region`, `model_id` = the
+invoke id: a `us.`/`eu.`/`apac.`/`au.`/`global.` profile or a regional id, optional `auth`). Lanes are used
+only for the model they were recorded for; a different model (an override or an access-error fallback)
+runs on the single `aws_region`/`model_id` route. With no lanes the provider behaves exactly as before
+(single route, no limiter). `SNOWBANK_BEDROCK_LANES=off` turns lanes off without editing the file.
+
+| `auth` | Credentials used on that lane |
+| --- | --- |
+| omitted | the `SNOWBANK_BEDROCK_AUTH` chain (profile, then the Bedrock API key, then the default chain) |
+| `profile` | signed AWS credentials only: the AWS profile, or the default chain (an EC2 instance role) where no profile is configured. Recorded where the API key was refused |
+| `api_key` | the Bedrock API key only |
+| `default` | the default AWS credential chain only |
+
+**Limiter.** `$SNOWBANK_HOME/locks/bedrock_lanes.sqlite` (SQLite, WAL, short `BEGIN IMMEDIATE`
+transactions) is shared by every process on the machine. Each lane has a token bucket of
+`SNOWBANK_BEDROCK_LANE_RPM` (default 5) tokens; a token comes back 60 s after it was spent, so no lane
+ever sees more than 5 requests in any 60 s window. Each call:
+
+1. takes a token from the lane with the most remaining capacity (least recently used on ties, so equal
+   lanes rotate round-robin across processes). When every lane is full it waits for the first token
+   to return, up to `SNOWBANK_BEDROCK_LANE_WAIT_S` (120 s), then fails as `rate_limited`;
+2. on a 429/ThrottlingException rests that lane for 60 s and moves straight to the next free lane,
+   with no sleep;
+3. backs off (exponential, jittered, `Retry-After` honoured, at most `SNOWBANK_INFERENCE_MAX_RETRIES`
+   times) only when every lane is resting, then tries the lane whose rest ends first;
+4. on a credential or access error tries the lane's next credential method on its next use; when every
+   method fails (or the model is not found there) the lane rests 300 s and the call carries on
+   elsewhere. If every lane is resting after errors (not throttles), the call fails at once with that
+   error instead of backing off.
+
+One `AnthropicBedrock` client per (region, credential method) is built on first use and shared by
+every provider in the process.
+
+**Finding lanes.** `uv run snowbank models lanes` lists, for the configured base model, the inference
+profiles (and on-demand regional id, where offered) that `ListInferenceProfiles`/`ListFoundationModels`
+show in each default-enabled region (17; pass `--regions r1,r2,...` for opt-in regions). It sends no
+model requests. `--probe` sends one 16-token request per lane, sequentially, each counted in the shared
+limiter; the Bedrock API key is tried first and, where it is refused at authentication (no model call,
+no quota), the AWS profile (or default chain) is tried next and the lane is recorded with
+`auth = "profile"`. `--write` (requires `--probe`) records the lanes that answered in a managed block at
+the end of `config/inference.toml`, replacing any earlier block and keeping the rest of the file and its
+comments; lanes that did not answer are listed as comments. `snowbank models discover --write` keeps the
+recorded block.
+
+**Recorded 2026-12-18** (profile `ctrl-shift`, `us-east-2` home region): 29 candidate lanes listed in 17
+regions; **28 answered**, so the limiter allows 28 x 5 = **140 requests/min** across the pool.
+
+| Region | Lanes | Auth |
+| --- | --- | --- |
+| us-east-2 | `us.`, `global.` | either (the API key works here) |
+| us-east-1, us-west-1, us-west-2, ca-central-1 | `us.`, `global.` | profile |
+| eu-west-1, eu-west-3, eu-central-1, eu-north-1 | `eu.`, `global.` | profile |
+| eu-west-2 | `eu.`, `global.`, regional `anthropic.claude-opus-4-6-v1` | profile |
+| ap-southeast-2 | `au.`, `global.` | profile |
+| sa-east-1, ap-northeast-1, ap-northeast-2, ap-south-1, ap-southeast-1 | `global.` | profile |
+| ap-northeast-3 | `global.` listed but refused: "Your account is currently being verified" | — |
+
+The Bedrock API key is valid in us-east-2 only, so if the AWS login session expires only the two
+us-east-2 lanes stay usable (10 requests/min). On the EC2 box the instance role stands in for the
+profile and needs `bedrock:InvokeModel*` on the model and profiles in every lane region.
 
 ## Live, cached, fixture, unavailable
 
@@ -72,4 +147,5 @@ Every response lists every inference call with its label in `metadata.inference.
 ## Cost control
 
 Caching makes repeated runs free. Fixture mode makes tests and demos free. `snowbank models discover`
-probes at most four models with 16-token requests.
+probes at most four models with 16-token requests; `snowbank models lanes --probe` sends one 16-token
+request per lane.
