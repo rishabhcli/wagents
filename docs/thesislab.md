@@ -156,3 +156,125 @@ hash, and the RNG seed; `sources` with one status report per resource; `notices`
 unavailable or a family could not run (the dossier says which), and `insufficient_evidence` when no
 estimator family could form a probability: then there is no range, no position and no forecast
 record, and the dossier says what is missing.
+
+## How the analysis works
+
+1. **Fetch** (parallel, through the source gateway): the observable's history, extra official
+   series, markets with order books and rules, perpetual funding, weather forecasts and normals,
+   gas storage, papers, central-bank research feeds and (opt-in) industry news. Every value keeps
+   its provenance: source, sanitised endpoint, retrieval time, source timestamp, raw field and
+   value, data status and fixture id.
+2. **Frame** (Claude): restate the target, list ambiguities, propose competing hypotheses and search
+   terms, judge whether a physical mechanism applies, and compare each market's rules with the
+   target. A rule comparison counts only if the model's quotation of the rules appears verbatim in
+   the rules text; a threshold the model proposes is used only under the same condition.
+3. **Extract evidence** (Claude, at most `max_documents` documents ranked by keyword overlap, text
+   basis and citations): per claim a verbatim passage, evidence type, identification strategy,
+   out-of-sample status, direction for the target and relevance. Code then verifies the passage,
+   grades the claim and converts it to a log likelihood ratio.
+4. **Signal families** (deterministic): estimators produce a logit-normal distribution for the
+   event; adjustments produce a log-likelihood-ratio range. Each family records why it ran, or why
+   it is `unavailable` / `not_applicable` / `disabled`.
+5. **Walk-forward** each estimator that has history, then **combine** by Monte Carlo.
+6. **Ablation, sensitivity and scenarios** re-run the same simulation with the same seed.
+7. **Market comparison and paper decision**, then **invalidation conditions** and **monitoring triggers**.
+8. **Narrative** (Claude) from the computed facts only, then verified; a **forecast record** is
+   appended to `<home>/thesislab/forecasts.jsonl`.
+
+### Target arithmetic
+
+A source that reports values rounded to *d* decimals resolves on the rounded value, so the
+threshold that applies to the unrounded quantity is
+
+    round(x, d) > K  ⇔  x ≥ K + ½·10⁻ᵈ        round(x, d) ≥ K  ⇔  x ≥ K − ½·10⁻ᵈ
+    round(x, d) < K  ⇔  x ≤ K − ½·10⁻ᵈ        round(x, d) ≤ K  ⇔  x ≤ K + ½·10⁻ᵈ
+
+For the CPI example (`> −0.1`, one decimal) the effective threshold is −0.05. A unit test checks
+the equivalence on a dense grid for all four comparators.
+
+### Estimator families
+
+| family | model |
+| --- | --- |
+| `market_model` | lognormal (GBM) from the **last print**: P(S_T > K) = Φ((ln(S₀/K) + (μ − σ²/2)τ)/(σ√τ)). σ is EWMA(λ = 0.94) volatility of log returns (zero-mean convention), annualised at the series' **empirical observation rate** (≈ 250/yr for business-daily official series, 365 for daily crypto, 8,766 for hourly); μ = 0.25 × the trailing 30-period mean return. Parameter uncertainty is sampled: σ·√(χ²ₙ₋₁/(n−1)) and μ ~ N(μ̂, se). Hourly data is used when the horizon is ≤ 10 days. |
+| `historical_analogues` | frequency of the same relative move (K/S₀) over the same number of observation steps in the same series, from the same last print: p ~ Beta(k_eff + ½, n_eff − k_eff + ½), n_eff = n/h because overlapping windows are not independent. FRED/EIA targets use the same calendar months when ≥ 30 such windows exist. For transformed macro targets: frequency of historical prints meeting the condition. |
+| `macro_model` | for `pct_change_*` targets: next print ~ N(mean of last 6, residual sd over 36 × √h), or a **nowcast** Δy_m = a + b·Δx_m + ε on a higher-frequency driver (e.g. FRED `GASREGW` for CPI). The nowcast's x_m uses only the first *k* driver observations of each month, where *k* is what is available in the reference month at `as_of`, so the fit, its walk-forward and the live nowcast share one information set. It refits on a rolling 60-month window and replaces the trend model only if its walk-forward Brier skill is higher. |
+| `prediction_market` | mid price with logit sd = max((logit ask − logit bid)/4, 0.1). A market on the same event at the same time is one opinion among several, never ground truth. A different definition at the same time keeps half weight and sd ≥ 0.75. A market that **resolves at a different time** is excluded and kept as context only. Weight is also scaled by liquidity, clip(log₁₀(volume + 1)/4, 0.5, 1.5). |
+| `prior` | the analyst prior as a logit-normal opinion |
+
+### Adjustment families
+
+| family | log likelihood ratio ℓ |
+| --- | --- |
+| `funding_liquidity` | per venue ℓ = ∓0.05 × clip(z, ±3), where z is current funding against its history up to `as_of` (positive funding means crowded longs and weighs on upside targets); averaged across venues, range 0.5×–1.5× |
+| `physical_constraints` | natural-gas targets only: ℓ = 0.25·(ΔHDD%/10) − 0.20·(storage surplus%/5), capped at ±ln 1.5, range 0.5×–1.5×, sign flipped for downside targets. ΔHDD is the demand-weighted NWS forecast versus NCEI 1991–2020 normals over the same days, plus NOAA CDO observed days after the storage report week when published. The storage surplus is EIA working gas versus its 5-year average. Coefficients are declared and judgmental, with no walk-forward. |
+| `literature`, `company_industry` | each verified claim contributes sign × g(grade) × relevance with g = A 0.20, B 0.12, C 0.05, D 0 and relevance 1 / 0.6 / 0.3. Claims are sorted by magnitude and discounted 0.5^rank (correlated studies), and the total is capped at ±0.5. A family whose claims are all neutral or grade D is reported as used with ℓ = 0. |
+
+Evidence grades: **A** causal with experimental, quasi-experimental or structural identification;
+**B** other causal, or predictive with out-of-sample validation; **C** descriptive or in-sample
+predictive; **D** unverified passage, metadata only, unsupported commentary, or a claim that dates
+its finding more precisely than its own passage (e.g. the claim says "December 2026", the passage
+only "December"). D carries no weight. Unverified passages are never shown as quotes.
+
+### Combination
+
+    logit P = Σᵢ wᵢ zᵢ + Σⱼ ℓⱼ,   zᵢ ~ N(μᵢ, sᵢ²),   w ~ Dirichlet(60·w̄),   ℓⱼ ~ U[loⱼ, hiⱼ]
+    w̄ᵢ ∝ baseᵢ · clip(1 + 2·BSSᵢ, 0.1, 2) · sᵢ
+
+Base weights are market model 1, macro model 1, prediction market 1, historical analogues 0.5 and
+prior 0.5. BSS is the family's walk-forward Brier skill: losses are penalised twice as hard as gains
+are rewarded. sᵢ is the market scale (same-event factor × liquidity). The reported range is the
+central credible interval of `n_simulations` seeded draws. The seed is `rng_seed`, or the first 32
+bits of the request hash. The linear pool P = Σ wᵢ σ(zᵢ), followed by the same updates, is reported
+as the model-averaging alternative.
+
+### Walk-forward evaluation
+
+For every case t the estimator is refit on data up to t and scored on the realised outcome h steps
+later. The market model forecasts P(S_{t+h}/S_t > K/S₀) from volatility up to t. The baseline is the
+expanding-window base rate of the same event. Brier skill = 1 − Brier/Brier_baseline. Overlapping
+h-step forecasts are correlated, so the standard error of the mean paired Brier difference uses
+n_eff = n/h. Skill counts as **demonstrated** only if difference + 1.645·SE < 0, a one-sided
+Diebold–Mariano-style test at about 95%.
+
+### Paper decision
+
+All-in cost of YES = ask + slippage + fee; of NO = (1 − bid) + slippage + fee. The Kalshi fee is
+0.07·P·(1 − P) per contract and is rounded up to the cent on the order. The conservative edge for
+YES is model_lower − cost_yes; for NO it is (1 − model_upper) − cost_no. A position is recommended
+only if **every** check passes:
+
+| check | rule |
+| --- | --- |
+| `interval_width` | width ≤ `acceptable_uncertainty` |
+| `decision_deadline` | `as_of` before the deadline |
+| `same_event` | close time within 36 h of resolution, strike equals the threshold, strike type matches the comparator, and the model's verified rule comparison finds no mismatch |
+| `market_open` | the contract has not closed |
+| `edge_after_costs` | best conservative edge ≥ `min_edge` |
+| `demonstrated_skill` | at least one non-market estimator has significant walk-forward skill (above). ThesisLab does not trade against a market on unproven models |
+| `size_at_least_one` | sizing leaves at least one contract |
+| `expected_utility` | CRRA certainty-equivalent gain > 0 at the conservative probability |
+
+Sizing: full Kelly f* = (p − c)/(1 − c) at the conservative probability p and cost c, times
+`kelly_fraction`, capped by `max_position_fraction`, `max_loss`, `max_contracts` and the displayed
+depth at the quote. The binding constraints are reported. The certainty equivalent is computed
+scale-free, CE/W − 1 = expm1(log1p(p·expm1(k·log1p(a)) + (1−p)·expm1(k·log1p(−b)))/k) with
+k = 1 − γ, a = n(1−c)/W and b = n·c/W. It is checked against a 60-digit reference up to γ = 20.
+
+### Verification of model output
+
+- Rule quotes, evidence passages and equation passages must appear in the source text after text
+  normalisation; an ellipsis may join segments that occur in order. Equation passages from PDFs get
+  a letters-and-digits comparison because extracted math is often mangled.
+- Narrative: every number must match a computed fact (percent and fraction forms are both
+  accepted), and every cited `E…`/`I…`/`S…` id must exist. One corrected draft is requested with the
+  offending numbers listed. If that also fails, the narrative is withheld and the dossier says so.
+- Model calls are recorded with task, prompt version, model id, input hash, tokens and source
+  (`live`, `cached`, `fixture`, `unavailable`). Fixture replays are exact-input only.
+
+### Scoring
+
+`thesislab score` resolves records with explicit outcomes, or with `--auto` for due Binance, FRED
+and BLS targets: Binance uses the last hourly close at or before resolution, a proxy for indexes
+such as CF BRTI. It writes scorecards with Brier, log loss and the market's Brier at issue, and
+prints running means.
