@@ -114,8 +114,9 @@ class InstrumentSpec(StrictModel):
         max_length=200,
         description=(
             "Venue-native id: BTC (Riverbit), BTC-USDC (1024EX perp), 28357 (1024EX prediction market), "
-            "BTCUSDT (Binance), BTC-USDT-SWAP (OKX), KXBTCD-26DEC1817-T44999.99 (Kalshi market) or "
-            "KXBTCD (Kalshi series), a Polymarket event slug or market id, agent1q... (Agentverse)"
+            "BTCUSDT (Binance), BTC-USDT-SWAP (OKX), KXBTCD-26DEC1817-T44999.99 (Kalshi market), "
+            "KXBTCD-26DEC1817 (Kalshi event) or KXBTCD (Kalshi series), a Polymarket event slug "
+            "(or event-slug/market-slug for one market), agent1q... (Agentverse)"
         ),
     )
     kind: InstrumentKind | None = None
