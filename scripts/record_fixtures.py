@@ -38,16 +38,35 @@ def main() -> int:
             path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"== recording {args.product}/{path.name} (as_of {data.get('as_of')})", file=sys.stderr)
         cmd = [
-            "uv", "run", args.product, "--data-mode", "live", "--inference-mode", "live",
-            "--record-fixtures", "run", "--request", str(path), "--format", "none",
+            "uv",
+            "run",
+            args.product,
+            "--data-mode",
+            "live",
+            "--inference-mode",
+            "live",
+            "--record-fixtures",
+            "run",
+            "--request",
+            str(path),
+            "--format",
+            "none",
         ]
         result = subprocess.run(cmd, cwd=ROOT, check=False)  # noqa: S603
         if result.returncode not in (0, 3):
             print(f"   recording returned {result.returncode}", file=sys.stderr)
     out = pkg / "examples" / "outputs"
     cmd = [
-        "uv", "run", args.product, "--data-mode", "fixture", "--inference-mode", "fixture",
-        "demo", "--out", str(out),
+        "uv",
+        "run",
+        args.product,
+        "--data-mode",
+        "fixture",
+        "--inference-mode",
+        "fixture",
+        "demo",
+        "--out",
+        str(out),
     ]
     for stem in args.only:
         cmd += ["--only", stem]
