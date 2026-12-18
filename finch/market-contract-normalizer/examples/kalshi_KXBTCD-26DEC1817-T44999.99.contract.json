@@ -1,0 +1,22 @@
+{
+  "venue": "kalshi",
+  "id": "KXBTCD-26DEC1817-T44999.99",
+  "title": "Bitcoin price on Dec 18, 2026? \u2014 $45,000 or above",
+  "url": "https://kalshi.com/markets/kxbtcd",
+  "rules_text": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EST is above 44999.99 at 5 PM EST on Dec 18, 2026, then the market resolves to Yes.\n\nNot all cryptocurrency price data is the same. While checking a source like Google or Coinbase may help guide your decision, the price used to determine this market is based on CF Benchmarks' corresponding Real Time Index (RTI). At the last minute before expiration, 60 RTI prices are collected. The official and final value is the average of these prices.",
+  "structured": {
+    "strike_type": "greater",
+    "floor_strike": 44999.99,
+    "cap_strike": null,
+    "close_time": "2026-12-18T22:00:00Z",
+    "expected_expiration_time": "2026-12-18T22:05:00Z",
+    "can_close_early": true,
+    "event_ticker": "KXBTCD-26DEC1817",
+    "settlement_sources": [
+      {
+        "name": "CF Benchmarks",
+        "url": "https://www.cfbenchmarks.com/data/indices/BRTI?ref=blog.cfbenchmarks.com"
+      }
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Normalized settlement terms",
+  "type": "object",
+  "required": [
+    "comparison",
+    "outcome_condition",
+    "quotes",
+    "ambiguities"
+  ],
+  "properties": {
+    "venue": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "comparison": {
+      "enum": [
+        "above",
+        "below",
+        "between",
+        "up_or_down",
+        "event",
+        "other"
+      ]
+    },
+    "strike": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "strike_upper": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "outcome_condition": {
+      "type": "string",
+      "description": "One plain sentence: what makes the contract pay YES"
+    },
+    "settlement_source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Named data source that decides the outcome"
+    },
+    "settlement_time_text": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The time as written in the rules"
+    },
+    "settlement_time_iso": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "UTC ISO-8601 observation instant"
+    },
+    "averaging_window_seconds": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "text"
+        ],
+        "properties": {
+          "field": {
+            "enum": [
+              "settlement_source",
+              "settlement_time",
+              "averaging_window",
+              "strike",
+              "outcome_condition"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "description": "Verbatim passage from rules_text"
+          }
+        }
+      }
+    },
+    "ambiguities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
