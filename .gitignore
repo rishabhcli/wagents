@@ -30,3 +30,6 @@ var/
 
 # Parallel build worktrees
 .worktrees/
+
+# HTML renderings are generated on demand (--format html / --out); Markdown is committed
+packages/*/examples/outputs/*.html

@@ -4,7 +4,7 @@
   "decision": "rejected",
   "execution_mode": "plan_only",
   "execution_notice": "NO ORDERS EXECUTED: the portfolio was rejected; any orders shown are plan-only.",
-  "portfolio_id": "pf-20261218T1459-77ef2b-f7ab97",
+  "portfolio_id": "pf-20261218T1459-77ef2b-4191ed",
   "portfolio_name": "BTC long into Saturday noon ET, 'hedged' with Friday's 5pm Kalshi contract",
   "capital": 10000.0,
   "currency": "USD",
@@ -1570,13 +1570,13 @@
     }
   ],
   "metadata": {
-    "request_id": "pos-b6baabbcb8cc42f7ab97",
+    "request_id": "pos-e293b05a2f54494191ed",
     "product": "positionforge",
     "product_version": "0.1.0",
     "schema_version": "positionforge.v1",
-    "started_at": "2026-12-18T15:05:46.159627Z",
-    "finished_at": "2026-12-18T15:05:46.169286Z",
-    "duration_ms": 9.7,
+    "started_at": "2026-12-18T15:14:44.543164Z",
+    "finished_at": "2026-12-18T15:14:44.553218Z",
+    "duration_ms": 10.1,
     "as_of": "2026-12-18T14:59:41Z",
     "data_mode": "fixture",
     "inference": {
@@ -1615,7 +1615,7 @@
         }
       ]
     },
-    "code_version": "eba10ef56b2f-dirty",
+    "code_version": "e762005658d9-dirty",
     "config_fingerprint": "175e17ca3ba9e793",
     "input_sha256": "77ef2b5268223a16f152b301c0ab9e529bb499e2974abb6aec6e064bb73c7a68",
     "rng_seed": 2012162898

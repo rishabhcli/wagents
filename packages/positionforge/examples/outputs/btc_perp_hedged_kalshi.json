@@ -4,7 +4,7 @@
   "decision": "positions",
   "execution_mode": "paper",
   "execution_notice": "PAPER: every order is simulated against the observed order book. No order reaches any venue; no funds move.",
-  "portfolio_id": "pf-20261218T1458-9f37ec-2abc24",
+  "portfolio_id": "pf-20261218T1458-9f37ec-929b1a",
   "portfolio_name": "BTC long on Riverbit testnet, protected by a Kalshi 5pm NO",
   "capital": 10000.0,
   "currency": "USD",
@@ -1438,7 +1438,7 @@
   ],
   "orders": [
     {
-      "client_order_id": "pf-7ec-2abc24-01-btc_perp",
+      "client_order_id": "pf-7ec-929b1a-01-btc_perp",
       "instrument_id": "btc_perp",
       "venue": "riverbit_testnet",
       "venue_symbol": "BTC",
@@ -1467,7 +1467,7 @@
       "venue_response": null
     },
     {
-      "client_order_id": "pf-7ec-2abc24-02-kalshi_btc_44500_5pm",
+      "client_order_id": "pf-7ec-929b1a-02-kalshi_btc_44500_5pm",
       "instrument_id": "kalshi_btc_44500_5pm",
       "venue": "kalshi",
       "venue_symbol": "KXBTCD-26DEC1817-T44499.99",
@@ -1499,8 +1499,8 @@
   ],
   "fills": [
     {
-      "fill_id": "pf-7ec-2abc24-01-btc_perp-f1",
-      "client_order_id": "pf-7ec-2abc24-01-btc_perp",
+      "fill_id": "pf-7ec-929b1a-01-btc_perp-f1",
+      "client_order_id": "pf-7ec-929b1a-01-btc_perp",
       "instrument_id": "btc_perp",
       "venue": "riverbit_testnet",
       "side": "long",
@@ -1516,8 +1516,8 @@
       "book_retrieved_at": "2026-12-18T14:59:42.572603Z"
     },
     {
-      "fill_id": "pf-7ec-2abc24-02-kalshi_btc_44500_5pm-f1",
-      "client_order_id": "pf-7ec-2abc24-02-kalshi_btc_44500_5pm",
+      "fill_id": "pf-7ec-929b1a-02-kalshi_btc_44500_5pm-f1",
+      "client_order_id": "pf-7ec-929b1a-02-kalshi_btc_44500_5pm",
       "instrument_id": "kalshi_btc_44500_5pm",
       "venue": "kalshi",
       "side": "no",
@@ -1778,10 +1778,10 @@
   "rejection_reasons": [],
   "not_traded": [],
   "ledger": {
-    "portfolio_id": "pf-20261218T1458-9f37ec-2abc24",
-    "path": "positionforge/ledgers/pf-20261218T1458-9f37ec-2abc24.jsonl",
+    "portfolio_id": "pf-20261218T1458-9f37ec-929b1a",
+    "path": "positionforge/ledgers/pf-20261218T1458-9f37ec-929b1a.jsonl",
     "events_written": 7,
-    "head_hash": "c7a8058e070fc5136a0fc05e9b03b7e6c32b9afacbe353a8916f3ec742b2d1eb"
+    "head_hash": "e4b681ecbf217c0b960a20154bab79e0770dcf6cffec2b5e7868bceacc08e46a"
   },
   "narrative": {
     "text": "This paper-traded portfolio takes a long position in BTC perpetual futures as the primary leg, sized at 0.11144 contracts with notional exposure of 4999.19 USD against total capital of 10000.0 USD. It is hedged with a proxy hedge on a Kalshi BTC binary event contract, buying 93 \"no\" contracts at a notional cost of 38.77 USD. The combined expected P&L is 11.11 USD with a worst-case portfolio loss of -215.14 USD. Both orders were filled in paper simulation against the observed book.\n\nThe Kalshi binary contract is classified as a proxy hedge rather than a direct hedge because, while it shares the same underlying asset (BTC), it references a different settlement index (cf_brti versus riverbit_oracle for the perpetual), leaving basis risk in play. The scenario correlation of per-unit P&L between the two legs is -0.81, confirming a meaningful but imperfect inverse relationship. The hedge leg is protection bought at an expected cost of -1.57 USD, with a maximum loss bound of 38.77 USD; it is not a standalone directional bet. The \"no\" side was taken on the binary at 0.4, consistent with a model probability of 0.6 for the buyer side.\n\nBasis risk persists because the perpetual and the Kalshi contract settle on different indices (riverbit_oracle vs cf_brti), so the hedge may not offset the primary leg as intended.\n\nThe probability of loss on the combined portfolio is 0.5773, meaning a loss is more likely than a gain on any single instance of this trade.\n\nThe 95% CVaR is -115.79 USD, and the 5th-percentile P&L is -95.9 USD, indicating material downside even at moderate confidence.\n\nThe hedge expires at settlement observed at 2026-12-18T22:00:00+00:00, after which the perpetual leg would be unhedged if still open.\n\nThe perpetual's stop-loss is set at BTC mark <= 43514.1, below which the position exits, locking in a realized loss up to the worst-case of -221.39 USD on that leg alone.\n\nThe plan would change if the BTC mark moves 0.02 or more away from 44859.9 or the funding rate changes sign, triggering a rebalance of the perpetual leg. A stop-loss fires if BTC mark falls to or below 43514.1. The hedge leg settles at 2026-12-18T22:00:00+00:00, at which point the hedge expires and must be replaced or the primary position reconsidered. A hard deadline at 2026-12-18T21:00:00+00:00 would also prompt action. If any contract's settlement terms hash differs from the ledger record, a rebalance is triggered immediately.",
@@ -1931,13 +1931,13 @@
     }
   ],
   "metadata": {
-    "request_id": "pos-d7f67090cb1f4d2abc24",
+    "request_id": "pos-cc6f9244360c4c929b1a",
     "product": "positionforge",
     "product_version": "0.1.0",
     "schema_version": "positionforge.v1",
-    "started_at": "2026-12-18T15:05:45.902360Z",
-    "finished_at": "2026-12-18T15:05:45.947691Z",
-    "duration_ms": 45.3,
+    "started_at": "2026-12-18T15:14:44.256831Z",
+    "finished_at": "2026-12-18T15:14:44.301869Z",
+    "duration_ms": 45.0,
     "as_of": "2026-12-18T14:58:31Z",
     "data_mode": "fixture",
     "inference": {
@@ -2006,7 +2006,7 @@
         }
       ]
     },
-    "code_version": "eba10ef56b2f-dirty",
+    "code_version": "e762005658d9-dirty",
     "config_fingerprint": "175e17ca3ba9e793",
     "input_sha256": "9f37ec9b70210433ef2c6800a6ac119ebfae682fb2c97bad0308db94c2129273",
     "rng_seed": 2671242395

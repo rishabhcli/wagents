@@ -1,9 +1,8 @@
 # PositionForge · Strong BTC view on the thin 1024EX testnet perp book
 
 > **PAPER EXECUTION — simulated fills against observed books; no order reached any venue; no funds moved.**
-> PAPER: every order is simulated against the observed order book. No order reaches any venue; no funds move.
 
-**Status:** `complete` · **Decision:** `positions` · **Capital:** $25,000.00 · **As of:** 2026-12-18T14:59:30Z · **Portfolio:** `pf-20261218T1459-59d6a5-f790f6`
+**Status:** `complete` · **Decision:** `positions` · **Capital:** $25,000.00 · **As of:** 2026-12-18T14:59:30Z · **Portfolio:** `pf-20261218T1459-59d6a5-9a8833`
 
 ## Summary
 
@@ -56,13 +55,13 @@ Concentration by venue: 1024ex_testnet 4.4%
 
 | Client order id | Mode | Venue | Symbol | Action | Side | Type | Limit | Size | TIF | Sent | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pf-6a5-f790f6-01-btc_perp_1024ex | PAPER | 1024ex_testnet | BTC-USDC | buy | long | limit | 44,862.233000 | 0.0243 | IOC | simulated | filled |
+| pf-6a5-9a8833-01-btc_perp_1024ex | PAPER | 1024ex_testnet | BTC-USDC | buy | long | limit | 44,862.233000 | 0.0243 | IOC | simulated | filled |
 
 ## Fill ledger
 
 | Fill | Mode | Instrument | Side | Price | Size | Notional | Fee | Slippage vs mid | Book |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pf-6a5-f790f6-01-btc_perp_1024ex-f1 | PAPER | btc_perp_1024ex | long | 44,824.542696 | 0.0243 | $1,089.24 | $0.5446 | $0.4554 | FIXTURE 2026-12-18T15:02:19.355891Z |
+| pf-6a5-9a8833-01-btc_perp_1024ex-f1 | PAPER | btc_perp_1024ex | long | 44,824.542696 | 0.0243 | $1,089.24 | $0.5446 | $0.4554 | FIXTURE 2026-12-18T15:02:19.355891Z |
 
 ## Results at decision time
 
@@ -150,13 +149,13 @@ Equations:
 
 ## Ledger
 
-`$SNOWBANK_HOME/positionforge/ledgers/pf-20261218T1459-59d6a5-f790f6.jsonl` · 4 events · head `5de89c71e55c5ee4…` (replay with `positionforge ledger replay pf-20261218T1459-59d6a5-f790f6`)
+`$SNOWBANK_HOME/positionforge/ledgers/pf-20261218T1459-59d6a5-9a8833.jsonl` · 4 events · head `97a295f60ebaeaa0…` (replay with `positionforge ledger replay pf-20261218T1459-59d6a5-9a8833`)
 
 ## Run record
 
-- Request `pos-7e89239ddeaa40f790f6` · positionforge 0.1.0 · schema positionforge.v1
-- As of 2026-12-18T14:59:30Z · started 2026-12-18T15:05:46.130223Z · 12 ms
+- Request `pos-84fe65578e21419a8833` · positionforge 0.1.0 · schema positionforge.v1
+- As of 2026-12-18T14:59:30Z · started 2026-12-18T15:14:44.510361Z · 12 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=1)
-- Code `eba10ef56b2f-dirty` · config `175e17ca3ba9e793` · input sha256 `59d6a5e2bd177f84…`
+- Code `e762005658d9-dirty` · config `175e17ca3ba9e793` · input sha256 `59d6a5e2bd177f84…`
 - Simulation seed `1507239394`
   - inference `positionforge.narrative` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T15:03:30.233751Z
