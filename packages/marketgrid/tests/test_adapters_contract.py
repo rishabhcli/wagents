@@ -1,0 +1,154 @@
+"""Adapters parse the venues' real recorded payloads into labelled, provenance-carrying observations."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Iterator
+from datetime import datetime
+from pathlib import Path
+
+import pytest
+from marketgrid.adapters import events as ev
+from marketgrid.adapters import other, perps
+from marketgrid.adapters.common import Collector
+from marketgrid.schemas import MarketField, MarketGridRequest, Network, ObservedValue, Venue
+from marketgrid.service import MarketGridService
+from snowbank_core.schemas import DataStatus
+from snowbank_core.testing import make_settings
+
+pytestmark = pytest.mark.contract
+
+PKG = Path(__file__).resolve().parents[1]
+AS_OF = json.loads((PKG / "examples" / "requests" / "01_btc_stage_demo.json").read_text(encoding="utf-8"))["as_of"]
+ALL = set(MarketField)
+
+
+@pytest.fixture
+def col(tmp_path: Path) -> Iterator[Collector]:
+    service = MarketGridService(make_settings(tmp_path), audit=False)
+    ctx = service.new_context()
+    request = MarketGridRequest(question="contract test", as_of=AS_OF)
+    assert request.as_of is not None
+    yield Collector(ctx, request, request.as_of)
+    ctx.close()
+
+
+def obs(col: Collector, instrument: str, field: str) -> ObservedValue:
+    return col.observations[f"obs:{instrument}:{field}"]
+
+
+def assert_provenance(o: ObservedValue) -> None:
+    p = o.provenance
+    assert p.data_status is DataStatus.FIXTURE and p.fixture_id and p.retrieved_at is not None
+    assert p.endpoint or p.document
+    assert p.raw_field and o.units and o.symbol.venue_symbol and o.symbol.canonical_id == o.instrument_id
+    assert 0 <= o.confidence <= 0.8
+
+
+def test_riverbit_testnet_perp(col: Collector) -> None:
+    perps.riverbit_perp(col, "BTC", ALL, "test")
+    inst = "BTC-USD:perp:riverbit-testnet"
+    mark = obs(col, inst, "mark_price")
+    assert mark.value == 44254.8 and mark.network is Network.TESTNET
+    assert "testnet venue" in mark.confidence_factors
+    assert obs(col, inst, "oracle_price").value == 44231.8
+    funding = next(f for f in col.funding if f.instrument_id == inst)
+    assert funding.rate == pytest.approx(0.0000125) and funding.interval_hours == 1
+    series = next(c for c in col.candles if c.instrument_id == inst)
+    assert len(series.closes) == 48, "the in-progress hourly candle is excluded"
+    assert series.times[-1] < datetime.fromisoformat(AS_OF.replace("Z", "+00:00"))
+    book = next(b for b in col.books if b.instrument_id == inst)
+    assert book.bids[0][0] < book.asks[0][0]
+    for o in col.observations.values():
+        assert_provenance(o)
+
+
+def test_binance_mirror_spot_and_unavailable_futures(col: Collector) -> None:
+    perps.binance_spot(col, "BTC", ALL, "test")
+    inst = "BTC-USDT:spot:binance"
+    assert obs(col, inst, "best_bid").value is not None and obs(col, inst, "best_ask").value is not None
+    assert obs(col, inst, "last_price").provenance.endpoint.startswith("https://data-api.binance.vision")  # type: ignore[union-attr]
+    assert len(next(c for c in col.candles if c.instrument_id == inst).closes) == 48
+    futures = col.instruments["BTC-USDT:perp:binance"]
+    assert futures.status == "unavailable" and "451" in (futures.note or "")
+
+
+def test_okx_funding_interval_is_derived_not_assumed(col: Collector) -> None:
+    perps.okx_perp(col, "BTC", ALL, "test")
+    funding = next(f for f in col.funding if f.venue is Venue.OKX)
+    assert funding.interval_hours == 8 and "fundingTime" in funding.interval_basis
+    assert obs(col, "BTC-USDT:perp:okx", "mark_price").value == pytest.approx(44244.6)
+    assert obs(col, "BTC-USDT:index:okx", "index_price").value == pytest.approx(44264.4)
+
+
+def test_1024ex_perp_flags_its_internal_index(col: Collector) -> None:
+    perps.ex1024_perp(col, "BTC", Network.MAINNET, ALL, "test")
+    inst = "BTC-USDC:perp:1024ex-mainnet"
+    assert obs(col, inst, "index_price").value == obs(col, inst, "mark_price").value
+    assert any(f.kind == "self_referential_index" for f in col.flags)
+    funding = next(f for f in col.funding if f.instrument_id == inst)
+    assert funding.interval_hours == 8
+
+
+def test_chainlink_feed_is_identified_and_decoded(col: Collector) -> None:
+    perps.chainlink_oracle(col, "BTC", ALL, "test")
+    o = obs(col, "BTC-USD:oracle:chainlink-ethereum", "oracle_price")
+    assert o.value == pytest.approx(44170.5822)
+    assert o.source_timestamp is not None and o.timestamp_basis == "source"
+    assert o.age_seconds is not None and 0 <= o.age_seconds < 3600
+
+
+def test_kalshi_ladder_quotes_and_book(col: Collector) -> None:
+    cands = ev.kalshi_series_candidates(col, "KXBTCD")
+    assert cands and all(c.venue is Venue.KALSHI and c.strike for c in cands)
+    cand = next(c for c in cands if c.contract_id == "KXBTCD-26DEC1817-T44999.99")
+    ev.collect_kalshi(col, cand, "test")
+    inst = "event:kalshi:KXBTCD-26DEC1817-T44999.99"
+    assert obs(col, inst, "yes_bid").value == 0.27 and obs(col, inst, "yes_ask").value == 0.28
+    assert obs(col, inst, "yes_bid").timestamp_basis == "retrieval_proxy"
+    contract = col.contracts[inst]
+    assert "CF Benchmarks" in json.dumps(contract.structured) and contract.rules_text
+    book = next(b for b in col.books if b.instrument_id == inst)
+    assert book.price_units == "probability" and 0 < book.bids[0][0] < book.asks[0][0] < 1
+
+
+def test_polymarket_daily_event_and_clob_book(col: Collector) -> None:
+    cands = ev.polymarket_event_candidates(col, "bitcoin-above-on-december-19-2026", "BTC")
+    assert cands and {c.strike for c in cands} >= {44000.0, 46000.0}
+    cand = next(c for c in cands if c.strike == 44000.0)
+    ev.collect_polymarket(col, cand, "test")
+    inst = f"event:polymarket:{cand.contract_id}"
+    bid, ask = obs(col, inst, "yes_bid"), obs(col, inst, "yes_ask")
+    assert bid.value is not None and ask.value is not None and bid.value < ask.value
+    assert bid.timestamp_basis == "source", "CLOB books carry their own timestamp"
+    assert col.contracts[inst].rules_text
+
+
+def test_1024ex_prediction_market(col: Collector) -> None:
+    cand = ev.Candidate(Venue.EX1024, Network.MAINNET, "28357", "28357", None, None, "BTC", {})
+    ev.collect_ex1024_market(col, cand, "test")
+    inst = "event:1024ex-mainnet:28357"
+    assert col.instruments[inst].status == "resolved"
+    assert obs(col, inst, "yes_bid").value is not None
+    assert "all time high" in col.contracts[inst].title.lower()
+
+
+def test_agentverse_listing_and_insights(col: Collector) -> None:
+    payload, agents = other.agentverse_search(col, "BTC price data", limit=5)
+    assert payload.ok and len(agents) == 5
+    top = max(agents, key=lambda a: a.get("total_interactions") or 0)
+    other.agentverse_listing(col, payload, top, "test")
+    other.agentverse_insights(col, str(top["address"]), "test", top.get("name"))
+    inst = f"agent:agentverse:{top['address']}"
+    assert obs(col, inst, "listing_total_interactions").value == top["total_interactions"]
+    assert obs(col, inst, "avg_response_time").value is None  # null stays missing
+    assert col.extras["agent_listing"][inst]["unresponsive"] is True
+
+
+def test_glasser_equity_quote_replays_without_spending(col: Collector) -> None:
+    other.glasser_reference(col, "NVDA", "test")
+    quote = obs(col, "NVDA-USD:quote:glasser-anyapi", "last_price")
+    assert quote.value == pytest.approx(137.77)
+    assert quote.source_timestamp is not None, "the provider's asOfUtc is the quote time"
+    assert "paid Glasser run" in (quote.provenance.note or "")
+    assert not (col.ctx.settings.home / "marketgrid" / "glasser_spend.json").exists()

@@ -57,7 +57,7 @@ GLASSER_ENV = {
     "SNOWBANK_GLASSER_MAX_CHARGE_USD": "0.05",
     "SNOWBANK_GLASSER_BUDGET_USD": "0.25",
 }
-LEAD_SECONDS = 120  # as_of is stamped this far ahead; stage B starts 30 s before it
+LEAD_SECONDS = 120  # as_of is stamped this far ahead; stage B starts 15 s before it
 
 sys.path.insert(0, str(PKG / "src"))
 
@@ -175,12 +175,12 @@ def pass1(files: list[Path], as_of: datetime) -> None:
                 ctx.close()
             log(f"pass 1 stage A {path.stem}: parsed_by={intent.parsed_by}")
 
-    wait = (as_of - timedelta(seconds=30) - datetime.now(UTC)).total_seconds()
+    wait = (as_of - timedelta(seconds=15) - datetime.now(UTC)).total_seconds()
     if wait > 0:
         log(f"pass 1 waiting {wait:.0f}s so fetches land at as_of")
         time.sleep(wait)
     elif wait < -60:
-        log(f"pass 1 WARNING: stage A overran as_of by {-wait - 30:.0f}s; source timestamps may lead as_of")
+        log(f"pass 1 WARNING: stage A overran as_of by {-wait - 15:.0f}s; source timestamps may lead as_of")
 
     os.environ.update(GLASSER_ENV)
     try:

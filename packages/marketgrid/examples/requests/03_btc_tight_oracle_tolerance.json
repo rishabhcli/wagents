@@ -1,5 +1,5 @@
 {
-  "question": "Show my BTC exposure picture across the Riverbit testnet perp, Binance spot and the Kalshi, Polymarket and 1024EX event contracts before my decision deadline. Is event pricing consistent with spot, and which feeds can I trust?",
+  "question": "Same BTC exposure picture across Riverbit, Binance, Kalshi, Polymarket and 1024EX, but I only trust oracle prints younger than 60 seconds and prices younger than a minute. Which feeds survive, and is event pricing still consistent with spot?",
   "assets": [
     "BTC"
   ],
@@ -31,9 +31,9 @@
   "detail": "standard",
   "freshness": {
     "per_field": {
-      "oracle": 30,
-      "price": 45
+      "oracle": 60,
+      "price": 60
     }
   },
-  "as_of": "2026-12-18T10:07:35Z"
+  "as_of": "2026-12-18T10:34:19Z"
 }
