@@ -19,7 +19,7 @@ from pydantic import BaseModel
 
 from snowbank_core.audit import AuditLog
 from snowbank_core.chat.types import ChatSummary, ConsultRequest, ConsultResult, FormFieldSpec, WatchSpec
-from snowbank_core.config import Settings, load_settings
+from snowbank_core.config import InferenceMode, Settings, load_settings
 from snowbank_core.errors import RequestValidationError
 from snowbank_core.hashing import content_hash
 from snowbank_core.inference.base import LLMProvider
@@ -98,7 +98,20 @@ class ProductService(ABC, Generic[Req, Resp]):
 
     def request_from_text(self, text: str) -> Req:
         """Build a validated request from chat text (``draft_from_text`` + ``parse_request``)."""
-        return self.parse_request(self.draft_from_text(text))
+        payload, _ = self.split_draft(self.draft_from_text(text))
+        return self.parse_request(payload)
+
+    def split_draft(self, draft: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
+        """Separate a draft's ``missing_information`` phrases (used by form cards) from the request payload.
+
+        The key is removed from the payload unless the request model declares it, so a draft that lists
+        what is missing still validates once the gaps are filled.
+        """
+        raw = draft.get("missing_information")
+        missing = [str(p) for p in raw if str(p).strip()] if isinstance(raw, list) else []
+        if "missing_information" in draft and "missing_information" not in self.request_model.model_fields:
+            draft = {k: v for k, v in draft.items() if k != "missing_information"}
+        return draft, missing
 
     # -- chat hooks (used by snowbank_core.chat; defaults keep every product chat-capable) ------
     starter_prompts: ClassVar[tuple[str, ...]] = ()
@@ -148,7 +161,10 @@ class ProductService(ABC, Generic[Req, Resp]):
             raise RequestValidationError(issues)
         return request
 
-    def new_context(self, request_id: str | None = None) -> RunContext:
+    def new_context(
+        self, request_id: str | None = None, *, inference_mode: InferenceMode | str | None = None
+    ) -> RunContext:
+        """Context for one run. ``inference_mode`` overrides the configured mode for this run only."""
         return RunContext.create(
             self.settings,
             product=self.product,
@@ -159,11 +175,20 @@ class ProductService(ABC, Generic[Req, Resp]):
             clock=self.clock,
             transport=self.transport,
             provider_factory=self.provider_factory,
+            inference_mode=inference_mode,
         )
 
-    def run(self, payload: Req | dict[str, Any] | str | bytes, *, request_id: str | None = None) -> Resp:
+    def run(
+        self,
+        payload: Req | dict[str, Any] | str | bytes,
+        *,
+        request_id: str | None = None,
+        inference_mode: InferenceMode | str | None = None,
+    ) -> Resp:
+        """Validate and execute. ``inference_mode`` (e.g. ``off`` for cheap watch re-checks) applies to this
+        run only; ``self.settings`` is never mutated."""
         request = payload if isinstance(payload, self.request_model) else self.parse_request(payload)
-        ctx = self.new_context(request_id)
+        ctx = self.new_context(request_id, inference_mode=inference_mode)
         try:
             response = self.execute(request, ctx)  # type: ignore[arg-type]
         finally:
