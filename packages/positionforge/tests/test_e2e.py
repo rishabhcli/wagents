@@ -33,11 +33,23 @@ def _ids(doc: dict[str, Any]) -> list[tuple[str, str]]:
     return [(f"pf-{pid[-10:]}-", "pf-<order>-"), (pid, "<portfolio>"), (rid, "<request>")]
 
 
+def _round_floats(value: Any) -> Any:
+    """Compare floats to 10 significant digits: macOS and Linux math libraries differ in the
+    last bits of the same computation (observed ~1e-13 relative on CI)."""
+    if isinstance(value, float):
+        return float(f"{value:.10g}")
+    if isinstance(value, dict):
+        return {k: _round_floats(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_round_floats(v) for v in value]
+    return value
+
+
 def normalise(doc: dict[str, Any]) -> dict[str, Any]:
     text = json.dumps(doc, sort_keys=True)
     for old, new in _ids(doc):
         text = text.replace(old, new)
-    out = json.loads(text)
+    out = _round_floats(json.loads(text))
     for key in VOLATILE:
         out["metadata"].pop(key, None)
     if out.get("ledger"):
