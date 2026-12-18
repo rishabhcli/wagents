@@ -1,0 +1,12 @@
+{
+  "question": "Which Agentverse agents serve Bitcoin price data, and how reliable are they (interactions, success rate, timeouts, response time)?",
+  "assets": [
+    "BTC"
+  ],
+  "fields": [
+    "agent_insights"
+  ],
+  "source_allowlist": [
+    "agentverse"
+  ]
+}

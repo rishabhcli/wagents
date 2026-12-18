@@ -1,0 +1,29 @@
+{
+  "question": "Compare Kalshi and Polymarket pricing for Bitcoin finishing above $45,000. Are these the same bet once settlement source, time and averaging are accounted for?",
+  "assets": [
+    "BTC"
+  ],
+  "instruments": [
+    {
+      "venue": "kalshi",
+      "symbol": "KXBTCD",
+      "text": "Kalshi BTC daily above/below ladder"
+    },
+    {
+      "venue": "polymarket",
+      "symbol": "bitcoin-above-on-december-19-2026",
+      "text": "Polymarket 'Bitcoin above ___ on December 19?'"
+    }
+  ],
+  "fields": [
+    "price",
+    "odds",
+    "settlement_rules",
+    "volatility",
+    "order_book",
+    "liquidity"
+  ],
+  "decision_deadline": "2026-12-19T16:00:00Z",
+  "max_event_contracts_per_venue": 2,
+  "event_notional_usd": 2500
+}

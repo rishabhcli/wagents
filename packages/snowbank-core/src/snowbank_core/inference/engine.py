@@ -32,6 +32,7 @@ from snowbank_core.hashing import sha256_hex
 from snowbank_core.inference.base import InferenceResult, InferenceTask, LLMProvider, ProviderResponse
 from snowbank_core.logging import JsonLinesWriter, content_view, get_logger, log_event
 from snowbank_core.schemas import InferenceCallRecord, InferenceSource, InferenceSummary
+from snowbank_core.sources import atomic_write_text
 from snowbank_core.timeutil import Clock, SystemClock, parse_timestamp
 
 T = TypeVar("T", bound=BaseModel)
@@ -59,8 +60,7 @@ class InferenceFixtureStore:
 
     def save(self, record: dict[str, Any]) -> Path:
         path = self.path(record["task"], record["input_sha256"])
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(record, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+        atomic_write_text(path, json.dumps(record, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
         return path
 
 

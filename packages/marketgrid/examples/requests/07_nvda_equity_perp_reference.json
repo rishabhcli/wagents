@@ -1,0 +1,19 @@
+{
+  "question": "NVDA perps trade on Riverbit testnet and 1024EX. Are they tracking the real NVIDIA share price, and what does funding cost?",
+  "assets": [
+    "NVDA"
+  ],
+  "fields": [
+    "price",
+    "mark",
+    "oracle",
+    "funding",
+    "open_interest"
+  ],
+  "source_allowlist": [
+    "riverbit",
+    "1024ex",
+    "glasser"
+  ],
+  "comparison": "reference"
+}
