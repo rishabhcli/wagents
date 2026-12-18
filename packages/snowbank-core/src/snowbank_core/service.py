@@ -18,6 +18,7 @@ import httpx
 from pydantic import BaseModel
 
 from snowbank_core.audit import AuditLog
+from snowbank_core.chat.types import ChatSummary, ConsultRequest, ConsultResult, FormFieldSpec, WatchSpec
 from snowbank_core.config import Settings, load_settings
 from snowbank_core.errors import RequestValidationError
 from snowbank_core.hashing import content_hash
@@ -72,8 +73,13 @@ class ProductService(ABC, Generic[Req, Resp]):
         """Cross-field checks beyond the schema. Return issues; empty when valid."""
         return []
 
-    def request_from_text(self, text: str) -> Req:
-        """Build a request from chat text. Default: JSON object (raw or fenced) only."""
+    def draft_from_text(self, text: str) -> dict[str, Any]:
+        """Turn chat text into an *unvalidated* request payload.
+
+        Products override this (not ``request_from_text``) so the chat layer can keep an incomplete
+        draft, ask for the missing fields with a form card and resume. Default: a JSON object (raw or
+        fenced) only.
+        """
         payload = extract_json_object(text)
         if payload is None:
             raise RequestValidationError(
@@ -88,7 +94,51 @@ class ProductService(ABC, Generic[Req, Resp]):
                     )
                 ]
             )
-        return self.parse_request(payload)
+        return payload
+
+    def request_from_text(self, text: str) -> Req:
+        """Build a validated request from chat text (``draft_from_text`` + ``parse_request``)."""
+        return self.parse_request(self.draft_from_text(text))
+
+    # -- chat hooks (used by snowbank_core.chat; defaults keep every product chat-capable) ------
+    starter_prompts: ClassVar[tuple[str, ...]] = ()
+
+    def chat_summary(self, response: Resp) -> ChatSummary:
+        """What to say in chat about a response. Default: the first prose lines of the report."""
+        dumped = response.model_dump(mode="json")
+        lines = [
+            ln.strip()
+            for ln in self.render_markdown(response).splitlines()
+            if ln.strip() and not ln.lstrip().startswith(("#", "|", "```", "---"))
+        ]
+        return ChatSummary(
+            headline="\n".join(lines[:3])[:600] or f"{self.product} finished.",
+            status=str(dumped.get("status", "complete")),
+        )
+
+    def form_fields(self) -> list[FormFieldSpec]:
+        """Fields the chat layer may ask for with a form card when a draft is incomplete."""
+        return []
+
+    def estimate_seconds(self, request: Req) -> int:
+        """Rough wall-clock estimate for a live run, shown in the progress message."""
+        return 30
+
+    def chat_defaults(self, request: Req) -> Req:
+        """Adjust a chat-originated request for a conversational setting (e.g. lighter detail)."""
+        return request
+
+    def watch_spec(self, response: Resp) -> WatchSpec | None:
+        """Conditions worth re-checking after this response, or None when nothing is watchable."""
+        return None
+
+    def plan_consultations(self, request: Req) -> list[ConsultRequest]:
+        """Sibling agents worth consulting before running ``request`` (executed by the chat layer)."""
+        return []
+
+    def apply_consultations(self, request: Req, results: list[ConsultResult]) -> tuple[Req, list[str]]:
+        """Fold sibling answers into the request. Returns the new request and lines to show the user."""
+        return request, []
 
     # -- shared behaviour -----------------------------------------------------------------------
     def parse_request(self, payload: Any) -> Req:
