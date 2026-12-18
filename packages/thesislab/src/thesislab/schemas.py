@@ -86,9 +86,9 @@ def _utc(value: datetime | None) -> datetime | None:
 class Observable(StrictModel):
     """How ThesisLab observes the target variable."""
 
-    source: Literal["binance", "fred", "bls"] = Field(description="Data source that publishes the variable")
+    source: Literal["binance", "fred", "bls", "eia"] = Field(description="Data source that publishes the variable")
     series: str = Field(
-        min_length=1, max_length=64, description="Symbol or series id, e.g. BTCUSDT, DHHNGSP, CUSR0000SA0"
+        min_length=1, max_length=64, description="Symbol or series id, e.g. BTCUSDT, DHHNGSP, CUSR0000SA0, NG.RNGWHHD.D"
     )
     transform: Literal["level", "pct_change_mom", "pct_change_yoy", "change"] = Field(
         default="level", description="Transform applied before comparing with the threshold"

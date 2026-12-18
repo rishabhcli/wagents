@@ -1,0 +1,15 @@
+{
+  "question": "Will the Riverbit testnet RBT token trade above 150 before January 8, 2027?",
+  "target": {
+    "kind": "threshold",
+    "description": "Riverbit testnet RBT mark price exceeds 150 at any time before 2027-01-08T00:00:00Z.",
+    "comparator": ">",
+    "threshold": 150,
+    "unit": "testnet USD",
+    "resolution_time": "2027-01-08T00:00:00Z",
+    "resolution_source": "Riverbit testnet metaAndAssetCtxs markPx"
+  },
+  "decision_deadline": "2027-01-07T00:00:00Z",
+  "sources": {"families": ["papers"], "search_terms": ["Riverbit RBT token price"]},
+  "acceptable_uncertainty": 0.3
+}

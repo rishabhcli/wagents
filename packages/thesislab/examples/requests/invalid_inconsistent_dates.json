@@ -1,0 +1,16 @@
+{
+  "question": "Will US CPI rise more than 0.3% in January 2027?",
+  "target": {
+    "kind": "threshold",
+    "description": "BLS CPI-U SA January 2027 month-over-month change above 0.3%.",
+    "observable": {"source": "bls", "series": "CUSR0000SA0", "transform": "pct_change_mom", "frequency": "monthly", "reference_period": "2027-01"},
+    "comparator": ">",
+    "threshold": 0.3,
+    "resolution_time": "2027-02-11T13:30:00Z",
+    "resolution_source": "BLS CPI release"
+  },
+  "decision_deadline": "2027-03-01T00:00:00Z",
+  "as_of": "2026-12-18T08:00:00Z",
+  "decision": {"market": {"venue": "kalshi", "market_id": "KXCPI-27JAN-T0.3"}, "capital": 1000, "max_loss": 5000},
+  "sources": {"families": ["official_data"]}
+}
