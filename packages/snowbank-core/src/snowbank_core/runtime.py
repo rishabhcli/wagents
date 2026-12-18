@@ -18,7 +18,7 @@ from typing import Any, Generic, Literal, TypeVar
 import httpx
 from pydantic import BaseModel
 
-from snowbank_core.config import Settings, code_version
+from snowbank_core.config import InferenceMode, Settings, code_version
 from snowbank_core.http import HttpFetcher
 from snowbank_core.inference.base import InferenceTask, LLMProvider
 from snowbank_core.inference.engine import InferenceEngine
@@ -66,7 +66,11 @@ class RunContext:
         clock: Clock | None = None,
         transport: httpx.BaseTransport | None = None,
         provider_factory: Callable[[str | None], LLMProvider] | None = None,
+        inference_mode: InferenceMode | str | None = None,
     ) -> RunContext:
+        """``inference_mode`` overrides ``settings.inference_mode`` for this context only (a copy is made)."""
+        if inference_mode is not None and InferenceMode(inference_mode) is not settings.inference_mode:
+            settings = settings.with_overrides(inference_mode=InferenceMode(inference_mode))
         clock = clock or SystemClock()
         fixtures = package_root / "fixtures"
         return cls(
