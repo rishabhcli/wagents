@@ -160,6 +160,11 @@ class Settings(BaseModel):
     record_fixtures: bool = False
     fixture_overlays: tuple[Path, ...] = ()
     env_files: tuple[Path, ...] = ()
+    # local: 127.0.0.1, no registration, local address book (default, used by tests).
+    # mailbox: Agentverse mailbox + registration + published manifests (ASI:One discoverable).
+    agent_mode: Literal["local", "mailbox"] = "local"
+    # Payment Protocol: off, or testnet FET only (never mainnet).
+    payments: Literal["off", "testnet"] = "off"
 
     # -- secrets -----------------------------------------------------------------------------
     def secret(self, name: str) -> SecretStr | None:
@@ -195,6 +200,15 @@ class Settings(BaseModel):
     @property
     def agents_dir(self) -> Path:
         return self.home / "agents"
+
+    @property
+    def chat_dir(self) -> Path:
+        return self.home / "chat"
+
+    @property
+    def published(self) -> bool:
+        """True when agents register on Agentverse and publish their protocol manifests."""
+        return self.agent_mode != "local"
 
     def fingerprint(self) -> str:
         public = self.model_dump(mode="json", exclude={"home", "env_files"})
@@ -278,6 +292,8 @@ def load_settings(**overrides: Any) -> Settings:
         "record_fixtures": _bool(get("SNOWBANK_RECORD_FIXTURES")),
         "fixture_overlays": overlays,
         "env_files": tuple(env_files),
+        "agent_mode": (get("SNOWBANK_AGENT_MODE") or "local").strip().lower(),
+        "payments": (get("SNOWBANK_PAYMENTS") or "off").strip().lower(),
     }
     values.update({k: v for k, v in overrides.items() if v is not None})
     try:
