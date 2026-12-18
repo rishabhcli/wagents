@@ -3,18 +3,18 @@
  "source": "okx",
  "resource": "mark:ETH-USDT-SWAP",
  "endpoint": "https://www.okx.com/api/v5/public/mark-price?instType=SWAP&instId=ETH-USDT-SWAP",
- "captured_at": "2026-12-18T10:07:05.408610Z",
+ "captured_at": "2026-12-18T10:34:04.413580Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "b2ef4f4337b212404049ea48c7207f94ffab770d6686de14f695949cfcecaf1c",
+ "content_sha256": "c570467e20ecd7a47131d16882477ae827380628686ef2136ce790b5e64d8184",
  "data": {
   "code": "0",
   "data": [
    {
     "instId": "ETH-USDT-SWAP",
     "instType": "SWAP",
-    "markPx": "1422.72",
-    "ts": "1797588425338"
+    "markPx": "1424.4",
+    "ts": "1797590044350"
    }
   ],
   "msg": ""

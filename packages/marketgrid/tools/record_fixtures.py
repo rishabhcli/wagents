@@ -104,6 +104,16 @@ def patched_engine(skip: set[str], concurrency: int) -> Iterator[None]:
             with gate:
                 result = original(self, task)
             record = result.record
+            # The engine records fixtures on live calls only; a recording run must also keep outputs it reused
+            # from the local cache (they are the same real model outputs).
+            if (
+                record.source is InferenceSource.CACHED
+                and self.settings.record_fixtures
+                and self.fixtures is not None
+                and self.fixtures.load(task.name, record.input_sha256) is None
+                and (entry := self.cache.get(record.cache_key or "")) is not None
+            ):
+                self.fixtures.save(entry)
             if record.source is not InferenceSource.UNAVAILABLE or "rate_limited" not in (record.error or ""):
                 return result
             if attempt < 6:

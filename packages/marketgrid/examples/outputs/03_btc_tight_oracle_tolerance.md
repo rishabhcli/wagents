@@ -1,57 +1,57 @@
 # MarketGrid snapshot 🟡 partial
-> **Question:** Show my BTC exposure picture across the Riverbit testnet perp, Binance spot and the Kalshi, Polymarket and 1024EX event contracts before my decision deadline. Is event pricing consistent with spot, and which feeds can I trust?
-As of **2026-12-18T10:07:35Z** · valid until **2026-12-18T10:07:35Z** · data `fixture` · inference `fixture` · request `mar-a90f9700a65b4bc88488`
+> **Question:** Same BTC exposure picture across Riverbit, Binance, Kalshi, Polymarket and 1024EX, but I only trust oracle prints younger than 60 seconds and prices younger than a minute. Which feeds survive, and is event pricing still consistent with spot?
+As of **2026-12-18T10:34:19Z** · valid until **2026-12-18T10:35:03Z** · data `fixture` · inference `fixture` · request `mar-47620da1faac4b06be96`
 **Evidence:** Sufficient evidence: 7 requirement(s) met, 0 weak, 0 missing
 
 ## Answer
-BTC consensus ~44262.78 USD; event contracts span three venues with divergent settlement terms
+BTC consensus ~44277.53 USD; Chainlink oracle stale, event contracts split across different settlement terms
 
-As of 2026-12-18T10:07:35Z, the BTC cross-venue consensus price is 44262.78 USD with tight mainnet dispersion of 4.92 bps. Kalshi contracts settling via CF Benchmarks BRTI at 2026-12-18T22:00:00Z (60s averaging) price BTC ≥44,000 at 0.565, ≥44,500 at 0.425, and ≥45,000 at 0.275. Polymarket contracts settling via Binance BTC/USDT at 2026-12-19T17:00:00Z (single prints) price BTC >42,000 at 0.885, >44,000 at 0.585, and >46,000 at 0.145. The 1024EX all-time-high event contract (28357) trades at 0.003 with an extremely thin book. Annualised funding on mainnet stands at 5.475% APR on 1024ex and 2.933% APR on OKX, with a consensus of 4.204% APR. The Chainlink oracle is flagged stale at 36 seconds (tolerance 30s) and deviates -20.8 bps from consensus at 44170.5822; Binance Futures data is entirely unavailable.
+As of 2026-12-18T10:34:19Z, the BTC cross-venue consensus price is 44277.53 USD with tight mainnet dispersion of 4.88 bps. The Chainlink oracle on mainnet is stale at 1640 seconds old (well above the 60-second tolerance), showing a deviation of -24.2 bps from consensus at 44170.5822. Mainnet feeds that agree with consensus include 1024ex (mark and index at 44277.85), OKX (index at 44277.2, mark at 44257.6), and Binance book mid at 44279.215. Annualised funding rates across mainnet venues are 5.475% APR on 1024ex and 3.41% APR on OKX, with a consensus of 4.442% APR. Event contracts on Kalshi settle via CF Benchmarks BRTI at 2026-12-18T22:00:00Z with a 60-second averaging window, while Polymarket contracts settle via Binance BTC/USDT at 2026-12-19T17:00:00Z using single prints—a 19-hour observation-time gap, different sources, and different averaging methods. Evidence is flagged as sufficient, though Binance futures data is unavailable and several Polymarket liquidity feeds exceed staleness tolerance.
 
-Settlement terms differ materially between Kalshi and Polymarket: sources are CF Benchmarks BRTI vs Binance BTC/USDT, observation times are 19 hours apart (2026-12-18T22:00:00Z vs 2026-12-19T17:00:00Z), averaging windows differ (60s vs single prints), and strikes differ by 499.99—these are not directly comparable contracts.
+Chainlink mainnet oracle is stale (1640s vs 60s tolerance) and deviates -24.2 bps from consensus; it should not be treated as a live reference.
 
-Chainlink oracle is stale (36s vs 30s tolerance) and deviates -20.8 bps from consensus; 1024EX index is self-referential with a single internal component, not an external reference price.
+Kalshi and Polymarket contracts with similar strikes (~44000–44500) settle on different sources (CF Benchmarks BRTI vs Binance BTC/USDT), different times (2026-12-18T22:00:00Z vs 2026-12-19T17:00:00Z), and different averaging windows (60s vs single prints)—cross-venue probability comparisons are not apples-to-apples.
 
-1024EX BTC perp books are thin—only ~14,149 USD on the buy side and ~15,115 USD on the sell side on mainnet vs a 25,000 USD fill target; event contract 28357 books are even thinner at 755 USD buy / 218 USD sell vs 1,000 USD target.
+1024ex BTC-USDC perp books on both mainnet and testnet are thin, unable to fill a 25000 USD order on either side; the event contract book for 28357 cannot fill a 1000 USD order.
 
-Polymarket liquidity metadata for contracts 7775521, 7775524, and 7775526 is stale (429s vs 120s tolerance), though pricing quotes are reported fresh; testnet feeds (riverbit, 1024ex) are flagged non_comparable and excluded from mainnet consensus.
+1024ex mainnet and testnet indices are self-referential (single internal component), not independent external reference prices.
 
 _Narrative: model output (fixture), every number verified against computed facts._
 
 ## Cross-venue comparison
 
-**BTC — price (USD-equivalent)**: consensus **44,262.78** (median of 4 fresh mainnet instruments (one value each); dispersion 4.9 bps; tolerance 50 bps)
+**BTC — price (USD-equivalent)**: consensus **44,277.53** (median of 4 fresh mainnet instruments (one value each); dispersion 4.9 bps; tolerance 50 bps)
 | venue | net | field | value | Δ bps | status | age | data |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| chainlink | mainnet | oracle_price | 44,170.58 | -20.8 | stale (not counted) | 36s | fixture |
-| riverbit | testnet | mark_price | 44,254.80 | -1.8 | non_comparable (not counted) | 29s | fixture |
-| riverbit | testnet | oracle_price | 44,231.80 | -7.0 | non_comparable (not counted) | 29s | fixture |
-| 1024ex | mainnet | mark_price | 44,261.15 | -0.4 | agrees | 30s | fixture |
-| 1024ex | mainnet | index_price | 44,261.15 | -0.4 | agrees (not counted) | 30s | fixture |
-| 1024ex | testnet | mark_price | 44,261.15 | -0.4 | non_comparable (not counted) | 30s | fixture |
-| 1024ex | testnet | index_price | 44,261.15 | -0.4 | non_comparable (not counted) | 30s | fixture |
-| okx | mainnet | index_price | 44,264.40 | 0.4 | agrees | 30s | fixture |
-| okx | mainnet | mark_price | 44,244.60 | -4.1 | agrees | 30s | fixture |
-| binance | mainnet | book_mid | 44,266.38 | 0.8 | agrees | 29s | fixture |
+| chainlink | mainnet | oracle_price | 44,170.58 | -24.2 | stale (not counted) | 27m | fixture |
+| riverbit | testnet | mark_price | 44,305.70 | 6.4 | non_comparable (not counted) | 14s | fixture |
+| riverbit | testnet | oracle_price | 44,277.00 | -0.1 | non_comparable (not counted) | 14s | fixture |
+| 1024ex | mainnet | mark_price | 44,277.85 | 0.1 | agrees | 15s | fixture |
+| 1024ex | mainnet | index_price | 44,277.85 | 0.1 | agrees (not counted) | 15s | fixture |
+| 1024ex | testnet | mark_price | 44,277.85 | 0.1 | non_comparable (not counted) | 15s | fixture |
+| 1024ex | testnet | index_price | 44,277.85 | 0.1 | non_comparable (not counted) | 15s | fixture |
+| okx | mainnet | index_price | 44,277.20 | -0.1 | agrees | 15s | fixture |
+| okx | mainnet | mark_price | 44,257.60 | -4.5 | agrees | 15s | fixture |
+| binance | mainnet | book_mid | 44,279.21 | 0.4 | agrees | 14s | fixture |
 
-**BTC — annualised funding**: consensus **4.20% APR** (median of 2 fresh mainnet venues; tolerance 1000 bps of APR, absolute)
+**BTC — annualised funding**: consensus **4.44% APR** (median of 2 fresh mainnet venues; tolerance 1000 bps of APR, absolute)
 | venue | net | field | value | Δ bps | status | age | data |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| riverbit | testnet | funding_apr | 10.95% APR | 674.6 | non_comparable (not counted) | 29s | fixture |
-| 1024ex | mainnet | funding_apr | 5.47% APR | 127.1 | agrees | 29s | fixture |
-| 1024ex | testnet | funding_apr | 5.47% APR | 127.1 | non_comparable (not counted) | 30s | fixture |
-| okx | mainnet | funding_apr | 2.93% APR | -127.1 | agrees | 90s | fixture |
+| riverbit | testnet | funding_apr | 10.95% APR | 650.8 | non_comparable (not counted) | 14s | fixture |
+| 1024ex | mainnet | funding_apr | 5.47% APR | 103.2 | agrees | 15s | fixture |
+| 1024ex | testnet | funding_apr | 5.47% APR | 103.2 | non_comparable (not counted) | 14s | fixture |
+| okx | mainnet | funding_apr | 3.41% APR | -103.2 | agrees | 68s | fixture |
 
 ## Event contracts
 | venue | contract | condition | settles | source | bid | ask | mid | ref P | buy b/e |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1024ex-mainnet | 28357 | above | 2027-01-01T23:59:59Z | Binance BTC/USDT | 0.002 | 0.004 | 0.003 | — | 0.00402 |
-| kalshi | KXBTCD-26DEC1817-T43999.99 | above 43,999.99 | 2026-12-18T22:00:00Z | CF Benchmarks BRTI | 0.5600 | 0.5700 | 0.5650 | 0.5856 | 0.5872 |
-| kalshi | KXBTCD-26DEC1817-T44499.99 | above 44,499.99 | 2026-12-18T22:00:00Z | CF Benchmarks BRTI | 0.4200 | 0.4300 | 0.4250 | 0.4134 | 0.4472 |
-| kalshi | KXBTCD-26DEC1817-T44999.99 | above 44,999.99 | 2026-12-18T22:00:00Z | CF Benchmarks BRTI | 0.2700 | 0.2800 | 0.2750 | 0.2581 | 0.2942 |
-| polymarket | 7775521 | above 42,000.00 | 2026-12-19T17:00:00Z | Binance BTC/USDT | 0.8800 | 0.8900 | 0.8850 | 0.8911 | 0.9790 |
-| polymarket | 7775524 | above 44,000.00 | 2026-12-19T17:00:00Z | Binance BTC/USDT | 0.5800 | 0.5900 | 0.5850 | 0.5483 | 0.6490 |
-| polymarket | 7775526 | above 46,000.00 | 2026-12-19T17:00:00Z | Binance BTC/USDT | 0.1400 | 0.1500 | 0.1450 | 0.1735 | 0.1650 |
+| 1024ex-mainnet | 28357 | above | 2027-01-01T23:59:59Z | Binance BTC/USDT | 0.001 | 0.003 | 0.002 | — | 0.00301 |
+| kalshi | KXBTCD-26DEC1817-T43999.99 | above 43,999.99 | 2026-12-18T22:00:00Z | CF Benchmarks BRTI | 0.5700 | 0.5800 | 0.5750 | 0.5925 | 0.5971 |
+| kalshi | KXBTCD-26DEC1817-T44499.99 | above 44,499.99 | 2026-12-18T22:00:00Z | CF Benchmarks BRTI | 0.4300 | 0.4400 | 0.4350 | 0.4170 | 0.4573 |
+| kalshi | KXBTCD-26DEC1817-T44999.99 | above 44,999.99 | 2026-12-18T22:00:00Z | CF Benchmarks BRTI | 0.2900 | 0.3000 | 0.2950 | 0.2585 | 0.3147 |
+| polymarket | 7775521 | above 42,000.00 | 2026-12-19T17:00:00Z | Binance BTC/USDT | 0.8900 | 0.9000 | 0.8950 | 0.8943 | 0.9900 |
+| polymarket | 7775524 | above 44,000.00 | 2026-12-19T17:00:00Z | Binance BTC/USDT | 0.5800 | 0.5900 | 0.5850 | 0.5519 | 0.6490 |
+| polymarket | 7775526 | above 46,000.00 | 2026-12-19T17:00:00Z | Binance BTC/USDT | 0.1400 | 0.1500 | 0.1450 | 0.1739 | 0.1650 |
 
 _ref P is a driftless lognormal reference from consensus spot and realized volatility, not a market quote._
 
@@ -142,56 +142,56 @@ _ref P is a driftless lognormal reference from consensus spot and realized volat
 ## Derived metrics
 | metric | instrument | value | units | formula | note |
 | --- | --- | --- | --- | --- | --- |
-| mark basis to cross-venue consensus | BTC-USD:perp:riverbit-testnet | -1.8020 | bps | (mark / consensus - 1) * 1e4 |  |
-| mark basis to cross-venue consensus | BTC-USDC:perp:1024ex-mainnet | -0.3670 | bps | (mark / consensus - 1) * 1e4 |  |
-| mark basis to cross-venue consensus | BTC-USDC:perp:1024ex-testnet | -0.3670 | bps | (mark / consensus - 1) * 1e4 |  |
-| mark basis to cross-venue consensus | BTC-USDT:perp:okx | -4.1060 | bps | (mark / consensus - 1) * 1e4 |  |
-| BTC consensus price |  | 44,262.78 | USD-equivalent | median(included comparison entries) |  |
-| two-sided depth within 10 bps of mid | BTC-USD:perp:riverbit-testnet | 245.47 | USD (testnet collateral) notional | sum(price*size) for levels within mid*(1±10/1e4) |  |
-| two-sided depth within 10 bps of mid | BTC-USDC:perp:1024ex-mainnet | 6,748.62 | USDC notional | sum(price*size) for levels within mid*(1±10/1e4) |  |
-| two-sided depth within 10 bps of mid | BTC-USDC:perp:1024ex-testnet | 6,211.55 | USDC notional | sum(price*size) for levels within mid*(1±10/1e4) |  |
-| two-sided depth within 10 bps of mid | BTC-USDT:spot:binance | 1,862,177.43 | USDT notional | sum(price*size) for levels within mid*(1±10/1e4) | lower bound: the visible snapshot (100x100 levels) reaches only 3.7 bps from mid |
-| two-sided depth within 50 bps of mid | BTC-USD:perp:riverbit-testnet | 71,086.90 | USD (testnet collateral) notional | sum(price*size) for levels within mid*(1±50/1e4) |  |
-| two-sided depth within 50 bps of mid | BTC-USDC:perp:1024ex-mainnet | 29,264.94 | USDC notional | sum(price*size) for levels within mid*(1±50/1e4) | lower bound: the visible snapshot (20x20 levels) reaches only 21.3 bps from mid |
-| two-sided depth within 50 bps of mid | BTC-USDC:perp:1024ex-testnet | 31,596.21 | USDC notional | sum(price*size) for levels within mid*(1±50/1e4) | lower bound: the visible snapshot (20x20 levels) reaches only 21.2 bps from mid |
-| two-sided depth within 50 bps of mid | BTC-USDT:spot:binance | 1,862,177.43 | USDT notional | sum(price*size) for levels within mid*(1±50/1e4) | lower bound: the visible snapshot (100x100 levels) reaches only 3.7 bps from mid |
+| mark basis to cross-venue consensus | BTC-USD:perp:riverbit-testnet | 6.3630 | bps | (mark / consensus - 1) * 1e4 |  |
+| mark basis to cross-venue consensus | BTC-USDC:perp:1024ex-mainnet | 0.0730 | bps | (mark / consensus - 1) * 1e4 |  |
+| mark basis to cross-venue consensus | BTC-USDC:perp:1024ex-testnet | 0.0730 | bps | (mark / consensus - 1) * 1e4 |  |
+| mark basis to cross-venue consensus | BTC-USDT:perp:okx | -4.5000 | bps | (mark / consensus - 1) * 1e4 |  |
+| BTC consensus price |  | 44,277.53 | USD-equivalent | median(included comparison entries) |  |
+| two-sided depth within 10 bps of mid | BTC-USD:perp:riverbit-testnet | 1,877.33 | USD (testnet collateral) notional | sum(price*size) for levels within mid*(1±10/1e4) |  |
+| two-sided depth within 10 bps of mid | BTC-USDC:perp:1024ex-mainnet | 6,357.77 | USDC notional | sum(price*size) for levels within mid*(1±10/1e4) |  |
+| two-sided depth within 10 bps of mid | BTC-USDC:perp:1024ex-testnet | 6,227.47 | USDC notional | sum(price*size) for levels within mid*(1±10/1e4) |  |
+| two-sided depth within 10 bps of mid | BTC-USDT:spot:binance | 1,456,712.28 | USDT notional | sum(price*size) for levels within mid*(1±10/1e4) | lower bound: the visible snapshot (100x100 levels) reaches only 3.0 bps from mid |
+| two-sided depth within 50 bps of mid | BTC-USD:perp:riverbit-testnet | 75,713.14 | USD (testnet collateral) notional | sum(price*size) for levels within mid*(1±50/1e4) |  |
+| two-sided depth within 50 bps of mid | BTC-USDC:perp:1024ex-mainnet | 30,384.16 | USDC notional | sum(price*size) for levels within mid*(1±50/1e4) | lower bound: the visible snapshot (20x20 levels) reaches only 21.2 bps from mid |
+| two-sided depth within 50 bps of mid | BTC-USDC:perp:1024ex-testnet | 30,757.70 | USDC notional | sum(price*size) for levels within mid*(1±50/1e4) | lower bound: the visible snapshot (20x20 levels) reaches only 21.4 bps from mid |
+| two-sided depth within 50 bps of mid | BTC-USDT:spot:binance | 1,456,712.28 | USDT notional | sum(price*size) for levels within mid*(1±50/1e4) | lower bound: the visible snapshot (100x100 levels) reaches only 3.0 bps from mid |
 | funding normalised to 8h | BTC-USD:perp:riverbit-testnet | 0.0001 | rate per 8h | rate * (8 / interval_hours) |  |
 | funding normalised to 8h | BTC-USDC:perp:1024ex-mainnet | 5.00e-05 | rate per 8h | rate * (8 / interval_hours) |  |
 | funding normalised to 8h | BTC-USDC:perp:1024ex-testnet | 5.00e-05 | rate per 8h | rate * (8 / interval_hours) |  |
-| funding normalised to 8h | BTC-USDT:perp:okx | 2.68e-05 | rate per 8h | rate * (8 / interval_hours) |  |
+| funding normalised to 8h | BTC-USDT:perp:okx | 3.11e-05 | rate per 8h | rate * (8 / interval_hours) |  |
 | annualised funding rate | BTC-USD:perp:riverbit-testnet | 0.1095 | fraction per year | rate * (8760 / interval_hours) |  |
 | annualised funding rate | BTC-USDC:perp:1024ex-mainnet | 0.0548 | fraction per year | rate * (8760 / interval_hours) |  |
 | annualised funding rate | BTC-USDC:perp:1024ex-testnet | 0.0548 | fraction per year | rate * (8760 / interval_hours) |  |
-| annualised funding rate | BTC-USDT:perp:okx | 0.0293 | fraction per year | rate * (8760 / interval_hours) |  |
-| seconds since last oracle update | BTC-USD:oracle:chainlink-ethereum | 36.00 | seconds | as_of - updatedAt |  |
-| oracle deviation from consensus | BTC-USD:oracle:chainlink-ethereum | -20.83 | bps | (oracle / consensus - 1) * 1e4 |  |
-| mark premium to own index/oracle | BTC-USD:perp:riverbit-testnet | 5.2000 | bps | (mark / index - 1) * 1e4 |  |
+| annualised funding rate | BTC-USDT:perp:okx | 0.0341 | fraction per year | rate * (8760 / interval_hours) |  |
+| seconds since last oracle update | BTC-USD:oracle:chainlink-ethereum | 1,640.00 | seconds | as_of - updatedAt |  |
+| oracle deviation from consensus | BTC-USD:oracle:chainlink-ethereum | -24.15 | bps | (oracle / consensus - 1) * 1e4 |  |
+| mark premium to own index/oracle | BTC-USD:perp:riverbit-testnet | 6.4820 | bps | (mark / index - 1) * 1e4 |  |
 | mark premium to own index/oracle | BTC-USDC:perp:1024ex-mainnet | 0 | bps | (mark / index - 1) * 1e4 |  |
 | mark premium to own index/oracle | BTC-USDC:perp:1024ex-testnet | 0 | bps | (mark / index - 1) * 1e4 |  |
 | 48-candle realized volatility | BTC-USD:perp:riverbit-testnet | 0.6988 | annualised fraction | stdev(ln(c_t / c_{t-1})) * sqrt(periods per year) |  |
 | 48-candle realized volatility | BTC-USDT:spot:binance | 0.7053 | annualised fraction | stdev(ln(c_t / c_{t-1})) * sqrt(periods per year) |  |
-| market buy slippage for 25,000 USD | BTC-USD:perp:riverbit-testnet | 82.41 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 |  |
-| market buy slippage for 25,000 USD | BTC-USDC:perp:1024ex-mainnet | 14.12 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 | book exhausted after 14,149.78 of 25,000.00; cost is for the visible part only |
-| market buy slippage for 25,000 USD | BTC-USDC:perp:1024ex-testnet | 14.82 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 | book exhausted after 17,349.35 of 25,000.00; cost is for the visible part only |
-| market buy slippage for 25,000 USD | BTC-USDT:spot:binance | 0.1350 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 |  |
-| market buy cost for 1,000 USD (shares × price) | event:1024ex-mainnet:28357 | 0.0056 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap | book exhausted after 755.66 of 1,000.00; cost is for the visible part only |
-| market buy cost for 1,000 USD (shares × price) | event:kalshi:KXBTCD-26DEC1817-T43999.99 | 0.0077 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
-| market buy cost for 1,000 USD (shares × price) | event:kalshi:KXBTCD-26DEC1817-T44499.99 | 0.0130 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
-| market buy cost for 1,000 USD (shares × price) | event:kalshi:KXBTCD-26DEC1817-T44999.99 | 0.0210 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
-| market buy cost for 1,000 USD (shares × price) | event:polymarket:7775521 | 0.0121 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
+| market buy slippage for 25,000 USD | BTC-USD:perp:riverbit-testnet | 87.53 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 |  |
+| market buy slippage for 25,000 USD | BTC-USDC:perp:1024ex-mainnet | 14.44 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 | book exhausted after 15,778.37 of 25,000.00; cost is for the visible part only |
+| market buy slippage for 25,000 USD | BTC-USDC:perp:1024ex-testnet | 14.22 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 | book exhausted after 13,776.88 of 25,000.00; cost is for the visible part only |
+| market buy slippage for 25,000 USD | BTC-USDT:spot:binance | 0.8160 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 |  |
+| market buy cost for 1,000 USD (shares × price) | event:1024ex-mainnet:28357 | 0.0065 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap | book exhausted after 731.66 of 1,000.00; cost is for the visible part only |
+| market buy cost for 1,000 USD (shares × price) | event:kalshi:KXBTCD-26DEC1817-T43999.99 | 0.0079 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
+| market buy cost for 1,000 USD (shares × price) | event:kalshi:KXBTCD-26DEC1817-T44499.99 | 0.0131 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
+| market buy cost for 1,000 USD (shares × price) | event:kalshi:KXBTCD-26DEC1817-T44999.99 | 0.0113 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
+| market buy cost for 1,000 USD (shares × price) | event:polymarket:7775521 | 0.0101 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
 | market buy cost for 1,000 USD (shares × price) | event:polymarket:7775524 | 0.005 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
-| market buy cost for 1,000 USD (shares × price) | event:polymarket:7775526 | 0.0142 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
-| market sell slippage for 25,000 USD | BTC-USD:perp:riverbit-testnet | 16.80 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 |  |
-| market sell slippage for 25,000 USD | BTC-USDC:perp:1024ex-mainnet | 14.50 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 | book exhausted after 15,115.16 of 25,000.00; cost is for the visible part only |
-| market sell slippage for 25,000 USD | BTC-USDC:perp:1024ex-testnet | 13.99 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 | book exhausted after 14,246.87 of 25,000.00; cost is for the visible part only |
+| market buy cost for 1,000 USD (shares × price) | event:polymarket:7775526 | 0.0133 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
+| market sell slippage for 25,000 USD | BTC-USD:perp:riverbit-testnet | 20.83 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 |  |
+| market sell slippage for 25,000 USD | BTC-USDC:perp:1024ex-mainnet | 14.05 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 | book exhausted after 14,605.78 of 25,000.00; cost is for the visible part only |
+| market sell slippage for 25,000 USD | BTC-USDC:perp:1024ex-testnet | 14.70 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 | book exhausted after 16,980.82 of 25,000.00; cost is for the visible part only |
 | market sell slippage for 25,000 USD | BTC-USDT:spot:binance | 0.001 | bps vs mid | walk visible levels until notional filled; (vwap / mid - 1) * 1e4 |  |
-| market sell cost for 1,000 USD (shares × price) | event:1024ex-mainnet:28357 | 0.002 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap | book exhausted after 218.56 of 1,000.00; cost is for the visible part only |
-| market sell cost for 1,000 USD (shares × price) | event:kalshi:KXBTCD-26DEC1817-T43999.99 | 0.005 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
-| market sell cost for 1,000 USD (shares × price) | event:kalshi:KXBTCD-26DEC1817-T44499.99 | 0.005 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
-| market sell cost for 1,000 USD (shares × price) | event:kalshi:KXBTCD-26DEC1817-T44999.99 | 0.005 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
-| market sell cost for 1,000 USD (shares × price) | event:polymarket:7775521 | 0.0055 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
-| market sell cost for 1,000 USD (shares × price) | event:polymarket:7775524 | 0.0312 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
-| market sell cost for 1,000 USD (shares × price) | event:polymarket:7775526 | 0.0232 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
+| market sell cost for 1,000 USD (shares × price) | event:1024ex-mainnet:28357 | 0.001 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap | book exhausted after 178.00 of 1,000.00; cost is for the visible part only |
+| market sell cost for 1,000 USD (shares × price) | event:kalshi:KXBTCD-26DEC1817-T43999.99 | 0.0141 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
+| market sell cost for 1,000 USD (shares × price) | event:kalshi:KXBTCD-26DEC1817-T44499.99 | 0.0106 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
+| market sell cost for 1,000 USD (shares × price) | event:kalshi:KXBTCD-26DEC1817-T44999.99 | 0.0134 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
+| market sell cost for 1,000 USD (shares × price) | event:polymarket:7775521 | 0.005 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
+| market sell cost for 1,000 USD (shares × price) | event:polymarket:7775524 | 0.0207 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
+| market sell cost for 1,000 USD (shares × price) | event:polymarket:7775526 | 0.0220 | probability points vs mid | walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap |  |
 | bid/ask spread | event:1024ex-mainnet:28357 | 0.002 | probability points | best_ask - best_bid |  |
 | bid/ask spread | event:kalshi:KXBTCD-26DEC1817-T43999.99 | 0.0100 | probability points | best_ask - best_bid |  |
 | bid/ask spread | event:kalshi:KXBTCD-26DEC1817-T44499.99 | 0.0100 | probability points | best_ask - best_bid |  |
@@ -199,28 +199,28 @@ _ref P is a driftless lognormal reference from consensus spot and realized volat
 | bid/ask spread | event:polymarket:7775521 | 0.0100 | probability points | best_ask - best_bid |  |
 | bid/ask spread | event:polymarket:7775524 | 0.0100 | probability points | best_ask - best_bid |  |
 | bid/ask spread | event:polymarket:7775526 | 0.0100 | probability points | best_ask - best_bid |  |
-| bid/ask spread | BTC-USD:perp:riverbit-testnet | 0.2260 | bps | (best_ask - best_bid) / mid * 1e4 |  |
-| bid/ask spread | BTC-USDC:perp:1024ex-mainnet | 4.2940 | bps | (best_ask - best_bid) / mid * 1e4 |  |
-| bid/ask spread | BTC-USDC:perp:1024ex-testnet | 4.6270 | bps | (best_ask - best_bid) / mid * 1e4 |  |
+| bid/ask spread | BTC-USD:perp:riverbit-testnet | 0.2250 | bps | (best_ask - best_bid) / mid * 1e4 |  |
+| bid/ask spread | BTC-USDC:perp:1024ex-mainnet | 4.5640 | bps | (best_ask - best_bid) / mid * 1e4 |  |
+| bid/ask spread | BTC-USDC:perp:1024ex-testnet | 4.5870 | bps | (best_ask - best_bid) / mid * 1e4 |  |
 
 ## Flags
 - **warning** `self_referential_index` 1024EX mainnet BTC-USDC index has a single component ['1024_internal']; it is not an external reference price
 - **warning** `self_referential_index` 1024EX testnet BTC-USDC index has a single component ['1024_internal']; it is not an external reference price
-- **warning** `stale` BTC-USD:oracle:chainlink-ethereum: oracle_price older than tolerance (worst oracle_price: 36s > 30s)
-- **warning** `thin_book` visible 1024ex book for BTC-USDC:perp:1024ex-mainnet cannot fill a 25,000 USD buy: only 14,149.78 USD available
-- **warning** `thin_book` visible 1024ex book for BTC-USDC:perp:1024ex-mainnet cannot fill a 25,000 USD sell: only 15,115.16 USD available
-- **warning** `thin_book` visible 1024ex book for BTC-USDC:perp:1024ex-testnet cannot fill a 25,000 USD buy: only 17,349.35 USD available
-- **warning** `thin_book` visible 1024ex book for BTC-USDC:perp:1024ex-testnet cannot fill a 25,000 USD sell: only 14,246.87 USD available
-- **warning** `thin_book` visible 1024ex book for event:1024ex-mainnet:28357 cannot fill a 1,000 USD buy: only 755.66 USD available
-- **warning** `thin_book` visible 1024ex book for event:1024ex-mainnet:28357 cannot fill a 1,000 USD sell: only 218.56 USD available
+- **warning** `stale` BTC-USD:oracle:chainlink-ethereum: oracle_price older than tolerance (worst oracle_price: 1640s > 60s)
+- **warning** `thin_book` visible 1024ex book for BTC-USDC:perp:1024ex-mainnet cannot fill a 25,000 USD buy: only 15,778.37 USD available
+- **warning** `thin_book` visible 1024ex book for BTC-USDC:perp:1024ex-mainnet cannot fill a 25,000 USD sell: only 14,605.78 USD available
+- **warning** `thin_book` visible 1024ex book for BTC-USDC:perp:1024ex-testnet cannot fill a 25,000 USD buy: only 13,776.88 USD available
+- **warning** `thin_book` visible 1024ex book for BTC-USDC:perp:1024ex-testnet cannot fill a 25,000 USD sell: only 16,980.82 USD available
+- **warning** `thin_book` visible 1024ex book for event:1024ex-mainnet:28357 cannot fill a 1,000 USD buy: only 731.66 USD available
+- **warning** `thin_book` visible 1024ex book for event:1024ex-mainnet:28357 cannot fill a 1,000 USD sell: only 178.00 USD available
 - **warning** `unavailable_source` binance-futures premiumIndex:BTCUSDT unavailable: no fixture recorded for this resource (data mode: fixture)
-- **info** `stale` event:polymarket:7775521: gamma_best_ask, gamma_best_bid, last_price, liquidity older than tolerance (worst liquidity: 429s > 120s); quotes used for pricing are fresh (yes_ask, yes_bid)
-- **info** `stale` event:polymarket:7775524: gamma_best_ask, gamma_best_bid, last_price, liquidity older than tolerance (worst liquidity: 429s > 120s); quotes used for pricing are fresh (yes_ask, yes_bid)
-- **info** `stale` event:polymarket:7775526: gamma_best_ask, gamma_best_bid, last_price, liquidity older than tolerance (worst liquidity: 429s > 120s); quotes used for pricing are fresh (yes_ask, yes_bid)
-- **info** `non_comparable` riverbit testnet mark_price for BTC is -1.8 bps from the mainnet consensus; testnet prices are not mainnet evidence
-- **info** `non_comparable` riverbit testnet oracle_price for BTC is -7.0 bps from the mainnet consensus; testnet prices are not mainnet evidence
-- **info** `non_comparable` 1024ex testnet index_price for BTC is -0.4 bps from the mainnet consensus; testnet prices are not mainnet evidence
-- **info** `non_comparable` 1024ex testnet mark_price for BTC is -0.4 bps from the mainnet consensus; testnet prices are not mainnet evidence
+- **info** `stale` event:polymarket:7775521: liquidity older than tolerance (worst liquidity: 247s > 120s); quotes used for pricing are fresh (last_price, yes_ask, yes_bid)
+- **info** `stale` event:polymarket:7775524: liquidity older than tolerance (worst liquidity: 247s > 120s); quotes used for pricing are fresh (last_price, yes_ask, yes_bid)
+- **info** `stale` event:polymarket:7775526: liquidity older than tolerance (worst liquidity: 126s > 120s); quotes used for pricing are fresh (last_price, yes_ask, yes_bid)
+- **info** `non_comparable` riverbit testnet mark_price for BTC is +6.4 bps from the mainnet consensus; testnet prices are not mainnet evidence
+- **info** `non_comparable` riverbit testnet oracle_price for BTC is -0.1 bps from the mainnet consensus; testnet prices are not mainnet evidence
+- **info** `non_comparable` 1024ex testnet index_price for BTC is +0.1 bps from the mainnet consensus; testnet prices are not mainnet evidence
+- **info** `non_comparable` 1024ex testnet mark_price for BTC is +0.1 bps from the mainnet consensus; testnet prices are not mainnet evidence
 
 ## Anomalies
 - **settlement_terms_differ** (info): event contracts on the same asset settle on different sources/times: settlement sources differ: CF Benchmarks BRTI vs Binance BTC/USDT; observation times differ by 19.00 h (2026-12-18T22:00:00Z vs 2026-12-19T17:00:00Z); averaging windows differ: 60s vs single prints
@@ -230,36 +230,36 @@ _ref P is a driftless lognormal reference from consensus spot and realized volat
 ## Invalidation conditions
 | condition | operator | threshold | current | deadline |
 | --- | --- | --- | --- | --- |
-| BTC consensus leaves [43,595.65, 44,929.90] (±2σ of a 60-minute move at realized vol 0.7053) | outside | [43,595.65, 44,929.90] | 44,262.78 |  |
-| BTC-USD:perp:riverbit-testnet oracle_price becomes stale at 2026-12-18T10:07:35Z (tolerance 30s) | age_exceeds | 30.00 | 29.26 | 2026-12-18T10:07:35Z |
-| BTC-USDC:perp:1024ex-mainnet index_price becomes stale at 2026-12-18T10:07:35Z (tolerance 30s) | age_exceeds | 30.00 | 29.68 | 2026-12-18T10:07:35Z |
-| BTC-USDC:perp:1024ex-testnet index_price becomes stale at 2026-12-18T10:07:35Z (tolerance 30s) | age_exceeds | 30.00 | 29.69 | 2026-12-18T10:07:35Z |
-| BTC-USDT:index:okx index_price becomes stale at 2026-12-18T10:07:35Z (tolerance 30s) | age_exceeds | 30.00 | 29.90 | 2026-12-18T10:07:35Z |
-| BTC-USDT:perp:okx last_price becomes stale at 2026-12-18T10:07:49Z (tolerance 45s) | age_exceeds | 45.00 | 30.13 | 2026-12-18T10:07:49Z |
-| BTC-USDT:spot:binance last_price becomes stale at 2026-12-18T10:07:50Z (tolerance 45s) | age_exceeds | 45.00 | 29.99 | 2026-12-18T10:07:50Z |
-| event:1024ex-mainnet:28357 outcome_price:Yes becomes stale at 2026-12-18T10:12:06Z (tolerance 300s) | age_exceeds | 300.00 | 28.10 | 2026-12-18T10:12:06Z |
-| event:kalshi:KXBTCD-26DEC1817-T43999.99 yes_bid becomes stale at 2026-12-18T10:12:06Z (tolerance 300s) | age_exceeds | 300.00 | 28.46 | 2026-12-18T10:12:06Z |
-| event:kalshi:KXBTCD-26DEC1817-T44499.99 yes_bid becomes stale at 2026-12-18T10:12:06Z (tolerance 300s) | age_exceeds | 300.00 | 28.46 | 2026-12-18T10:12:06Z |
-| event:kalshi:KXBTCD-26DEC1817-T44999.99 yes_bid becomes stale at 2026-12-18T10:12:06Z (tolerance 300s) | age_exceeds | 300.00 | 28.46 | 2026-12-18T10:12:06Z |
-| event:polymarket:7775521 yes_bid becomes stale at 2026-12-18T10:12:07Z (tolerance 300s) | age_exceeds | 300.00 | 27.94 | 2026-12-18T10:12:07Z |
-| event:polymarket:7775524 yes_bid becomes stale at 2026-12-18T10:12:05Z (tolerance 300s) | age_exceeds | 300.00 | 29.18 | 2026-12-18T10:12:05Z |
-| event:polymarket:7775526 yes_bid becomes stale at 2026-12-18T10:12:06Z (tolerance 300s) | age_exceeds | 300.00 | 28.60 | 2026-12-18T10:12:06Z |
-| event:1024ex-mainnet:28357 implied probability moves outside [0.000, 0.053] | outside | [0, 0.0530] | 0.003 |  |
+| BTC consensus leaves [43,610.18, 44,944.87] (±2σ of a 60-minute move at realized vol 0.7053) | outside | [43,610.18, 44,944.87] | 44,277.53 |  |
+| BTC-USD:perp:riverbit-testnet mid_price becomes stale at 2026-12-18T10:35:04Z (tolerance 60s) | age_exceeds | 60.00 | 14.32 | 2026-12-18T10:35:04Z |
+| BTC-USDC:perp:1024ex-mainnet last_price becomes stale at 2026-12-18T10:35:04Z (tolerance 60s) | age_exceeds | 60.00 | 14.68 | 2026-12-18T10:35:04Z |
+| BTC-USDC:perp:1024ex-testnet last_price becomes stale at 2026-12-18T10:35:04Z (tolerance 60s) | age_exceeds | 60.00 | 14.62 | 2026-12-18T10:35:04Z |
+| BTC-USDT:index:okx index_price becomes stale at 2026-12-18T10:35:03Z (tolerance 60s) | age_exceeds | 60.00 | 15.46 | 2026-12-18T10:35:03Z |
+| BTC-USDT:perp:okx last_price becomes stale at 2026-12-18T10:35:03Z (tolerance 60s) | age_exceeds | 60.00 | 15.43 | 2026-12-18T10:35:03Z |
+| BTC-USDT:spot:binance last_price becomes stale at 2026-12-18T10:35:04Z (tolerance 60s) | age_exceeds | 60.00 | 15.00 | 2026-12-18T10:35:04Z |
+| event:1024ex-mainnet:28357 outcome_price:Yes becomes stale at 2026-12-18T10:39:05Z (tolerance 300s) | age_exceeds | 300.00 | 13.03 | 2026-12-18T10:39:05Z |
+| event:kalshi:KXBTCD-26DEC1817-T43999.99 yes_bid becomes stale at 2026-12-18T10:39:05Z (tolerance 300s) | age_exceeds | 300.00 | 13.45 | 2026-12-18T10:39:05Z |
+| event:kalshi:KXBTCD-26DEC1817-T44499.99 yes_bid becomes stale at 2026-12-18T10:39:05Z (tolerance 300s) | age_exceeds | 300.00 | 13.45 | 2026-12-18T10:39:05Z |
+| event:kalshi:KXBTCD-26DEC1817-T44999.99 yes_bid becomes stale at 2026-12-18T10:39:05Z (tolerance 300s) | age_exceeds | 300.00 | 13.45 | 2026-12-18T10:39:05Z |
+| event:polymarket:7775521 gamma_best_bid becomes stale at 2026-12-18T10:35:12Z (tolerance 300s) | age_exceeds | 300.00 | 246.90 | 2026-12-18T10:35:12Z |
+| event:polymarket:7775524 gamma_best_bid becomes stale at 2026-12-18T10:35:12Z (tolerance 300s) | age_exceeds | 300.00 | 246.90 | 2026-12-18T10:35:12Z |
+| event:polymarket:7775526 gamma_best_bid becomes stale at 2026-12-18T10:37:13Z (tolerance 300s) | age_exceeds | 300.00 | 125.95 | 2026-12-18T10:37:13Z |
+| event:1024ex-mainnet:28357 implied probability moves outside [0.000, 0.052] | outside | [0, 0.0520] | 0.002 |  |
 | event:1024ex-mainnet:28357 published rules change (sha256 3223acc7af0e…) | changes | — | — |  |
-| event:kalshi:KXBTCD-26DEC1817-T43999.99 implied probability moves outside [0.515, 0.615] | outside | [0.5150, 0.6150] | 0.5650 |  |
+| event:kalshi:KXBTCD-26DEC1817-T43999.99 implied probability moves outside [0.525, 0.625] | outside | [0.5250, 0.6250] | 0.5750 |  |
 | event:kalshi:KXBTCD-26DEC1817-T43999.99 published rules change (sha256 fba41e8b27ce…) | changes | — | — |  |
-| event:kalshi:KXBTCD-26DEC1817-T44499.99 implied probability moves outside [0.375, 0.475] | outside | [0.3750, 0.4750] | 0.4250 |  |
+| event:kalshi:KXBTCD-26DEC1817-T44499.99 implied probability moves outside [0.385, 0.485] | outside | [0.3850, 0.4850] | 0.4350 |  |
 | event:kalshi:KXBTCD-26DEC1817-T44499.99 published rules change (sha256 4a20b8766055…) | changes | — | — |  |
-| event:kalshi:KXBTCD-26DEC1817-T44999.99 implied probability moves outside [0.225, 0.325] | outside | [0.2250, 0.3250] | 0.2750 |  |
+| event:kalshi:KXBTCD-26DEC1817-T44999.99 implied probability moves outside [0.245, 0.345] | outside | [0.2450, 0.3450] | 0.2950 |  |
 | event:kalshi:KXBTCD-26DEC1817-T44999.99 published rules change (sha256 9b7013004e2d…) | changes | — | — |  |
-| event:polymarket:7775521 implied probability moves outside [0.835, 0.935] | outside | [0.8350, 0.9350] | 0.8850 |  |
+| event:polymarket:7775521 implied probability moves outside [0.845, 0.945] | outside | [0.8450, 0.9450] | 0.8950 |  |
 | event:polymarket:7775521 published rules change (sha256 1c27bfa87e1c…) | changes | — | — |  |
 | event:polymarket:7775524 implied probability moves outside [0.535, 0.635] | outside | [0.5350, 0.6350] | 0.5850 |  |
 | event:polymarket:7775524 published rules change (sha256 1c27bfa87e1c…) | changes | — | — |  |
 | event:polymarket:7775526 implied probability moves outside [0.095, 0.195] | outside | [0.0950, 0.1950] | 0.1450 |  |
 | event:polymarket:7775526 published rules change (sha256 1c27bfa87e1c…) | changes | — | — |  |
 | BTC-USDC:perp:1024ex-mainnet funding changes sign (now +0.0548 APR) | < | 0 | 0.0548 |  |
-| BTC-USDT:perp:okx funding changes sign (now +0.0293 APR) | < | 0 | 0.0293 |  |
+| BTC-USDT:perp:okx funding changes sign (now +0.0341 APR) | < | 0 | 0.0341 |  |
 | decision deadline 2026-12-18T21:00:00Z passes | at_or_after | — | — | 2026-12-18T21:00:00Z |
 
 ## Evidence verdict
@@ -294,135 +294,135 @@ _ref P is a driftless lognormal reference from consensus spot and realized volat
 ## Sources
 | source | resource | status | retrieved | latency | note |
 | --- | --- | --- | --- | --- | --- |
-| 1024ex | mainnet:perp:funding:BTC-USDC | fixture | 2026-12-18T10:07:05.660473Z |  |  |
-| 1024ex | mainnet:perp:index:BTC-USDC | fixture | 2026-12-18T10:07:05.458027Z |  |  |
-| 1024ex | mainnet:perp:orderbook:BTC-USDC | fixture | 2026-12-18T10:07:05.844853Z |  |  |
-| 1024ex | mainnet:perp:ticker:BTC-USDC | fixture | 2026-12-18T10:07:05.366870Z |  |  |
-| 1024ex | mainnet:prediction:market:28357 | fixture | 2026-12-18T10:07:06.822461Z |  |  |
-| 1024ex | mainnet:prediction:orderbook:28357:0 | fixture | 2026-12-18T10:07:07.115982Z |  |  |
-| 1024ex | mainnet:prediction:outcomes:28357 | fixture | 2026-12-18T10:07:06.942899Z |  |  |
-| 1024ex | mainnet:prediction:stats:28357 | fixture | 2026-12-18T10:07:07.362711Z |  |  |
-| 1024ex | testnet:perp:funding:BTC-USDC | fixture | 2026-12-18T10:07:05.655941Z |  |  |
-| 1024ex | testnet:perp:index:BTC-USDC | fixture | 2026-12-18T10:07:05.442595Z |  |  |
-| 1024ex | testnet:perp:orderbook:BTC-USDC | fixture | 2026-12-18T10:07:05.835229Z |  |  |
-| 1024ex | testnet:perp:ticker:BTC-USDC | fixture | 2026-12-18T10:07:05.359863Z |  |  |
-| binance | spot:24hr:BTCUSDT | fixture | 2026-12-18T10:07:05.651677Z |  |  |
-| binance | spot:bookTicker:BTCUSDT | fixture | 2026-12-18T10:07:05.801043Z |  |  |
-| binance | spot:depth:BTCUSDT:100 | fixture | 2026-12-18T10:07:05.928677Z |  |  |
-| binance | spot:klines:BTCUSDT:1h:49 | fixture | 2026-12-18T10:07:06.337808Z |  |  |
+| 1024ex | mainnet:perp:funding:BTC-USDC | fixture | 2026-12-18T10:34:04.543793Z |  |  |
+| 1024ex | mainnet:perp:index:BTC-USDC | fixture | 2026-12-18T10:34:04.449450Z |  |  |
+| 1024ex | mainnet:perp:orderbook:BTC-USDC | fixture | 2026-12-18T10:34:04.780042Z |  |  |
+| 1024ex | mainnet:perp:ticker:BTC-USDC | fixture | 2026-12-18T10:34:04.360691Z |  |  |
+| 1024ex | mainnet:prediction:market:28357 | fixture | 2026-12-18T10:34:05.892843Z |  |  |
+| 1024ex | mainnet:prediction:orderbook:28357:0 | fixture | 2026-12-18T10:34:06.155569Z |  |  |
+| 1024ex | mainnet:prediction:outcomes:28357 | fixture | 2026-12-18T10:34:06.013889Z |  |  |
+| 1024ex | mainnet:prediction:stats:28357 | fixture | 2026-12-18T10:34:06.430995Z |  |  |
+| 1024ex | testnet:perp:funding:BTC-USDC | fixture | 2026-12-18T10:34:04.606186Z |  |  |
+| 1024ex | testnet:perp:index:BTC-USDC | fixture | 2026-12-18T10:34:04.516036Z |  |  |
+| 1024ex | testnet:perp:orderbook:BTC-USDC | fixture | 2026-12-18T10:34:04.918068Z |  |  |
+| 1024ex | testnet:perp:ticker:BTC-USDC | fixture | 2026-12-18T10:34:04.421242Z |  |  |
+| binance | spot:24hr:BTCUSDT | fixture | 2026-12-18T10:34:04.664478Z |  |  |
+| binance | spot:bookTicker:BTCUSDT | fixture | 2026-12-18T10:34:04.802681Z |  |  |
+| binance | spot:depth:BTCUSDT:100 | fixture | 2026-12-18T10:34:04.943314Z |  |  |
+| binance | spot:klines:BTCUSDT:1h:49 | fixture | 2026-12-18T10:34:05.366267Z |  |  |
 | binance-futures | premiumIndex:BTCUSDT | unavailable | n/a |  | no fixture recorded for this resource (data mode: fixture) |
-| chainlink | ethereum:0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c:decimals | fixture | 2026-12-18T10:07:05.369763Z |  |  |
-| chainlink | ethereum:0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c:description | fixture | 2026-12-18T10:07:05.229169Z |  |  |
-| chainlink | ethereum:0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c:latestRoundData | fixture | 2026-12-18T10:07:05.642572Z |  |  |
-| kalshi | event:KXBTCD-26DEC1817 | fixture | 2026-12-18T10:07:06.915092Z |  |  |
-| kalshi | markets:KXBTCD:open | fixture | 2026-12-18T10:07:06.535032Z |  |  |
-| kalshi | orderbook:KXBTCD-26DEC1817-T43999.99 | fixture | 2026-12-18T10:07:06.832852Z |  |  |
-| kalshi | orderbook:KXBTCD-26DEC1817-T44499.99 | fixture | 2026-12-18T10:07:06.833818Z |  |  |
-| kalshi | orderbook:KXBTCD-26DEC1817-T44999.99 | fixture | 2026-12-18T10:07:06.832264Z |  |  |
-| okx | funding:BTC-USDT-SWAP | fixture | 2026-12-18T10:07:05.648738Z |  |  |
-| okx | index:BTC-USDT | fixture | 2026-12-18T10:07:05.684540Z |  |  |
-| okx | mark:BTC-USDT-SWAP | fixture | 2026-12-18T10:07:05.409155Z |  |  |
-| okx | ticker:BTC-USDT-SWAP | fixture | 2026-12-18T10:07:05.260165Z |  |  |
-| polymarket | event:bitcoin-above-on-december-18-2026 | fixture | 2026-12-18T10:07:06.687335Z |  |  |
-| polymarket | event:bitcoin-above-on-december-19-2026 | fixture | 2026-12-18T10:07:06.688397Z |  |  |
-| polymarket-clob | book:563560148952658309325922657671352202769142260973791674001257860872726904832 | fixture | 2026-12-18T10:07:06.947355Z |  |  |
-| polymarket-clob | book:792317291715857945154508108866708154890870486342069224929778135575639883776 | fixture | 2026-12-18T10:07:06.939029Z |  |  |
-| polymarket-clob | book:847503108774103564295670492822277485023119408734497100983737724999741472768 | fixture | 2026-12-18T10:07:07.176798Z |  |  |
-| riverbit | testnet:candles:BTC:1h:48h | fixture | 2026-12-18T10:07:06.170653Z |  |  |
-| riverbit | testnet:l2Book:BTC | fixture | 2026-12-18T10:07:05.958065Z |  |  |
-| riverbit | testnet:metaAndAssetCtxs | fixture | 2026-12-18T10:07:05.744035Z |  |  |
+| chainlink | ethereum:0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c:decimals | fixture | 2026-12-18T10:34:04.385145Z |  |  |
+| chainlink | ethereum:0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c:description | fixture | 2026-12-18T10:34:04.257916Z |  |  |
+| chainlink | ethereum:0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c:latestRoundData | fixture | 2026-12-18T10:34:04.496601Z |  |  |
+| kalshi | event:KXBTCD-26DEC1817 | fixture | 2026-12-18T10:34:05.729223Z |  |  |
+| kalshi | markets:KXBTCD:open | fixture | 2026-12-18T10:34:05.551094Z |  |  |
+| kalshi | orderbook:KXBTCD-26DEC1817-T43999.99 | fixture | 2026-12-18T10:34:05.909725Z |  |  |
+| kalshi | orderbook:KXBTCD-26DEC1817-T44499.99 | fixture | 2026-12-18T10:34:05.714807Z |  |  |
+| kalshi | orderbook:KXBTCD-26DEC1817-T44999.99 | fixture | 2026-12-18T10:34:05.699991Z |  |  |
+| okx | funding:BTC-USDT-SWAP | fixture | 2026-12-18T10:34:04.567961Z |  |  |
+| okx | index:BTC-USDT | fixture | 2026-12-18T10:34:04.635934Z |  |  |
+| okx | mark:BTC-USDT-SWAP | fixture | 2026-12-18T10:34:04.422976Z |  |  |
+| okx | ticker:BTC-USDT-SWAP | fixture | 2026-12-18T10:34:04.260494Z |  |  |
+| polymarket | event:bitcoin-above-on-december-18-2026 | fixture | 2026-12-18T10:34:05.681009Z |  |  |
+| polymarket | event:bitcoin-above-on-december-19-2026 | fixture | 2026-12-18T10:34:05.665399Z |  |  |
+| polymarket-clob | book:563560148952658309325922657671352202769142260973791674001257860872726904832 | fixture | 2026-12-18T10:34:06.008588Z |  |  |
+| polymarket-clob | book:792317291715857945154508108866708154890870486342069224929778135575639883776 | fixture | 2026-12-18T10:34:06.015292Z |  |  |
+| polymarket-clob | book:847503108774103564295670492822277485023119408734497100983737724999741472768 | fixture | 2026-12-18T10:34:06.154016Z |  |  |
+| riverbit | testnet:candles:BTC:1h:48h | fixture | 2026-12-18T10:34:05.123087Z |  |  |
+| riverbit | testnet:l2Book:BTC | fixture | 2026-12-18T10:34:04.917942Z |  |  |
+| riverbit | testnet:metaAndAssetCtxs | fixture | 2026-12-18T10:34:04.677541Z |  |  |
 
 ## Notices
-- ℹ️ **fixture_data**: data mode 'fixture': every value was replayed from recorded fixtures captured 2026-12-18T10:07:05.229169Z … 2026-12-18T10:07:07.362711Z; nothing here is live
+- ℹ️ **fixture_data**: data mode 'fixture': every value was replayed from recorded fixtures captured 2026-12-18T10:34:04.257916Z … 2026-12-18T10:34:06.430995Z; nothing here is live
 - ℹ️ **testnet_venues**: testnet venues (Riverbit, 1024EX testnet) are shown for reference and excluded from mainnet consensus
-- ℹ️ **intent_note**: 'which feeds can I trust' is answered by per-value confidence, stale/conflict/non-comparable flags and the evidence verdict
+- ℹ️ **unsupported_request**: outside MarketGrid's scope: Which feeds survive — filtering/recommending specific feeds based on freshness thresholds is a qualitative judgment beyond raw market data retrieval
 
 ## Provenance
-- `obs:BTC-USD:oracle:chainlink-ethereum:oracle_price` = 44,170.5822 USD · stale (36s) · conf 0.36 · chainlink [FIXTURE] · POST https://ethereum-rpc.publicnode.com {"id":1,"jsonrpc":"2.0","method":"eth_call","params":[{"data":"0xfeaf968c","to":"0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c"},"latest"]} · source ts 2026-12-18T10:06:59Z · retrieved 2026-12-18T10:07:05.642572Z · fixture chainlink/ethereum_0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c_latestRoundData.json · raw `latestRoundData.answer`=4417058220000
-- `obs:BTC-USD:perp:riverbit-testnet:best_ask` = 44,308.0000 USD (testnet collateral) · fresh (30s) · conf 0.48 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"coin":"BTC","type":"l2Book"} · source ts 2026-12-18T10:07:05.335000Z · retrieved 2026-12-18T10:07:05.958065Z · fixture riverbit/testnet_l2Book_BTC.json · raw `levels[1][0].px`=44308.0
-- `obs:BTC-USD:perp:riverbit-testnet:best_bid` = 44,307.0000 USD (testnet collateral) · fresh (30s) · conf 0.48 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"coin":"BTC","type":"l2Book"} · source ts 2026-12-18T10:07:05.335000Z · retrieved 2026-12-18T10:07:05.958065Z · fixture riverbit/testnet_l2Book_BTC.json · raw `levels[0][0].px`=44307.0
-- `obs:BTC-USD:perp:riverbit-testnet:candle_last_close_1h` = 44,449.0000 USD · fresh (8m) · conf 0.48 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"req":{"coin":"BTC","endTime":1797588455000,"interval":"1h","startTime":1797415655000},"type":"candleSnapshot"} · source ts 2026-12-18T09:59:59.999000Z · retrieved 2026-12-18T10:07:06.170653Z · fixture riverbit/testnet_candles_BTC_1h_48h.json · raw `[47].c`=44449.0
-- `obs:BTC-USD:perp:riverbit-testnet:funding_rate` = 1.25e-05 rate per 1.0h interval · fresh (29s) · conf 0.41 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"type":"metaAndAssetCtxs"} · retrieved 2026-12-18T10:07:05.744035Z · fixture riverbit/testnet_metaAndAssetCtxs.json · raw `[1][1].funding`=0.0000125
-- `obs:BTC-USD:perp:riverbit-testnet:mark_price` = 44,254.8000 USD (testnet collateral) · fresh (29s) · conf 0.41 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"type":"metaAndAssetCtxs"} · retrieved 2026-12-18T10:07:05.744035Z · fixture riverbit/testnet_metaAndAssetCtxs.json · raw `[1][1].markPx`=44254.8
-- `obs:BTC-USD:perp:riverbit-testnet:mid_price` = 44,307.5000 USD (testnet collateral) · fresh (29s) · conf 0.41 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"type":"metaAndAssetCtxs"} · retrieved 2026-12-18T10:07:05.744035Z · fixture riverbit/testnet_metaAndAssetCtxs.json · raw `[1][1].midPx`=44307.5
-- `obs:BTC-USD:perp:riverbit-testnet:open_interest` = 723.1712 BTC (contracts) · fresh (29s) · conf 0.41 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"type":"metaAndAssetCtxs"} · retrieved 2026-12-18T10:07:05.744035Z · fixture riverbit/testnet_metaAndAssetCtxs.json · raw `[1][1].openInterest`=723.17121
-- `obs:BTC-USD:perp:riverbit-testnet:oracle_price` = 44,231.8000 USD (testnet collateral) · fresh (29s) · conf 0.41 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"type":"metaAndAssetCtxs"} · retrieved 2026-12-18T10:07:05.744035Z · fixture riverbit/testnet_metaAndAssetCtxs.json · raw `[1][1].oraclePx`=44231.8
-- `obs:BTC-USDC:perp:1024ex-mainnet:best_ask` = 44,250.6000 USDC · fresh (30s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:07:05.319000Z · retrieved 2026-12-18T10:07:05.366870Z · fixture 1024ex/mainnet_perp_ticker_BTC-USDC.json · raw `data.ask`=44250.6
-- `obs:BTC-USDC:perp:1024ex-mainnet:best_bid` = 44,231.6000 USDC · fresh (30s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:07:05.319000Z · retrieved 2026-12-18T10:07:05.366870Z · fixture 1024ex/mainnet_perp_ticker_BTC-USDC.json · raw `data.bid`=44231.6
-- `obs:BTC-USDC:perp:1024ex-mainnet:funding_rate` = 5.00e-05 rate per 8.0h interval · fresh (29s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/funding-rate · source ts 2026-12-18T10:07:05.501000Z · retrieved 2026-12-18T10:07:05.660473Z · fixture 1024ex/mainnet_perp_funding_BTC-USDC.json · raw `data.fundingRate`=0.00005
-- `obs:BTC-USDC:perp:1024ex-mainnet:funding_rate_daily` = 0.00015 rate per 24h · fresh (29s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/funding-rate · source ts 2026-12-18T10:07:05.501000Z · retrieved 2026-12-18T10:07:05.660473Z · fixture 1024ex/mainnet_perp_funding_BTC-USDC.json · raw `data.fundingRateDaily`=0.00015
-- `obs:BTC-USDC:perp:1024ex-mainnet:index_price` = 44,261.1500 USDC · fresh (30s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:07:05.319000Z · retrieved 2026-12-18T10:07:05.366870Z · fixture 1024ex/mainnet_perp_ticker_BTC-USDC.json · raw `data.indexPrice`=44261.15
-- `obs:BTC-USDC:perp:1024ex-mainnet:last_price` = 44,233.2500 USDC · fresh (30s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:07:05.319000Z · retrieved 2026-12-18T10:07:05.366870Z · fixture 1024ex/mainnet_perp_ticker_BTC-USDC.json · raw `data.lastPrice`=44233.25
-- `obs:BTC-USDC:perp:1024ex-mainnet:mark_price` = 44,261.1500 USDC · fresh (30s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:07:05.319000Z · retrieved 2026-12-18T10:07:05.366870Z · fixture 1024ex/mainnet_perp_ticker_BTC-USDC.json · raw `data.markPrice`=44261.15
-- `obs:BTC-USDC:perp:1024ex-mainnet:open_interest` = 0.5953 BTC (base) · fresh (30s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:07:05.319000Z · retrieved 2026-12-18T10:07:05.366870Z · fixture 1024ex/mainnet_perp_ticker_BTC-USDC.json · raw `data.openInterest`=0.5953
-- `obs:BTC-USDC:perp:1024ex-testnet:best_ask` = 44,256.6710 USDC · fresh (30s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:07:05.312000Z · retrieved 2026-12-18T10:07:05.359863Z · fixture 1024ex/testnet_perp_ticker_BTC-USDC.json · raw `data.ask`=44256.671
-- `obs:BTC-USDC:perp:1024ex-testnet:best_bid` = 44,236.6060 USDC · fresh (30s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:07:05.312000Z · retrieved 2026-12-18T10:07:05.359863Z · fixture 1024ex/testnet_perp_ticker_BTC-USDC.json · raw `data.bid`=44236.606
-- `obs:BTC-USDC:perp:1024ex-testnet:funding_rate` = 5.00e-05 rate per 8.0h interval · fresh (30s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/funding-rate · source ts 2026-12-18T10:07:05.496000Z · retrieved 2026-12-18T10:07:05.655941Z · fixture 1024ex/testnet_perp_funding_BTC-USDC.json · raw `data.fundingRate`=0.00005
-- `obs:BTC-USDC:perp:1024ex-testnet:funding_rate_daily` = 0.00015 rate per 24h · fresh (30s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/funding-rate · source ts 2026-12-18T10:07:05.496000Z · retrieved 2026-12-18T10:07:05.655941Z · fixture 1024ex/testnet_perp_funding_BTC-USDC.json · raw `data.fundingRateDaily`=0.00015
-- `obs:BTC-USDC:perp:1024ex-testnet:index_price` = 44,261.1500 USDC · fresh (30s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:07:05.312000Z · retrieved 2026-12-18T10:07:05.359863Z · fixture 1024ex/testnet_perp_ticker_BTC-USDC.json · raw `data.indexPrice`=44261.15
-- `obs:BTC-USDC:perp:1024ex-testnet:last_price` = 44,275.3500 USDC · fresh (30s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:07:05.312000Z · retrieved 2026-12-18T10:07:05.359863Z · fixture 1024ex/testnet_perp_ticker_BTC-USDC.json · raw `data.lastPrice`=44275.35
-- `obs:BTC-USDC:perp:1024ex-testnet:mark_price` = 44,261.1500 USDC · fresh (30s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:07:05.312000Z · retrieved 2026-12-18T10:07:05.359863Z · fixture 1024ex/testnet_perp_ticker_BTC-USDC.json · raw `data.markPrice`=44261.15
-- `obs:BTC-USDC:perp:1024ex-testnet:open_interest` = 0.0084 BTC (base) · fresh (30s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:07:05.312000Z · retrieved 2026-12-18T10:07:05.359863Z · fixture 1024ex/testnet_perp_ticker_BTC-USDC.json · raw `data.openInterest`=0.0084
-- `obs:BTC-USDT:index:okx:index_price` = 44,264.4000 USDT · fresh (30s) · conf 0.80 · okx [FIXTURE] · https://www.okx.com/api/v5/market/index-tickers?instId=BTC-USDT · source ts 2026-12-18T10:07:05.101000Z · retrieved 2026-12-18T10:07:05.684540Z · fixture okx/index_BTC-USDT.json · raw `data[0].idxPx`=44264.4
-- `obs:BTC-USDT:perp:okx:best_ask` = 44,244.0000 USDT · fresh (30s) · conf 0.80 · okx [FIXTURE] · https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT-SWAP · source ts 2026-12-18T10:07:04.866000Z · retrieved 2026-12-18T10:07:05.260165Z · fixture okx/ticker_BTC-USDT-SWAP.json · raw `data[0].askPx`=44244
-- `obs:BTC-USDT:perp:okx:best_bid` = 44,243.9000 USDT · fresh (30s) · conf 0.80 · okx [FIXTURE] · https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT-SWAP · source ts 2026-12-18T10:07:04.866000Z · retrieved 2026-12-18T10:07:05.260165Z · fixture okx/ticker_BTC-USDT-SWAP.json · raw `data[0].bidPx`=44243.9
-- `obs:BTC-USDT:perp:okx:funding_rate` = 2.68e-05 rate per 8.0h interval · fresh (90s) · conf 0.80 · okx [FIXTURE] · https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP · source ts 2026-12-18T10:06:04.754000Z · retrieved 2026-12-18T10:07:05.648738Z · fixture okx/funding_BTC-USDT-SWAP.json · raw `data[0].fundingRate`=0.0000267831043466
-- `obs:BTC-USDT:perp:okx:last_price` = 44,244.0000 USDT · fresh (30s) · conf 0.80 · okx [FIXTURE] · https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT-SWAP · source ts 2026-12-18T10:07:04.866000Z · retrieved 2026-12-18T10:07:05.260165Z · fixture okx/ticker_BTC-USDT-SWAP.json · raw `data[0].last`=44244
-- `obs:BTC-USDT:perp:okx:mark_price` = 44,244.6000 USDT · fresh (30s) · conf 0.80 · okx [FIXTURE] · https://www.okx.com/api/v5/public/mark-price?instType=SWAP&instId=BTC-USDT-SWAP · source ts 2026-12-18T10:07:05.340000Z · retrieved 2026-12-18T10:07:05.409155Z · fixture okx/mark_BTC-USDT-SWAP.json · raw `data[0].markPx`=44244.6
-- `obs:BTC-USDT:spot:binance:best_ask` = 44,266.3800 USDT · fresh (29s) · conf 0.68 · binance [FIXTURE] · https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT · retrieved 2026-12-18T10:07:05.801043Z · fixture binance/spot_bookTicker_BTCUSDT.json · raw `askPrice`=44266.38000000
-- `obs:BTC-USDT:spot:binance:best_bid` = 44,266.3700 USDT · fresh (29s) · conf 0.68 · binance [FIXTURE] · https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT · retrieved 2026-12-18T10:07:05.801043Z · fixture binance/spot_bookTicker_BTCUSDT.json · raw `bidPrice`=44266.37000000
-- `obs:BTC-USDT:spot:binance:candle_last_close_1h` = 44,414.9500 USDT · fresh (8m) · conf 0.80 · binance [FIXTURE] · https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=49&endTime=1797588455000 · source ts 2026-12-18T09:59:59.999000Z · retrieved 2026-12-18T10:07:06.337808Z · fixture binance/spot_klines_BTCUSDT_1h_49.json · raw `[47].4`=44414.95
-- `obs:BTC-USDT:spot:binance:last_price` = 44,266.3800 USDT · fresh (30s) · conf 0.80 · binance [FIXTURE] · https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT · source ts 2026-12-18T10:07:05.010000Z · retrieved 2026-12-18T10:07:05.651677Z · fixture binance/spot_24hr_BTCUSDT.json · raw `lastPrice`=44266.38000000
-- `obs:event:1024ex-mainnet:28357:outcome_price:No` = 0.5000 probability · fresh (28s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/prediction/markets/28357/outcomes · source ts 2026-12-18T10:07:06.896000Z · retrieved 2026-12-18T10:07:06.942899Z · fixture 1024ex/mainnet_prediction_outcomes_28357.json · raw `data[outcomeIndex=1].priceE6`=500000
-- `obs:event:1024ex-mainnet:28357:outcome_price:Yes` = 0.5000 probability · fresh (28s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/prediction/markets/28357/outcomes · source ts 2026-12-18T10:07:06.896000Z · retrieved 2026-12-18T10:07:06.942899Z · fixture 1024ex/mainnet_prediction_outcomes_28357.json · raw `data[outcomeIndex=0].priceE6`=500000
-- `obs:event:1024ex-mainnet:28357:total_volume` = 0 USDC · fresh (28s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/prediction/markets/28357/stats · source ts 2026-12-18T10:07:07.253000Z · retrieved 2026-12-18T10:07:07.362711Z · fixture 1024ex/mainnet_prediction_stats_28357.json · raw `data.totalVolumeE6`=0
-- `obs:event:1024ex-mainnet:28357:volume_24h` = 0 USDC · fresh (28s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/prediction/markets/28357/stats · source ts 2026-12-18T10:07:07.253000Z · retrieved 2026-12-18T10:07:07.362711Z · fixture 1024ex/mainnet_prediction_stats_28357.json · raw `data.volume24hE6`=0
-- `obs:event:1024ex-mainnet:28357:yes_ask` = 0.004 probability (Yes) · fresh (28s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/prediction/markets/28357/orderbook?outcomeIndex=0 · source ts 2026-12-18T10:07:07.006297Z · retrieved 2026-12-18T10:07:07.115982Z · fixture 1024ex/mainnet_prediction_orderbook_28357_0.json · raw `data.asks[0].price`=0.004
-- `obs:event:1024ex-mainnet:28357:yes_bid` = 0.002 probability (Yes) · fresh (28s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/prediction/markets/28357/orderbook?outcomeIndex=0 · source ts 2026-12-18T10:07:07.006297Z · retrieved 2026-12-18T10:07:07.115982Z · fixture 1024ex/mainnet_prediction_orderbook_28357_0.json · raw `data.bids[0].price`=0.002
-- `obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:last_price` = 0.5900 probability (USD per $1 contract) · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T43999.99].last_price_dollars`=0.5900
-- `obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:open_interest` = 46,030.4600 contracts · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T43999.99].open_interest_fp`=46030.46
-- `obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:volume_24h` = 40,473.1700 contracts · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T43999.99].volume_24h_fp`=40473.17
-- `obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:yes_ask` = 0.5700 probability (USD per $1 contract) · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T43999.99].yes_ask_dollars`=0.5700
-- `obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:yes_bid` = 0.5600 probability (USD per $1 contract) · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T43999.99].yes_bid_dollars`=0.5600
-- `obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:last_price` = 0.4700 probability (USD per $1 contract) · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44499.99].last_price_dollars`=0.4700
-- `obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:open_interest` = 54,391.6500 contracts · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44499.99].open_interest_fp`=54391.65
-- `obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:volume_24h` = 106,466.6200 contracts · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44499.99].volume_24h_fp`=106466.62
-- `obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:yes_ask` = 0.4300 probability (USD per $1 contract) · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44499.99].yes_ask_dollars`=0.4300
-- `obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:yes_bid` = 0.4200 probability (USD per $1 contract) · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44499.99].yes_bid_dollars`=0.4200
-- `obs:event:kalshi:KXBTCD-26DEC1817-T44999.99:last_price` = 0.3100 probability (USD per $1 contract) · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44999.99].last_price_dollars`=0.3100
-- `obs:event:kalshi:KXBTCD-26DEC1817-T44999.99:open_interest` = 42,878.4200 contracts · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44999.99].open_interest_fp`=42878.42
-- `obs:event:kalshi:KXBTCD-26DEC1817-T44999.99:volume_24h` = 67,999.6600 contracts · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44999.99].volume_24h_fp`=67999.66
-- `obs:event:kalshi:KXBTCD-26DEC1817-T44999.99:yes_ask` = 0.2800 probability (USD per $1 contract) · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44999.99].yes_ask_dollars`=0.2800
-- `obs:event:kalshi:KXBTCD-26DEC1817-T44999.99:yes_bid` = 0.2700 probability (USD per $1 contract) · fresh (28s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:07:06.535032Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44999.99].yes_bid_dollars`=0.2700
-- `obs:event:polymarket:7775521:gamma_best_ask` = 0.9100 probability (USDC per share) · stale (7m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775521].bestAsk`=0.91
-- `obs:event:polymarket:7775521:gamma_best_bid` = 0.9000 probability (USDC per share) · stale (7m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775521].bestBid`=0.9
-- `obs:event:polymarket:7775521:last_price` = 0.9300 probability (USDC per share) · stale (7m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775521].lastTradePrice`=0.93
-- `obs:event:polymarket:7775521:liquidity` = 34,613.8932 USDC · stale (7m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775521].liquidity`=34613.8932
-- `obs:event:polymarket:7775521:volume_24h` = 11,827.0828 USDC · fresh (7m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775521].volume24hr`=11827.082801
-- `obs:event:polymarket:7775521:yes_ask` = 0.8900 probability (USDC per share) · fresh (28s) · conf 0.80 · polymarket-clob [FIXTURE] · https://clob.polymarket.com/book?token_id=847503108774103564295670492822277485023119408734497100983737724999741472768 · source ts 2026-12-18T10:07:07.060000Z · retrieved 2026-12-18T10:07:07.176798Z · fixture polymarket-clob/book_847503108774103564295670492822277485023119408734497100983737724999741472768.json · raw `asks[best].price`=0.89
-- `obs:event:polymarket:7775521:yes_bid` = 0.8800 probability (USDC per share) · fresh (28s) · conf 0.80 · polymarket-clob [FIXTURE] · https://clob.polymarket.com/book?token_id=847503108774103564295670492822277485023119408734497100983737724999741472768 · source ts 2026-12-18T10:07:07.060000Z · retrieved 2026-12-18T10:07:07.176798Z · fixture polymarket-clob/book_847503108774103564295670492822277485023119408734497100983737724999741472768.json · raw `bids[best].price`=0.88
-- `obs:event:polymarket:7775524:gamma_best_ask` = 0.6200 probability (USDC per share) · stale (7m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775524].bestAsk`=0.62
-- `obs:event:polymarket:7775524:gamma_best_bid` = 0.6100 probability (USDC per share) · stale (7m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775524].bestBid`=0.61
-- `obs:event:polymarket:7775524:last_price` = 0.6200 probability (USDC per share) · stale (7m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775524].lastTradePrice`=0.62
-- `obs:event:polymarket:7775524:liquidity` = 31,849.8922 USDC · stale (7m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775524].liquidity`=31849.8922
-- `obs:event:polymarket:7775524:volume_24h` = 25,682.1176 USDC · fresh (7m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775524].volume24hr`=25682.117584
-- `obs:event:polymarket:7775524:yes_ask` = 0.5900 probability (USDC per share) · fresh (29s) · conf 0.80 · polymarket-clob [FIXTURE] · https://clob.polymarket.com/book?token_id=563560148952658309325922657671352202769142260973791674001257860872726904832 · source ts 2026-12-18T10:07:05.819000Z · retrieved 2026-12-18T10:07:06.947355Z · fixture polymarket-clob/book_563560148952658309325922657671352202769142260973791674001257860872726904832.json · raw `asks[best].price`=0.59
-- `obs:event:polymarket:7775524:yes_bid` = 0.5800 probability (USDC per share) · fresh (29s) · conf 0.80 · polymarket-clob [FIXTURE] · https://clob.polymarket.com/book?token_id=563560148952658309325922657671352202769142260973791674001257860872726904832 · source ts 2026-12-18T10:07:05.819000Z · retrieved 2026-12-18T10:07:06.947355Z · fixture polymarket-clob/book_563560148952658309325922657671352202769142260973791674001257860872726904832.json · raw `bids[best].price`=0.58
-- `obs:event:polymarket:7775526:gamma_best_ask` = 0.1700 probability (USDC per share) · stale (7m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775526].bestAsk`=0.17
-- `obs:event:polymarket:7775526:gamma_best_bid` = 0.1600 probability (USDC per share) · stale (7m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775526].bestBid`=0.16
-- `obs:event:polymarket:7775526:last_price` = 0.1700 probability (USDC per share) · stale (7m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775526].lastTradePrice`=0.17
-- `obs:event:polymarket:7775526:liquidity` = 33,702.7317 USDC · stale (7m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775526].liquidity`=33702.7317
-- `obs:event:polymarket:7775526:volume_24h` = 23,315.0259 USDC · fresh (7m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:00:25.714651Z · retrieved 2026-12-18T10:07:06.688397Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775526].volume24hr`=23315.025853
-- `obs:event:polymarket:7775526:yes_ask` = 0.1500 probability (USDC per share) · fresh (29s) · conf 0.80 · polymarket-clob [FIXTURE] · https://clob.polymarket.com/book?token_id=792317291715857945154508108866708154890870486342069224929778135575639883776 · source ts 2026-12-18T10:07:06.397000Z · retrieved 2026-12-18T10:07:06.939029Z · fixture polymarket-clob/book_792317291715857945154508108866708154890870486342069224929778135575639883776.json · raw `asks[best].price`=0.15
-- `obs:event:polymarket:7775526:yes_bid` = 0.1400 probability (USDC per share) · fresh (29s) · conf 0.80 · polymarket-clob [FIXTURE] · https://clob.polymarket.com/book?token_id=792317291715857945154508108866708154890870486342069224929778135575639883776 · source ts 2026-12-18T10:07:06.397000Z · retrieved 2026-12-18T10:07:06.939029Z · fixture polymarket-clob/book_792317291715857945154508108866708154890870486342069224929778135575639883776.json · raw `bids[best].price`=0.14
+- `obs:BTC-USD:oracle:chainlink-ethereum:oracle_price` = 44,170.5822 USD · stale (27m) · conf 0.36 · chainlink [FIXTURE] · POST https://ethereum-rpc.publicnode.com {"id":1,"jsonrpc":"2.0","method":"eth_call","params":[{"data":"0xfeaf968c","to":"0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c"},"latest"]} · source ts 2026-12-18T10:06:59Z · retrieved 2026-12-18T10:34:04.496601Z · fixture chainlink/ethereum_0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c_latestRoundData.json · raw `latestRoundData.answer`=4417058220000
+- `obs:BTC-USD:perp:riverbit-testnet:best_ask` = 44,350.0000 USD (testnet collateral) · fresh (15s) · conf 0.48 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"coin":"BTC","type":"l2Book"} · source ts 2026-12-18T10:34:04.433000Z · retrieved 2026-12-18T10:34:04.917942Z · fixture riverbit/testnet_l2Book_BTC.json · raw `levels[1][0].px`=44350.0
+- `obs:BTC-USD:perp:riverbit-testnet:best_bid` = 44,349.0000 USD (testnet collateral) · fresh (15s) · conf 0.48 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"coin":"BTC","type":"l2Book"} · source ts 2026-12-18T10:34:04.433000Z · retrieved 2026-12-18T10:34:04.917942Z · fixture riverbit/testnet_l2Book_BTC.json · raw `levels[0][0].px`=44349.0
+- `obs:BTC-USD:perp:riverbit-testnet:candle_last_close_1h` = 44,449.0000 USD · fresh (34m) · conf 0.48 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"req":{"coin":"BTC","endTime":1797590059000,"interval":"1h","startTime":1797417259000},"type":"candleSnapshot"} · source ts 2026-12-18T09:59:59.999000Z · retrieved 2026-12-18T10:34:05.123087Z · fixture riverbit/testnet_candles_BTC_1h_48h.json · raw `[47].c`=44449.0
+- `obs:BTC-USD:perp:riverbit-testnet:funding_rate` = 1.25e-05 rate per 1.0h interval · fresh (14s) · conf 0.41 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"type":"metaAndAssetCtxs"} · retrieved 2026-12-18T10:34:04.677541Z · fixture riverbit/testnet_metaAndAssetCtxs.json · raw `[1][1].funding`=0.0000125
+- `obs:BTC-USD:perp:riverbit-testnet:mark_price` = 44,305.7000 USD (testnet collateral) · fresh (14s) · conf 0.41 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"type":"metaAndAssetCtxs"} · retrieved 2026-12-18T10:34:04.677541Z · fixture riverbit/testnet_metaAndAssetCtxs.json · raw `[1][1].markPx`=44305.7
+- `obs:BTC-USD:perp:riverbit-testnet:mid_price` = 44,349.5000 USD (testnet collateral) · fresh (14s) · conf 0.41 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"type":"metaAndAssetCtxs"} · retrieved 2026-12-18T10:34:04.677541Z · fixture riverbit/testnet_metaAndAssetCtxs.json · raw `[1][1].midPx`=44349.5
+- `obs:BTC-USD:perp:riverbit-testnet:open_interest` = 723.3501 BTC (contracts) · fresh (14s) · conf 0.41 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"type":"metaAndAssetCtxs"} · retrieved 2026-12-18T10:34:04.677541Z · fixture riverbit/testnet_metaAndAssetCtxs.json · raw `[1][1].openInterest`=723.35011
+- `obs:BTC-USD:perp:riverbit-testnet:oracle_price` = 44,277.0000 USD (testnet collateral) · fresh (14s) · conf 0.41 · riverbit [FIXTURE] · POST https://pre-api.riverbit.io/info {"type":"metaAndAssetCtxs"} · retrieved 2026-12-18T10:34:04.677541Z · fixture riverbit/testnet_metaAndAssetCtxs.json · raw `[1][1].oraclePx`=44277.0
+- `obs:BTC-USDC:perp:1024ex-mainnet:best_ask` = 44,267.8000 USDC · fresh (15s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:34:04.316000Z · retrieved 2026-12-18T10:34:04.360691Z · fixture 1024ex/mainnet_perp_ticker_BTC-USDC.json · raw `data.ask`=44267.8
+- `obs:BTC-USDC:perp:1024ex-mainnet:best_bid` = 44,249.2000 USDC · fresh (15s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:34:04.316000Z · retrieved 2026-12-18T10:34:04.360691Z · fixture 1024ex/mainnet_perp_ticker_BTC-USDC.json · raw `data.bid`=44249.2
+- `obs:BTC-USDC:perp:1024ex-mainnet:funding_rate` = 5.00e-05 rate per 8.0h interval · fresh (15s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/funding-rate · source ts 2026-12-18T10:34:04.499000Z · retrieved 2026-12-18T10:34:04.543793Z · fixture 1024ex/mainnet_perp_funding_BTC-USDC.json · raw `data.fundingRate`=0.00005
+- `obs:BTC-USDC:perp:1024ex-mainnet:funding_rate_daily` = 0.00015 rate per 24h · fresh (15s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/funding-rate · source ts 2026-12-18T10:34:04.499000Z · retrieved 2026-12-18T10:34:04.543793Z · fixture 1024ex/mainnet_perp_funding_BTC-USDC.json · raw `data.fundingRateDaily`=0.00015
+- `obs:BTC-USDC:perp:1024ex-mainnet:index_price` = 44,277.8500 USDC · fresh (15s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:34:04.316000Z · retrieved 2026-12-18T10:34:04.360691Z · fixture 1024ex/mainnet_perp_ticker_BTC-USDC.json · raw `data.indexPrice`=44277.85
+- `obs:BTC-USDC:perp:1024ex-mainnet:last_price` = 44,263.8500 USDC · fresh (15s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:34:04.316000Z · retrieved 2026-12-18T10:34:04.360691Z · fixture 1024ex/mainnet_perp_ticker_BTC-USDC.json · raw `data.lastPrice`=44263.85
+- `obs:BTC-USDC:perp:1024ex-mainnet:mark_price` = 44,277.8500 USDC · fresh (15s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:34:04.316000Z · retrieved 2026-12-18T10:34:04.360691Z · fixture 1024ex/mainnet_perp_ticker_BTC-USDC.json · raw `data.markPrice`=44277.85
+- `obs:BTC-USDC:perp:1024ex-mainnet:open_interest` = 0.5953 BTC (base) · fresh (15s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:34:04.316000Z · retrieved 2026-12-18T10:34:04.360691Z · fixture 1024ex/mainnet_perp_ticker_BTC-USDC.json · raw `data.openInterest`=0.5953
+- `obs:BTC-USDC:perp:1024ex-testnet:best_ask` = 44,274.5810 USDC · fresh (15s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:34:04.376000Z · retrieved 2026-12-18T10:34:04.421242Z · fixture 1024ex/testnet_perp_ticker_BTC-USDC.json · raw `data.ask`=44274.581
+- `obs:BTC-USDC:perp:1024ex-testnet:best_bid` = 44,254.8610 USDC · fresh (15s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:34:04.376000Z · retrieved 2026-12-18T10:34:04.421242Z · fixture 1024ex/testnet_perp_ticker_BTC-USDC.json · raw `data.bid`=44254.861
+- `obs:BTC-USDC:perp:1024ex-testnet:funding_rate` = 5.00e-05 rate per 8.0h interval · fresh (14s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/funding-rate · source ts 2026-12-18T10:34:04.561000Z · retrieved 2026-12-18T10:34:04.606186Z · fixture 1024ex/testnet_perp_funding_BTC-USDC.json · raw `data.fundingRate`=0.00005
+- `obs:BTC-USDC:perp:1024ex-testnet:funding_rate_daily` = 0.00015 rate per 24h · fresh (14s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/funding-rate · source ts 2026-12-18T10:34:04.561000Z · retrieved 2026-12-18T10:34:04.606186Z · fixture 1024ex/testnet_perp_funding_BTC-USDC.json · raw `data.fundingRateDaily`=0.00015
+- `obs:BTC-USDC:perp:1024ex-testnet:index_price` = 44,277.8500 USDC · fresh (15s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:34:04.376000Z · retrieved 2026-12-18T10:34:04.421242Z · fixture 1024ex/testnet_perp_ticker_BTC-USDC.json · raw `data.indexPrice`=44277.85
+- `obs:BTC-USDC:perp:1024ex-testnet:last_price` = 44,276.6500 USDC · fresh (15s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:34:04.376000Z · retrieved 2026-12-18T10:34:04.421242Z · fixture 1024ex/testnet_perp_ticker_BTC-USDC.json · raw `data.lastPrice`=44276.65
+- `obs:BTC-USDC:perp:1024ex-testnet:mark_price` = 44,277.8500 USDC · fresh (15s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:34:04.376000Z · retrieved 2026-12-18T10:34:04.421242Z · fixture 1024ex/testnet_perp_ticker_BTC-USDC.json · raw `data.markPrice`=44277.85
+- `obs:BTC-USDC:perp:1024ex-testnet:open_interest` = 0.0084 BTC (base) · fresh (15s) · conf 0.48 · 1024ex [FIXTURE] · https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/ticker · source ts 2026-12-18T10:34:04.376000Z · retrieved 2026-12-18T10:34:04.421242Z · fixture 1024ex/testnet_perp_ticker_BTC-USDC.json · raw `data.openInterest`=0.0084
+- `obs:BTC-USDT:index:okx:index_price` = 44,277.2000 USDT · fresh (15s) · conf 0.80 · okx [FIXTURE] · https://www.okx.com/api/v5/market/index-tickers?instId=BTC-USDT · source ts 2026-12-18T10:34:03.542000Z · retrieved 2026-12-18T10:34:04.635934Z · fixture okx/index_BTC-USDT.json · raw `data[0].idxPx`=44277.2
+- `obs:BTC-USDT:perp:okx:best_ask` = 44,259.2000 USDT · fresh (15s) · conf 0.80 · okx [FIXTURE] · https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT-SWAP · source ts 2026-12-18T10:34:03.568000Z · retrieved 2026-12-18T10:34:04.260494Z · fixture okx/ticker_BTC-USDT-SWAP.json · raw `data[0].askPx`=44259.2
+- `obs:BTC-USDT:perp:okx:best_bid` = 44,259.1000 USDT · fresh (15s) · conf 0.80 · okx [FIXTURE] · https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT-SWAP · source ts 2026-12-18T10:34:03.568000Z · retrieved 2026-12-18T10:34:04.260494Z · fixture okx/ticker_BTC-USDT-SWAP.json · raw `data[0].bidPx`=44259.1
+- `obs:BTC-USDT:perp:okx:funding_rate` = 3.11e-05 rate per 8.0h interval · fresh (68s) · conf 0.80 · okx [FIXTURE] · https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP · source ts 2026-12-18T10:33:10.769000Z · retrieved 2026-12-18T10:34:04.567961Z · fixture okx/funding_BTC-USDT-SWAP.json · raw `data[0].fundingRate`=0.0000311409027688
+- `obs:BTC-USDT:perp:okx:last_price` = 44,259.1000 USDT · fresh (15s) · conf 0.80 · okx [FIXTURE] · https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT-SWAP · source ts 2026-12-18T10:34:03.568000Z · retrieved 2026-12-18T10:34:04.260494Z · fixture okx/ticker_BTC-USDT-SWAP.json · raw `data[0].last`=44259.1
+- `obs:BTC-USDT:perp:okx:mark_price` = 44,257.6000 USDT · fresh (15s) · conf 0.80 · okx [FIXTURE] · https://www.okx.com/api/v5/public/mark-price?instType=SWAP&instId=BTC-USDT-SWAP · source ts 2026-12-18T10:34:04.357000Z · retrieved 2026-12-18T10:34:04.422976Z · fixture okx/mark_BTC-USDT-SWAP.json · raw `data[0].markPx`=44257.6
+- `obs:BTC-USDT:spot:binance:best_ask` = 44,279.2200 USDT · fresh (14s) · conf 0.68 · binance [FIXTURE] · https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT · retrieved 2026-12-18T10:34:04.802681Z · fixture binance/spot_bookTicker_BTCUSDT.json · raw `askPrice`=44279.22000000
+- `obs:BTC-USDT:spot:binance:best_bid` = 44,279.2100 USDT · fresh (14s) · conf 0.68 · binance [FIXTURE] · https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT · retrieved 2026-12-18T10:34:04.802681Z · fixture binance/spot_bookTicker_BTCUSDT.json · raw `bidPrice`=44279.21000000
+- `obs:BTC-USDT:spot:binance:candle_last_close_1h` = 44,414.9500 USDT · fresh (34m) · conf 0.80 · binance [FIXTURE] · https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=49&endTime=1797590059000 · source ts 2026-12-18T09:59:59.999000Z · retrieved 2026-12-18T10:34:05.366267Z · fixture binance/spot_klines_BTCUSDT_1h_49.json · raw `[47].4`=44414.95
+- `obs:BTC-USDT:spot:binance:last_price` = 44,279.2200 USDT · fresh (15s) · conf 0.80 · binance [FIXTURE] · https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT · source ts 2026-12-18T10:34:04.004000Z · retrieved 2026-12-18T10:34:04.664478Z · fixture binance/spot_24hr_BTCUSDT.json · raw `lastPrice`=44279.22000000
+- `obs:event:1024ex-mainnet:28357:outcome_price:No` = 0.5000 probability · fresh (13s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/prediction/markets/28357/outcomes · source ts 2026-12-18T10:34:05.969000Z · retrieved 2026-12-18T10:34:06.013889Z · fixture 1024ex/mainnet_prediction_outcomes_28357.json · raw `data[outcomeIndex=1].priceE6`=500000
+- `obs:event:1024ex-mainnet:28357:outcome_price:Yes` = 0.5000 probability · fresh (13s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/prediction/markets/28357/outcomes · source ts 2026-12-18T10:34:05.969000Z · retrieved 2026-12-18T10:34:06.013889Z · fixture 1024ex/mainnet_prediction_outcomes_28357.json · raw `data[outcomeIndex=0].priceE6`=500000
+- `obs:event:1024ex-mainnet:28357:total_volume` = 0 USDC · fresh (13s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/prediction/markets/28357/stats · source ts 2026-12-18T10:34:06.250000Z · retrieved 2026-12-18T10:34:06.430995Z · fixture 1024ex/mainnet_prediction_stats_28357.json · raw `data.totalVolumeE6`=0
+- `obs:event:1024ex-mainnet:28357:volume_24h` = 0 USDC · fresh (13s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/prediction/markets/28357/stats · source ts 2026-12-18T10:34:06.250000Z · retrieved 2026-12-18T10:34:06.430995Z · fixture 1024ex/mainnet_prediction_stats_28357.json · raw `data.volume24hE6`=0
+- `obs:event:1024ex-mainnet:28357:yes_ask` = 0.003 probability (Yes) · fresh (13s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/prediction/markets/28357/orderbook?outcomeIndex=0 · source ts 2026-12-18T10:34:06.085491Z · retrieved 2026-12-18T10:34:06.155569Z · fixture 1024ex/mainnet_prediction_orderbook_28357_0.json · raw `data.asks[0].price`=0.003
+- `obs:event:1024ex-mainnet:28357:yes_bid` = 0.001 probability (Yes) · fresh (13s) · conf 0.80 · 1024ex [FIXTURE] · https://api-mainnet.1024ex.com/api/v1/prediction/markets/28357/orderbook?outcomeIndex=0 · source ts 2026-12-18T10:34:06.085491Z · retrieved 2026-12-18T10:34:06.155569Z · fixture 1024ex/mainnet_prediction_orderbook_28357_0.json · raw `data.bids[0].price`=0.001
+- `obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:last_price` = 0.6000 probability (USD per $1 contract) · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T43999.99].last_price_dollars`=0.6000
+- `obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:open_interest` = 45,877.8100 contracts · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T43999.99].open_interest_fp`=45877.81
+- `obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:volume_24h` = 40,875.5600 contracts · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T43999.99].volume_24h_fp`=40875.56
+- `obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:yes_ask` = 0.5800 probability (USD per $1 contract) · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T43999.99].yes_ask_dollars`=0.5800
+- `obs:event:kalshi:KXBTCD-26DEC1817-T43999.99:yes_bid` = 0.5700 probability (USD per $1 contract) · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T43999.99].yes_bid_dollars`=0.5700
+- `obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:last_price` = 0.4300 probability (USD per $1 contract) · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44499.99].last_price_dollars`=0.4300
+- `obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:open_interest` = 54,410.4300 contracts · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44499.99].open_interest_fp`=54410.43
+- `obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:volume_24h` = 106,590.9700 contracts · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44499.99].volume_24h_fp`=106590.97
+- `obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:yes_ask` = 0.4400 probability (USD per $1 contract) · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44499.99].yes_ask_dollars`=0.4400
+- `obs:event:kalshi:KXBTCD-26DEC1817-T44499.99:yes_bid` = 0.4300 probability (USD per $1 contract) · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44499.99].yes_bid_dollars`=0.4300
+- `obs:event:kalshi:KXBTCD-26DEC1817-T44999.99:last_price` = 0.3000 probability (USD per $1 contract) · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44999.99].last_price_dollars`=0.3000
+- `obs:event:kalshi:KXBTCD-26DEC1817-T44999.99:open_interest` = 42,543.6100 contracts · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44999.99].open_interest_fp`=42543.61
+- `obs:event:kalshi:KXBTCD-26DEC1817-T44999.99:volume_24h` = 68,296.4900 contracts · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44999.99].volume_24h_fp`=68296.49
+- `obs:event:kalshi:KXBTCD-26DEC1817-T44999.99:yes_ask` = 0.3000 probability (USD per $1 contract) · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44999.99].yes_ask_dollars`=0.3000
+- `obs:event:kalshi:KXBTCD-26DEC1817-T44999.99:yes_bid` = 0.2900 probability (USD per $1 contract) · fresh (13s) · conf 0.68 · kalshi [FIXTURE] · https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=1000 · retrieved 2026-12-18T10:34:05.551094Z · fixture kalshi/markets_KXBTCD_open.json · raw `markets[ticker=KXBTCD-26DEC1817-T44999.99].yes_bid_dollars`=0.2900
+- `obs:event:polymarket:7775521:gamma_best_ask` = 0.9000 probability (USDC per share) · fresh (4m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:30:12.097191Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775521].bestAsk`=0.9
+- `obs:event:polymarket:7775521:gamma_best_bid` = 0.8900 probability (USDC per share) · fresh (4m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:30:12.097191Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775521].bestBid`=0.89
+- `obs:event:polymarket:7775521:last_price` = 0.8900 probability (USDC per share) · fresh (4m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:30:12.097191Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775521].lastTradePrice`=0.89
+- `obs:event:polymarket:7775521:liquidity` = 34,269.7686 USDC · stale (4m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:30:12.097191Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775521].liquidity`=34269.7686
+- `obs:event:polymarket:7775521:volume_24h` = 11,972.4423 USDC · fresh (4m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:30:12.097191Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775521].volume24hr`=11972.442346
+- `obs:event:polymarket:7775521:yes_ask` = 0.9000 probability (USDC per share) · fresh (13s) · conf 0.80 · polymarket-clob [FIXTURE] · https://clob.polymarket.com/book?token_id=847503108774103564295670492822277485023119408734497100983737724999741472768 · source ts 2026-12-18T10:34:05.911000Z · retrieved 2026-12-18T10:34:06.154016Z · fixture polymarket-clob/book_847503108774103564295670492822277485023119408734497100983737724999741472768.json · raw `asks[best].price`=0.9
+- `obs:event:polymarket:7775521:yes_bid` = 0.8900 probability (USDC per share) · fresh (13s) · conf 0.80 · polymarket-clob [FIXTURE] · https://clob.polymarket.com/book?token_id=847503108774103564295670492822277485023119408734497100983737724999741472768 · source ts 2026-12-18T10:34:05.911000Z · retrieved 2026-12-18T10:34:06.154016Z · fixture polymarket-clob/book_847503108774103564295670492822277485023119408734497100983737724999741472768.json · raw `bids[best].price`=0.89
+- `obs:event:polymarket:7775524:gamma_best_ask` = 0.5800 probability (USDC per share) · fresh (4m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:30:12.097191Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775524].bestAsk`=0.58
+- `obs:event:polymarket:7775524:gamma_best_bid` = 0.5700 probability (USDC per share) · fresh (4m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:30:12.097191Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775524].bestBid`=0.57
+- `obs:event:polymarket:7775524:last_price` = 0.5900 probability (USDC per share) · fresh (4m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:30:12.097191Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775524].lastTradePrice`=0.59
+- `obs:event:polymarket:7775524:liquidity` = 33,914.2547 USDC · stale (4m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:30:12.097191Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775524].liquidity`=33914.2547
+- `obs:event:polymarket:7775524:volume_24h` = 25,994.1176 USDC · fresh (4m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:30:12.097191Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775524].volume24hr`=25994.117584
+- `obs:event:polymarket:7775524:yes_ask` = 0.5900 probability (USDC per share) · fresh (20s) · conf 0.80 · polymarket-clob [FIXTURE] · https://clob.polymarket.com/book?token_id=563560148952658309325922657671352202769142260973791674001257860872726904832 · source ts 2026-12-18T10:33:58.592000Z · retrieved 2026-12-18T10:34:06.008588Z · fixture polymarket-clob/book_563560148952658309325922657671352202769142260973791674001257860872726904832.json · raw `asks[best].price`=0.59
+- `obs:event:polymarket:7775524:yes_bid` = 0.5800 probability (USDC per share) · fresh (20s) · conf 0.80 · polymarket-clob [FIXTURE] · https://clob.polymarket.com/book?token_id=563560148952658309325922657671352202769142260973791674001257860872726904832 · source ts 2026-12-18T10:33:58.592000Z · retrieved 2026-12-18T10:34:06.008588Z · fixture polymarket-clob/book_563560148952658309325922657671352202769142260973791674001257860872726904832.json · raw `bids[best].price`=0.58
+- `obs:event:polymarket:7775526:gamma_best_ask` = 0.1600 probability (USDC per share) · fresh (2m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:32:13.048013Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775526].bestAsk`=0.16
+- `obs:event:polymarket:7775526:gamma_best_bid` = 0.1500 probability (USDC per share) · fresh (2m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:32:13.048013Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775526].bestBid`=0.15
+- `obs:event:polymarket:7775526:last_price` = 0.1500 probability (USDC per share) · fresh (2m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:32:13.048013Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775526].lastTradePrice`=0.15
+- `obs:event:polymarket:7775526:liquidity` = 35,222.0274 USDC · stale (2m) · conf 0.36 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:32:13.048013Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775526].liquidity`=35222.0274
+- `obs:event:polymarket:7775526:volume_24h` = 27,287.2333 USDC · fresh (2m) · conf 0.80 · polymarket [FIXTURE] · https://gamma-api.polymarket.com/events?slug=bitcoin-above-on-december-19-2026 · source ts 2026-12-18T10:32:13.048013Z · retrieved 2026-12-18T10:34:05.665399Z · fixture polymarket/event_bitcoin-above-on-december-19-2026.json · raw `markets[id=7775526].volume24hr`=27287.233295
+- `obs:event:polymarket:7775526:yes_ask` = 0.1500 probability (USDC per share) · fresh (15s) · conf 0.80 · polymarket-clob [FIXTURE] · https://clob.polymarket.com/book?token_id=792317291715857945154508108866708154890870486342069224929778135575639883776 · source ts 2026-12-18T10:34:04.468000Z · retrieved 2026-12-18T10:34:06.015292Z · fixture polymarket-clob/book_792317291715857945154508108866708154890870486342069224929778135575639883776.json · raw `asks[best].price`=0.15
+- `obs:event:polymarket:7775526:yes_bid` = 0.1400 probability (USDC per share) · fresh (15s) · conf 0.80 · polymarket-clob [FIXTURE] · https://clob.polymarket.com/book?token_id=792317291715857945154508108866708154890870486342069224929778135575639883776 · source ts 2026-12-18T10:34:04.468000Z · retrieved 2026-12-18T10:34:06.015292Z · fixture polymarket-clob/book_792317291715857945154508108866708154890870486342069224929778135575639883776.json · raw `bids[best].price`=0.14
 
 ## Run metadata
-- Request `mar-a90f9700a65b4bc88488` · marketgrid 0.1.0 · schema marketgrid.v1
-- As of 2026-12-18T10:07:35Z · started 2026-12-18T10:26:15.714811Z · 15 ms
+- Request `mar-47620da1faac4b06be96` · marketgrid 0.1.0 · schema marketgrid.v1
+- As of 2026-12-18T10:34:19Z · started 2026-12-18T10:37:21.622354Z · 15 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=5)
-- Code `b87d2ffc0079-dirty` · config `502be25d844af9e2` · input sha256 `30894a1a4eb2d7e7…`
-  - inference `marketgrid.parse_request` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:05:40.904567Z
-  - inference `marketgrid.extract_settlement` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:07:22.347841Z
+- Code `a77a844ae6ce-dirty` · config `502be25d844af9e2` · input sha256 `ecff5df953c7a535…`
+  - inference `marketgrid.parse_request` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:32:36.321823Z
   - inference `marketgrid.extract_settlement` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:07:33.265806Z
+  - inference `marketgrid.extract_settlement` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:07:22.347841Z
   - inference `marketgrid.extract_settlement` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:07:27.179637Z
-  - inference `marketgrid.narrative` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:25:44.634566Z
+  - inference `marketgrid.narrative` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T10:34:47.631505Z

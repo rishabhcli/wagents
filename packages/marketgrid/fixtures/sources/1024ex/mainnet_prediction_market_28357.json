@@ -3,10 +3,10 @@
  "source": "1024ex",
  "resource": "mainnet:prediction:market:28357",
  "endpoint": "https://api-mainnet.1024ex.com/api/v1/prediction/markets/28357",
- "captured_at": "2026-12-18T10:07:06.822461Z",
+ "captured_at": "2026-12-18T10:34:05.892843Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "d683c32eb485de41cd1df8d2fb061596874618c3d0d839e84515c2c7b303456f",
+ "content_sha256": "e2c4f3160a698b9c90ea49492eefdff39829b1fab0b2e375af6e6b24cbf422ad",
  "data": {
   "success": true,
   "data": {
@@ -56,7 +56,7 @@
     "listerRunId": 773
    },
    "createdAt": "2026-11-14T02:09:38.475347Z",
-   "updatedAt": "2026-12-18T10:07:00.887595Z",
+   "updatedAt": "2026-12-18T10:34:00.232051Z",
    "oracleConfigCid": null,
    "oracleConfigHash": null,
    "configFrozenAt": null,
@@ -90,8 +90,8 @@
    "expiryAllowNewOpen": true
   },
   "meta": {
-   "requestId": "req_68c5191dd4b8477ba5e5f2e171aa5dc4",
-   "timestamp": 1797588426774
+   "requestId": "req_e8295d3b6d1b4b6bb1832176c61cb069",
+   "timestamp": 1797590045742
   }
  },
  "notes": []

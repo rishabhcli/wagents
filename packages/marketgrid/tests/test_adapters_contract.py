@@ -6,6 +6,7 @@ import json
 from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 import pytest
 from marketgrid.adapters import events as ev
@@ -33,6 +34,11 @@ def col(tmp_path: Path) -> Iterator[Collector]:
     ctx.close()
 
 
+def raw(source: str, slug: str) -> Any:
+    """The recorded payload exactly as the venue returned it."""
+    return json.loads((PKG / "fixtures" / "sources" / source / f"{slug}.json").read_text(encoding="utf-8"))["data"]
+
+
 def obs(col: Collector, instrument: str, field: str) -> ObservedValue:
     return col.observations[f"obs:{instrument}:{field}"]
 
@@ -48,12 +54,14 @@ def assert_provenance(o: ObservedValue) -> None:
 def test_riverbit_testnet_perp(col: Collector) -> None:
     perps.riverbit_perp(col, "BTC", ALL, "test")
     inst = "BTC-USD:perp:riverbit-testnet"
+    meta, ctxs = raw("riverbit", "testnet_metaAndAssetCtxs")
+    ctx = ctxs[[u["name"] for u in meta["universe"]].index("BTC")]
     mark = obs(col, inst, "mark_price")
-    assert mark.value == 44254.8 and mark.network is Network.TESTNET
+    assert mark.value == float(ctx["markPx"]) and mark.network is Network.TESTNET
     assert "testnet venue" in mark.confidence_factors
-    assert obs(col, inst, "oracle_price").value == 44231.8
+    assert obs(col, inst, "oracle_price").value == float(ctx["oraclePx"])
     funding = next(f for f in col.funding if f.instrument_id == inst)
-    assert funding.rate == pytest.approx(0.0000125) and funding.interval_hours == 1
+    assert funding.rate == pytest.approx(float(ctx["funding"])) and funding.interval_hours == 1
     series = next(c for c in col.candles if c.instrument_id == inst)
     assert len(series.closes) == 48, "the in-progress hourly candle is excluded"
     assert series.times[-1] < datetime.fromisoformat(AS_OF.replace("Z", "+00:00"))
@@ -77,8 +85,12 @@ def test_okx_funding_interval_is_derived_not_assumed(col: Collector) -> None:
     perps.okx_perp(col, "BTC", ALL, "test")
     funding = next(f for f in col.funding if f.venue is Venue.OKX)
     assert funding.interval_hours == 8 and "fundingTime" in funding.interval_basis
-    assert obs(col, "BTC-USDT:perp:okx", "mark_price").value == pytest.approx(44244.6)
-    assert obs(col, "BTC-USDT:index:okx", "index_price").value == pytest.approx(44264.4)
+    assert obs(col, "BTC-USDT:perp:okx", "mark_price").value == float(
+        raw("okx", "mark_BTC-USDT-SWAP")["data"][0]["markPx"]
+    )
+    assert obs(col, "BTC-USDT:index:okx", "index_price").value == float(
+        raw("okx", "index_BTC-USDT")["data"][0]["idxPx"]
+    )
 
 
 def test_1024ex_perp_flags_its_internal_index(col: Collector) -> None:
@@ -93,7 +105,8 @@ def test_1024ex_perp_flags_its_internal_index(col: Collector) -> None:
 def test_chainlink_feed_is_identified_and_decoded(col: Collector) -> None:
     perps.chainlink_oracle(col, "BTC", ALL, "test")
     o = obs(col, "BTC-USD:oracle:chainlink-ethereum", "oracle_price")
-    assert o.value == pytest.approx(44170.5822)
+    spot = float(raw("binance", "spot_24hr_BTCUSDT")["lastPrice"])
+    assert o.value is not None and abs(o.value / spot - 1) < 0.01, "decoded answer is a BTC/USD price"
     assert o.source_timestamp is not None and o.timestamp_basis == "source"
     assert o.age_seconds is not None and 0 <= o.age_seconds < 3600
 
@@ -104,7 +117,9 @@ def test_kalshi_ladder_quotes_and_book(col: Collector) -> None:
     cand = next(c for c in cands if c.contract_id == "KXBTCD-26DEC1817-T44999.99")
     ev.collect_kalshi(col, cand, "test")
     inst = "event:kalshi:KXBTCD-26DEC1817-T44999.99"
-    assert obs(col, inst, "yes_bid").value == 0.27 and obs(col, inst, "yes_ask").value == 0.28
+    market = next(m for m in raw("kalshi", "markets_KXBTCD_open")["markets"] if m["ticker"] == cand.contract_id)
+    assert obs(col, inst, "yes_bid").value == float(market["yes_bid_dollars"])
+    assert obs(col, inst, "yes_ask").value == float(market["yes_ask_dollars"])
     assert obs(col, inst, "yes_bid").timestamp_basis == "retrieval_proxy"
     contract = col.contracts[inst]
     assert "CF Benchmarks" in json.dumps(contract.structured) and contract.rules_text

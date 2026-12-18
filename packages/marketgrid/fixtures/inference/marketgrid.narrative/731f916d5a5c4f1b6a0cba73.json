@@ -1,0 +1,23 @@
+{
+ "_stored_at": "2026-12-18T10:34:23.603128+00:00",
+ "input_sha256": "731f916d5a5c4f1b6a0cba738eb6eff8eaa2170a4f5b27e0b7862ae08d278ee8",
+ "input_tokens": 8149,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "Settlement terms differ materially across venues: Kalshi uses CF Benchmarks BRTI with 60s averaging at 2026-12-18T22:00:00Z, while Polymarket uses Binance BTC/USDT single prints at 2026-12-19T17:00:00Z — a 19.00-hour observation-time gap and different sources/windows.",
+   "Chainlink oracle is -24.1 bps from consensus and 1640 seconds old; 1024ex index is self-referential (single internal component, not an external reference price).",
+   "1024ex BTC-USDC perp books are thin: visible depth cannot fill a 25000 USD order on either side (only 15778.37 buy / 14605.78 sell); event contract 28357 sell-side depth is only 178.00 USD.",
+   "Polymarket liquidity feeds for contracts 7775521, 7775524, and 7775526 are flagged stale (worst liquidity 126–247s vs 120s tolerance), though pricing quotes remain fresh."
+  ],
+  "headline": "BTC consensus ~44277 USD; event contracts span multiple venues with divergent settlement terms",
+  "summary": "As of 2026-12-18T10:34:19Z, BTC cross-venue mainnet consensus is 44277.2 USD with 24.54 bps dispersion. Chainlink oracle is the widest outlier at 44170.5822, deviating -24.1 bps, and its last update was 1640 seconds ago. Mainnet funding rates are 5.475% APR on 1024ex and 3.41% APR on OKX, with consensus at 4.442% APR. Kalshi event contracts settling via CF Benchmarks BRTI at 2026-12-18T22:00:00Z (60s averaging) price BTC ≥ 44000 at 0.575, ≥ 44500 at 0.435, and ≥ 45000 at 0.295; Polymarket contracts settling via Binance BTC/USDT at 2026-12-19T17:00:00Z (single prints) price BTC > 42000 at 0.895, > 44000 at 0.585, and > 46000 at 0.145. The 1024ex all-time-high contract (28357) trades at 0.002 with extremely thin liquidity. Evidence is flagged as sufficient, though Binance futures data is unavailable.",
+  "what_changed": null
+ },
+ "output_tokens": 615,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:34:23.602882+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}

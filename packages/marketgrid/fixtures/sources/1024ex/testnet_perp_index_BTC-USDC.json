@@ -3,27 +3,27 @@
  "source": "1024ex",
  "resource": "testnet:perp:index:BTC-USDC",
  "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/index-price",
- "captured_at": "2026-12-18T10:07:05.442595Z",
+ "captured_at": "2026-12-18T10:34:04.516036Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "d5711025638b722fbad7612f5b5e00e163a2a4eae5bab97a9d87880b3c4f4654",
+ "content_sha256": "2cf7e887275a9d1332562539f626720fdea030f1d9b76bd8d179cf66aeb1dce6",
  "data": {
   "success": true,
   "data": {
    "market": "BTC-USDC",
-   "indexPrice": "44261.15",
+   "indexPrice": "44277.85",
    "components": [
     {
      "exchange": "1024_internal",
-     "price": "44261.15",
+     "price": "44277.85",
      "weight": 1.0
     }
    ],
-   "timestamp": 1797588425395
+   "timestamp": 1797590044471
   },
   "meta": {
-   "requestId": "req_a963be29e6a744f59fda792f4aadfd21",
-   "timestamp": 1797588425395
+   "requestId": "req_f59d757d84ba4ef584927037cc557ec4",
+   "timestamp": 1797590044471
   }
  },
  "notes": []

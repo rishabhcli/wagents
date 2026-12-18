@@ -1,0 +1,23 @@
+{
+ "_stored_at": "2026-12-18T10:36:24.793107+00:00",
+ "input_sha256": "12536a9309a8b1c0d8843efb63a4c2347c3fdfced36ded37386bb3a46e64439d",
+ "input_tokens": 8252,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "Binance spot feed is stale (worst staleness 7215 s vs 120 s tolerance); Binance futures data is entirely unavailable, so the spot book mid cannot be fully trusted.",
+   "Settlement terms differ materially across venues: Kalshi uses CF Benchmarks BRTI with a 60 s averaging window at 2026-12-18T22:00:00Z, while Polymarket uses Binance BTC/USDT single prints at 2026-12-19T17:00:00Z — an observation-time gap of 19.00 h and different averaging methods.",
+   "1024ex mainnet and testnet BTC-USDC indexes are self-referential (single component '1024_internal'), not independent external references; books are thin (mainnet buy side only 15778.37 USD, sell side 14605.78 USD vs a 25000 USD benchmark).",
+   "Testnet prices from Riverbit and 1024ex are flagged non_comparable and should not be treated as mainnet evidence; Chainlink oracle deviation is −21.9 bps with an update age of 1640 s."
+  ],
+  "headline": "BTC consensus ~44267.4 USD; event contracts span multiple venues with divergent settlement terms",
+  "summary": "As of 2026-12-18T10:34:19Z the cross-venue BTC price consensus is 44267.4 USD with a dispersion of 24.23 bps. Mainnet feeds from Chainlink (44170.5822, deviation −21.9 bps), 1024ex (mark and index both 44277.85, +2.4 bps), and OKX (index 44277.2, mark 44257.6) generally agree, while the Binance spot book mid of 44279.215 is flagged stale (7215 s beyond tolerance). Annualised funding on mainnet is 5.475% APR at 1024ex and 3.41% APR at OKX, with a consensus of 4.442% APR. Event contracts settle on different sources and times: Kalshi's BTC Dec 18 contracts (strikes 43999.99 / 44499.99 / 44999.99, yes-mids 0.575 / 0.435 / 0.295) settle via CF Benchmarks BRTI at 2026-12-18T22:00:00Z with a 60 s averaging window, while Polymarket's Dec 19 contracts (strikes 42000 / 44000 / 46000, yes-mids 0.895 / 0.585 / 0.145) settle on Binance BTC/USDT single prints at 2026-12-19T17:00:00Z — a 19.00 h gap. The 1024ex all-time-high contract (28357) has a yes-mid of only 0.002 and thin book depth. The decision deadline is 2026-12-18T21:00:00Z and overall evidence is marked sufficient.",
+  "what_changed": null
+ },
+ "output_tokens": 730,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:36:24.792844+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}

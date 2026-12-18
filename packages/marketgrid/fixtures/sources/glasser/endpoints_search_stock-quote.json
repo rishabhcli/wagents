@@ -3,10 +3,10 @@
  "source": "glasser",
  "resource": "endpoints:search:stock-quote",
  "endpoint": "POST https://api.glasser.ai/v1/endpoints/search {\"limit\":8,\"query\":\"stock quote\",\"use_case\":\"real-time stock quote for a US equity ticker\"}",
- "captured_at": "2026-12-18T10:07:05.439820Z",
+ "captured_at": "2026-12-18T10:34:04.917773Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "ff7bcf72a86740f3f21c3253cb783c60c1fed2acae67e290a0f3f55f88058409",
+ "content_sha256": "d740c13443e953a6ef0e901b078cc654efdd1e84b79852c6569c431fce9c3bcb",
  "data": {
   "data": [
    {
@@ -278,8 +278,8 @@
   ],
   "next_cursor": "OHwyMDFlMTE4NTQ2NTJhOGY4",
   "total": 25,
-  "task_id": "tsk_cc19ca076d216bce",
-  "task_url": "https://app.glasser.ai/runs/tasks/tsk_cc19ca076d216bce"
+  "task_id": "tsk_c846f3b8988f2121",
+  "task_url": "https://app.glasser.ai/runs/tasks/tsk_c846f3b8988f2121"
  },
  "notes": []
 }

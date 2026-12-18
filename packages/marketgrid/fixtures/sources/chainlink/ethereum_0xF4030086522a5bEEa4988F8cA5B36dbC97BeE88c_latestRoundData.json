@@ -3,7 +3,7 @@
  "source": "chainlink",
  "resource": "ethereum:0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c:latestRoundData",
  "endpoint": "POST https://ethereum-rpc.publicnode.com {\"id\":1,\"jsonrpc\":\"2.0\",\"method\":\"eth_call\",\"params\":[{\"data\":\"0xfeaf968c\",\"to\":\"0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c\"},\"latest\"]}",
- "captured_at": "2026-12-18T10:07:05.642572Z",
+ "captured_at": "2026-12-18T10:34:04.496601Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
  "content_sha256": "41abb014240538626988f6ecc8db8d52d973470af51c4b2a7fa8bdaf1cbc9003",

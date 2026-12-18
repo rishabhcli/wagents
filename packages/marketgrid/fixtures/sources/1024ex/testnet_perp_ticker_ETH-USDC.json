@@ -3,19 +3,19 @@
  "source": "1024ex",
  "resource": "testnet:perp:ticker:ETH-USDC",
  "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
- "captured_at": "2026-12-18T10:07:05.410867Z",
+ "captured_at": "2026-12-18T10:34:04.399250Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "b581cf77f2dd3c81dc9ba2f0ea1f4850c5d29b4a4248f3e26f52cfd552b7b935",
+ "content_sha256": "ee76d871b7003bdebf810c86adfecd4b619e96e0f1eafb4c5100e72cc60ea544",
  "data": {
   "success": true,
   "data": {
    "market": "ETH-USDC",
    "lastPrice": "1429.83",
-   "markPrice": "1423.515",
-   "indexPrice": "1423.515",
-   "bid": "1422.9",
-   "ask": "1423.56",
+   "markPrice": "1425.195",
+   "indexPrice": "1425.195",
+   "bid": "1424.87",
+   "ask": "1425.49",
    "high24h": "1430.65",
    "low24h": "1429.83",
    "volume24h": "0.02",
@@ -27,8 +27,8 @@
    "priceChangePercent24h": "-0.06"
   },
   "meta": {
-   "requestId": "req_c62d6f8d751c40ceb1d73df13697b155",
-   "timestamp": 1797588425361
+   "requestId": "req_360f92cb1e73498995ddd0deb7386b62",
+   "timestamp": 1797590044351
   }
  },
  "notes": []

@@ -3,18 +3,18 @@
  "source": "okx",
  "resource": "mark:BTC-USDT-SWAP",
  "endpoint": "https://www.okx.com/api/v5/public/mark-price?instType=SWAP&instId=BTC-USDT-SWAP",
- "captured_at": "2026-12-18T10:07:05.409155Z",
+ "captured_at": "2026-12-18T10:34:04.422976Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "84eff182970f99dd8df1eba70d010330c3b6c24b54069dcf94e2c895b025d402",
+ "content_sha256": "9a21341afad8a22e4086598b05904c84af09b0007794e6866e074d784c2c76fe",
  "data": {
   "code": "0",
   "data": [
    {
     "instId": "BTC-USDT-SWAP",
     "instType": "SWAP",
-    "markPx": "44244.6",
-    "ts": "1797588425340"
+    "markPx": "44257.6",
+    "ts": "1797590044357"
    }
   ],
   "msg": ""

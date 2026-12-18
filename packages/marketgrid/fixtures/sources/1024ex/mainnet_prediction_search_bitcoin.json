@@ -3,10 +3,10 @@
  "source": "1024ex",
  "resource": "mainnet:prediction:search:bitcoin",
  "endpoint": "https://api-mainnet.1024ex.com/api/v1/prediction/search?q=Bitcoin&limit=50",
- "captured_at": "2026-12-18T10:07:07.117514Z",
+ "captured_at": "2026-12-18T10:34:05.893348Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "9a859c1930c5bf3579c8c2552238c42dcf9e3f3a6f2446c36a5dd16201414b91",
+ "content_sha256": "1e2e8fbadb270d31c22dd3f8ad65b833737abf2dd86cfd06335ef362a177662d",
  "data": {
   "success": true,
   "data": [
@@ -57,7 +57,7 @@
      "uma_stage": "disputed"
     },
     "createdAt": "2026-10-10T04:34:48.560574Z",
-    "updatedAt": "2026-12-18T10:06:59.943827Z",
+    "updatedAt": "2026-12-18T10:34:01.785534Z",
     "oracleConfigCid": null,
     "oracleConfigHash": null,
     "configFrozenAt": null,
@@ -137,7 +137,7 @@
      "listerRunId": 752
     },
     "createdAt": "2026-11-09T10:35:36.130349Z",
-    "updatedAt": "2026-12-18T10:07:00.803955Z",
+    "updatedAt": "2026-12-18T10:34:00.194101Z",
     "oracleConfigCid": null,
     "oracleConfigHash": null,
     "configFrozenAt": null,
@@ -218,7 +218,7 @@
      "listerRunId": 74
     },
     "createdAt": "2026-10-13T02:13:23.117703Z",
-    "updatedAt": "2026-12-18T10:07:00.386179Z",
+    "updatedAt": "2026-12-18T10:34:00.048384Z",
     "oracleConfigCid": null,
     "oracleConfigHash": null,
     "configFrozenAt": null,
@@ -298,7 +298,7 @@
      "listerRunId": 773
     },
     "createdAt": "2026-11-14T02:09:38.475347Z",
-    "updatedAt": "2026-12-18T10:07:00.887595Z",
+    "updatedAt": "2026-12-18T10:34:00.232051Z",
     "oracleConfigCid": null,
     "oracleConfigHash": null,
     "configFrozenAt": null,
@@ -333,8 +333,8 @@
    }
   ],
   "meta": {
-   "requestId": "req_d67fff3db67343b98f44f0a84f6b0111",
-   "timestamp": 1797588427030
+   "requestId": "req_f07fc122db6e4401a36f5d6ade6a592a",
+   "timestamp": 1797590045786
   }
  },
  "notes": []

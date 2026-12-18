@@ -3,25 +3,25 @@
  "source": "1024ex",
  "resource": "mainnet:perp:funding:BTC-USDC",
  "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/BTC-USDC/funding-rate",
- "captured_at": "2026-12-18T10:07:05.660473Z",
+ "captured_at": "2026-12-18T10:34:04.543793Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "9962ee6c29a9681375ffb7b0fc1c44248ff43b166f63ab36c67bb4be9c70d44d",
+ "content_sha256": "651e1725113e08bcd4e2f2f7e29ad447af8675cd8db377979ec55135298a116c",
  "data": {
   "success": true,
   "data": {
    "market": "BTC-USDC",
    "fundingRate": "0.00005",
    "fundingRateDaily": "0.00015",
-   "markPrice": "44261.15",
-   "indexPrice": "44261.15",
+   "markPrice": "44277.85",
+   "indexPrice": "44277.85",
    "nextFundingTime": 1797609600000,
-   "timeUntilFunding": 21174499,
+   "timeUntilFunding": 19555501,
    "source": "live"
   },
   "meta": {
-   "requestId": "req_2c7224f3bd704afa81fa36059b23c0bd",
-   "timestamp": 1797588425501
+   "requestId": "req_fa9006194972482db4793d21609f27e8",
+   "timestamp": 1797590044499
   }
  },
  "notes": []

@@ -1,0 +1,50 @@
+{
+ "input_sha256": "f41a817be79a7772e49b372d0caf3bc4cb9383e26635d0be5ff14ef307d02ac5",
+ "input_tokens": 2241,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "assets": [
+   "BTC"
+  ],
+  "comparison": "cross_venue",
+  "deadline_phrase": "2026-12-19T16:00:00Z",
+  "decision_deadline_iso": "2026-12-19T16:00:00Z",
+  "fields": [
+   "odds",
+   "price",
+   "settlement_rules"
+  ],
+  "instruments": [
+   {
+    "asset": "BTC",
+    "kind": "event_contract",
+    "network": null,
+    "phrase": "Kalshi Bitcoin finishing above $45,000",
+    "venue": "kalshi"
+   },
+   {
+    "asset": "BTC",
+    "kind": "event_contract",
+    "network": null,
+    "phrase": "Polymarket Bitcoin finishing above $45,000",
+    "venue": "polymarket"
+   }
+  ],
+  "notes": "User asks to compare Kalshi vs Polymarket event contracts on BTC finishing above $45k, specifically requesting settlement source, time, and averaging rule comparison. The stated deadline is taken directly from the input.",
+  "strike_hints": [
+   45000.0
+  ],
+  "unsupported": [],
+  "venues": [
+   "kalshi",
+   "polymarket"
+  ],
+  "window_hours": null
+ },
+ "output_tokens": 218,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:32:39.710764+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.parse_request"
+}

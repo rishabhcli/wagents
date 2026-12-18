@@ -1,0 +1,22 @@
+{
+ "input_sha256": "585f243c0c94f35e395244fb9c705ba20477202fdf1b33079948d70581ee99f2",
+ "input_tokens": 3076,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "The 1024ex index is self-referential—its sole component is '1024_internal'—so it is not an external reference price.",
+   "Only one independent mainnet price venue (1024ex) contributes to consensus; riverbit data is testnet-only and marked non-comparable.",
+   "The Glasser equity reference is from a closed session, so the 159.3 bps gap to the perp consensus may reflect post-close moves rather than a true mispricing.",
+   "Riverbit testnet mark is -26.8 bps from its own oracle, and its perp funding rate (-210.193% APR) diverges drastically from the 1024ex mainnet rate (5.475% APR)."
+  ],
+  "headline": "NVDA perps cluster near 135.61 but equity reference is stale and index is self-referential",
+  "summary": "As of 2026-12-18T10:34:19Z, the mainnet consensus NVDA perp price is 135.61. The 1024ex mainnet mark and index both sit at 135.61 with zero basis to consensus, while the riverbit testnet mark is 135.835 (+16.6 bps from consensus) and its oracle is 136.2 (+43.5 bps). The last equity price from Glasser is 137.770004, but the US equity session was closed at snapshot time, putting it 159.3 bps above the perp consensus. Funding on 1024ex mainnet is 5.475% APR, whereas riverbit testnet shows a sharply negative rate of -210.193% APR. Evidence is flagged as sufficient, but several weaknesses are noted.",
+  "what_changed": null
+ },
+ "output_tokens": 399,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:35:20.180700+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}

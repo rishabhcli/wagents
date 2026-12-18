@@ -3,25 +3,25 @@
  "source": "1024ex",
  "resource": "mainnet:perp:funding:ETH-USDC",
  "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/funding-rate",
- "captured_at": "2026-12-18T10:07:05.650823Z",
+ "captured_at": "2026-12-18T10:34:04.543331Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "7e6b1c181d5bcbf776f875ac8e64fd2d724c2c24180a1f2abc5a993f6edf86d1",
+ "content_sha256": "763c9eee23f90fe2c179ca8d2f64ad3a4ba9dbf5dcc658cee74da3cc9ee49a4f",
  "data": {
   "success": true,
   "data": {
    "market": "ETH-USDC",
    "fundingRate": "0.00005",
    "fundingRateDaily": "0.00015",
-   "markPrice": "1423.515",
-   "indexPrice": "1423.515",
+   "markPrice": "1425.195",
+   "indexPrice": "1425.195",
    "nextFundingTime": 1797609600000,
-   "timeUntilFunding": 21174534,
+   "timeUntilFunding": 19555502,
    "source": "live"
   },
   "meta": {
-   "requestId": "req_162c721996a74edab684dd2f70715fbf",
-   "timestamp": 1797588425466
+   "requestId": "req_c7e981fa95de427db9f251c94bba131b",
+   "timestamp": 1797590044498
   }
  },
  "notes": []
