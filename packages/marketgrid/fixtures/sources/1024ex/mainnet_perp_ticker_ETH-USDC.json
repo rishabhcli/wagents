@@ -1,0 +1,35 @@
+{
+ "fixture_version": 1,
+ "source": "1024ex",
+ "resource": "mainnet:perp:ticker:ETH-USDC",
+ "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
+ "captured_at": "2026-12-18T10:07:05.350083Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "d379a7ca3851e0d449b9248cc2a93138e4152b4a627de7a58bf3d979a2d787e9",
+ "data": {
+  "success": true,
+  "data": {
+   "market": "ETH-USDC",
+   "lastPrice": "1427.6",
+   "markPrice": "1423.515",
+   "indexPrice": "1423.515",
+   "bid": "1422.8",
+   "ask": "1423.4",
+   "high24h": "1497.3",
+   "low24h": "1414.8",
+   "volume24h": "10.1446",
+   "turnover24h": "14733.805429",
+   "openInterest": "5.2685",
+   "fundingRate": "0.00005000",
+   "nextFundingTime": 1797609600000,
+   "priceChange24h": "12.8",
+   "priceChangePercent24h": "0.90"
+  },
+  "meta": {
+   "requestId": "req_6970b00ea0bc4bb0bc28c170ec8637dc",
+   "timestamp": 1797588425304
+  }
+ },
+ "notes": []
+}

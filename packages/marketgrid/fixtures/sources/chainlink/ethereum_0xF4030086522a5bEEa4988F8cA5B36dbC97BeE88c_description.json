@@ -1,0 +1,16 @@
+{
+ "fixture_version": 1,
+ "source": "chainlink",
+ "resource": "ethereum:0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c:description",
+ "endpoint": "POST https://ethereum-rpc.publicnode.com {\"id\":1,\"jsonrpc\":\"2.0\",\"method\":\"eth_call\",\"params\":[{\"data\":\"0x7284e416\",\"to\":\"0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c\"},\"latest\"]}",
+ "captured_at": "2026-12-18T10:07:05.229169Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "55644fca3c698a9aee1e497d8b7e4334c8719e662ac2f59851d9d76021b080be",
+ "data": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000009425443202f205553440000000000000000000000000000000000000000000000"
+ },
+ "notes": []
+}

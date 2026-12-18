@@ -1,0 +1,35 @@
+{
+ "fixture_version": 1,
+ "source": "okx",
+ "resource": "ticker:BTC-USDT-SWAP",
+ "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT-SWAP",
+ "captured_at": "2026-12-18T10:07:05.260165Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "77da8bb9deeae6111cffeaae83cfb90df52d0517005529fed51a7b430054621f",
+ "data": {
+  "code": "0",
+  "data": [
+   {
+    "instType": "SWAP",
+    "instId": "BTC-USDT-SWAP",
+    "last": "44244",
+    "lastSz": "0.15",
+    "askPx": "44244",
+    "askSz": "420.75",
+    "bidPx": "44243.9",
+    "bidSz": "791.77",
+    "open24h": "45083.7",
+    "high24h": "46484.8",
+    "low24h": "44165.4",
+    "volCcy24h": "187406.1411",
+    "vol24h": "18740614.11",
+    "ts": "1797588424866",
+    "sodUtc0": "44818.4",
+    "sodUtc8": "45514.7"
+   }
+  ],
+  "msg": ""
+ },
+ "notes": []
+}

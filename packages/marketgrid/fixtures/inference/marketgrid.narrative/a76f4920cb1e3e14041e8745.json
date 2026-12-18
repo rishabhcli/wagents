@@ -1,0 +1,22 @@
+{
+ "input_sha256": "a76f4920cb1e3e14041e874531f814c212807bc4556d88bd1c4bb4c860fa546b",
+ "input_tokens": 3482,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "ETH funding rates carry opposite signs on mainnet (1024ex at 5.475% APR vs OKX at -4.709% APR), flagged as a funding_divergence anomaly.",
+   "1024ex index for ETH-USDC on both mainnet and testnet is self-referential, using only a single internal component ('1024_internal') rather than external reference prices.",
+   "All testnet entries (Riverbit, 1024ex) are non_comparable and should not be used as mainnet evidence.",
+   "Binance Futures data is listed as unavailable, limiting the mainnet funding comparison."
+  ],
+  "headline": "ETH funding diverges across mainnet venues; testnet feeds are not usable as evidence",
+  "summary": "As of 2026-12-18T10:07:35Z, the ETH price consensus across mainnet venues sits at 1423.45 USD with a dispersion of 7.06 bps. Annualised funding rates on mainnet perps split in opposite directions: 1024ex reports 5.475% APR while OKX reports -4.709% APR, triggering a funding_divergence anomaly. Testnet feeds from Riverbit (10.95% APR) and 1024ex (5.475% APR) are flagged as non_comparable and cannot serve as mainnet evidence. The Chainlink oracle price of 1422.76 is 708 seconds old with a deviation of -4.8 bps from consensus. Evidence is marked as sufficient despite the Binance Futures feed being unavailable.",
+  "what_changed": null
+ },
+ "output_tokens": 372,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:25:51.203723+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}

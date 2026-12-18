@@ -1,0 +1,31 @@
+{
+ "input_sha256": "6f86d1eb1dde0fe87476c63c8deb3e123d8bc32bd002d4e32724537f990f8083",
+ "input_tokens": 1769,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "matches": [
+   {
+    "candidate_id": "testnet:990276060",
+    "reason": "This contract covers BTC price direction in a 5-minute window on December 18 (5:05AM-5:10AM ET), which is about BTC price movement today but not about closing above 45k or funding rates.",
+    "relevance": "related"
+   },
+   {
+    "candidate_id": "testnet:990276061",
+    "reason": "This contract covers BTC price direction in the next 5-minute window on December 18 (5:10AM-5:15AM ET), also about BTC price movement today but not about closing above 45k or funding rates.",
+    "relevance": "related"
+   }
+  ],
+  "unmatched_needs": [
+   "No candidate contract addresses BTC closing above 45k today (Kalshi-style contract not available among candidates)",
+   "No candidate provides real-time BTC price data on Riverbit or Binance — these are exchange price feeds, not event contracts",
+   "No candidate addresses BTC funding rates on any venue",
+   "No candidate covers a full-day BTC price outcome by the 4pm ET decision deadline; available contracts only cover narrow 5-minute windows in early morning"
+  ]
+ },
+ "output_tokens": 258,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:07:12.804829+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.match_contracts"
+}

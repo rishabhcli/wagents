@@ -1,0 +1,17 @@
+{
+ "fixture_version": 1,
+ "source": "binance",
+ "resource": "spot:bookTicker:BTCUSDT",
+ "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+ "captured_at": "2026-12-18T08:07:05.801043+00:00",
+ "capture_method": "synthetic",
+ "synthetic_reason": "scenario 'stale-binance': a real Binance recording re-dated two hours earlier to demonstrate stale-feed handling; it is not an observation of the market at that time",
+ "data": {
+  "symbol": "BTCUSDT",
+  "bidPrice": "44266.37000000",
+  "bidQty": "6.89612000",
+  "askPrice": "44266.38000000",
+  "askQty": "0.80626000"
+ },
+ "notes": []
+}

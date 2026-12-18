@@ -1,0 +1,22 @@
+{
+ "input_sha256": "c75d9286ca30069e6983e1aef911f06a15fa70d45df60159ee79e71f5b5ca1ac",
+ "input_tokens": 6978,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "Settlement terms diverge materially: CF Benchmarks BRTI 60s TWAP at 2026-12-18T22:00:00Z (Kalshi) vs Binance BTC/USDT single-print candle close at 2026-12-19T17:00:00Z (Polymarket), with a 19.00 h observation time gap and a 999.99 strike difference.",
+   "Chainlink oracle deviates -20.46 bps from mainnet consensus (44170.58 vs 44261.15); 1024ex index is self-referential with a single internal component, not an external reference price.",
+   "Polymarket contracts 7775524 and 7775526 have stale gamma/liquidity data (worst 429s vs 120s tolerance), though yes_ask/yes_bid quotes are fresh; Polymarket 7775526 sell-side book is thin (only 1702.27 USD visible).",
+   "1024ex testnet event contract books are thin—contract 990276060 buy side has only 821.34 USD and sell side 1925.02 USD; testnet prices are flagged non_comparable with mainnet."
+  ],
+  "headline": "Kalshi and Polymarket BTC $45K+ bets differ in settlement source, time, averaging, and strike",
+  "summary": "As of 2026-12-18T10:07:35Z, BTC consensus price is 44261.15 USD with cross-venue dispersion of 21.64 bps. Kalshi contract KXBTCD-26DEC1817-T44999.99 (strike 44999.99, settlement via CF Benchmarks BRTI at 2026-12-18T22:00:00Z, 60s averaging) shows a yes_mid of 0.275. Polymarket contract 7775524 (strike 44000.0, settlement via Binance BTC/USDT at 2026-12-19T17:00:00Z, single prints) shows a yes_mid of 0.585. These are not the same bet: settlement sources differ (CF Benchmarks BRTI vs Binance BTC/USDT), observation times differ by 19.00 hours, averaging windows differ (60s vs single prints), and strikes differ by 999.99. The system verdict is 'related_with_differences,' and evidence is flagged as sufficient.",
+  "what_changed": null
+ },
+ "output_tokens": 575,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:23:02.294653+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}

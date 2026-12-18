@@ -33,8 +33,10 @@ from marketgrid.prompts import (
 )
 from marketgrid.registry import (
     ASSETS,
+    VenueSymbol,
     assets_in_text,
     canonical_asset,
+    event_id,
     parse_explicit_symbol,
     venues_in_text,
 )
@@ -265,7 +267,15 @@ class Pipeline:
             hints.append(h.phrase)
             if h.asset and canonical_asset(h.asset) and canonical_asset(h.asset) not in assets:
                 assets.append(canonical_asset(h.asset))  # type: ignore[arg-type]
-        unsupported.extend(out.unsupported)
+        for item in out.unsupported:
+            if _FEED_QUALITY.search(item) and not _ADVICE.search(item):
+                # Feed trust is exactly what the snapshot measures; the model sometimes files it as out of scope.
+                notes.append(
+                    f"'{item.split(' — ')[0].strip()}' is answered by per-value confidence, stale/conflict/"
+                    "non-comparable flags and the evidence verdict"
+                )
+            else:
+                unsupported.append(item)
 
     # =========================================================================================
     # data collection
@@ -342,9 +352,7 @@ class Pipeline:
             if v is Venue.AGENTVERSE:
                 jobs.append((f"agentverse {s}", partial(other.agentverse_insights, self.col, s, why)))
             elif asset is None:
-                self.ctx.notice(
-                    "warning", "unresolved_instrument", f"instruments[{i}] symbol '{s}' maps to no known asset"
-                )
+                self._unresolved(v, s, kind, None, why, f"symbol '{s}' maps to no known asset")
             elif v is Venue.RIVERBIT:
                 jobs.append((f"riverbit {asset}", partial(perps.riverbit_perp, self.col, asset, pf, why)))
             elif v is Venue.EX1024:
@@ -405,7 +413,7 @@ class Pipeline:
                             (f"kalshi {s}", partial(ev.collect_kalshi, self.col, cand, why, "explicit_request"))
                         )
                     else:
-                        self.ctx.notice("warning", "unresolved_instrument", f"Kalshi market {s} could not be fetched")
+                        self._unresolved(spec.venue, s, kind, asset, why, f"Kalshi market {s} could not be fetched")
                 else:
                     cands = ev.kalshi_series_candidates(self.col, s.upper())
                     expiry = ev.choose_expiry(cands, deadline, self.as_of)
@@ -421,7 +429,7 @@ class Pipeline:
                 cands = ev.polymarket_event_candidates(self.col, s, asset) if not s.isdigit() else []
                 chosen = ev.nearest_strikes(cands, anchor(asset), n)
                 if not chosen:
-                    self.ctx.notice("warning", "unresolved_instrument", f"Polymarket event '{s}' has no open markets")
+                    self._unresolved(spec.venue, s, kind, asset, why, f"Polymarket event '{s}' has no open markets")
                 jobs.extend(
                     (
                         f"polymarket {c.contract_id}",
@@ -538,8 +546,11 @@ class Pipeline:
             return  # explicit addresses were fetched with the reference jobs
         text = self.req.question or " ".join(intent.assets) or "market data"
         terms = " ".join(a for a in intent.assets) or "crypto"
-        agents = other.agentverse_search(self.col, f"{terms} price data", limit=5)
+        listing, agents = other.agentverse_search(self.col, f"{terms} price data", limit=5)
         ranked = sorted(agents, key=lambda a: (-(a.get("total_interactions") or 0), a.get("address", "")))[:3]
+        for a in ranked:
+            if a.get("address"):
+                other.agentverse_listing(self.col, listing, a, f"agent search '{terms} price data'")
         jobs: list[tuple[str, Callable[[], None]]] = [
             (
                 f"agentverse {a.get('address')}",
@@ -557,6 +568,15 @@ class Pipeline:
         if not ranked:
             self.ctx.notice("info", "no_agents_found", f"Agentverse search for '{text[:60]}' returned no agents")
         self._parallel(jobs)
+
+    def _unresolved(
+        self, venue: Venue, symbol: str, kind: InstrumentKind, asset: str | None, why: str, reason: str
+    ) -> None:
+        """Record an explicitly requested instrument that could not be resolved, so it is listed, not dropped."""
+        ident = event_id(venue, symbol) if kind is InstrumentKind.EVENT_CONTRACT else f"{venue.value}:{symbol}"
+        sym = VenueSymbol(venue, kind, None, symbol, asset, None, ident)
+        self.col.register(sym, status="unavailable", resolution="explicit_request", requested_by=why, note=reason)
+        self.ctx.notice("warning", "unresolved_instrument", f"{why}: {reason}", related=[ident])
 
     # -- settlement ----------------------------------------------------------------------------
     def _settlement(self) -> list[SettlementTerms]:
@@ -587,9 +607,11 @@ class Pipeline:
                 ext = extraction
                 if ext is not None and c is not reps[key]:
                     # Sibling contract in the same event: rules differ only by strike, which comes from venue fields.
+                    # The payout sentence and strike passages name the representative's strike, so they are
+                    # dropped and the sibling's condition is assembled from its own venue fields.
                     ext = ext.model_copy(
                         update={
-                            "quotes": [q for q in ext.quotes if q.field != "strike"],
+                            "quotes": [q for q in ext.quotes if q.field not in ("strike", "outcome_condition")],
                             "strike": None,
                             "strike_upper": None,
                         }
@@ -747,13 +769,46 @@ class Pipeline:
                             "network": e.network.value if e.network else None,
                             "field": e.field,
                             "value": rnd(e.value, 6),
+                            **(
+                                {"apr_pct": rnd(e.value * 100, 3)}
+                                if g.units == "fraction per year" and e.value is not None
+                                else {}
+                            ),
                             "deviation_bps": rnd(e.deviation_bps, 1),
                             "status": e.status,
                         }
                         for e in g.entries
                     ],
+                    **(
+                        {"consensus_apr_pct": rnd(g.consensus * 100, 3)}
+                        if g.units == "fraction per year" and g.consensus is not None
+                        else {}
+                    ),
                 }
                 for g in a.comparisons
+            ],
+            "agents": [
+                {
+                    "agent": inst.title,
+                    "address": inst.venue_symbol,
+                    "metrics": {
+                        o.field: rnd(o.value, 4)
+                        for o in sorted(self.col.observations.values(), key=lambda o: o.field)
+                        if o.instrument_id == inst.id and o.value is not None
+                    },
+                    "derived": {
+                        d.name: rnd(d.value, 4)
+                        for d in a.derived
+                        if inst.id in d.instrument_ids and d.value is not None
+                    },
+                    "listing": {
+                        k: v
+                        for k, v in (self.col.extras.get("agent_listing", {}).get(inst.id) or {}).items()
+                        if k in ("status", "unresponsive", "last_updated")
+                    },
+                }
+                for inst in sorted(self.col.instruments.values(), key=lambda i: i.id)
+                if inst.kind is InstrumentKind.AGENT and inst.status == "resolved"
             ],
             "metrics": [{"id": d.id, "name": d.name, "value": rnd(d.value, 6), "units": d.units} for d in key_metrics],
             "flags": [
@@ -817,6 +872,11 @@ class Pipeline:
             numbers,
         )
         self.col.extras["narrative_parts"] = grounded.output
+        out = grounded.output
+        if out is not None and grounded.narrative.text is not None:
+            # Grounding ran on masked text (venue names such as 1024EX contain digits); release the real text.
+            real = "\n\n".join(t for t in (out.headline, out.summary, out.what_changed, *out.caveats) if t)
+            return grounded.narrative.model_copy(update={"text": real})
         return grounded.narrative
 
     def _assemble(
@@ -908,6 +968,10 @@ class Pipeline:
         )
 
 
+_FEED_QUALITY = re.compile(
+    r"\b(trust\w*|reliab\w*|usable as evidence|credib\w*|which feeds?|data quality|accura\w*)\b", re.I
+)
+_ADVICE = re.compile(r"\b(should i|buy|sell|long|short|advice|recommend\w*)\b", re.I)
 _NAME_WITH_DIGITS = re.compile(r"(?i)\b1024\s*ex\b")
 _STRIKE_RE = re.compile(
     r"(?i)(?:above|below|over|under|strike|at|>|<|>=|<=)\s*\$?\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(k|m)?\b"
@@ -927,9 +991,15 @@ def strike_hints_from_text(text: str) -> list[float]:
     return out
 
 
+_ZULU_TIME = re.compile(r"\b(\d{1,2}:\d{2}(?::\d{2})?)Z\b")
+
+
 def mask_names(text: str | None) -> str | None:
-    """Hide venue names that contain digits (1024EX) from the number-grounding check."""
-    return _NAME_WITH_DIGITS.sub("EXVENUE", text) if text else text
+    """Prepare prose for the number-grounding check: hide venue names that contain digits (1024EX) and spell
+    clock times written as HH:MMZ as 'HH:MM UTC', which the shared grounding treats as a time, not a number."""
+    if not text:
+        return text
+    return _ZULU_TIME.sub(r"\1 UTC", _NAME_WITH_DIGITS.sub("EXVENUE", text))
 
 
 def embedded_numbers(obj: Any) -> list[float]:

@@ -1,0 +1,94 @@
+{
+ "fixture_version": 1,
+ "source": "1024ex",
+ "resource": "mainnet:prediction:orderbook:28357:0",
+ "endpoint": "https://api-mainnet.1024ex.com/api/v1/prediction/markets/28357/orderbook?outcomeIndex=0",
+ "captured_at": "2026-12-18T10:07:07.115982Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "7613db09f6d04eb16cbcccdd0002778ce46949fcde719ce5ae9221ca54d44db0",
+ "data": {
+  "success": true,
+  "data": {
+   "marketId": "28357",
+   "marketType": "BINARY",
+   "outcomeIndex": 0,
+   "bids": [
+    {
+     "price": 0.002,
+     "shares": 6513.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.001,
+     "shares": 205535.0,
+     "orderCount": 1
+    }
+   ],
+   "asks": [
+    {
+     "price": 0.004,
+     "shares": 13787.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.005,
+     "shares": 7868.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.006,
+     "shares": 6569.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.007,
+     "shares": 7356.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.008,
+     "shares": 7832.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.009,
+     "shares": 6907.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.01,
+     "shares": 7978.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.011,
+     "shares": 8170.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.012,
+     "shares": 7856.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.013,
+     "shares": 6400.0,
+     "orderCount": 1
+    },
+    {
+     "price": 0.014,
+     "shares": 7023.0,
+     "orderCount": 1
+    }
+   ],
+   "lastUpdated": "2026-12-18T10:07:07.006297086Z",
+   "dustLevelNotionalE6": 10000000
+  },
+  "meta": {
+   "requestId": "req_b1e2765072a148a09d80cf4e12970d8f",
+   "timestamp": 1797588427006
+  }
+ },
+ "notes": []
+}

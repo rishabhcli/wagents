@@ -1,0 +1,285 @@
+{
+ "fixture_version": 1,
+ "source": "glasser",
+ "resource": "endpoints:search:stock-quote",
+ "endpoint": "POST https://api.glasser.ai/v1/endpoints/search {\"limit\":8,\"query\":\"stock quote\",\"use_case\":\"real-time stock quote for a US equity ticker\"}",
+ "captured_at": "2026-12-18T10:07:05.439820Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "ff7bcf72a86740f3f21c3253cb783c60c1fed2acae67e290a0f3f55f88058409",
+ "data": {
+  "data": [
+   {
+    "provider": "anyapi",
+    "provider_label": "AnyAPI",
+    "endpoint": "/google_finance.quote",
+    "endpoint_version": 1,
+    "name": "Google Finance Quote",
+    "description": "Quote for a stock, index, ETF, mutual fund or currency pair from Google Finance: name, last price, day change and percent change, quote currency, exchange and market state, open, day high and low, previous close, volume, market cap and the 52-week range.",
+    "tags": [
+     "finance",
+     "google finance"
+    ],
+    "price": {
+     "rule": {
+      "type": "metered",
+      "base_usd": "0.00126",
+      "cap_usd": "0.00126",
+      "base_kind": "starting"
+     },
+     "display": {
+      "amount_usd": "0.00126",
+      "unit": "call starting price, metered by Provider usage",
+      "cap_usd": "0.00126"
+     },
+     "charges": {
+      "NO_RESULT": "0.00",
+      "PROVIDER_ERROR": "0.00",
+      "TIMED_OUT": "0.00",
+      "INTERNAL": "0.00"
+     }
+    },
+    "run_mode": "sync",
+    "timeout_ms": 70000,
+    "score": 0.699
+   },
+   {
+    "provider": "anyapi",
+    "provider_label": "AnyAPI",
+    "endpoint": "/yahoo_finance.quote",
+    "endpoint_version": 1,
+    "name": "Yahoo Finance Quote",
+    "description": "Look up a stock or ETF by ticker symbol and get its Yahoo Finance quote (price, market cap, volume, and key stats) as normalized JSON.",
+    "tags": [
+     "finance",
+     "yahoo finance"
+    ],
+    "price": {
+     "rule": {
+      "type": "metered",
+      "base_usd": "0.00114",
+      "cap_usd": "0.00114",
+      "base_kind": "starting"
+     },
+     "display": {
+      "amount_usd": "0.00114",
+      "unit": "call starting price, metered by Provider usage",
+      "cap_usd": "0.00114"
+     },
+     "charges": {
+      "NO_RESULT": "0.00",
+      "PROVIDER_ERROR": "0.00",
+      "TIMED_OUT": "0.00",
+      "INTERNAL": "0.00"
+     }
+    },
+    "run_mode": "sync",
+    "timeout_ms": 40000,
+    "score": 0.7081
+   },
+   {
+    "provider": "financialdatasets",
+    "provider_label": "Financial Datasets",
+    "endpoint": "/prices/snapshot",
+    "endpoint_version": 1,
+    "name": "Get the Latest Stock Price of a Ticker (Financial Datasets)",
+    "description": "Get the latest price snapshot of one stock by its ticker (required): the last traded price, the day's change in amount and percent, and the time of the last trade. One record per call, for checking what a share of stock trades at now.",
+    "tags": [
+     "share-price",
+     "stock-prices",
+     "latest-price",
+     "market-data"
+    ],
+    "price": {
+     "rule": {
+      "type": "flat",
+      "amount_usd": "0.02"
+     },
+     "display": {
+      "amount_usd": "0.02",
+      "unit": "call"
+     },
+     "charges": {
+      "NO_RESULT": "0.02",
+      "PROVIDER_ERROR": "0.00",
+      "TIMED_OUT": "0.00",
+      "INTERNAL": "0.00"
+     }
+    },
+    "run_mode": "sync",
+    "timeout_ms": 45000,
+    "score": 0.6971
+   },
+   {
+    "provider": "serpapi",
+    "provider_label": "SerpApi",
+    "endpoint": "/search?engine=google_finance",
+    "endpoint_version": 2,
+    "name": "Google Finance Results",
+    "description": "Quote page for a ticker such as GOOGL:NASDAQ on Google Finance via SerpApi: the summary with price, change and market data, the price graph and related news. One request per call; SerpApi counts every completed request, and an empty result set is reported as no result.",
+    "tags": [
+     "google",
+     "finance",
+     "ticker",
+     "quote"
+    ],
+    "price": {
+     "rule": {
+      "type": "flat",
+      "amount_usd": "0.015"
+     },
+     "display": {
+      "amount_usd": "0.015",
+      "unit": "call"
+     },
+     "charges": {
+      "NO_RESULT": "0.015",
+      "PROVIDER_ERROR": "0.00",
+      "TIMED_OUT": "0.00",
+      "INTERNAL": "0.00"
+     }
+    },
+    "run_mode": "sync",
+    "timeout_ms": 40000,
+    "score": 0.6943
+   },
+   {
+    "provider": "dataforseo",
+    "provider_label": "DataForSEO",
+    "endpoint": "/v3/serp/google/finance_ticker_search/live/advanced",
+    "endpoint_version": 6,
+    "name": "Find Which Ticker Symbols a Company Name Resolves To (DataForSEO)",
+    "description": "Search Google Finance by company name and read the symbols it matches: one row per symbol with the name it is displayed under, its price, the change on the day and the direction of the move. A name goes in and priced symbols come out. One request per call, priced by the vendor's own rate card; an empty result set is reported as no result.",
+    "tags": [
+     "serp",
+     "google-finance",
+     "symbol-lookup",
+     "by-company-name"
+    ],
+    "price": {
+     "rule": {
+      "type": "flat",
+      "amount_usd": "0.002"
+     },
+     "display": {
+      "amount_usd": "0.002",
+      "unit": "call"
+     },
+     "charges": {
+      "NO_RESULT": "0.002",
+      "PROVIDER_ERROR": "0.00",
+      "TIMED_OUT": "0.00",
+      "INTERNAL": "0.00"
+     }
+    },
+    "run_mode": "sync",
+    "timeout_ms": 40000,
+    "score": 0.678
+   },
+   {
+    "provider": "dataforseo",
+    "provider_label": "DataForSEO",
+    "endpoint": "/v3/serp/google/finance_quote/live/advanced",
+    "endpoint_version": 7,
+    "name": "Read the Market Instrument Blocks Google Finance Shows Beside a Symbol (DataForSEO)",
+    "description": "Read the market blocks Google Finance renders on the page a ticker symbol leads to: rows of instruments grouped by market, each with its ticker, price and change. It is required to pass a symbol, but what comes back is those blocks rather than a quote for the symbol you passed — the Endpoint that turns a company name into symbols reports a price beside each one. One request per call, priced by the vendor's own rate card; an empty result set is reported as no result.",
+    "tags": [
+     "serp",
+     "google-finance",
+     "security-page",
+     "by-ticker-symbol"
+    ],
+    "price": {
+     "rule": {
+      "type": "metered",
+      "base_usd": "0.002",
+      "cap_usd": "0.004"
+     },
+     "display": {
+      "amount_usd": "0.002",
+      "unit": "call at the default size, metered by the provider beyond it",
+      "cap_usd": "0.004"
+     },
+     "charges": {
+      "NO_RESULT": "0.002",
+      "PROVIDER_ERROR": "0.00",
+      "TIMED_OUT": "0.00",
+      "INTERNAL": "0.00"
+     }
+    },
+    "run_mode": "sync",
+    "timeout_ms": 40000,
+    "score": 0.6906
+   },
+   {
+    "provider": "financialdatasets",
+    "provider_label": "Financial Datasets",
+    "endpoint": "/prices/snapshot/market",
+    "endpoint_version": 2,
+    "name": "List Latest Stock Prices for Every Ticker in the Market (Financial Datasets)",
+    "description": "List the latest price snapshot of every covered stock in one response, with no input: about 14,000 tickers, each with its last price and the day's change in amount and percent. The response is large (around 2 MB), so use it to scan or rank all stocks in the market at once.",
+    "tags": [
+     "stock-prices",
+     "market-snapshot",
+     "bulk-data",
+     "market-data"
+    ],
+    "price": {
+     "rule": {
+      "type": "flat",
+      "amount_usd": "0.022"
+     },
+     "display": {
+      "amount_usd": "0.022",
+      "unit": "call"
+     },
+     "charges": {
+      "NO_RESULT": "0.022",
+      "PROVIDER_ERROR": "0.00",
+      "TIMED_OUT": "0.00",
+      "INTERNAL": "0.00"
+     }
+    },
+    "run_mode": "sync",
+    "timeout_ms": 45000,
+    "score": 0.6682
+   },
+   {
+    "provider": "marketbeat",
+    "provider_label": "MarketBeat",
+    "endpoint": "/get_marketrank",
+    "endpoint_version": 1,
+    "name": "MarketBeat MarketRank Score",
+    "description": "Returns the MarketBeat MarketRank score for one stock. You must supply a ticker; the exchange is optional. The result gives the overall percentile and a score with a short detail for each component: Analyst's Opinion, Earnings and Valuation, Short Interest, Dividend, News and Social Media, and Company Ownership.",
+    "tags": [
+     "stocks",
+     "stock-rating",
+     "finance"
+    ],
+    "price": {
+     "rule": {
+      "type": "flat",
+      "amount_usd": "0.01"
+     },
+     "display": {
+      "amount_usd": "0.01",
+      "unit": "call"
+     },
+     "charges": {
+      "NO_RESULT": "0.01",
+      "PROVIDER_ERROR": "0.00",
+      "TIMED_OUT": "0.00",
+      "INTERNAL": "0.00"
+     }
+    },
+    "run_mode": "async",
+    "score": 0.6791
+   }
+  ],
+  "next_cursor": "OHwyMDFlMTE4NTQ2NTJhOGY4",
+  "total": 25,
+  "task_id": "tsk_cc19ca076d216bce",
+  "task_url": "https://app.glasser.ai/runs/tasks/tsk_cc19ca076d216bce"
+ },
+ "notes": []
+}

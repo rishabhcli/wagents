@@ -1,0 +1,22 @@
+{
+ "input_sha256": "79495490972471e9d3ab164abdafc6d71f22b04415ccf49a43e5da4a1dcd05b7",
+ "input_tokens": 8236,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "OKX mark price deviates 195.8 bps from consensus (45,129.49 vs 44,262.78); treat with caution as it is flagged as a conflict.",
+   "Kalshi and Polymarket contracts with similar strikes (~44,000) settle on different sources (CF Benchmarks BRTI vs Binance BTC/USDT), different times (19 hours apart), and different averaging methods (60s window vs single prints) — they are not fungible.",
+   "1024ex index on both mainnet and testnet is self-referential (single internal component), not an external reference price, and its order book is thin (cannot fill a 25,000 USD order on either side).",
+   "Polymarket gamma quotes, last_price, and liquidity fields are stale (worst at 429s vs 120s tolerance), though the yes_bid/yes_ask used for pricing are fresh; Binance futures feed is entirely unavailable."
+  ],
+  "headline": "BTC consensus ~44,262.78 USD; OKX mark price conflicts, event contracts span two settlement regimes",
+  "summary": "As of 2026-12-18T10:07:35Z, the cross-venue BTC price consensus is 44,262.78 USD with a dispersion of 21.64 bps across sources. Mainnet feeds from Chainlink oracle (44,170.5822), 1024ex mark/index (44,261.15), OKX index (44,264.4), and Binance book mid (44,266.375) generally agree, but OKX mark price at 45,129.49 is flagged as a conflict at 195.8 bps deviation. Annualised funding on mainnet is 5.475% APR on 1024ex and 2.933% APR on OKX, with consensus at 4.204% APR. Kalshi contracts (strikes 43,999.99 / 44,499.99 / 44,999.99) settle via CF Benchmarks BRTI at 2026-12-18T22:00:00Z with a 60-second averaging window, while Polymarket contracts (strikes 42,000 / 44,000 / 46,000) settle on a Binance BTC/USDT single candle close at 2026-12-19T17:00:00Z — a 19-hour gap and different data sources. The decision deadline is 2026-12-18T21:00:00Z; evidence is flagged as sufficient, though Binance futures data is unavailable.",
+  "what_changed": null
+ },
+ "output_tokens": 611,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:26:02.827212+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}

@@ -1,0 +1,33 @@
+{
+ "fixture_version": 1,
+ "source": "binance",
+ "resource": "spot:24hr:ETHUSDT",
+ "endpoint": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=ETHUSDT",
+ "captured_at": "2026-12-18T08:07:05.658483+00:00",
+ "capture_method": "synthetic",
+ "synthetic_reason": "scenario 'stale-binance': a real Binance recording re-dated two hours earlier to demonstrate stale-feed handling; it is not an observation of the market at that time",
+ "data": {
+  "symbol": "ETHUSDT",
+  "priceChange": "12.45000000",
+  "priceChangePercent": "0.882",
+  "weightedAvgPrice": "1454.44194206",
+  "prevClosePrice": "1411.01000000",
+  "lastPrice": "1423.47000000",
+  "lastQty": "0.01450000",
+  "bidPrice": "1423.47000000",
+  "bidQty": "41.18070000",
+  "askPrice": "1423.48000000",
+  "askQty": "0.08760000",
+  "openPrice": "1411.02000000",
+  "highPrice": "1508.54000000",
+  "lowPrice": "1410.66000000",
+  "volume": "487642.77090000",
+  "quoteVolume": "709248098.73778000",
+  "openTime": 1797494825007,
+  "closeTime": 1797581225007,
+  "firstId": 4598740506,
+  "lastId": 4601572767,
+  "count": 2832262
+ },
+ "notes": []
+}

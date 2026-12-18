@@ -1,0 +1,61 @@
+{
+ "input_sha256": "7750fa9b266182e4c195731b0862c78e34e458c93a011837625b31d32e8dd184",
+ "input_tokens": 2241,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "assets": [
+   "BTC"
+  ],
+  "comparison": "cross_venue",
+  "deadline_phrase": "before 4pm ET",
+  "decision_deadline_iso": "2026-12-18T21:00:00Z",
+  "fields": [
+   "funding",
+   "price",
+   "odds",
+   "settlement_rules"
+  ],
+  "instruments": [
+   {
+    "asset": "BTC",
+    "kind": "perpetual",
+    "network": null,
+    "phrase": "btc on riverbit",
+    "venue": "riverbit"
+   },
+   {
+    "asset": "BTC",
+    "kind": "perpetual",
+    "network": null,
+    "phrase": "btc on binance",
+    "venue": "binance"
+   },
+   {
+    "asset": "BTC",
+    "kind": "event_contract",
+    "network": null,
+    "phrase": "kalshi odds btc closes above 45k today",
+    "venue": "kalshi"
+   }
+  ],
+  "notes": "User asks for BTC funding comparison across riverbit and binance (cross-venue), plus Kalshi event contract odds for BTC closing above 45k today. Deadline 4pm ET converted to UTC (ET = America/New_York, UTC-5 in December => 21:00 UTC). 'should i long' is trade advice and unsupported.",
+  "strike_hints": [
+   45000.0
+  ],
+  "unsupported": [
+   "should i long? (trade advice)"
+  ],
+  "venues": [
+   "riverbit",
+   "binance",
+   "kalshi"
+  ],
+  "window_hours": null
+ },
+ "output_tokens": 284,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:05:57.604572+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.parse_request"
+}
