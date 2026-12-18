@@ -291,3 +291,25 @@ def test_auth_chain_falls_back_on_credential_errors(tmp_path: Path, monkeypatch:
     assert resp.text == '{"summary":"ok"}'
     assert provider.auth_method == "bearer"
     assert built == ["profile", "bearer"]
+
+
+def test_run_grounded_prunes_invented_sentences_when_correction_fails(tmp_path: Path) -> None:
+    """Regression: keep verified sentences instead of withholding everything for one invented number."""
+    facts = collect_numbers({"prob": 0.42, "price": 97250.5})
+    draft = {"summary": "Implied probability is 42%. BTC trades near $97,250. The distance to strike is 269.60 USD."}
+    engine = _engine(tmp_path, InferenceMode.LIVE, ScriptedProvider({"Story": [draft, draft]}))
+    res = run_grounded(engine, _story_task, lambda s: [s.summary], facts)
+    assert res.narrative.grounding == "verified"
+    assert res.narrative.text == "Implied probability is 42%. BTC trades near $97,250."
+    assert res.output is not None and "269.60" not in res.output.summary
+    assert res.narrative.ungrounded_numbers == ["269.60"]
+    assert "1 sentence(s) removed" in (res.narrative.note or "")
+
+
+def test_run_grounded_withholds_when_most_sentences_are_invented(tmp_path: Path) -> None:
+    facts = collect_numbers({"prob": 0.42})
+    draft = {"summary": "It is 61%. Spot is $99,000. Strike gap is 1,234. Odds are 42%."}
+    engine = _engine(tmp_path, InferenceMode.LIVE, ScriptedProvider({"Story": [draft, draft]}))
+    res = run_grounded(engine, _story_task, lambda s: [s.summary], facts)
+    assert res.narrative.grounding == "withheld"
+    assert res.narrative.text is None and res.output is None
