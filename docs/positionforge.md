@@ -85,6 +85,12 @@ boolean, never the key), so a replay reproduces the original refusal or submissi
   terms with verbatim quotes and writes the explanation. Sizes, prices, fills, fees, P&L and risk
   come from deterministic code; prose numbers are checked against computed facts and withheld if
   they do not match.
+* **Review before execution in chat.** Chat requests run plan-only first (`execution.submit=false`):
+  full orders, sizes, risk and hedge checks, but no fills, no order sent and no ledger written. The
+  review card's approve action re-runs the request with `execution.approved_plan` = the plan's
+  `metadata.input_sha256`; such a request executes only if it is exactly the reviewed plan (same
+  seed, so the same numbers on the same data) and only once (a second run is refused because its
+  ledger exists). The allowed modes are unchanged.
 
 ## Request contract (`positionforge.v1`)
 
@@ -107,6 +113,7 @@ are rejected; every timestamp is ISO-8601 and normalised to UTC.
 | `fixed_positions[]` | null | Evaluate these exact positions (`instrument_id`, `side`, `size`) instead of optimising; breaches are rejected with the largest compliant scale |
 | `scenario_count` | 4000 | Monte Carlo scenarios (500 to 20000) |
 | `as_of`, `rng_seed` | now; derived from the request hash | Analysis clock and simulation seed (both reported) |
+| `pretrade_checks[]` | `[]` | Checks run before the request (`source`, `severity` info/warning/critical, `message`, `instrument_ids`, `reference`), e.g. MarketGrid's feed and settlement check; reported as `pretrade_check` notices and recorded in the ledger; they never change sizes |
 
 Instruments: `riverbit_testnet` (`BTC`), `1024ex_testnet` / `1024ex_mainnet` (perps `BTC-USDC`,
 or a numeric event-market id), `kalshi` (market ticker, e.g. `KXBTCD-26DEC1817-T44499.99`),
@@ -131,7 +138,8 @@ Conflicting limits are invalid (`max_loss_per_position_pct > max_drawdown_pct`,
 | `execution` field | Default | Meaning |
 | --- | --- | --- |
 | `mode` | `paper` | `paper` or `testnet`; anything else is refused |
-| `submit` | true | false = build and validate orders only (`plan_only`) |
+| `submit` | true | false = build and validate orders only (`plan_only`): no fills, nothing sent, no ledger |
+| `approved_plan` | null | Chat review: `input_sha256` of the approved plan-only run; the request executes only if it is that plan, once |
 | `allow_paper_fallback` | false | testnet without credentials: simulate on paper instead of refusing |
 | `order_style`, `limit_offset_bps`, `time_in_force` | `limit`, 10, `IOC` | Limit = touch ± offset; sizing never exceeds what that limit can fill |
 | `max_quote_age_seconds` | 900 | Older books are not traded |

@@ -1,0 +1,56 @@
+{
+ "input_sha256": "30b7be614d7df0ce99db2bd163b0fcfe03dd0acfcb6bacee2ebbab816d3d1d97",
+ "input_tokens": 3006,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "capital": 3000.0,
+  "constraints_text": null,
+  "currency": "USD",
+  "decision_deadline_utc": null,
+  "execution_mode": null,
+  "hedges": [
+   {
+    "hedge": "poly_btc_above_44k",
+    "primary": "btc_perp",
+    "relation": "protective"
+   }
+  ],
+  "horizon_end_utc": "2026-12-19T17:00:00Z",
+  "instruments": [
+   {
+    "allowed_sides": [
+     "long"
+    ],
+    "id": "btc_perp",
+    "kind": "perpetual",
+    "symbol": "BTC",
+    "venue": "riverbit_testnet"
+   },
+   {
+    "allowed_sides": null,
+    "id": "poly_btc_above_44k",
+    "kind": "binary",
+    "symbol": "bitcoin-above-44k-on-december-19-2026",
+    "venue": "polymarket"
+   }
+  ],
+  "max_drawdown_pct": 0.06,
+  "max_position_pct": 0.5,
+  "missing_information": [
+   "probability for poly_btc_above_44k",
+   "expected return or volatility view for BTC",
+   "execution_mode not stated",
+   "decision deadline",
+   "allowed_sides for polymarket hedge not specified by buyer"
+  ],
+  "portfolio_name": "btc_long_hedged_polymarket",
+  "price_views": [],
+  "probability_views": []
+ },
+ "output_tokens": 271,
+ "prompt_version": "2026-12-18.3",
+ "recorded_at": "2026-12-18T15:00:00+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "positionforge.parse_request"
+}

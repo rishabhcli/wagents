@@ -165,9 +165,20 @@ def request_task(*, text: str, as_of_iso: str) -> InferenceTask[RequestDraft]:
             "Turn the buyer's message into a structured PositionForge request draft. Venues: riverbit_testnet "
             "(perps, symbol like BTC), 1024ex_testnet / 1024ex_mainnet (perps like BTC-USDC or numeric event "
             "market ids), kalshi (market tickers like KXBTCD-26DEC1817-T44999.99, or EVENT@STRIKE), polymarket "
-            "(market slugs), binance (reference symbols like BTCUSDT). Copy symbols exactly. Probabilities are "
-            "fractions. Resolve relative dates against as_of. Leave a field null when the message does not state "
-            "it and list it in missing_information; never fill capital, limits or probabilities by assumption."
+            "(market slugs), binance (reference symbols like BTCUSDT). Copy symbols exactly; for a pasted Kalshi "
+            "or Polymarket link use the ticker or slug in it. When the buyer names a Kalshi daily crypto contract "
+            "in words, build EVENT@STRIKE: the event is the series (KXBTCD for BTC, KXETHD for ETH), a hyphen and "
+            "YYMONDDHH for the contract's New York date and 24-hour New York hour (5pm ET on 2026-12-18 is "
+            "KXBTCD-26DEC1817), and STRIKE is the stated price as a plain number (KXBTCD-26DEC1817@44500); 'the "
+            "nearest contract' means the strike nearest the stated price. When the buyer names a Polymarket daily "
+            "crypto market in words, build its slug the way Polymarket writes them, e.g. "
+            "bitcoin-above-44k-on-december-19-2026. Put every hedge the buyer asks for in hedges (primary = the "
+            "exposure being protected, hedge = the protecting instrument). Set allowed_sides only when the buyer "
+            "states a direction. Set execution_mode only to 'paper' or 'testnet' and only when the buyer says so. "
+            "Probabilities are fractions. Resolve relative dates and times against as_of; ET is UTC-5 in winter "
+            "(EST) and UTC-4 in summer (EDT). Leave a field null when the message does not state it and list it in "
+            "missing_information in a few words (e.g. 'capital', 'max drawdown', 'probability for kalshi_btc'); "
+            "never fill capital, limits or probabilities by assumption."
         ),
         input={"message": text, "as_of": as_of_iso},
         output_model=RequestDraft,
