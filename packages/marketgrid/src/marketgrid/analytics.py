@@ -54,6 +54,7 @@ class Analysis:
     evidence: EvidenceVerdict | None = None
     consensus: dict[str, float] = field(default_factory=dict)
     annual_vol: dict[str, float] = field(default_factory=dict)
+    vol_metric: dict[str, str] = field(default_factory=dict)
     event_metrics: dict[str, dict[str, float | None]] = field(default_factory=dict)
 
 
@@ -243,7 +244,7 @@ class Analyzer:
                         depth,
                         f"{book.price_units} notional",
                         f"sum(price*size) for levels within mid*(1±{band:g}/1e4)",
-                        [f"book:{inst}"],
+                        src_ids,
                         [inst],
                         digits=2,
                         note=(
@@ -274,7 +275,7 @@ class Analyzer:
                         cost,
                         "probability points vs mid",
                         "walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap",
-                        [f"book:{inst}"],
+                        src_ids,
                         [inst],
                         [f"order size {notional:,.2f}; visible book only"],
                         note,
@@ -287,7 +288,7 @@ class Analyzer:
                         M.slippage_bps(walk.vwap, mid, side),
                         "bps vs mid",
                         "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
-                        [f"book:{inst}"],
+                        src_ids,
                         [inst],
                         [f"reference notional {notional:,.2f}; visible book only"],
                         note,
@@ -679,7 +680,7 @@ class Analyzer:
 
     # -- volatility -------------------------------------------------------------------------
     def _volatility(self) -> None:
-        preferred: dict[str, tuple[int, float]] = {}
+        preferred: dict[str, tuple[int, float, str]] = {}
         for series in sorted(self.col.candles, key=lambda s: s.instrument_id):
             vol = M.realized_vol(series.closes, M.SECONDS_PER_YEAR / series.interval_s)
             asset = series.instrument_id.split("-")[0]
@@ -696,8 +697,9 @@ class Analyzer:
             if vol is not None:
                 rank = 0 if series.venue is Venue.BINANCE else 1
                 if asset not in preferred or rank < preferred[asset][0]:
-                    preferred[asset] = (rank, vol)
-        self.a.annual_vol = {k: v for k, (_, v) in preferred.items()}
+                    preferred[asset] = (rank, vol, f"realized_vol:{series.instrument_id}")
+        self.a.annual_vol = {k: v for k, (_, v, _id) in preferred.items()}
+        self.a.vol_metric = {k: metric_id for k, (_, _v, metric_id) in preferred.items()}
 
     # -- funding ------------------------------------------------------------------------------
     def _funding(self) -> None:
@@ -944,7 +946,7 @@ class Analyzer:
                     ref,
                     "probability",
                     "N(d2), d2 = (ln(S/K) - 0.5 σ² τ) / (σ √τ)",
-                    [f"consensus:{asset}:price_usd", f"realized_vol:*:{asset}"],
+                    [f"consensus:{asset}:price_usd", self.a.vol_metric.get(asset or "", f"realized_vol:{asset}")],
                     [inst],
                     [
                         f"S = consensus {spot:,.2f}",

@@ -7,9 +7,10 @@ import re
 import statistics
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from functools import partial
 from typing import TYPE_CHECKING, Any
+from zoneinfo import ZoneInfo
 
 from snowbank_core.audit import AuditLog
 from snowbank_core.config import DataMode
@@ -17,7 +18,7 @@ from snowbank_core.hashing import content_hash
 from snowbank_core.inference import find_numbers
 from snowbank_core.logging import get_logger, log_event
 from snowbank_core.runtime import RunContext, collect_numbers, run_grounded
-from snowbank_core.schemas import DataStatus, Freshness, InferenceSource, Narrative, ResultStatus
+from snowbank_core.schemas import DataStatus, Freshness, InferenceSource, Narrative, ResultStatus, RunMetadata
 from snowbank_core.timeutil import iso, parse_timestamp
 
 from marketgrid.adapters import events as ev
@@ -189,8 +190,14 @@ class Pipeline:
                         if re.search(pattern, lowered):
                             fields.extend(f for f in flds if f not in fields)
                 strikes.extend(strike_hints_from_text(question))
+                if deadline is None:
+                    found = deadline_from_text(question, self.as_of)
+                    if found is not None:
+                        deadline, phrase = found
+                        notes.append(f"decision deadline read from the question by rule: '{phrase}'")
                 notes.append(
-                    "model parsing unavailable: assets, venues, fields and strikes were read with keyword rules"
+                    "model parsing unavailable: assets, venues, fields, strikes and deadline were read with keyword "
+                    "rules"
                 )
         if not fields:
             fields = list(DEFAULT_FIELDS)
@@ -446,6 +453,18 @@ class Pipeline:
             for s in self.req.instruments
             if s.venue and s.symbol and parse_explicit_symbol(s.venue, s.symbol)[0] is InstrumentKind.EVENT_CONTRACT
         }
+        event_venues = {Venue.KALSHI, Venue.POLYMARKET, Venue.EX1024}
+        named = set(intent.venues) & event_venues
+        if named:
+            # The buyer named event venues: discovery stays on those instead of adding every venue's contracts.
+            dropped = sorted(v.value for v in (allowed & event_venues) - named)
+            allowed = allowed - (event_venues - named)
+            if dropped:
+                self.ctx.notice(
+                    "info",
+                    "discovery_scope",
+                    f"event discovery limited to the venues named in the request; not searched: {', '.join(dropped)}",
+                )
         for asset in intent.assets:
             info = ASSETS.get(asset)
             if info is None:
@@ -963,11 +982,27 @@ class Pipeline:
             compared_to=compared_to,
             narrative=narrative,
             sources=sorted(ctx.gateway.reports, key=lambda r: (r.source, r.resource)),
-            notices=list(ctx.notices),
-            metadata=ctx.metadata(as_of=self.as_of, input_sha256=self.input_sha),
+            notices=sorted(ctx.notices, key=lambda n: (_LEVEL_RANK[n.level], n.code, n.message)),
+            metadata=self._metadata(),
         )
 
+    def _metadata(self) -> RunMetadata:
+        """Run metadata with model calls in a stable order (extractions and matches run in parallel)."""
+        meta = self.ctx.metadata(as_of=self.as_of, input_sha256=self.input_sha)
+        parallel = ("marketgrid.extract_settlement", "marketgrid.match_contracts")
+        meta.inference.calls.sort(
+            key=lambda c: (_TASK_RANK.get(c.task, 9), c.input_sha256 if c.task in parallel else "")
+        )
+        return meta
 
+
+_LEVEL_RANK = {"critical": 0, "warning": 1, "info": 2}
+_TASK_RANK = {
+    "marketgrid.parse_request": 0,
+    "marketgrid.match_contracts": 1,
+    "marketgrid.extract_settlement": 2,
+    "marketgrid.narrative": 3,
+}
 _FEED_QUALITY = re.compile(
     r"\b(trust\w*|reliab\w*|usable as evidence|credib\w*|which feeds?|data quality|accura\w*)\b", re.I
 )
@@ -977,6 +1012,36 @@ _STRIKE_RE = re.compile(
     r"(?i)(?:above|below|over|under|strike|at|>|<|>=|<=)\s*\$?\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(k|m)?\b"
     r"|\$\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(k|m)?\b"
 )
+
+
+_DEADLINE_RE = re.compile(
+    r"\b(?:before|by|until|ahead of|no later than)\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*"
+    r"(et|est|edt|eastern|new york|utc|gmt|z)?\b",
+    re.I,
+)
+_ZONES = {"et": "America/New_York", "est": "America/New_York", "edt": "America/New_York", "eastern": "America/New_York"}
+
+
+def deadline_from_text(text: str, as_of: datetime) -> tuple[datetime, str] | None:
+    """'before 4pm ET', 'by 16:30 UTC' -> the next such instant at or after as_of (keyword fallback only).
+
+    A time without a zone is read as UTC; a 12-hour time needs am/pm. Tomorrow is used once today's time passed.
+    """
+    for m in _DEADLINE_RE.finditer(text):
+        hour, minute, half, zone = int(m.group(1)), int(m.group(2) or 0), (m.group(3) or "").lower(), m.group(4)
+        if half:
+            if not 1 <= hour <= 12:
+                continue
+            hour = hour % 12 + (12 if half == "pm" else 0)
+        elif m.group(2) is None or hour > 23:
+            continue  # "by 4" is too ambiguous without am/pm or minutes
+        tz = ZoneInfo(_ZONES.get((zone or "").lower().replace("new york", "eastern"), "UTC"))
+        local = as_of.astimezone(tz)
+        candidate = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        if candidate < local:
+            candidate += timedelta(days=1)
+        return candidate.astimezone(UTC), m.group(0).strip()
+    return None
 
 
 def strike_hints_from_text(text: str) -> list[float]:
