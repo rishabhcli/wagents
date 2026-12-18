@@ -138,3 +138,17 @@ def test_seed_file_is_private_and_stable(tmp_path: Path) -> None:
 def test_event_loop_shim() -> None:
     loop = ensure_event_loop()
     assert not loop.is_closed()
+
+
+def test_build_agent_constructs_without_running_loop(tmp_path: Path) -> None:
+    """Regression: Python 3.14 removed implicit loop creation; uAgents construction must still work."""
+    from snowbank_core.agent import build_agent
+
+    agent = build_agent(EchoService(make_settings(tmp_path)), port=8189)
+    assert agent.address.startswith("agent1")
+    book = read_address_book(make_settings(tmp_path))
+    assert book["echo"]["endpoint"] == "http://127.0.0.1:8189/submit"
+    digests = set(agent.protocols.keys())
+    from uagents_core.contrib.protocols.chat import chat_protocol_spec
+
+    assert any(d == chat_protocol_spec.digest for d in digests)
