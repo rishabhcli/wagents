@@ -7,6 +7,7 @@ live, and the replayed testnet order is reported as replayed with nothing sent.
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -33,23 +34,35 @@ def _ids(doc: dict[str, Any]) -> list[tuple[str, str]]:
     return [(f"pf-{pid[-10:]}-", "pf-<order>-"), (pid, "<portfolio>"), (rid, "<request>")]
 
 
-def _round_floats(value: Any) -> Any:
-    """Compare floats to 10 significant digits: macOS and Linux math libraries differ in the
-    last bits of the same computation (observed ~1e-13 relative on CI)."""
-    if isinstance(value, float):
-        return float(f"{value:.10g}")
-    if isinstance(value, dict):
-        return {k: _round_floats(v) for k, v in value.items()}
-    if isinstance(value, list):
-        return [_round_floats(v) for v in value]
-    return value
+def assert_close(fresh: Any, old: Any, path: str = "$") -> None:
+    """Structural equality with floats compared to 1e-6 relative.
+
+    macOS and Linux math libraries differ in the last bits of the same computation, and the
+    view-reweighting solver can stop at slightly different points inside its tolerance
+    (observed up to ~1e-8 relative on CI). Everything that is not a float must match exactly.
+    """
+    if isinstance(old, float) or isinstance(fresh, float):
+        assert isinstance(old, int | float) and isinstance(fresh, int | float), f"{path}: {fresh!r} vs {old!r}"
+        assert math.isclose(fresh, old, rel_tol=1e-6, abs_tol=1e-9), f"{path}: {fresh!r} vs {old!r}"
+        return
+    if isinstance(old, dict):
+        assert isinstance(fresh, dict) and fresh.keys() == old.keys(), f"{path}: keys differ"
+        for key in old:
+            assert_close(fresh[key], old[key], f"{path}.{key}")
+        return
+    if isinstance(old, list):
+        assert isinstance(fresh, list) and len(fresh) == len(old), f"{path}: length differs"
+        for i, (a, b) in enumerate(zip(fresh, old, strict=True)):
+            assert_close(a, b, f"{path}[{i}]")
+        return
+    assert fresh == old, f"{path}: {fresh!r} vs {old!r}"
 
 
 def normalise(doc: dict[str, Any]) -> dict[str, Any]:
     text = json.dumps(doc, sort_keys=True)
     for old, new in _ids(doc):
         text = text.replace(old, new)
-    out = _round_floats(json.loads(text))
+    out = json.loads(text)
     for key in VOLATILE:
         out["metadata"].pop(key, None)
     if out.get("ledger"):
@@ -101,7 +114,7 @@ def test_demo_reproduces_every_committed_output(demo: Path) -> None:
     for path in committed:
         old = json.loads(path.read_text(encoding="utf-8"))
         fresh = json.loads((demo / path.name).read_text(encoding="utf-8"))
-        assert normalise(fresh) == normalise(old), path.name
+        assert_close(normalise(fresh), normalise(old), path.name)
         md_old = path.with_suffix(".md").read_text(encoding="utf-8")
         md_new = (demo / path.with_suffix(".md").name).read_text(encoding="utf-8")
         assert stable_markdown(md_new, fresh) == stable_markdown(md_old, old), path.name
