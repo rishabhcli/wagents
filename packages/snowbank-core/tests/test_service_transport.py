@@ -152,3 +152,59 @@ def test_build_agent_constructs_without_running_loop(tmp_path: Path) -> None:
     from uagents_core.contrib.protocols.chat import chat_protocol_spec
 
     assert any(d == chat_protocol_spec.digest for d in digests)
+
+
+def test_html_report_escapes_raw_html_and_badges_status() -> None:
+    from snowbank_core.html import markdown_to_html, report_page
+
+    md = "# Report\n\n| source | status |\n| --- | --- |\n| kalshi | LIVE |\n\nRule text: <script>alert(1)</script>\n\n`LIVE in code`"
+    out = markdown_to_html(md)
+    assert "<script>" not in out
+    assert "&lt;script&gt;" in out
+    assert '<span class="badge badge-live">LIVE</span>' in out
+    assert "<code>LIVE in code</code>" in out
+    page = report_page(md, title="t", product="echo")
+    assert page.startswith("<!doctype html>") and "SNOWBANK · ECHO" in page
+
+
+def test_http_console_examples_and_html_format(tmp_path: Path) -> None:
+    examples = tmp_path / "examples" / "requests"
+    examples.mkdir(parents=True)
+    (examples / "double.json").write_text(json.dumps({"value": 2}))
+
+    class LocalEcho(EchoService):
+        package_root: ClassVar[Path] = tmp_path
+
+    client = TestClient(create_app(LocalEcho(make_settings(tmp_path))))
+    page = client.get("/")
+    assert page.status_code == 200 and "double.json" in page.text
+    assert client.get("/v1/examples/double.json").json() == {"value": 2}
+    assert client.get("/v1/examples/..%2F..%2Fetc%2Fpasswd").status_code == 404
+    html = client.post("/v1/run?format=html", content=json.dumps({"value": 2}))
+    assert html.status_code == 200 and "text/html" in html.headers["content-type"]
+    assert "doubled = 4" in html.text
+
+
+def test_http_unhandled_error_returns_clean_500(tmp_path: Path) -> None:
+    class Broken(EchoService):
+        def execute(self, request: EchoRequest, ctx: RunContext) -> EchoResponse:
+            raise ValueError("boom api_key=supersecret123")
+
+    client = TestClient(create_app(Broken(make_settings(tmp_path))))
+    resp = client.post("/v1/run", content=json.dumps({"value": 1}))
+    assert resp.status_code == 500
+    assert resp.json()["code"] == "internal_error"
+    assert "supersecret123" not in resp.text
+
+
+def test_cli_unhandled_error_exit_code(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class Broken(EchoService):
+        def execute(self, request: EchoRequest, ctx: RunContext) -> EchoResponse:
+            raise RuntimeError("kaboom")
+
+    monkeypatch.chdir(tmp_path)
+    main = build_cli(Broken, default_http_port=8199, default_agent_port=8099)
+    assert main(["--home", str(tmp_path / "h"), "run", "--json", '{"value": 1}']) == 1
+    assert "internal error: RuntimeError: kaboom" in capsys.readouterr().err
