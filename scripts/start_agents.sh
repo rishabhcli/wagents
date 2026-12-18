@@ -17,15 +17,20 @@ if [[ ! -x "$BIN/marketgrid" ]]; then
 fi
 
 start() {
+  cd "$ROOT"
   for spec in "${PRODUCTS[@]}"; do
     IFS=: read -r p http agent <<<"$spec"
-    (cd "$ROOT" && SNOWBANK_HOME="$HOME_DIR" nohup "$BIN/$p" serve --port "$http" >"$RUN/$p-http.log" 2>&1 & echo $! >"$RUN/$p-http.pid")
-    (cd "$ROOT" && SNOWBANK_HOME="$HOME_DIR" nohup "$BIN/$p" agent --port "$agent" >"$RUN/$p-agent.log" 2>&1 & echo $! >"$RUN/$p-agent.pid")
+    # Start the servers directly (no wrapper subshell) so $! is the server's own PID and no
+    # process keeps this script's stdout open.
+    SNOWBANK_HOME="$HOME_DIR" nohup "$BIN/$p" serve --port "$http" >"$RUN/$p-http.log" 2>&1 </dev/null &
+    echo $! >"$RUN/$p-http.pid"
+    SNOWBANK_HOME="$HOME_DIR" nohup "$BIN/$p" agent --port "$agent" >"$RUN/$p-agent.log" 2>&1 </dev/null &
+    echo $! >"$RUN/$p-agent.pid"
   done
   for spec in "${PRODUCTS[@]}"; do
     IFS=: read -r p http agent <<<"$spec"
     for _ in $(seq 1 60); do
-      if curl -sf "http://127.0.0.1:$http/health" >/dev/null && curl -sf "http://127.0.0.1:$agent/health" >/dev/null; then
+      if curl -sf -m 2 "http://127.0.0.1:$http/health" >/dev/null && curl -sf -m 2 "http://127.0.0.1:$agent/health" >/dev/null; then
         break
       fi
       sleep 0.5
@@ -50,8 +55,8 @@ status() {
   for spec in "${PRODUCTS[@]}"; do
     IFS=: read -r p http agent <<<"$spec"
     h="down"; a="down"
-    curl -sf "http://127.0.0.1:$http/health" >/dev/null && h="up"
-    curl -sf "http://127.0.0.1:$agent/health" >/dev/null && a="up"
+    curl -sf -m 2 "http://127.0.0.1:$http/health" >/dev/null && h="up"
+    curl -sf -m 2 "http://127.0.0.1:$agent/health" >/dev/null && a="up"
     printf "%-14s http %-5s %-4s  agent %-5s %-4s\n" "$p" "$http" "$h" "$agent" "$a"
   done
 }

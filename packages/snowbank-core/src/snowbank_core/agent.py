@@ -346,6 +346,7 @@ def chat_with_agent(settings: Settings, *, target: str, text: str, port: int = 8
             endpoint = f"http://127.0.0.1:{port}/submit"
             client = Agent(
                 name="snowbank-chat-client",
+                log_level="WARNING",  # the CLI prints only the reply
                 seed=secrets.token_hex(32),  # ephemeral identity, never stored
                 port=port,
                 endpoint=[endpoint],
