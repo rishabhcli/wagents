@@ -33,3 +33,6 @@ var/
 
 # HTML renderings are generated on demand (--format html / --out); Markdown is committed
 packages/*/examples/outputs/*.html
+
+# Claude Code local state and builder worktrees
+.claude/
