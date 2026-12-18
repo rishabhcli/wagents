@@ -1,4 +1,4 @@
-"""Research-document adapters: arXiv, Semantic Scholar, NBER (via Crossref), central-bank
+"""Research-document adapters: arXiv, OpenAlex, Semantic Scholar, NBER (via Crossref), central-bank
 research feeds (Federal Reserve FEDS/Notes/IFDP, NY Fed Liberty Street, ECB, BIS) and URLs."""
 
 from __future__ import annotations
@@ -25,6 +25,13 @@ ARXIV_API = "https://export.arxiv.org/api/query"
 S2_API = "https://api.semanticscholar.org/graph/v1/paper/search"
 S2_FIELDS = "title,abstract,year,authors,citationCount,externalIds,url,venue,publicationDate,tldr"
 CROSSREF_API = "https://api.crossref.org/works"
+OPENALEX_API = "https://api.openalex.org/works"
+# Scholarly search sources that stand in for each other (see scholarly_search).
+SCHOLARLY_SOURCES = frozenset({"openalex", "semantic_scholar"})
+OPENALEX_SELECT = (
+    "id,doi,display_name,publication_year,publication_date,authorships,primary_location,"
+    "cited_by_count,abstract_inverted_index,ids"
+)
 
 CENTRAL_BANK_FEEDS: dict[str, tuple[str, str]] = {
     "fed_feds": ("Federal Reserve FEDS working papers", "https://www.federalreserve.gov/feeds/feds.xml"),
@@ -41,6 +48,10 @@ _ARXIV_ID_RE = re.compile(r"^(\d{4}\.\d{4,5}|[a-z\-]+(\.[A-Z]{2})?/\d{7})(v\d+)?
 _S2_LOCK = threading.Lock()
 _S2_COOLDOWN_UNTIL = [0.0]
 _S2_COOLDOWN_S = 300.0
+_OA_LOCK = threading.Lock()
+_OA_COOLDOWN_UNTIL = [0.0]
+# Keyless OpenAlex shares a small daily budget per IP (HTTP 429 when it runs out): back off for an hour.
+_OA_COOLDOWN_S = 3600.0
 
 
 def _arxiv_polite_wait() -> None:
@@ -241,6 +252,115 @@ def arxiv_full_text(ctx: RunContext, doc: Document) -> Document | None:
         text_basis="full_text",
         payload=payload,
     )
+
+
+# ----------------------------------------------------------------------------------------------
+# OpenAlex (keyless scholarly search, tried before Semantic Scholar)
+# ----------------------------------------------------------------------------------------------
+def _openalex_abstract(inverted: Any) -> str:
+    """Rebuild an abstract from OpenAlex's inverted index (word -> positions)."""
+    if not isinstance(inverted, dict):
+        return ""
+    placed: list[tuple[int, str]] = []
+    for word, positions in inverted.items():
+        if isinstance(positions, list):
+            placed.extend((p, str(word)) for p in positions if isinstance(p, int))
+    return " ".join(w for _, w in sorted(placed)).strip()
+
+
+def _strip_prefix(value: Any, prefix: str) -> str | None:
+    if not isinstance(value, str) or not value:
+        return None
+    return value[len(prefix) :] if value.lower().startswith(prefix) else value
+
+
+def parse_openalex(data: Any, payload: SourcePayload) -> list[Document]:
+    if not isinstance(data, dict):
+        raise ValueError("OpenAlex response must be a JSON object")
+    docs: list[Document] = []
+    for item in data.get("results") or []:
+        if not isinstance(item, dict):
+            continue
+        title = (item.get("display_name") or "").strip()
+        work_id = _strip_prefix(item.get("id"), "https://openalex.org/")
+        if not title or not work_id:
+            continue
+        abstract = _openalex_abstract(item.get("abstract_inverted_index"))
+        location = item.get("primary_location") or {}
+        source = location.get("source") or {}
+        ids = item.get("ids") or {}
+        arxiv = _strip_prefix(ids.get("arxiv"), "https://arxiv.org/abs/")
+        docs.append(
+            Document(
+                source_id=f"openalex:{work_id}",
+                source="openalex",
+                title=title,
+                text=abstract,
+                text_basis="abstract" if abstract else "metadata_only",
+                payload=payload,
+                authors=[
+                    str((a.get("author") or {}).get("display_name"))
+                    for a in item.get("authorships") or []
+                    if isinstance(a, dict) and (a.get("author") or {}).get("display_name")
+                ],
+                year=item.get("publication_year"),
+                venue=source.get("display_name") or None,
+                url=location.get("landing_page_url") or item.get("id"),
+                doi=_strip_prefix(item.get("doi"), "https://doi.org/"),
+                arxiv_id=arxiv if arxiv and valid_arxiv_id(arxiv) else None,
+                published=parse_timestamp(item.get("publication_date")),
+                citations=item.get("cited_by_count"),
+            )
+        )
+    return docs
+
+
+def openalex_search(ctx: RunContext, terms: list[str], limit: int = 8) -> tuple[list[Document], SourcePayload]:
+    """Works with abstracts matching the search terms. Keyless by default (no email is sent)."""
+    query = " ".join(terms[:4]) or "forecasting"
+    resource = f"search:{query}:limit={limit}"
+    key = ctx.settings.secret("OPENALEX_API_KEY")
+
+    def live() -> LiveFetch:
+        with _OA_LOCK:
+            cooldown_until = _OA_COOLDOWN_UNTIL[0]
+        if time.monotonic() < cooldown_until:
+            raise SourceFetchError(
+                "HTTP 429 cooldown (OpenAlex daily budget used up; Semantic Scholar is tried instead)",
+                source="openalex",
+                endpoint=OPENALEX_API,
+                status_code=429,
+                retryable=False,
+            )
+        params = {"search": query, "per-page": str(limit), "filter": "has_abstract:true", "select": OPENALEX_SELECT}
+        if key is not None:
+            params["api_key"] = key.get_secret_value()
+        try:
+            data, res = ctx.http.get_json(OPENALEX_API, source="openalex", params=params, max_retries=0)
+        except SourceFetchError as exc:
+            if exc.status_code in (402, 429) or "429" in exc.message:
+                with _OA_LOCK:
+                    _OA_COOLDOWN_UNTIL[0] = time.monotonic() + _OA_COOLDOWN_S
+            raise
+        return LiveFetch(data=data, endpoint=res.url, latency_ms=res.latency_ms)
+
+    payload = ctx.gateway.fetch("openalex", resource, live)
+    if not payload.ok:
+        return [], payload
+    return parse_openalex(payload.data, payload), payload
+
+
+def scholarly_search(ctx: RunContext, terms: list[str], limit: int = 8) -> tuple[list[Document], list[SourcePayload]]:
+    """OpenAlex first; Semantic Scholar only when OpenAlex is unavailable or finds nothing.
+
+    Keyless Semantic Scholar is rate limited across all its anonymous users, so asking it only as a
+    fallback keeps most runs from touching it at all.
+    """
+    docs, first = openalex_search(ctx, terms, limit)
+    if first.ok and docs:
+        return docs, [first]
+    fallback, second = semantic_scholar_search(ctx, terms, limit)
+    return docs + fallback, [first, second]
 
 
 # ----------------------------------------------------------------------------------------------

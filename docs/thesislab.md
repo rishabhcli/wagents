@@ -306,7 +306,8 @@ synthetic).
 | source | access | status during the build | used for |
 | --- | --- | --- | --- |
 | arXiv API and PDFs | keyless (3 s between calls) | live, recorded; full text = first 8 pages / 24k characters | papers, quoted equations |
-| Semantic Scholar | keyless or `SEMANTIC_SCHOLAR_API_KEY` | keyless requests rate-limited (429), no key configured → `unavailable` | paper search |
+| OpenAlex | keyless (no email sent) or `OPENALEX_API_KEY` | live 2026-12-18; keyless requests share a free daily budget per IP (about 100 searches), and a 429 pauses OpenAlex for 1 h | paper search, tried first |
+| Semantic Scholar | keyless or `SEMANTIC_SCHOLAR_API_KEY` | keyless requests rate-limited (429): one attempt, then a 5 min pause | paper search, only when OpenAlex fails or finds nothing |
 | NBER via Crossref (`prefix:10.3386`) | keyless | live, recorded; mostly metadata only, so not used as evidence | working papers |
 | Fed FEDS, FEDS Notes, IFDP; NY Fed Liberty Street; BIS; ECB working papers | keyless RSS | live, recorded; the ECB feed is malformed XML and is reported as a notice | central-bank research |
 | FRED | `FRED_API_KEY` (JSON), else keyless fredgraph CSV | live (keyed), recorded | observables, nowcast drivers |
@@ -472,7 +473,9 @@ resources of the `--glasser` examples.
   verified. Whether a correctly quoted passage means what the extracted claim says, and whether a
   narrative citation fits its sentence, is not machine-checked; the dossier keeps claims, passages
   and interpretations in separate columns so a reader can check.
-- **Coverage.** Semantic Scholar needs a key at useful rates. NBER results via Crossref are mostly
+- **Coverage.** Paper search goes to OpenAlex first, keyless. Its free budget is shared per IP, so
+  heavy use needs `OPENALEX_API_KEY`. Semantic Scholar needs a key at useful rates and is asked only as
+  a fallback. NBER results via Crossref are mostly
   metadata. The ECB feed was malformed. BEA was down (503), so its keyed path has no recorded
   fixture. GHCND observations lag about a week. 1024EX BTC funding history was too short to use.
 - **Scope.** One contract per decision with no portfolio interaction. Kalshi taker fees follow the

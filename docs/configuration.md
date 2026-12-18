@@ -64,7 +64,8 @@ using the same `SNOWBANK_HOME`.
 | `BEA_API_KEY` | ThesisLab | cached/fixture/unavailable |
 | `BLS_API_KEY` | ThesisLab | keyless v2 (25 queries/day) |
 | `NOAA_CDO_TOKEN` | ThesisLab | `api.weather.gov` only |
-| `SEMANTIC_SCHOLAR_API_KEY` | ThesisLab | keyless with backoff |
+| `OPENALEX_API_KEY` | ThesisLab | keyless (shared daily budget per IP); a free key raises the budget |
+| `SEMANTIC_SCHOLAR_API_KEY` | ThesisLab | keyless with backoff; asked only when OpenAlex fails |
 | `AGENTVERSE_API_KEY` | MarketGrid | cached/fixture/unavailable |
 | `GLASSER_API_KEY`, `SNOWBANK_GLASSER_ALLOW_RUNS` (0), `SNOWBANK_GLASSER_MAX_CHARGE_USD` (0.05), `SNOWBANK_GLASSER_BUDGET_USD` (0.25) | MarketGrid, ThesisLab | Free discovery by default. Metered calls require explicit opt-in. [Limits and reservations](sponsor-integrations.md#cost-and-evidence) apply separately to each product in each local home. |
 | `ETH_RPC_URL` | MarketGrid | `https://ethereum-rpc.publicnode.com` |

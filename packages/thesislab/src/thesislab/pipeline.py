@@ -72,6 +72,7 @@ from thesislab.schemas import (
 
 MODEL_VERSION = "thesislab-model-2026.12.18"
 ESTIMATOR_FAMILIES = {"market_model", "macro_model", "prediction_market", "historical_analogues", "prior"}
+SCHOLARLY = ad.SCHOLARLY_SOURCES
 _RECENT_MOVE = re.compile(r" change over \d+ h$")
 GAS_KEYWORDS = ("natural gas", "natgas", "henry hub", "mmbtu", "dhhngsp", "gas storage")
 
@@ -367,7 +368,7 @@ class Pipeline:
                     jobs[f"url:{url}"] = pool.submit(ad.url_document, ctx, str(url))
                 if terms:
                     jobs["arxiv_search"] = pool.submit(ad.arxiv_search, ctx, terms, 6)
-                    jobs["s2_search"] = pool.submit(ad.semantic_scholar_search, ctx, terms, 6)
+                    jobs["scholarly_search"] = pool.submit(ad.scholarly_search, ctx, terms, 6)
                     jobs["nber_search"] = pool.submit(ad.nber_search, ctx, terms, 5)
             if "central_bank_research" in self.allowed:
                 jobs["central_banks"] = pool.submit(ad.central_bank_feeds, ctx)
@@ -383,7 +384,7 @@ class Pipeline:
             elif key.startswith(("doi:", "url:")):
                 if value is not None:
                     docs.append(value)
-            elif key in {"arxiv_search", "s2_search", "nber_search"}:
+            elif key in {"arxiv_search", "scholarly_search", "nber_search"}:
                 docs.extend(value[0])
             elif key == "central_banks":
                 cb_docs = value[0]
@@ -2258,14 +2259,17 @@ class Pipeline:
                 "not guess. Allow more source families or supply an observable or a market.",
             )
             return ResultStatus.INSUFFICIENT_EVIDENCE
+        reports = self.ctx.gateway.reports
         has_other_papers = any(
-            r.source in {"arxiv", "nber", "crossref"} and r.status is not DataStatus.UNAVAILABLE
-            for r in self.ctx.gateway.reports
+            r.source in {"arxiv", "nber", "crossref"} and r.status is not DataStatus.UNAVAILABLE for r in reports
         )
+        # OpenAlex and Semantic Scholar stand in for each other: one answering replaces the other.
+        scholarly_ok = any(r.source in SCHOLARLY and r.status is not DataStatus.UNAVAILABLE for r in reports)
         degraded = any(
             r.status is DataStatus.UNAVAILABLE
-            and not (self.ctx.chat and r.source == "semantic_scholar" and has_other_papers)
-            for r in self.ctx.gateway.reports
+            and not (r.source in SCHOLARLY and scholarly_ok)
+            and not (self.ctx.chat and r.source in SCHOLARLY and has_other_papers)
+            for r in reports
         )
         degraded = degraded or any(c.source is InferenceSource.UNAVAILABLE for c in self.ctx.engine.calls)
         if degraded:

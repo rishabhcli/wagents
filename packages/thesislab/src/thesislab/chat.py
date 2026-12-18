@@ -33,6 +33,7 @@ from snowbank_core.schemas import DataStatus, ValidationIssue
 from snowbank_core.timeutil import ensure_utc, iso, parse_timestamp
 from snowbank_core.validation import issue
 
+from thesislab.adapters.papers import SCHOLARLY_SOURCES
 from thesislab.schemas import ALL_SOURCE_FAMILIES, SCHEMA_VERSION, ThesisResponse
 
 if TYPE_CHECKING:
@@ -824,7 +825,10 @@ def _caveats(resp: ThesisResponse) -> list[str]:
                     f"{_FAMILY_TEXT[m.group(1)]} uses declared, judgmental coefficients (no walk-forward); without it "
                     f"the median would be {pct(row.median, 1)} instead of {pct(p.median, 1)}."
                 )
-    unavailable = sorted({s.source for s in resp.sources if s.status is DataStatus.UNAVAILABLE})
+    missing = {s.source for s in resp.sources if s.status is DataStatus.UNAVAILABLE}
+    if any(s.source in SCHOLARLY_SOURCES and s.status is not DataStatus.UNAVAILABLE for s in resp.sources):
+        missing -= SCHOLARLY_SOURCES  # OpenAlex and Semantic Scholar replace each other
+    unavailable = sorted(missing)
     if unavailable:
         out.append("Unavailable sources (reported, not replaced): " + ", ".join(unavailable[:5]) + ".")
     if resp.narrative.grounding == "withheld":
