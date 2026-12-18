@@ -60,7 +60,7 @@ STARTER_PROMPTS: tuple[str, ...] = (
     "ETH across Riverbit testnet, Binance and OKX, and today's Polymarket 'Ethereum above' market: is event "
     "pricing consistent with spot?",
     "Normalize this contract: KXBTCD, the Kalshi Bitcoin strike nearest spot settling by 5pm ET",
-    "Check this agent before I hire it: agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+    "Check this agent before I hire it: agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f",
 )
 
 VENUE_LABEL: dict[Venue, str] = {

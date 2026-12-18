@@ -19,6 +19,7 @@ from marketgrid.schemas import MarketGridRequest, MarketGridResponse
 from marketgrid.service import MarketGridService
 from snowbank_core.errors import RequestValidationError
 from snowbank_core.inference import find_numbers
+from snowbank_core.publish import agent_listing
 from snowbank_core.testing import make_settings
 
 pytestmark = pytest.mark.integration
@@ -264,7 +265,8 @@ def test_starter_prompts_draft_into_valid_requests(service: MarketGridService) -
     for draft in drafts:
         service.parse_request(draft)
     assert drafts[2]["fields"] == ["settlement_rules"]
-    assert drafts[3]["instruments"] == [{"venue": "agentverse", "symbol": AGENT}]
+    assert prompts[3] in agent_listing("marketgrid").starter_prompts
+    assert drafts[3]["instruments"] == [{"venue": "agentverse", "symbol": agent_listing("thesislab").address}]
 
 
 # -- ThesisLab handoff ---------------------------------------------------------------------------------------

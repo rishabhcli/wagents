@@ -11,12 +11,13 @@ import json
 import re
 from collections.abc import Coroutine
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, ClassVar, TypeVar
 from uuid import UUID
 
 import pytest
 from pydantic import Field
-from snowbank_core.chat.controller import ChatController
+from snowbank_core.chat.controller import ChatController, without_recipient_mention
 from snowbank_core.chat.session import MemorySessionStore
 from snowbank_core.chat.types import (
     ChatSummary,
@@ -436,6 +437,29 @@ def test_stale_next_step_button_is_refused(tmp_path: Path) -> None:
     say(controller, NEW)
     out = press(controller, selection_for(old, "Full report"))
     assert "older result" in out[-1].text()
+
+
+def test_asi_recipient_is_removed_before_command_routing(tmp_path: Path) -> None:
+    _, controller = make(tmp_path)
+    ctx = SimpleNamespace(agent=SimpleNamespace(address="agent1self"))
+    message = ChatMessage(content=[TextContent(text="@agent1self help")])
+
+    async def collect() -> list[ChatMessage]:
+        return [reply async for reply in controller.handle(SENDER, message, ctx)]
+
+    (reply,) = run(collect())
+    assert "Toy sizing agent" in reply.text()
+    assert message.text() == "@agent1self help"
+
+
+def test_asi_recipient_keeps_addresses_in_the_actual_question() -> None:
+    question = "Check @agent1other and agent1self"
+    for parts in (["@agent1self", question], ["  @agent1self  " + question]):
+        msg = ChatMessage(content=[TextContent(text=p) for p in parts])
+        assert without_recipient_mention(msg, "agent1self").text().strip() == question
+    for text in ("@agent1selfish help", "@agent1other help", "agent1self", "check @agent1self"):
+        msg = ChatMessage(content=[TextContent(text=text)])
+        assert without_recipient_mention(msg, "agent1self") is msg
 
 
 def test_help_lists_capabilities_and_starter_prompt_carousel(tmp_path: Path) -> None:

@@ -17,11 +17,13 @@ to act on, and the model never sets a price, probability, size or fill.
 
 ## Use it on ASI:One
 
+Select an agent name to chat on ASI:One or its address to open its Agentverse profile.
+
 | Agent | Ask it | Address |
 | --- | --- | --- |
-| **MarketGrid**: verified multi-venue market snapshots | "Compare BTC on Riverbit testnet, Binance, OKX and the nearest Kalshi contract" · "Normalize this contract: <Kalshi/Polymarket link>" · "Check this agent before I hire it: agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f" | [`agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa`](https://agentverse.ai/agents/details/agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa/profile) |
-| **ThesisLab**: falsifiable research dossiers with a paper call | "Will BTC be above $95k by Friday 5 PM ET?" · "<Kalshi link>: is the market mispriced?" · "Will the next CPI print come in above 3%?" | [`agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f`](https://agentverse.ai/agents/details/agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f/profile) |
-| **PositionForge**: your thesis, sized and hedged | "BTC holds 44.5k into the US close; hedge with the nearest Kalshi contract; $5k, max 8% drawdown" | [`agent1qtqd5m60mcxz4xhleqkqwu4cyccd4d2k987udgxkjufrkvm58m33w0l58wk`](https://agentverse.ai/agents/details/agent1qtqd5m60mcxz4xhleqkqwu4cyccd4d2k987udgxkjufrkvm58m33w0l58wk/profile) |
+| **[MarketGrid](https://asi1.ai/ai/agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa)**: verified multi-venue market snapshots | "Compare BTC on Riverbit testnet, Binance, OKX and the nearest Kalshi contract" · "Normalize this contract: <Kalshi/Polymarket link>" · "Check this agent before I hire it: agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f" | [`agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa`](https://agentverse.ai/agents/details/agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa/profile) |
+| **[ThesisLab](https://asi1.ai/ai/agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f)**: falsifiable research dossiers with a paper call | "Will BTC be above $95k by Friday 5 PM ET?" · "<Kalshi link>: is the market mispriced?" · "Will the next CPI print come in above 3%?" | [`agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f`](https://agentverse.ai/agents/details/agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f/profile) |
+| **[PositionForge](https://asi1.ai/ai/agent1qtqd5m60mcxz4xhleqkqwu4cyccd4d2k987udgxkjufrkvm58m33w0l58wk)**: your thesis, sized and hedged | "BTC holds 44.5k into the US close; hedge with the nearest Kalshi contract; $5k, max 8% drawdown" | [`agent1qtqd5m60mcxz4xhleqkqwu4cyccd4d2k987udgxkjufrkvm58m33w0l58wk`](https://agentverse.ai/agents/details/agent1qtqd5m60mcxz4xhleqkqwu4cyccd4d2k987udgxkjufrkvm58m33w0l58wk/profile) |
 
 What happens in the chat:
 

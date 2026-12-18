@@ -260,6 +260,23 @@ def error_body_json(exc: BaseException) -> str:
 _FULL_REPORT_ACTIONS = {"marketgrid": "full_snapshot", "thesislab": "full_dossier"}
 
 
+def without_recipient_mention(msg: ChatMessage, address: str) -> ChatMessage:
+    """Remove ASI:One's leading @recipient, leaving the user's agent references intact."""
+    if not address:
+        return msg
+    for index, block in enumerate(msg.content):
+        if not isinstance(block, TextContent) or not block.text.strip():
+            continue
+        parts = block.text.split(maxsplit=1)
+        if parts[0] != f"@{address}":
+            return msg
+        # Keep the envelope, card metadata and other text blocks. Do not mutate the received message.
+        content = list(msg.content)
+        content[index] = TextContent(text=parts[1] if len(parts) > 1 else "")
+        return msg.copy(update={"content": content})
+    return msg
+
+
 class ChatController:
     def __init__(
         self,
@@ -280,6 +297,8 @@ class ChatController:
     async def handle(self, sender: str, msg: ChatMessage, ctx: Any = None) -> AsyncIterator[ChatMessage]:
         """Yield every message to send in reply to ``msg`` (the acknowledgement is not included)."""
         try:
+            recipient = getattr(getattr(ctx, "agent", None), "address", "")
+            msg = without_recipient_mention(msg, recipient)
             reply = cards.parse_card_reply(msg)
             if reply is not None:
                 self._turn(sender, "user", f"[button] {reply.action or 'form'}")
