@@ -13,6 +13,7 @@ from enum import StrEnum
 from typing import Final, Literal
 
 from pydantic import Field, field_validator, model_validator
+from snowbank_core.hashing import content_hash
 from snowbank_core.schemas import (
     DataStatus,
     Narrative,
@@ -248,6 +249,28 @@ class ExecutionSpec(StrictModel):
         default=900.0, gt=0, le=86_400, description="Books older than this (vs as_of) are not traded"
     )
     leverage: int = Field(default=2, ge=1, le=20, description="Leverage sent with testnet perp orders")
+    approved_plan: str | None = Field(
+        default=None,
+        pattern=r"^[0-9a-f]{64}$",
+        description=(
+            "Chat review: metadata.input_sha256 of the plan-only run the buyer approved. Recorded in the ledger. "
+            "It never widens the allowed modes; it only lets a chat re-run of that exact plan submit once."
+        ),
+    )
+
+
+class PretradeCheck(StrictModel):
+    """A pre-trade check run before this request (e.g. a MarketGrid feed and settlement check).
+
+    Checks never change sizes or prices. They are reported as notices on the response so the buyer
+    sees them on the review and in the report.
+    """
+
+    source: str = Field(min_length=1, max_length=60, description="Who ran the check, e.g. 'MarketGrid'")
+    severity: Literal["info", "warning", "critical"]
+    message: str = Field(min_length=1, max_length=300)
+    instrument_ids: list[str] = Field(default_factory=list, max_length=12)
+    reference: str | None = Field(default=None, max_length=80, description="e.g. the checker's request id")
 
 
 class FixedPosition(StrictModel):
@@ -278,6 +301,9 @@ class PositionForgeRequest(StrictModel):
     scenario_count: int = Field(default=4000, ge=500, le=20000)
     as_of: datetime | None = Field(default=None, description="Analysis clock; default now")
     rng_seed: int | None = Field(default=None, ge=0, le=2**32 - 1)
+    pretrade_checks: list[PretradeCheck] = Field(
+        default_factory=list, max_length=12, description="Checks run before this request; reported as notices"
+    )
 
     @field_validator("as_of")
     @classmethod
@@ -291,6 +317,26 @@ class PositionForgeRequest(StrictModel):
         if dupes:
             raise ValueError(f"instrument ids must be unique; duplicated: {', '.join(dupes)}")
         return self
+
+
+def request_sha256(request: PositionForgeRequest) -> str:
+    """Content hash of a request (seeds, portfolio ids, testnet recordings and the ledger all key on it).
+
+    Optional fields added after the first release are left out while they hold their defaults, so a
+    request that does not use them hashes exactly as it always did.
+    """
+    dumped = request.model_dump(mode="json")
+    if not dumped.get("pretrade_checks"):
+        dumped.pop("pretrade_checks", None)
+    if dumped["execution"].get("approved_plan") is None:
+        dumped["execution"].pop("approved_plan", None)
+    return content_hash(dumped)
+
+
+def plan_sha256(request: PositionForgeRequest) -> str:
+    """Hash of the plan-only form of a request: what a chat review shows and ``approved_plan`` names."""
+    ex = request.execution.model_copy(update={"submit": False, "approved_plan": None})
+    return request_sha256(request.model_copy(update={"execution": ex}))
 
 
 # =============================================================================================

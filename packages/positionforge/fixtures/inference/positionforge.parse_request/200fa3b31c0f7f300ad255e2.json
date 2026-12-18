@@ -1,0 +1,57 @@
+{
+ "input_sha256": "200fa3b31c0f7f300ad255e253fe0781d20a58314782d498ce819b6c1424f2f2",
+ "input_tokens": 3002,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "capital": 5000.0,
+  "constraints_text": null,
+  "currency": "USD",
+  "decision_deadline_utc": null,
+  "execution_mode": "testnet",
+  "hedges": [
+   {
+    "hedge": "kalshi_btc",
+    "primary": "btc_perp",
+    "relation": "protective"
+   }
+  ],
+  "horizon_end_utc": "2026-12-18T22:00:00Z",
+  "instruments": [
+   {
+    "allowed_sides": [
+     "long"
+    ],
+    "id": "btc_perp",
+    "kind": "perpetual",
+    "symbol": "BTC",
+    "venue": "riverbit_testnet"
+   },
+   {
+    "allowed_sides": null,
+    "id": "kalshi_btc",
+    "kind": "binary",
+    "symbol": "KXBTCD-26DEC1817@44500",
+    "venue": "kalshi"
+   }
+  ],
+  "max_drawdown_pct": 0.08,
+  "max_position_pct": null,
+  "missing_information": [
+   "max position size per instrument",
+   "probability for kalshi_btc",
+   "expected return or volatility view for BTC",
+   "currency not explicitly stated (assumed USD from $ sign)",
+   "decision deadline",
+   "allowed_sides for kalshi_btc (direction not stated)"
+  ],
+  "portfolio_name": "btc_44k5_hold_into_close",
+  "price_views": [],
+  "probability_views": []
+ },
+ "output_tokens": 273,
+ "prompt_version": "2026-12-18.3",
+ "recorded_at": "2026-12-18T15:00:00+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "positionforge.parse_request"
+}
