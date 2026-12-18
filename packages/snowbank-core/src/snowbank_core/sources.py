@@ -22,7 +22,9 @@ Fixture files live in each product's ``fixtures/sources/<source>/<resource-slug>
 from __future__ import annotations
 
 import json
+import os
 import re
+import tempfile
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -43,6 +45,19 @@ from snowbank_core.timeutil import Clock, SystemClock, ensure_utc, parse_timesta
 
 _LOG = get_logger("sources")
 _SLUG_RE = re.compile(r"[^A-Za-z0-9._=-]+")
+
+
+def atomic_write_text(path: Path, text: str) -> None:
+    """Write via a temp file and rename, so concurrent recorders never leave a half-written fixture."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".tmp-", suffix=path.suffix)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        os.replace(tmp, path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
 
 
 def resource_slug(resource: str) -> str:
@@ -211,8 +226,7 @@ class SourceGateway:
             data=payload.data,
         )
         path = target / payload.source / f"{resource_slug(payload.resource)}.json"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(record.model_dump_json(indent=1) + "\n", encoding="utf-8")
+        atomic_write_text(path, record.model_dump_json(indent=1) + "\n")
         return path
 
     # -- cache access -----------------------------------------------------------------------

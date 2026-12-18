@@ -186,7 +186,10 @@ class Pipeline:
                     for pattern, flds in KEYWORD_FIELDS:
                         if re.search(pattern, lowered):
                             fields.extend(f for f in flds if f not in fields)
-                notes.append("model parsing unavailable: assets, venues and fields were read with keyword rules")
+                strikes.extend(strike_hints_from_text(question))
+                notes.append(
+                    "model parsing unavailable: assets, venues, fields and strikes were read with keyword rules"
+                )
         if not fields:
             fields = list(DEFAULT_FIELDS)
         elif not req.fields and F.PRICE not in fields:
@@ -378,6 +381,13 @@ class Pipeline:
     def _events(self, intent: ParsedIntent, allowed: set[Venue], spot: dict[str, float]) -> None:
         n = self.req.max_event_contracts_per_venue
         deadline = intent.decision_deadline
+
+        def anchor(asset: str | None) -> float | None:
+            """Strike selection centres on a strike the buyer named, else on the spot reference."""
+            if intent.strike_hints and len(intent.assets) <= 1:
+                return intent.strike_hints[0]
+            return spot.get(asset or "")
+
         jobs: list[tuple[str, Callable[[], None]]] = []
         for i, spec in enumerate(self.req.instruments):
             if not (spec.venue and spec.symbol) or spec.venue not in allowed:
@@ -399,7 +409,7 @@ class Pipeline:
                 else:
                     cands = ev.kalshi_series_candidates(self.col, s.upper())
                     expiry = ev.choose_expiry(cands, deadline, self.as_of)
-                    chosen = ev.nearest_strikes([c for c in cands if c.close_time == expiry], spot.get(asset or ""), n)
+                    chosen = ev.nearest_strikes([c for c in cands if c.close_time == expiry], anchor(asset), n)
                     jobs.extend(
                         (
                             f"kalshi {c.contract_id}",
@@ -409,7 +419,7 @@ class Pipeline:
                     )
             elif spec.venue is Venue.POLYMARKET:
                 cands = ev.polymarket_event_candidates(self.col, s, asset) if not s.isdigit() else []
-                chosen = ev.nearest_strikes(cands, spot.get(asset or ""), n)
+                chosen = ev.nearest_strikes(cands, anchor(asset), n)
                 if not chosen:
                     self.ctx.notice("warning", "unresolved_instrument", f"Polymarket event '{s}' has no open markets")
                 jobs.extend(
@@ -437,25 +447,25 @@ class Pipeline:
                 for series in info.kalshi_series:
                     cands = ev.kalshi_series_candidates(self.col, series)
                     expiry = ev.choose_expiry(cands, deadline, self.as_of)
-                    chosen = ev.nearest_strikes([c for c in cands if c.close_time == expiry], spot.get(asset), n)
+                    chosen = ev.nearest_strikes([c for c in cands if c.close_time == expiry], anchor(asset), n)
                     jobs.extend(
                         (f"kalshi {c.contract_id}", partial(ev.collect_kalshi, self.col, c, why)) for c in chosen
                     )
             if Venue.POLYMARKET in allowed and Venue.POLYMARKET not in explicit_event_venues and info.polymarket_name:
-                anchor = deadline or self.as_of
+                pm_anchor = deadline or self.as_of
                 pm_cands: list[ev.Candidate] = []
                 for offset in (0, 1):
-                    slug = ev.polymarket_daily_slug(asset, anchor + timedelta(days=offset))
+                    slug = ev.polymarket_daily_slug(asset, pm_anchor + timedelta(days=offset))
                     if slug:
                         found = [
                             c
                             for c in ev.polymarket_event_candidates(self.col, slug, asset)
-                            if c.close_time is None or c.close_time >= anchor - timedelta(minutes=1)
+                            if c.close_time is None or c.close_time >= pm_anchor - timedelta(minutes=1)
                         ]
                         if found:
                             pm_cands = found
                             break
-                chosen = ev.nearest_strikes(pm_cands, spot.get(asset), n)
+                chosen = ev.nearest_strikes(pm_cands, anchor(asset), n)
                 jobs.extend(
                     (f"polymarket {c.contract_id}", partial(ev.collect_polymarket, self.col, c, why)) for c in chosen
                 )
@@ -899,6 +909,22 @@ class Pipeline:
 
 
 _NAME_WITH_DIGITS = re.compile(r"(?i)\b1024\s*ex\b")
+_STRIKE_RE = re.compile(
+    r"(?i)(?:above|below|over|under|strike|at|>|<|>=|<=)\s*\$?\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(k|m)?\b"
+    r"|\$\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(k|m)?\b"
+)
+
+
+def strike_hints_from_text(text: str) -> list[float]:
+    """Price thresholds written in a question ('above 45k', '$45,000'). Values below 1 are ignored."""
+    out: list[float] = []
+    for m in _STRIKE_RE.finditer(text):
+        raw = m.group(1) or m.group(3)
+        suffix = (m.group(2) or m.group(4) or "").lower()
+        value = float(raw.replace(",", "")) * {"k": 1e3, "m": 1e6}.get(suffix, 1.0)
+        if value >= 1 and value not in out:
+            out.append(value)
+    return out
 
 
 def mask_names(text: str | None) -> str | None:
