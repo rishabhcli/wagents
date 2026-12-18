@@ -282,6 +282,14 @@ def build_agent(
 
     agent.include(proto, publish_manifest=settings.published)
     agent.include(chat, publish_manifest=settings.published)
+
+    # -- Agent Payment Protocol (seller), testnet FET only, opt-in via SNOWBANK_PAYMENTS=testnet --------
+    if settings.payments == "testnet":
+        from snowbank_core.payments import PaymentGate, build_payment_protocol
+
+        gate = PaymentGate(settings, agent_name=agent_name, recipient=str(agent.wallet.address()))
+        controller.payments = gate
+        agent.include(build_payment_protocol(gate, controller.on_paid), publish_manifest=settings.published)
     return agent
 
 

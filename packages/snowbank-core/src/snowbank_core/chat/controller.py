@@ -256,6 +256,10 @@ def error_body_json(exc: BaseException) -> str:
 # --------------------------------------------------------------------------------------------
 # controller
 # --------------------------------------------------------------------------------------------
+# Paid "full report" per product (the chat summary stays free). PositionForge prices testnet execution instead.
+_FULL_REPORT_ACTIONS = {"marketgrid": "full_snapshot", "thesislab": "full_dossier"}
+
+
 class ChatController:
     def __init__(
         self,
@@ -269,6 +273,8 @@ class ChatController:
         self.title = product_title(service.product)
         self.sessions = SessionManager(store, service.settings, service.product, clock=clock or service.clock)
         self.watches = WatchManager(service, self.sessions)
+        # snowbank_core.payments.PaymentGate when SNOWBANK_PAYMENTS=testnet (set by build_agent), else None.
+        self.payments: Any = None
 
     # -- entry point ------------------------------------------------------------------------------
     async def handle(self, sender: str, msg: ChatMessage, ctx: Any = None) -> AsyncIterator[ChatMessage]:
@@ -331,7 +337,7 @@ class ChatController:
             yield self._final(sender, self.watches.start(sender))
             return
         if _FULL.match(text):
-            for out in await self._full_report(sender, state):
+            for out in await self._full_report(sender, state, ctx):
                 yield out
             return
         digit = _DIGIT.match(text)
@@ -399,7 +405,7 @@ class ChatController:
                 yield out
             return
         if action == "full_report":
-            for out in await self._full_report(sender, state):
+            for out in await self._full_report(sender, state, ctx):
                 yield out
             return
         if action == "watch":
@@ -430,7 +436,7 @@ class ChatController:
         elif step.action == "watch":
             yield self._final(sender, self.watches.start(sender))
         elif step.action == "full_report":
-            for out in await self._full_report(sender, state):
+            for out in await self._full_report(sender, state, ctx):
                 yield out
         elif step.action == "revise":
             text = str(step.payload.get("text") or step.label)
@@ -480,8 +486,59 @@ class ChatController:
         except RequestValidationError as exc:
             yield self._final(sender, render_issues(self.title, exc.issues))
             return
+        action = self._paid_action("execute", payload)
+        if action is not None:
+            yield await self._request_payment(
+                sender, ctx, action, {"kind": "execute", "payload": payload, "label": step.label}
+            )
+            return
         async for out in self._run(sender, request, ctx, consult=False, intro=f"Approved: {step.label}."):
             yield out
+
+    # -- Payment Protocol (testnet FET; only when SNOWBANK_PAYMENTS=testnet) ---------------------------
+    def _paid_action(self, kind: str, payload: dict[str, Any] | None = None) -> str | None:
+        """The priced action for this step, or None when it is free (or payments are off)."""
+        if self.payments is None:
+            return None
+        product = self.service.product
+        action: str | None = None
+        if kind == "full_report":
+            action = _FULL_REPORT_ACTIONS.get(product)
+        elif kind == "execute":
+            mode = ((payload or {}).get("execution") or {}).get("mode")
+            action = "testnet_execution" if mode == "testnet" else None
+        return action if action is not None and self.payments.price(product, action) is not None else None
+
+    async def _request_payment(self, sender: str, ctx: Any, action: str, context: dict[str, Any]) -> ChatMessage:
+        req = self.payments.quote(sender=sender, product=self.service.product, action=action, context=context)
+        if ctx is not None:
+            await ctx.send(sender, req)
+        funds = req.accepted_funds[0]
+        return self._final(
+            sender,
+            f"This is a paid action: **{funds.amount} testnet {funds.currency}** on the Fetch testnet (dorado-1). "
+            f"{req.description}.\n\nI've sent a payment request (Agent Payment Protocol). Pay `{req.recipient}` "
+            f"with memo `{req.reference}` and commit the transaction hash. Nothing has run yet, and nothing "
+            "runs until the payment is verified on chain.",
+        )
+
+    async def on_paid(self, ctx: Any, sender: str, pending: Any) -> None:
+        """Run the work a verified payment unlocked and send the results to ``sender``."""
+        context = dict(getattr(pending, "context", {}) or {})
+        outs: list[ChatMessage] = []
+        try:
+            if context.get("kind") == "full_report":
+                state = self.sessions.load(sender)
+                outs = await self._full_report(sender, state, ctx, paid_path=str(context.get("path") or ""))
+            elif context.get("kind") == "execute":
+                request = self.service.parse_request(context.get("payload") or {})
+                intro = f"Payment verified on Fetch testnet. Approved: {context.get('label') or 'execute'}."
+                outs = [m async for m in self._run(sender, request, ctx, consult=False, intro=intro)]
+        except Exception as exc:
+            _LOG.exception("paid work failed")
+            outs = [self._final(sender, friendly_error(exc, self.title))]
+        for out in outs:
+            await ctx.send(sender, out)
 
     async def _handoff(self, sender: str, step: NextStep, ctx: Any) -> AsyncIterator[ChatMessage]:
         if step.target is None:
@@ -515,8 +572,14 @@ class ChatController:
         yield self._final(sender, chunks[-1])
 
     # -- full report -----------------------------------------------------------------------------------
-    async def _full_report(self, sender: str, state: SessionState) -> list[ChatMessage]:
-        dumped = self.sessions.read_response(state.last_response_path)
+    async def _full_report(
+        self, sender: str, state: SessionState, ctx: Any = None, *, paid_path: str | None = None
+    ) -> list[ChatMessage]:
+        path = paid_path or state.last_response_path
+        action = None if paid_path else self._paid_action("full_report")
+        if action is not None and path:
+            return [await self._request_payment(sender, ctx, action, {"kind": "full_report", "path": path})]
+        dumped = self.sessions.read_response(path)
         if dumped is None:
             return [self._final(sender, "I don't have a result in this conversation yet (they are kept for 24 h).")]
         response = self.service.response_model.model_validate(dumped)
