@@ -23,7 +23,7 @@ def wquantile(x: np.ndarray, w: np.ndarray, q: float) -> float:
     xs = x[order]
     cw = np.cumsum(w[order])
     cw /= cw[-1]
-    idx = int(np.searchsorted(cw, q, side="left"))
+    idx = int(np.searchsorted(cw, q - 1e-12, side="left"))  # tolerance: cumulative sums drift below q
     return float(xs[min(idx, len(xs) - 1)])
 
 
