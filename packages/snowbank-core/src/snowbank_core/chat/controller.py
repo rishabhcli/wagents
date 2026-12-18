@@ -393,7 +393,7 @@ class ChatController:
             return
         if words <= 80 and _INTRO.search(text):
             prompts = self.service.starter_prompts
-            example = f'\n\nTry “{prompts[0]}”' if prompts else ""
+            example = f"\n\nTry “{prompts[0]}”" if prompts else ""
             if self.service.discovery_example:
                 example = f"\n\n{self.service.discovery_example}"
             yield self._final(sender, f"{self.service.description}{example}")
@@ -1060,6 +1060,10 @@ class ChatController:
     def _turn(self, sender: str, role: str, text: str) -> None:
         now = self.sessions.now()
         self.sessions.update(sender, lambda s: s.add_turn("user" if role == "user" else "agent", text, now))
+
+    def notice(self, sender: str, text: str) -> ChatMessage:
+        """A final reply that is not recorded in the sender's conversation (admission notices)."""
+        return ChatMessage(content=[TextContent(text=text), EndSessionContent()])
 
     def _final(self, sender: str, text: str, card: MetadataContent | None = None) -> ChatMessage:
         self._turn(sender, "agent", text)

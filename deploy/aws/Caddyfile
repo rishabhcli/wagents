@@ -1,0 +1,53 @@
+# Public HTTPS front door for the three Snowbank agents (installed at /etc/caddy/Caddyfile).
+#
+# Each agent registers https://<host>/<product>/submit on the Almanac (SNOWBANK_PUBLIC_ENDPOINT),
+# so messages arrive directly instead of through the Agentverse mailbox and its transfer quota.
+# Only POST /<product>/submit is forwarded. Every other path, including the agents' loopback-only
+# /connect and /agent_info routes, gets 404 here. The agents keep listening on 127.0.0.1.
+#
+# Replace the host name when the instance's public IP changes. <ip-with-dashes>.sslip.io resolves
+# to that IP, and Caddy obtains and renews its certificate automatically (ports 80 and 443 open).
+
+16-59-39-133.sslip.io {
+	request_body {
+		max_size 1MB
+	}
+
+	@marketgrid {
+		method POST
+		path /marketgrid/submit
+	}
+	handle @marketgrid {
+		rewrite * /submit
+		reverse_proxy 127.0.0.1:8001
+	}
+
+	@thesislab {
+		method POST
+		path /thesislab/submit
+	}
+	handle @thesislab {
+		rewrite * /submit
+		reverse_proxy 127.0.0.1:8002
+	}
+
+	@positionforge {
+		method POST
+		path /positionforge/submit
+	}
+	handle @positionforge {
+		rewrite * /submit
+		reverse_proxy 127.0.0.1:8003
+	}
+
+	handle {
+		respond 404
+	}
+
+	log {
+		output file /var/log/caddy/snowbank-access.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+	}
+}

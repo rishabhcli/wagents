@@ -200,11 +200,39 @@ def build_agent(
         peers=PeerClient(settings, service.product),
     )
 
+    # -- per-sender admission (shared by the chat and typed protocols) ------------------------
+    from snowbank_core.chat.limits import SenderLimiter, limit_notice
+
+    def _is_sibling(sender: str) -> bool:
+        return controller.peers is not None and controller.peers.product_for_address(sender) is not None
+
+    limiter = SenderLimiter(settings.sender_limits, blocked=settings.blocked_senders, exempt=_is_sibling)
+
+    def _log_rejection(sender: str, kind: str, admission: Any) -> None:
+        log_event(
+            _LOG,
+            30,
+            "sender limited",
+            product=service.product,
+            sender=sender,
+            protocol=kind,
+            reason=admission.reason,
+            retry_after_s=admission.retry_after_s,
+            notified=admission.notify,
+        )
+
     # -- typed product protocol -------------------------------------------------------------
     proto = Protocol(name=f"Snowbank{service.product.capitalize()}", version=TYPED_PROTOCOL_VERSION)
 
     @proto.on_message(SnowbankRequest, replies={SnowbankResponse})
     async def on_request(ctx: Context, sender: str, msg: Any) -> None:
+        admission = limiter.admit(sender)
+        if not admission.allowed:
+            _log_rejection(sender, "typed", admission)
+            if admission.notify:
+                body = ErrorBody(code="rate_limited", message=limit_notice(controller.title, admission.retry_after_s))
+                await ctx.send(sender, SnowbankResponse(status="error", payload_json=body.model_dump_json()))
+            return
         log_event(_LOG, 20, "typed request", product=service.product, sender=sender, format=msg.response_format)
         if msg.response_format == "chat":
             # Handoffs: chat-shaped Markdown (from chat_summary) for the asking agent to relay.
@@ -244,6 +272,16 @@ def build_agent(
 
     @chat.on_message(ChatMessage)
     async def on_chat(ctx: Context, sender: str, msg: Any) -> None:
+        admission = limiter.admit(sender)
+        if not admission.allowed:
+            # One short notice per rejection streak, then silence: never answer a looping sender.
+            _log_rejection(sender, "chat", admission)
+            if admission.notify:
+                await ctx.send(sender, ChatAcknowledgement(acknowledged_msg_id=msg.msg_id))
+                await ctx.send(
+                    sender, controller.notice(sender, limit_notice(controller.title, admission.retry_after_s))
+                )
+            return
         await ctx.send(sender, ChatAcknowledgement(acknowledged_msg_id=msg.msg_id))
         async for out in controller.handle(sender, msg, ctx=ctx):
             await ctx.send(sender, out)

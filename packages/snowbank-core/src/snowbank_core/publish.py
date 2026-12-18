@@ -236,11 +236,16 @@ def agent_options(
     readme = listing.readme_file()
     if not readme.is_file():
         raise ConfigError(f"Agentverse README for {service.product} not found: {readme}")
+    # Default: no endpoint, because an explicit endpoint overrides the mailbox
+    # (uagents.config.parse_endpoint_config). With SNOWBANK_PUBLIC_ENDPOINT the agent registers its
+    # own public URL instead, and delivery no longer depends on the Agentverse mailbox quota.
+    # "{product}" in the URL is replaced, so one setting serves every agent on a host.
+    public = settings.public_endpoint.replace("{product}", service.product) if settings.public_endpoint else None
+    transport: dict[str, Any] = {"endpoint": [public], "mailbox": False} if public else {"mailbox": True}
     return {
         **common,
         "name": listing.agent_name,
-        # no endpoint: an explicit endpoint would override the mailbox (uagents.config.parse_endpoint_config)
-        "mailbox": True,
+        **transport,
         "proxy": False,
         "registration_policy": _almanac_api_policy(),
         "resolve": _local_then_global_resolver(settings),

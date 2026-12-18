@@ -211,8 +211,25 @@ class Settings(BaseModel):
     # local: 127.0.0.1, no registration, local address book (default, used by tests).
     # mailbox: Agentverse mailbox + registration + published manifests (ASI:One discoverable).
     agent_mode: Literal["local", "mailbox"] = "local"
+    # Public HTTPS URL of this agent's /submit route ("{product}" is replaced by the product name).
+    # When set in mailbox mode, the agent registers this endpoint on the Almanac instead of its
+    # Agentverse mailbox, so delivery does not depend on the mailbox transfer quota.
+    public_endpoint: str | None = None
+    # Per-sender admission limits for public chat and typed requests: (max messages, window seconds).
+    sender_limits: tuple[tuple[int, int], ...] = ((20, 300), (60, 3600))
+    # Sender addresses whose messages are dropped without a reply.
+    blocked_senders: tuple[str, ...] = ()
     # Payment Protocol: off, or testnet FET only (never mainnet).
     payments: Literal["off", "testnet"] = "off"
+
+    @field_validator("public_endpoint")
+    @classmethod
+    def _check_public_endpoint(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        if not value.startswith(("https://", "http://")) or not value.rstrip("/").endswith("/submit"):
+            raise ValueError("SNOWBANK_PUBLIC_ENDPOINT must be an http(s) URL ending in /submit")
+        return value
 
     # -- secrets -----------------------------------------------------------------------------
     def secret(self, name: str) -> SecretStr | None:
@@ -280,6 +297,29 @@ def _first(*values: str | None) -> str | None:
 
 def _bool(value: str | None) -> bool:
     return (value or "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _sender_limits(raw: str | None) -> tuple[tuple[int, int], ...]:
+    """Parse ``SNOWBANK_SENDER_LIMITS`` such as ``20/300,60/3600`` (max/seconds); ``off`` disables."""
+    if raw is None or not raw.strip():
+        return ((20, 300), (60, 3600))
+    if raw.strip().lower() in {"off", "0", "false", "no", "none"}:
+        return ()
+    limits: list[tuple[int, int]] = []
+    for part in raw.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        count, sep, window = part.partition("/")
+        try:
+            if not sep:
+                raise ValueError
+            limits.append((int(count), int(window)))
+        except ValueError:
+            raise ConfigError(f"SNOWBANK_SENDER_LIMITS entries look like 20/300 (max/seconds), got {part!r}") from None
+        if limits[-1][0] < 1 or limits[-1][1] < 1:
+            raise ConfigError(f"SNOWBANK_SENDER_LIMITS values must be positive, got {part!r}")
+    return tuple(limits)
 
 
 def load_settings(**overrides: Any) -> Settings:
@@ -352,6 +392,11 @@ def load_settings(**overrides: Any) -> Settings:
         "fixture_overlays": overlays,
         "env_files": tuple(env_files),
         "agent_mode": (get("SNOWBANK_AGENT_MODE") or "local").strip().lower(),
+        "public_endpoint": (get("SNOWBANK_PUBLIC_ENDPOINT") or "").strip() or None,
+        "sender_limits": _sender_limits(get("SNOWBANK_SENDER_LIMITS")),
+        "blocked_senders": tuple(
+            a.strip() for a in (get("SNOWBANK_BLOCKED_SENDERS") or "").replace(";", ",").split(",") if a.strip()
+        ),
         "payments": (get("SNOWBANK_PAYMENTS") or "off").strip().lower(),
     }
     values.update({k: v for k, v in overrides.items() if v is not None})

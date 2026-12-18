@@ -203,6 +203,27 @@ def test_build_agent_in_mailbox_mode(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert read_address_book(settings)["thesislab"]["endpoint"] == "http://127.0.0.1:8002/submit"
 
 
+def test_public_endpoint_replaces_the_mailbox(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from snowbank_core.agent import build_agent
+
+    url = "https://agents.example.org/marketgrid/submit"
+    settings = make_settings(
+        tmp_path, agent_mode="mailbox", public_endpoint="https://agents.example.org/{product}/submit"
+    )
+    opts = agent_options(settings, _service("marketgrid")(settings), name="marketgrid", host="127.0.0.1", port=8001)
+    assert opts["endpoint"] == [url] and opts["mailbox"] is False and opts["proxy"] is False
+    assert opts["publish_agent_details"] is True and opts["network"] == "mainnet"
+    assert type(opts["registration_policy"]).__name__ == "AlmanacApiRegistrationPolicy"
+
+    _stub_network(monkeypatch)
+    agent = build_agent(_service("marketgrid")(settings), port=8001)
+    agent._loop.run_until_complete(asyncio.sleep(0))
+    assert agent.agent_type != "mailbox"
+    assert [e.url for e in agent._endpoints] == [url]  # what the Almanac registration advertises
+    # siblings on the same host still use loopback
+    assert read_address_book(settings)["marketgrid"]["endpoint"] == "http://127.0.0.1:8001/submit"
+
+
 def test_build_agent_in_local_mode_publishes_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     from snowbank_core.agent import build_agent
 
@@ -570,3 +591,39 @@ def test_connect_and_profile_against_the_real_agent_handlers(tmp_path: Path, mon
     assert body["protocols"] == details.protocols
     assert [e["url"] for e in body["endpoints"]] == [e.url for e in details.endpoints]
     assert body["profile"]["starter_prompts"] == list(listing.starter_prompts)
+
+
+def test_chat_handler_stops_answering_a_sender_over_its_limit(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from snowbank_core.agent import build_agent
+    from uagents import Model
+    from uagents_core.contrib.protocols.chat import ChatAcknowledgement, ChatMessage, TextContent
+
+    _stub_network(monkeypatch)
+    settings = make_settings(tmp_path, sender_limits=((2, 60),), blocked_senders=("agent1blocked",))
+    agent = build_agent(_service("echo")(settings), port=8189)
+    digest = Model.build_schema_digest(ChatMessage)
+    handler = next(
+        p.signed_message_handlers[digest] for p in agent.protocols.values() if digest in p.signed_message_handlers
+    )
+
+    class Ctx:
+        def __init__(self) -> None:
+            self.sent: list[tuple[str, Any]] = []
+            self.agent = agent
+
+        async def send(self, to: str, msg: Any) -> None:
+            self.sent.append((to, msg))
+
+    def deliver(sender: str) -> list[Any]:
+        ctx = Ctx()
+        agent._loop.run_until_complete(handler(ctx, sender, ChatMessage(content=[TextContent(text="help")])))
+        return [m for _, m in ctx.sent]
+
+    assert len(deliver("agent1bot")) >= 2  # ack + help
+    assert len(deliver("agent1bot")) >= 2
+    notice = deliver("agent1bot")  # third message in 60 s: one ack + one short notice
+    assert isinstance(notice[0], ChatAcknowledgement) and len(notice) == 2
+    assert "pausing requests" in notice[1].text()
+    assert deliver("agent1bot") == []  # later rejections are silent
+    assert deliver("agent1blocked") == []  # blocked senders never get a reply
+    assert len(deliver("agent1human")) >= 2  # other senders are unaffected
