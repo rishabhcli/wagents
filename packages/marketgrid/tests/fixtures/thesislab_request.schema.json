@@ -1,0 +1,856 @@
+{
+  "$defs": {
+    "AnalysisOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "n_simulations": {
+          "default": 20000,
+          "maximum": 200000,
+          "minimum": 2000,
+          "title": "N Simulations",
+          "type": "integer"
+        },
+        "interval_level": {
+          "default": 0.9,
+          "description": "Credible level of the reported range: 0.8, 0.9 or 0.95",
+          "title": "Interval Level",
+          "type": "number"
+        },
+        "max_documents": {
+          "default": 6,
+          "maximum": 12,
+          "minimum": 0,
+          "title": "Max Documents",
+          "type": "integer"
+        },
+        "walk_forward_cases": {
+          "default": 120,
+          "maximum": 500,
+          "minimum": 20,
+          "title": "Walk Forward Cases",
+          "type": "integer"
+        }
+      },
+      "title": "AnalysisOptions",
+      "type": "object"
+    },
+    "EventWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "format": "date-time",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date-time",
+          "title": "End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "EventWindow",
+      "type": "object"
+    },
+    "ExchangeSymbol": {
+      "additionalProperties": false,
+      "properties": {
+        "venue": {
+          "enum": [
+            "binance",
+            "riverbit",
+            "ex1024",
+            "okx"
+          ],
+          "title": "Venue",
+          "type": "string"
+        },
+        "symbol": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Symbol",
+          "type": "string"
+        }
+      },
+      "required": [
+        "venue",
+        "symbol"
+      ],
+      "title": "ExchangeSymbol",
+      "type": "object"
+    },
+    "MarketRef": {
+      "additionalProperties": false,
+      "properties": {
+        "venue": {
+          "enum": [
+            "kalshi",
+            "polymarket",
+            "1024ex"
+          ],
+          "title": "Venue",
+          "type": "string"
+        },
+        "market_id": {
+          "description": "Kalshi ticker, Polymarket slug or 1024EX market id",
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Market Id",
+          "type": "string"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Outcome label for multi-outcome markets",
+          "title": "Outcome"
+        }
+      },
+      "required": [
+        "venue",
+        "market_id"
+      ],
+      "title": "MarketRef",
+      "type": "object"
+    },
+    "Observable": {
+      "additionalProperties": false,
+      "description": "How ThesisLab observes the target variable.",
+      "properties": {
+        "source": {
+          "description": "Data source that publishes the variable",
+          "enum": [
+            "binance",
+            "fred",
+            "bls",
+            "eia"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "series": {
+          "description": "Symbol or series id, e.g. BTCUSDT, DHHNGSP, CUSR0000SA0, NG.RNGWHHD.D",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Series",
+          "type": "string"
+        },
+        "transform": {
+          "default": "level",
+          "description": "Transform applied before comparing with the threshold",
+          "enum": [
+            "level",
+            "pct_change_mom",
+            "pct_change_yoy",
+            "change"
+          ],
+          "title": "Transform",
+          "type": "string"
+        },
+        "frequency": {
+          "default": "daily",
+          "enum": [
+            "hourly",
+            "daily",
+            "weekly",
+            "monthly"
+          ],
+          "title": "Frequency",
+          "type": "string"
+        },
+        "reference_period": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Period the resolving print refers to (YYYY-MM) for monthly releases, e.g. 2026-12",
+          "title": "Reference Period"
+        }
+      },
+      "required": [
+        "source",
+        "series"
+      ],
+      "title": "Observable",
+      "type": "object"
+    },
+    "PaperDecisionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "market": {
+          "$ref": "#/$defs/MarketRef",
+          "description": "The contract a paper position would use"
+        },
+        "capital": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000.0,
+          "title": "Capital",
+          "type": "number"
+        },
+        "currency": {
+          "default": "USD",
+          "enum": [
+            "USD",
+            "USDC"
+          ],
+          "title": "Currency",
+          "type": "string"
+        },
+        "max_position_fraction": {
+          "default": 0.05,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Max Position Fraction",
+          "type": "number"
+        },
+        "max_loss": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Loss"
+        },
+        "max_contracts": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1000000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Contracts"
+        },
+        "kelly_fraction": {
+          "default": 0.25,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Kelly Fraction",
+          "type": "number"
+        },
+        "risk_aversion": {
+          "default": 2.0,
+          "description": "CRRA coefficient for expected utility",
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Risk Aversion",
+          "type": "number"
+        },
+        "fee_model": {
+          "default": "kalshi",
+          "enum": [
+            "kalshi",
+            "flat",
+            "none"
+          ],
+          "title": "Fee Model",
+          "type": "string"
+        },
+        "flat_fee_per_contract": {
+          "default": 0.0,
+          "maximum": 0.25,
+          "minimum": 0,
+          "title": "Flat Fee Per Contract",
+          "type": "number"
+        },
+        "slippage": {
+          "default": 0.01,
+          "description": "Probability points paid beyond the quote",
+          "maximum": 0.2,
+          "minimum": 0,
+          "title": "Slippage",
+          "type": "number"
+        },
+        "min_edge": {
+          "default": 0.02,
+          "description": "Required edge after costs at the conservative bound",
+          "maximum": 0.5,
+          "minimum": 0,
+          "title": "Min Edge",
+          "type": "number"
+        }
+      },
+      "required": [
+        "market",
+        "capital"
+      ],
+      "title": "PaperDecisionRequest",
+      "type": "object"
+    },
+    "PriorBelief": {
+      "additionalProperties": false,
+      "properties": {
+        "probability": {
+          "description": "Strictly between 0 and 1 (log-odds must be finite)",
+          "exclusiveMaximum": 1.0,
+          "exclusiveMinimum": 0.0,
+          "title": "Probability",
+          "type": "number"
+        },
+        "source": {
+          "maxLength": 200,
+          "minLength": 2,
+          "title": "Source",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        }
+      },
+      "required": [
+        "probability",
+        "source",
+        "timestamp"
+      ],
+      "title": "PriorBelief",
+      "type": "object"
+    },
+    "ResearchContext": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset"
+        },
+        "market": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Market"
+        },
+        "company": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Company"
+        },
+        "macro": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Macro"
+        },
+        "physical_system": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Physical System"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "title": "ResearchContext",
+      "type": "object"
+    },
+    "SourceSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "families": {
+          "items": {
+            "enum": [
+              "papers",
+              "central_bank_research",
+              "official_data",
+              "physical",
+              "prediction_markets",
+              "exchange",
+              "company",
+              "historical_analogues"
+            ],
+            "type": "string"
+          },
+          "title": "Families",
+          "type": "array"
+        },
+        "search_terms": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Search Terms",
+          "type": "array"
+        },
+        "arxiv_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Arxiv Ids",
+          "type": "array"
+        },
+        "dois": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Dois",
+          "type": "array"
+        },
+        "urls": {
+          "items": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Urls",
+          "type": "array"
+        },
+        "fred_series": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Fred Series",
+          "type": "array"
+        },
+        "bls_series": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Bls Series",
+          "type": "array"
+        },
+        "bea_tables": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Bea Tables",
+          "type": "array"
+        },
+        "eia_storage": {
+          "default": false,
+          "title": "Eia Storage",
+          "type": "boolean"
+        },
+        "noaa_points": {
+          "items": {
+            "$ref": "#/$defs/WeatherPoint"
+          },
+          "maxItems": 8,
+          "title": "Noaa Points",
+          "type": "array"
+        },
+        "markets": {
+          "items": {
+            "$ref": "#/$defs/MarketRef"
+          },
+          "maxItems": 6,
+          "title": "Markets",
+          "type": "array"
+        },
+        "exchange_symbols": {
+          "items": {
+            "$ref": "#/$defs/ExchangeSymbol"
+          },
+          "maxItems": 6,
+          "title": "Exchange Symbols",
+          "type": "array"
+        },
+        "glasser_queries": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Glasser Queries",
+          "type": "array"
+        }
+      },
+      "title": "SourceSelection",
+      "type": "object"
+    },
+    "TargetSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "default": "threshold",
+          "description": "threshold: observable compared with a threshold at resolution; binary_event: a yes/no event",
+          "enum": [
+            "threshold",
+            "binary_event"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "description": {
+          "description": "Unambiguous resolution definition",
+          "maxLength": 1000,
+          "minLength": 10,
+          "title": "Description",
+          "type": "string"
+        },
+        "observable": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Observable"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "comparator": {
+          "anyOf": [
+            {
+              "enum": [
+                ">",
+                ">=",
+                "<",
+                "<="
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comparator"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "rounding_decimals": {
+          "anyOf": [
+            {
+              "maximum": 6,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Decimals the resolution source reports (affects the effective threshold)",
+          "title": "Rounding Decimals"
+        },
+        "resolution_time": {
+          "format": "date-time",
+          "title": "Resolution Time",
+          "type": "string"
+        },
+        "resolution_source": {
+          "maxLength": 300,
+          "minLength": 3,
+          "title": "Resolution Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "resolution_time",
+        "resolution_source"
+      ],
+      "title": "TargetSpec",
+      "type": "object"
+    },
+    "WeatherPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 60,
+          "minLength": 2,
+          "title": "Name",
+          "type": "string"
+        },
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lon",
+          "type": "number"
+        },
+        "ncei_station": {
+          "description": "NCEI station id for 1991-2020 normals",
+          "maxLength": 20,
+          "minLength": 5,
+          "title": "Ncei Station",
+          "type": "string"
+        },
+        "weight": {
+          "default": 1.0,
+          "description": "Demand weight (e.g. population or gas load)",
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "lat",
+        "lon",
+        "ncei_station"
+      ],
+      "title": "WeatherPoint",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "thesislab.v1",
+      "default": "thesislab.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "question": {
+      "maxLength": 2000,
+      "minLength": 10,
+      "title": "Question",
+      "type": "string"
+    },
+    "hypothesis": {
+      "anyOf": [
+        {
+          "maxLength": 1000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hypothesis"
+    },
+    "target": {
+      "$ref": "#/$defs/TargetSpec"
+    },
+    "context": {
+      "$ref": "#/$defs/ResearchContext"
+    },
+    "event_window": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EventWindow"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "decision_deadline": {
+      "format": "date-time",
+      "title": "Decision Deadline",
+      "type": "string"
+    },
+    "sources": {
+      "$ref": "#/$defs/SourceSelection"
+    },
+    "acceptable_uncertainty": {
+      "default": 0.3,
+      "description": "Maximum acceptable width of the probability interval",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "title": "Acceptable Uncertainty",
+      "type": "number"
+    },
+    "decision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PaperDecisionRequest"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "prior": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PriorBelief"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "competing_hypotheses": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8,
+      "title": "Competing Hypotheses",
+      "type": "array"
+    },
+    "disabled_families": {
+      "description": "Signal families removed from the main run (ablation demo)",
+      "items": {
+        "enum": [
+          "market_model",
+          "macro_model",
+          "prediction_market",
+          "historical_analogues",
+          "funding_liquidity",
+          "physical_constraints",
+          "literature",
+          "company_industry",
+          "prior"
+        ],
+        "type": "string"
+      },
+      "title": "Disabled Families",
+      "type": "array"
+    },
+    "options": {
+      "$ref": "#/$defs/AnalysisOptions"
+    },
+    "as_of": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "As Of"
+    },
+    "rng_seed": {
+      "anyOf": [
+        {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rng Seed"
+    }
+  },
+  "required": [
+    "question",
+    "target",
+    "decision_deadline"
+  ],
+  "title": "ThesisRequest",
+  "type": "object"
+}
