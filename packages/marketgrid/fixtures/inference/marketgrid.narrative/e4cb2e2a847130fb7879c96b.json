@@ -1,0 +1,23 @@
+{
+ "_stored_at": "2026-12-18T10:34:35.980394+00:00",
+ "input_sha256": "e4cb2e2a847130fb7879c96b30e675f28fd5e8123eb4f8786109fc21a7454c17",
+ "input_tokens": 8999,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "Settlement terms differ materially between Kalshi and Polymarket: sources are CF Benchmarks BRTI vs Binance BTC/USDT, observation times differ by 5.00 hours, and averaging windows differ (60s vs single prints), making direct probability comparisons unreliable.",
+   "The Chainlink oracle is -24.08 bps off consensus and 1640 seconds stale; 1024ex mainnet and testnet indexes use a single internal component and are not independent external references.",
+   "1024ex BTC-USDC perp books are thin—visible depth covers only $15,778.37 on the buy side and $14,605.78 on the sell side against a $25,000 benchmark; event contract 28357 has only $731.66 buy / $178.00 sell visible.",
+   "Binance futures data is listed as unavailable, so no Binance perp funding or depth is included in this snapshot."
+  ],
+  "headline": "BTC ~$44,277 consensus; event contracts settling today on different sources and times",
+  "summary": "As of 2026-12-18T10:34:19Z, the cross-venue BTC price consensus is $44,277.2 with a dispersion of 24.54 bps. Mainnet funding rates are 5.475% APR on 1024ex and 3.41% APR on OKX, against a consensus of 4.442% APR. Kalshi contracts (settling via CF Benchmarks BRTI at 2026-12-18T22:00:00Z with a 60s averaging window) show mid probabilities of 0.575 for the $44,000 strike, 0.435 for the $44,500 strike, and 0.295 for the $45,000 strike. Polymarket contracts (settling via Binance BTC/USDT single prints at 2026-12-18T17:00:00Z) price the $42,000 strike at 0.95, the $44,000 strike at 0.605, and the $46,000 strike at 0.075. All three newly added Polymarket contracts carry stale liquidity flags (worst liquidity >247s vs 120s tolerance), and the Polymarket $46,000 sell side is thin at only $589.15 visible. The Chainlink oracle deviates -24.08 bps from consensus and is 1640 seconds old, while the 1024ex index is self-referential with a single internal component. The decision deadline is 2026-12-18T15:30:00Z, ahead of both settlement times.",
+  "what_changed": "Three Polymarket contracts (7747373, 7747376, 7747378) were added, replacing three removed contracts (7775521, 7775524, 7775526). All three new contracts received stale-liquidity flags, and a thin-book flag was added for the sell side of contract 7747378. The corresponding stale flags for the removed contracts were cleared."
+ },
+ "output_tokens": 708,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:34:35.980155+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}

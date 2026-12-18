@@ -2,23 +2,23 @@
  "fixture_version": 1,
  "source": "riverbit",
  "resource": "testnet:candles:BTC:1h:48h",
- "endpoint": "POST https://pre-api.riverbit.io/info {\"req\":{\"coin\":\"BTC\",\"endTime\":1797588455000,\"interval\":\"1h\",\"startTime\":1797415655000},\"type\":\"candleSnapshot\"}",
- "captured_at": "2026-12-18T10:07:06.170653Z",
+ "endpoint": "POST https://pre-api.riverbit.io/info {\"req\":{\"coin\":\"BTC\",\"endTime\":1797590059000,\"interval\":\"1h\",\"startTime\":1797417259000},\"type\":\"candleSnapshot\"}",
+ "captured_at": "2026-12-18T10:34:05.123087Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "9f413ac7d22c46dc5378d1d071cb25f083527e7380fd4dd9b7667f0a2f3c1482",
+ "content_sha256": "688f34500759eacdd59e23cb54b9708abfd7149a4933d67855cd923f8bcd386a",
  "data": [
   {
    "t": 1797415200000,
    "T": 1797418799999,
    "s": "BTC",
    "i": "1h",
-   "o": "43824",
+   "o": "43819",
    "c": "43819",
-   "h": "44246",
+   "h": "43986",
    "l": "43662",
-   "v": "2.36123",
-   "n": 303
+   "v": "1.23348",
+   "n": 165
   },
   {
    "t": 1797418800000,
@@ -590,11 +590,11 @@
    "s": "BTC",
    "i": "1h",
    "o": "44449",
-   "c": "44349",
+   "c": "44388",
    "h": "44489",
-   "l": "44307",
-   "v": "0.36486",
-   "n": 57
+   "l": "44219",
+   "v": "1.84029",
+   "n": 289
   }
  ],
  "notes": []

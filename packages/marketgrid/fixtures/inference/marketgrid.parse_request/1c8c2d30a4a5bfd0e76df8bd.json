@@ -1,0 +1,39 @@
+{
+ "input_sha256": "1c8c2d30a4a5bfd0e76df8bd4c3d62c67d17b9da901ee3c4b2fd7912bd1e4d29",
+ "input_tokens": 2220,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "assets": [
+   "BTC"
+  ],
+  "comparison": null,
+  "deadline_phrase": null,
+  "decision_deadline_iso": null,
+  "fields": [
+   "agent_insights",
+   "price"
+  ],
+  "instruments": [
+   {
+    "asset": "BTC",
+    "kind": "agent",
+    "network": null,
+    "phrase": "Agentverse agents serve Bitcoin price data",
+    "venue": "agentverse"
+   }
+  ],
+  "notes": "User is asking about Agentverse agents that provide BTC price data and their reliability metrics (interactions, success rate, timeouts, response time). Mapped to agent_insights and price fields.",
+  "strike_hints": [],
+  "unsupported": [],
+  "venues": [
+   "agentverse"
+  ],
+  "window_hours": null
+ },
+ "output_tokens": 146,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:33:01.224849+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.parse_request"
+}

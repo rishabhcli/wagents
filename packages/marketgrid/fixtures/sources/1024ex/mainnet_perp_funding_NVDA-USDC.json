@@ -3,25 +3,25 @@
  "source": "1024ex",
  "resource": "mainnet:perp:funding:NVDA-USDC",
  "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/funding-rate",
- "captured_at": "2026-12-18T10:07:05.652202Z",
+ "captured_at": "2026-12-18T10:34:04.533029Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "54498bf27d3d2e4ef572c15714e0925bc834e1c3ca85caa0765b8544a904dd15",
+ "content_sha256": "952cbc633bfc8a46339a5e38af825b595494ac96d8e403890bd67683654f08c7",
  "data": {
   "success": true,
   "data": {
    "market": "NVDA-USDC",
    "fundingRate": "0.00005",
    "fundingRateDaily": "0.00015",
-   "markPrice": "135.4",
-   "indexPrice": "135.4",
+   "markPrice": "135.61",
+   "indexPrice": "135.61",
    "nextFundingTime": 1797609600000,
-   "timeUntilFunding": 21174498,
+   "timeUntilFunding": 19555510,
    "source": "live"
   },
   "meta": {
-   "requestId": "req_0f465e5f272a44d98b1c1b590760199c",
-   "timestamp": 1797588425502
+   "requestId": "req_fa2425bfe16f4d83983c0214444c0365",
+   "timestamp": 1797590044490
   }
  },
  "notes": []

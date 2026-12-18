@@ -3,7 +3,7 @@
  "source": "agentverse",
  "resource": "insights:agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv:mainnet",
  "endpoint": "https://agentverse.ai/v1/search/analytics/insights/agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv?contract=mainnet",
- "captured_at": "2026-12-18T10:07:05.940773Z",
+ "captured_at": "2026-12-18T10:34:04.794983Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
  "content_sha256": "6a42e85875d7af8fe27a4acba8aa06e34f5ef5312ee0bc08dc37bd8f7985f6ce",

@@ -3,32 +3,32 @@
  "source": "1024ex",
  "resource": "mainnet:perp:ticker:ETH-USDC",
  "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/ETH-USDC/ticker",
- "captured_at": "2026-12-18T10:07:05.350083Z",
+ "captured_at": "2026-12-18T10:34:04.364852Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "d379a7ca3851e0d449b9248cc2a93138e4152b4a627de7a58bf3d979a2d787e9",
+ "content_sha256": "f72f3b338b3030d464f8691a4cb4c9a4a6d6bf690be81edfd3fc751c57a3b5f6",
  "data": {
   "success": true,
   "data": {
    "market": "ETH-USDC",
-   "lastPrice": "1427.6",
-   "markPrice": "1423.515",
-   "indexPrice": "1423.515",
-   "bid": "1422.8",
-   "ask": "1423.4",
+   "lastPrice": "1426.00",
+   "markPrice": "1425.195",
+   "indexPrice": "1425.195",
+   "bid": "1424.8",
+   "ask": "1425.3",
    "high24h": "1497.3",
-   "low24h": "1414.8",
-   "volume24h": "10.1446",
-   "turnover24h": "14733.805429",
-   "openInterest": "5.2685",
+   "low24h": "1417.7",
+   "volume24h": "10.0918",
+   "turnover24h": "14660.358389",
+   "openInterest": "5.1565",
    "fundingRate": "0.00005000",
    "nextFundingTime": 1797609600000,
-   "priceChange24h": "12.8",
-   "priceChangePercent24h": "0.90"
+   "priceChange24h": "0.6",
+   "priceChangePercent24h": "0.04"
   },
   "meta": {
-   "requestId": "req_6970b00ea0bc4bb0bc28c170ec8637dc",
-   "timestamp": 1797588425304
+   "requestId": "req_346db20f09a44fd0b2b91bc3a5faf685",
+   "timestamp": 1797590044321
   }
  },
  "notes": []

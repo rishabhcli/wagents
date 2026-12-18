@@ -3,27 +3,27 @@
  "source": "1024ex",
  "resource": "mainnet:perp:index:NVDA-USDC",
  "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/index-price",
- "captured_at": "2026-12-18T10:07:05.448355Z",
+ "captured_at": "2026-12-18T10:34:04.439582Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "7f6b091d5853eee957491e13f11d0f2a70234cf3658263067b8c707ab9a94d18",
+ "content_sha256": "9978aaca5e9bb3c3eb08b0d54f9cf17310084f982c4e8f9b6e1abfa1b13172d1",
  "data": {
   "success": true,
   "data": {
    "market": "NVDA-USDC",
-   "indexPrice": "135.4",
+   "indexPrice": "135.61",
    "components": [
     {
      "exchange": "1024_internal",
-     "price": "135.4",
+     "price": "135.61",
      "weight": 1.0
     }
    ],
-   "timestamp": 1797588425403
+   "timestamp": 1797590044396
   },
   "meta": {
-   "requestId": "req_f81ae232179243e58f7d76b3314fce85",
-   "timestamp": 1797588425403
+   "requestId": "req_15d38504594b4d248c6f8aacad84c1e4",
+   "timestamp": 1797590044396
   }
  },
  "notes": []

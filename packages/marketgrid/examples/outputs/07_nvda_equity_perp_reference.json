@@ -133,7 +133,7 @@
       "network": "testnet",
       "kind": "perpetual",
       "field": "best_ask",
-      "value": 135.68,
+      "value": 135.83,
       "units": "USD (testnet collateral)",
       "symbol": {
         "venue_symbol": "NVDA",
@@ -143,9 +143,9 @@
         "method": "registry",
         "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
       },
-      "source_timestamp": "2026-12-18T10:07:05.868000Z",
+      "source_timestamp": "2026-12-18T10:34:04.694000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.132,
+      "age_seconds": 14.306,
       "freshness": "fresh",
       "tolerance_seconds": 120.0,
       "confidence": 0.48,
@@ -157,15 +157,15 @@
         "source": "riverbit",
         "endpoint": "POST https://pre-api.riverbit.io/info {\"coin\":\"NVDA\",\"type\":\"l2Book\"}",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:06.359038Z",
-        "source_timestamp": "2026-12-18T10:07:05.868000Z",
+        "retrieved_at": "2026-12-18T10:34:05.315003Z",
+        "source_timestamp": "2026-12-18T10:34:04.694000Z",
         "data_status": "fixture",
         "fixture_id": "riverbit/testnet_l2Book_NVDA.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "levels[1][0].px",
-        "raw_value": "135.68",
-        "content_sha256": "6c7669c2a61180d102ea2042841f05d7227070d4c86066411b3ab193498b198d",
+        "raw_value": "135.83",
+        "content_sha256": "fcbaad5fd99cfe8b7bceb76fcc305a0d417267e45d36cfd69ea9cbb523dee88b",
         "note": null
       }
     },
@@ -176,7 +176,7 @@
       "network": "testnet",
       "kind": "perpetual",
       "field": "best_bid",
-      "value": 135.63,
+      "value": 135.78,
       "units": "USD (testnet collateral)",
       "symbol": {
         "venue_symbol": "NVDA",
@@ -186,9 +186,9 @@
         "method": "registry",
         "note": "Riverbit quotes testnet perps against collateral token 0; the token is not named in public docs"
       },
-      "source_timestamp": "2026-12-18T10:07:05.868000Z",
+      "source_timestamp": "2026-12-18T10:34:04.694000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.132,
+      "age_seconds": 14.306,
       "freshness": "fresh",
       "tolerance_seconds": 120.0,
       "confidence": 0.48,
@@ -200,15 +200,15 @@
         "source": "riverbit",
         "endpoint": "POST https://pre-api.riverbit.io/info {\"coin\":\"NVDA\",\"type\":\"l2Book\"}",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:06.359038Z",
-        "source_timestamp": "2026-12-18T10:07:05.868000Z",
+        "retrieved_at": "2026-12-18T10:34:05.315003Z",
+        "source_timestamp": "2026-12-18T10:34:04.694000Z",
         "data_status": "fixture",
         "fixture_id": "riverbit/testnet_l2Book_NVDA.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "levels[0][0].px",
-        "raw_value": "135.63",
-        "content_sha256": "6c7669c2a61180d102ea2042841f05d7227070d4c86066411b3ab193498b198d",
+        "raw_value": "135.78",
+        "content_sha256": "fcbaad5fd99cfe8b7bceb76fcc305a0d417267e45d36cfd69ea9cbb523dee88b",
         "note": null
       }
     },
@@ -219,7 +219,7 @@
       "network": "testnet",
       "kind": "perpetual",
       "field": "funding_rate",
-      "value": -0.0002380929949510751,
+      "value": -0.00023994617739597735,
       "units": "rate per 1.0h interval",
       "symbol": {
         "venue_symbol": "NVDA",
@@ -231,7 +231,7 @@
       },
       "source_timestamp": null,
       "timestamp_basis": "retrieval_proxy",
-      "age_seconds": 29.256,
+      "age_seconds": 14.322,
       "freshness": "fresh",
       "tolerance_seconds": 3600.0,
       "confidence": 0.408,
@@ -244,15 +244,15 @@
         "source": "riverbit",
         "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.744035Z",
+        "retrieved_at": "2026-12-18T10:34:04.677541Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "[1][5].funding",
-        "raw_value": "-0.0002380929949510751",
-        "content_sha256": "4478b526464272272d649f51edf17e0fffe47ab09539994e918aea07d47aa68f",
+        "raw_value": "-0.00023994617739597735",
+        "content_sha256": "5a4ed6c0d701c1c6197667be34e3cba53dab7e7eadf1898bdfbceac4097939cd",
         "note": null
       }
     },
@@ -263,7 +263,7 @@
       "network": "testnet",
       "kind": "perpetual",
       "field": "mark_price",
-      "value": 135.65,
+      "value": 135.835,
       "units": "USD (testnet collateral)",
       "symbol": {
         "venue_symbol": "NVDA",
@@ -275,7 +275,7 @@
       },
       "source_timestamp": null,
       "timestamp_basis": "retrieval_proxy",
-      "age_seconds": 29.256,
+      "age_seconds": 14.322,
       "freshness": "fresh",
       "tolerance_seconds": 120.0,
       "confidence": 0.408,
@@ -288,15 +288,15 @@
         "source": "riverbit",
         "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.744035Z",
+        "retrieved_at": "2026-12-18T10:34:04.677541Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "[1][5].markPx",
-        "raw_value": "135.650",
-        "content_sha256": "4478b526464272272d649f51edf17e0fffe47ab09539994e918aea07d47aa68f",
+        "raw_value": "135.835",
+        "content_sha256": "5a4ed6c0d701c1c6197667be34e3cba53dab7e7eadf1898bdfbceac4097939cd",
         "note": null
       }
     },
@@ -307,7 +307,7 @@
       "network": "testnet",
       "kind": "perpetual",
       "field": "mid_price",
-      "value": 135.645,
+      "value": 135.805,
       "units": "USD (testnet collateral)",
       "symbol": {
         "venue_symbol": "NVDA",
@@ -319,7 +319,7 @@
       },
       "source_timestamp": null,
       "timestamp_basis": "retrieval_proxy",
-      "age_seconds": 29.256,
+      "age_seconds": 14.322,
       "freshness": "fresh",
       "tolerance_seconds": 120.0,
       "confidence": 0.408,
@@ -332,15 +332,15 @@
         "source": "riverbit",
         "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.744035Z",
+        "retrieved_at": "2026-12-18T10:34:04.677541Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "[1][5].midPx",
-        "raw_value": "135.645",
-        "content_sha256": "4478b526464272272d649f51edf17e0fffe47ab09539994e918aea07d47aa68f",
+        "raw_value": "135.805",
+        "content_sha256": "5a4ed6c0d701c1c6197667be34e3cba53dab7e7eadf1898bdfbceac4097939cd",
         "note": null
       }
     },
@@ -351,7 +351,7 @@
       "network": "testnet",
       "kind": "perpetual",
       "field": "open_interest",
-      "value": 471.065,
+      "value": 479.851,
       "units": "NVDA (contracts)",
       "symbol": {
         "venue_symbol": "NVDA",
@@ -363,7 +363,7 @@
       },
       "source_timestamp": null,
       "timestamp_basis": "retrieval_proxy",
-      "age_seconds": 29.256,
+      "age_seconds": 14.322,
       "freshness": "fresh",
       "tolerance_seconds": 900.0,
       "confidence": 0.408,
@@ -376,15 +376,15 @@
         "source": "riverbit",
         "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.744035Z",
+        "retrieved_at": "2026-12-18T10:34:04.677541Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "[1][5].openInterest",
-        "raw_value": "471.065",
-        "content_sha256": "4478b526464272272d649f51edf17e0fffe47ab09539994e918aea07d47aa68f",
+        "raw_value": "479.851",
+        "content_sha256": "5a4ed6c0d701c1c6197667be34e3cba53dab7e7eadf1898bdfbceac4097939cd",
         "note": null
       }
     },
@@ -395,7 +395,7 @@
       "network": "testnet",
       "kind": "perpetual",
       "field": "oracle_price",
-      "value": 136.035,
+      "value": 136.2,
       "units": "USD (testnet collateral)",
       "symbol": {
         "venue_symbol": "NVDA",
@@ -407,7 +407,7 @@
       },
       "source_timestamp": null,
       "timestamp_basis": "retrieval_proxy",
-      "age_seconds": 29.256,
+      "age_seconds": 14.322,
       "freshness": "fresh",
       "tolerance_seconds": 3900.0,
       "confidence": 0.408,
@@ -420,15 +420,15 @@
         "source": "riverbit",
         "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.744035Z",
+        "retrieved_at": "2026-12-18T10:34:04.677541Z",
         "source_timestamp": null,
         "data_status": "fixture",
         "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "[1][5].oraclePx",
-        "raw_value": "136.035",
-        "content_sha256": "4478b526464272272d649f51edf17e0fffe47ab09539994e918aea07d47aa68f",
+        "raw_value": "136.200",
+        "content_sha256": "5a4ed6c0d701c1c6197667be34e3cba53dab7e7eadf1898bdfbceac4097939cd",
         "note": "Riverbit's oracle/index price for the perp"
       }
     },
@@ -439,7 +439,7 @@
       "network": "mainnet",
       "kind": "dataset",
       "field": "last_price",
-      "value": 137.77,
+      "value": 137.770004,
       "units": "USD",
       "symbol": {
         "venue_symbol": "NVDA:NASDAQ",
@@ -449,9 +449,9 @@
         "method": "discovery",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:06:47Z",
+      "source_timestamp": "2026-12-18T10:33:55Z",
       "timestamp_basis": "source",
-      "age_seconds": 48.0,
+      "age_seconds": 24.0,
       "freshness": "fresh",
       "tolerance_seconds": 120.0,
       "confidence": 0.8,
@@ -462,15 +462,15 @@
         "source": "glasser",
         "endpoint": "https://api.glasser.ai/v1/runs",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:07.282847Z",
-        "source_timestamp": "2026-12-18T10:06:47Z",
+        "retrieved_at": "2026-12-18T10:34:06.432235Z",
+        "source_timestamp": "2026-12-18T10:33:55Z",
         "data_status": "fixture",
         "fixture_id": "glasser/run_anyapi_google_finance.quote_NVDA_NASDAQ.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "output.output.data.items[0].price",
-        "raw_value": "137.77",
-        "content_sha256": "9ad0e5bcb9206e5b1b78ae88d10b69b7ca6f89be8b9963fcc760a9395ec21059",
+        "raw_value": "137.770004",
+        "content_sha256": "73fcf2ad2ee6800460afcd06cd0445b452074285906b18a03989e621b7fd5f44",
         "note": "equity reference quote from a paid Glasser run (charge 0.0009 USD); stock-exchange price, may be outside regular trading hours"
       }
     },
@@ -481,7 +481,7 @@
       "network": "mainnet",
       "kind": "perpetual",
       "field": "best_ask",
-      "value": 135.47,
+      "value": 135.63,
       "units": "USDC",
       "symbol": {
         "venue_symbol": "NVDA-USDC",
@@ -491,9 +491,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.320000Z",
+      "source_timestamp": "2026-12-18T10:34:04.310000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.68,
+      "age_seconds": 14.69,
       "freshness": "fresh",
       "tolerance_seconds": 120.0,
       "confidence": 0.8,
@@ -504,15 +504,15 @@
         "source": "1024ex",
         "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.367731Z",
-        "source_timestamp": "2026-12-18T10:07:05.320000Z",
+        "retrieved_at": "2026-12-18T10:34:04.354734Z",
+        "source_timestamp": "2026-12-18T10:34:04.310000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/mainnet_perp_ticker_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.ask",
-        "raw_value": "135.47",
-        "content_sha256": "d41363ac2e5839ce4ba2b255e914cd178ad7da668dad47aa876e1534b7aa4dce",
+        "raw_value": "135.63",
+        "content_sha256": "adf1871429d502efeeb6b02d9fe2df329cbd2f438ad524baf2a7720977484b77",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -523,7 +523,7 @@
       "network": "mainnet",
       "kind": "perpetual",
       "field": "best_bid",
-      "value": 135.37,
+      "value": 135.58,
       "units": "USDC",
       "symbol": {
         "venue_symbol": "NVDA-USDC",
@@ -533,9 +533,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.320000Z",
+      "source_timestamp": "2026-12-18T10:34:04.310000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.68,
+      "age_seconds": 14.69,
       "freshness": "fresh",
       "tolerance_seconds": 120.0,
       "confidence": 0.8,
@@ -546,15 +546,15 @@
         "source": "1024ex",
         "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.367731Z",
-        "source_timestamp": "2026-12-18T10:07:05.320000Z",
+        "retrieved_at": "2026-12-18T10:34:04.354734Z",
+        "source_timestamp": "2026-12-18T10:34:04.310000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/mainnet_perp_ticker_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.bid",
-        "raw_value": "135.37",
-        "content_sha256": "d41363ac2e5839ce4ba2b255e914cd178ad7da668dad47aa876e1534b7aa4dce",
+        "raw_value": "135.58",
+        "content_sha256": "adf1871429d502efeeb6b02d9fe2df329cbd2f438ad524baf2a7720977484b77",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -575,9 +575,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.502000Z",
+      "source_timestamp": "2026-12-18T10:34:04.490000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.498,
+      "age_seconds": 14.51,
       "freshness": "fresh",
       "tolerance_seconds": 3600.0,
       "confidence": 0.8,
@@ -588,15 +588,15 @@
         "source": "1024ex",
         "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/funding-rate",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.652202Z",
-        "source_timestamp": "2026-12-18T10:07:05.502000Z",
+        "retrieved_at": "2026-12-18T10:34:04.533029Z",
+        "source_timestamp": "2026-12-18T10:34:04.490000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/mainnet_perp_funding_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.fundingRate",
         "raw_value": "0.00005",
-        "content_sha256": "54498bf27d3d2e4ef572c15714e0925bc834e1c3ca85caa0765b8544a904dd15",
+        "content_sha256": "952cbc633bfc8a46339a5e38af825b595494ac96d8e403890bd67683654f08c7",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -617,9 +617,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.502000Z",
+      "source_timestamp": "2026-12-18T10:34:04.490000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.498,
+      "age_seconds": 14.51,
       "freshness": "fresh",
       "tolerance_seconds": 3600.0,
       "confidence": 0.8,
@@ -630,15 +630,15 @@
         "source": "1024ex",
         "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/funding-rate",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.652202Z",
-        "source_timestamp": "2026-12-18T10:07:05.502000Z",
+        "retrieved_at": "2026-12-18T10:34:04.533029Z",
+        "source_timestamp": "2026-12-18T10:34:04.490000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/mainnet_perp_funding_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.fundingRateDaily",
         "raw_value": "0.00015",
-        "content_sha256": "54498bf27d3d2e4ef572c15714e0925bc834e1c3ca85caa0765b8544a904dd15",
+        "content_sha256": "952cbc633bfc8a46339a5e38af825b595494ac96d8e403890bd67683654f08c7",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -649,7 +649,7 @@
       "network": "mainnet",
       "kind": "perpetual",
       "field": "index_price",
-      "value": 135.4,
+      "value": 135.61,
       "units": "USDC",
       "symbol": {
         "venue_symbol": "NVDA-USDC",
@@ -659,9 +659,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.320000Z",
+      "source_timestamp": "2026-12-18T10:34:04.310000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.68,
+      "age_seconds": 14.69,
       "freshness": "fresh",
       "tolerance_seconds": 3900.0,
       "confidence": 0.8,
@@ -672,15 +672,15 @@
         "source": "1024ex",
         "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.367731Z",
-        "source_timestamp": "2026-12-18T10:07:05.320000Z",
+        "retrieved_at": "2026-12-18T10:34:04.354734Z",
+        "source_timestamp": "2026-12-18T10:34:04.310000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/mainnet_perp_ticker_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.indexPrice",
-        "raw_value": "135.4",
-        "content_sha256": "d41363ac2e5839ce4ba2b255e914cd178ad7da668dad47aa876e1534b7aa4dce",
+        "raw_value": "135.61",
+        "content_sha256": "adf1871429d502efeeb6b02d9fe2df329cbd2f438ad524baf2a7720977484b77",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -701,9 +701,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.320000Z",
+      "source_timestamp": "2026-12-18T10:34:04.310000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.68,
+      "age_seconds": 14.69,
       "freshness": "fresh",
       "tolerance_seconds": 120.0,
       "confidence": 0.8,
@@ -714,15 +714,15 @@
         "source": "1024ex",
         "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.367731Z",
-        "source_timestamp": "2026-12-18T10:07:05.320000Z",
+        "retrieved_at": "2026-12-18T10:34:04.354734Z",
+        "source_timestamp": "2026-12-18T10:34:04.310000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/mainnet_perp_ticker_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.lastPrice",
         "raw_value": "133.15",
-        "content_sha256": "d41363ac2e5839ce4ba2b255e914cd178ad7da668dad47aa876e1534b7aa4dce",
+        "content_sha256": "adf1871429d502efeeb6b02d9fe2df329cbd2f438ad524baf2a7720977484b77",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -733,7 +733,7 @@
       "network": "mainnet",
       "kind": "perpetual",
       "field": "mark_price",
-      "value": 135.4,
+      "value": 135.61,
       "units": "USDC",
       "symbol": {
         "venue_symbol": "NVDA-USDC",
@@ -743,9 +743,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.320000Z",
+      "source_timestamp": "2026-12-18T10:34:04.310000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.68,
+      "age_seconds": 14.69,
       "freshness": "fresh",
       "tolerance_seconds": 120.0,
       "confidence": 0.8,
@@ -756,15 +756,15 @@
         "source": "1024ex",
         "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.367731Z",
-        "source_timestamp": "2026-12-18T10:07:05.320000Z",
+        "retrieved_at": "2026-12-18T10:34:04.354734Z",
+        "source_timestamp": "2026-12-18T10:34:04.310000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/mainnet_perp_ticker_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.markPrice",
-        "raw_value": "135.4",
-        "content_sha256": "d41363ac2e5839ce4ba2b255e914cd178ad7da668dad47aa876e1534b7aa4dce",
+        "raw_value": "135.61",
+        "content_sha256": "adf1871429d502efeeb6b02d9fe2df329cbd2f438ad524baf2a7720977484b77",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -785,9 +785,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.320000Z",
+      "source_timestamp": "2026-12-18T10:34:04.310000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.68,
+      "age_seconds": 14.69,
       "freshness": "fresh",
       "tolerance_seconds": 900.0,
       "confidence": 0.8,
@@ -798,15 +798,15 @@
         "source": "1024ex",
         "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.367731Z",
-        "source_timestamp": "2026-12-18T10:07:05.320000Z",
+        "retrieved_at": "2026-12-18T10:34:04.354734Z",
+        "source_timestamp": "2026-12-18T10:34:04.310000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/mainnet_perp_ticker_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.openInterest",
         "raw_value": "12.517004",
-        "content_sha256": "d41363ac2e5839ce4ba2b255e914cd178ad7da668dad47aa876e1534b7aa4dce",
+        "content_sha256": "adf1871429d502efeeb6b02d9fe2df329cbd2f438ad524baf2a7720977484b77",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -817,7 +817,7 @@
       "network": "testnet",
       "kind": "perpetual",
       "field": "best_ask",
-      "value": 135.47,
+      "value": 135.63,
       "units": "USDC",
       "symbol": {
         "venue_symbol": "NVDA-USDC",
@@ -827,9 +827,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.361000Z",
+      "source_timestamp": "2026-12-18T10:34:04.369000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.639,
+      "age_seconds": 14.631,
       "freshness": "fresh",
       "tolerance_seconds": 120.0,
       "confidence": 0.48,
@@ -841,15 +841,15 @@
         "source": "1024ex",
         "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.411283Z",
-        "source_timestamp": "2026-12-18T10:07:05.361000Z",
+        "retrieved_at": "2026-12-18T10:34:04.413889Z",
+        "source_timestamp": "2026-12-18T10:34:04.369000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/testnet_perp_ticker_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.ask",
-        "raw_value": "135.47",
-        "content_sha256": "ed2e17d2059a57e0842dd8198edd60741e97a419b06f14ed78e3d3191a2318d1",
+        "raw_value": "135.63",
+        "content_sha256": "e06889d362e3dea671c9f0508e3b0ed2b39591e605d646f37c53425f6e79efe4",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -860,7 +860,7 @@
       "network": "testnet",
       "kind": "perpetual",
       "field": "best_bid",
-      "value": 135.37,
+      "value": 135.58,
       "units": "USDC",
       "symbol": {
         "venue_symbol": "NVDA-USDC",
@@ -870,9 +870,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.361000Z",
+      "source_timestamp": "2026-12-18T10:34:04.369000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.639,
+      "age_seconds": 14.631,
       "freshness": "fresh",
       "tolerance_seconds": 120.0,
       "confidence": 0.48,
@@ -884,15 +884,15 @@
         "source": "1024ex",
         "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.411283Z",
-        "source_timestamp": "2026-12-18T10:07:05.361000Z",
+        "retrieved_at": "2026-12-18T10:34:04.413889Z",
+        "source_timestamp": "2026-12-18T10:34:04.369000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/testnet_perp_ticker_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.bid",
-        "raw_value": "135.37",
-        "content_sha256": "ed2e17d2059a57e0842dd8198edd60741e97a419b06f14ed78e3d3191a2318d1",
+        "raw_value": "135.58",
+        "content_sha256": "e06889d362e3dea671c9f0508e3b0ed2b39591e605d646f37c53425f6e79efe4",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -913,9 +913,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.698000Z",
+      "source_timestamp": "2026-12-18T10:34:04.544000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.302,
+      "age_seconds": 14.456,
       "freshness": "fresh",
       "tolerance_seconds": 3600.0,
       "confidence": 0.48,
@@ -927,15 +927,15 @@
         "source": "1024ex",
         "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/NVDA-USDC/funding-rate",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.747107Z",
-        "source_timestamp": "2026-12-18T10:07:05.698000Z",
+        "retrieved_at": "2026-12-18T10:34:04.588812Z",
+        "source_timestamp": "2026-12-18T10:34:04.544000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/testnet_perp_funding_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.fundingRate",
         "raw_value": "0.00005",
-        "content_sha256": "f281b5f360d40217ee8826554f6a8d288c5d94defc09491ec72abe3c7dd54959",
+        "content_sha256": "1b9ac22eceb97baaf564f25dc1c4dfb9c0611224078b35d1e5f032723c8d0135",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -956,9 +956,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.698000Z",
+      "source_timestamp": "2026-12-18T10:34:04.544000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.302,
+      "age_seconds": 14.456,
       "freshness": "fresh",
       "tolerance_seconds": 3600.0,
       "confidence": 0.48,
@@ -970,15 +970,15 @@
         "source": "1024ex",
         "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/NVDA-USDC/funding-rate",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.747107Z",
-        "source_timestamp": "2026-12-18T10:07:05.698000Z",
+        "retrieved_at": "2026-12-18T10:34:04.588812Z",
+        "source_timestamp": "2026-12-18T10:34:04.544000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/testnet_perp_funding_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.fundingRateDaily",
         "raw_value": "0.00015",
-        "content_sha256": "f281b5f360d40217ee8826554f6a8d288c5d94defc09491ec72abe3c7dd54959",
+        "content_sha256": "1b9ac22eceb97baaf564f25dc1c4dfb9c0611224078b35d1e5f032723c8d0135",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -989,7 +989,7 @@
       "network": "testnet",
       "kind": "perpetual",
       "field": "index_price",
-      "value": 135.4,
+      "value": 135.61,
       "units": "USDC",
       "symbol": {
         "venue_symbol": "NVDA-USDC",
@@ -999,9 +999,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.361000Z",
+      "source_timestamp": "2026-12-18T10:34:04.369000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.639,
+      "age_seconds": 14.631,
       "freshness": "fresh",
       "tolerance_seconds": 3900.0,
       "confidence": 0.48,
@@ -1013,15 +1013,15 @@
         "source": "1024ex",
         "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.411283Z",
-        "source_timestamp": "2026-12-18T10:07:05.361000Z",
+        "retrieved_at": "2026-12-18T10:34:04.413889Z",
+        "source_timestamp": "2026-12-18T10:34:04.369000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/testnet_perp_ticker_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.indexPrice",
-        "raw_value": "135.4",
-        "content_sha256": "ed2e17d2059a57e0842dd8198edd60741e97a419b06f14ed78e3d3191a2318d1",
+        "raw_value": "135.61",
+        "content_sha256": "e06889d362e3dea671c9f0508e3b0ed2b39591e605d646f37c53425f6e79efe4",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -1032,7 +1032,7 @@
       "network": "testnet",
       "kind": "perpetual",
       "field": "last_price",
-      "value": 135.57,
+      "value": 135.75,
       "units": "USDC",
       "symbol": {
         "venue_symbol": "NVDA-USDC",
@@ -1042,9 +1042,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.361000Z",
+      "source_timestamp": "2026-12-18T10:34:04.369000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.639,
+      "age_seconds": 14.631,
       "freshness": "fresh",
       "tolerance_seconds": 120.0,
       "confidence": 0.48,
@@ -1056,15 +1056,15 @@
         "source": "1024ex",
         "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.411283Z",
-        "source_timestamp": "2026-12-18T10:07:05.361000Z",
+        "retrieved_at": "2026-12-18T10:34:04.413889Z",
+        "source_timestamp": "2026-12-18T10:34:04.369000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/testnet_perp_ticker_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.lastPrice",
-        "raw_value": "135.57",
-        "content_sha256": "ed2e17d2059a57e0842dd8198edd60741e97a419b06f14ed78e3d3191a2318d1",
+        "raw_value": "135.75",
+        "content_sha256": "e06889d362e3dea671c9f0508e3b0ed2b39591e605d646f37c53425f6e79efe4",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -1075,7 +1075,7 @@
       "network": "testnet",
       "kind": "perpetual",
       "field": "mark_price",
-      "value": 135.4,
+      "value": 135.61,
       "units": "USDC",
       "symbol": {
         "venue_symbol": "NVDA-USDC",
@@ -1085,9 +1085,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.361000Z",
+      "source_timestamp": "2026-12-18T10:34:04.369000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.639,
+      "age_seconds": 14.631,
       "freshness": "fresh",
       "tolerance_seconds": 120.0,
       "confidence": 0.48,
@@ -1099,15 +1099,15 @@
         "source": "1024ex",
         "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.411283Z",
-        "source_timestamp": "2026-12-18T10:07:05.361000Z",
+        "retrieved_at": "2026-12-18T10:34:04.413889Z",
+        "source_timestamp": "2026-12-18T10:34:04.369000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/testnet_perp_ticker_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.markPrice",
-        "raw_value": "135.4",
-        "content_sha256": "ed2e17d2059a57e0842dd8198edd60741e97a419b06f14ed78e3d3191a2318d1",
+        "raw_value": "135.61",
+        "content_sha256": "e06889d362e3dea671c9f0508e3b0ed2b39591e605d646f37c53425f6e79efe4",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     },
@@ -1128,9 +1128,9 @@
         "method": "registry",
         "note": null
       },
-      "source_timestamp": "2026-12-18T10:07:05.361000Z",
+      "source_timestamp": "2026-12-18T10:34:04.369000Z",
       "timestamp_basis": "source",
-      "age_seconds": 29.639,
+      "age_seconds": 14.631,
       "freshness": "fresh",
       "tolerance_seconds": 900.0,
       "confidence": 0.48,
@@ -1142,15 +1142,15 @@
         "source": "1024ex",
         "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
         "document": null,
-        "retrieved_at": "2026-12-18T10:07:05.411283Z",
-        "source_timestamp": "2026-12-18T10:07:05.361000Z",
+        "retrieved_at": "2026-12-18T10:34:04.413889Z",
+        "source_timestamp": "2026-12-18T10:34:04.369000Z",
         "data_status": "fixture",
         "fixture_id": "1024ex/testnet_perp_ticker_NVDA-USDC.json",
         "synthetic": false,
         "cache_age_seconds": null,
         "raw_field": "data.openInterest",
         "raw_value": "0.00",
-        "content_sha256": "ed2e17d2059a57e0842dd8198edd60741e97a419b06f14ed78e3d3191a2318d1",
+        "content_sha256": "e06889d362e3dea671c9f0508e3b0ed2b39591e605d646f37c53425f6e79efe4",
         "note": "timestamp is the 1024EX response time (meta.timestamp)"
       }
     }
@@ -1162,7 +1162,7 @@
       "measure": "price (USD-equivalent)",
       "units": "USD/USDT/USDC",
       "deviation_basis": "relative",
-      "consensus": 135.4,
+      "consensus": 135.61,
       "consensus_method": "median of 1 fresh mainnet instruments (one value each)",
       "dispersion_bps": 0.0,
       "tolerance_bps": 50.0,
@@ -1173,12 +1173,12 @@
           "network": "testnet",
           "instrument_id": "NVDA-USD:perp:riverbit-testnet",
           "field": "mark_price",
-          "value": 135.65,
-          "deviation_bps": 18.464,
+          "value": 135.835,
+          "deviation_bps": 16.592,
           "robust_z": null,
           "included_in_consensus": false,
           "status": "non_comparable",
-          "age_seconds": 29.256,
+          "age_seconds": 14.322,
           "data_status": "fixture",
           "note": "testnet venue: shown for reference, excluded from consensus"
         },
@@ -1188,12 +1188,12 @@
           "network": "testnet",
           "instrument_id": "NVDA-USD:perp:riverbit-testnet",
           "field": "oracle_price",
-          "value": 136.035,
-          "deviation_bps": 46.898,
+          "value": 136.2,
+          "deviation_bps": 43.507,
           "robust_z": null,
           "included_in_consensus": false,
           "status": "non_comparable",
-          "age_seconds": 29.256,
+          "age_seconds": 14.322,
           "data_status": "fixture",
           "note": "testnet venue: shown for reference, excluded from consensus"
         },
@@ -1203,12 +1203,12 @@
           "network": "mainnet",
           "instrument_id": "NVDA-USD:quote:glasser-anyapi",
           "field": "equity_last_price",
-          "value": 137.77,
-          "deviation_bps": 175.037,
+          "value": 137.770004,
+          "deviation_bps": 159.281,
           "robust_z": null,
           "included_in_consensus": false,
           "status": "non_comparable",
-          "age_seconds": 48.0,
+          "age_seconds": 24.0,
           "data_status": "fixture",
           "note": "US equity regular session (09:30-16:00 ET) closed at as_of: last session price shown for reference, excluded from consensus; 24/7 perps can move ahead of it"
         },
@@ -1218,12 +1218,12 @@
           "network": "mainnet",
           "instrument_id": "NVDA-USDC:perp:1024ex-mainnet",
           "field": "mark_price",
-          "value": 135.4,
+          "value": 135.61,
           "deviation_bps": 0.0,
           "robust_z": null,
           "included_in_consensus": true,
           "status": "agrees",
-          "age_seconds": 29.68,
+          "age_seconds": 14.69,
           "data_status": "fixture",
           "note": null
         },
@@ -1233,12 +1233,12 @@
           "network": "mainnet",
           "instrument_id": "NVDA-USDC:perp:1024ex-mainnet",
           "field": "index_price",
-          "value": 135.4,
+          "value": 135.61,
           "deviation_bps": 0.0,
           "robust_z": null,
           "included_in_consensus": false,
           "status": "agrees",
-          "age_seconds": 29.68,
+          "age_seconds": 14.69,
           "data_status": "fixture",
           "note": "venue's own index shown for comparison; the instrument votes once (mark price)"
         },
@@ -1248,12 +1248,12 @@
           "network": "testnet",
           "instrument_id": "NVDA-USDC:perp:1024ex-testnet",
           "field": "mark_price",
-          "value": 135.4,
+          "value": 135.61,
           "deviation_bps": 0.0,
           "robust_z": null,
           "included_in_consensus": false,
           "status": "non_comparable",
-          "age_seconds": 29.639,
+          "age_seconds": 14.631,
           "data_status": "fixture",
           "note": "testnet venue: shown for reference, excluded from consensus"
         },
@@ -1263,12 +1263,12 @@
           "network": "testnet",
           "instrument_id": "NVDA-USDC:perp:1024ex-testnet",
           "field": "index_price",
-          "value": 135.4,
+          "value": 135.61,
           "deviation_bps": 0.0,
           "robust_z": null,
           "included_in_consensus": false,
           "status": "non_comparable",
-          "age_seconds": 29.639,
+          "age_seconds": 14.631,
           "data_status": "fixture",
           "note": "testnet venue: shown for reference, excluded from consensus"
         }
@@ -1291,12 +1291,12 @@
           "network": "testnet",
           "instrument_id": "NVDA-USD:perp:riverbit-testnet",
           "field": "funding_apr",
-          "value": -2.085695,
-          "deviation_bps": -21404.45,
+          "value": -2.101929,
+          "deviation_bps": -21566.79,
           "robust_z": null,
           "included_in_consensus": false,
           "status": "non_comparable",
-          "age_seconds": 29.256,
+          "age_seconds": 14.322,
           "data_status": "fixture",
           "note": "deviation is absolute, in bps of annualised funding"
         },
@@ -1311,7 +1311,7 @@
           "robust_z": null,
           "included_in_consensus": true,
           "status": "agrees",
-          "age_seconds": 29.498,
+          "age_seconds": 14.51,
           "data_status": "fixture",
           "note": "deviation is absolute, in bps of annualised funding"
         },
@@ -1326,7 +1326,7 @@
           "robust_z": null,
           "included_in_consensus": false,
           "status": "non_comparable",
-          "age_seconds": 29.302,
+          "age_seconds": 14.456,
           "data_status": "fixture",
           "note": "deviation is absolute, in bps of annualised funding"
         }
@@ -1337,7 +1337,7 @@
     {
       "id": "basis_vs_consensus:NVDA-USD:perp:riverbit-testnet",
       "name": "mark basis to cross-venue consensus",
-      "value": 18.464,
+      "value": 16.592,
       "units": "bps",
       "formula": "(mark / consensus - 1) * 1e4",
       "inputs": [
@@ -1391,7 +1391,7 @@
     {
       "id": "consensus:NVDA:price_usd",
       "name": "NVDA consensus price",
-      "value": 135.4,
+      "value": 135.61,
       "units": "USD-equivalent",
       "formula": "median(included comparison entries)",
       "inputs": [
@@ -1406,11 +1406,12 @@
     {
       "id": "depth_10bps:NVDA-USD:perp:riverbit-testnet",
       "name": "two-sided depth within 10 bps of mid",
-      "value": 7287.32,
+      "value": 7079.98,
       "units": "USD (testnet collateral) notional",
       "formula": "sum(price*size) for levels within mid*(1±10/1e4)",
       "inputs": [
-        "book:NVDA-USD:perp:riverbit-testnet"
+        "obs:NVDA-USD:perp:riverbit-testnet:best_bid",
+        "obs:NVDA-USD:perp:riverbit-testnet:best_ask"
       ],
       "instrument_ids": [
         "NVDA-USD:perp:riverbit-testnet"
@@ -1421,22 +1422,23 @@
     {
       "id": "depth_50bps:NVDA-USD:perp:riverbit-testnet",
       "name": "two-sided depth within 50 bps of mid",
-      "value": 39754.7,
+      "value": 38893.68,
       "units": "USD (testnet collateral) notional",
       "formula": "sum(price*size) for levels within mid*(1±50/1e4)",
       "inputs": [
-        "book:NVDA-USD:perp:riverbit-testnet"
+        "obs:NVDA-USD:perp:riverbit-testnet:best_bid",
+        "obs:NVDA-USD:perp:riverbit-testnet:best_ask"
       ],
       "instrument_ids": [
         "NVDA-USD:perp:riverbit-testnet"
       ],
       "assumptions": [],
-      "note": "lower bound: the visible snapshot (12x12 levels) reaches only 35.0 bps from mid"
+      "note": "lower bound: the visible snapshot (12x12 levels) reaches only 34.2 bps from mid"
     },
     {
       "id": "equity_premium:NVDA-USD:perp:riverbit-testnet",
       "name": "perp mark premium to the share price",
-      "value": -153.879654,
+      "value": -140.451763,
       "units": "bps",
       "formula": "(perp mark / equity last price - 1) * 1e4",
       "inputs": [
@@ -1448,7 +1450,7 @@
         "NVDA-USD:quote:glasser-anyapi"
       ],
       "assumptions": [
-        "reference is the NVDA share price reported by NVDA-USD:quote:glasser-anyapi at 2026-12-18T10:06:47Z",
+        "reference is the NVDA share price reported by NVDA-USD:quote:glasser-anyapi at 2026-12-18T10:33:55Z",
         "US equity regular session closed at as_of: the premium includes any move since the last session",
         "exchange holidays are not modelled"
       ],
@@ -1457,7 +1459,7 @@
     {
       "id": "equity_premium:NVDA-USDC:perp:1024ex-mainnet",
       "name": "perp mark premium to the share price",
-      "value": -172.02584,
+      "value": -156.78333,
       "units": "bps",
       "formula": "(perp mark / equity last price - 1) * 1e4",
       "inputs": [
@@ -1469,7 +1471,7 @@
         "NVDA-USD:quote:glasser-anyapi"
       ],
       "assumptions": [
-        "reference is the NVDA share price reported by NVDA-USD:quote:glasser-anyapi at 2026-12-18T10:06:47Z",
+        "reference is the NVDA share price reported by NVDA-USD:quote:glasser-anyapi at 2026-12-18T10:33:55Z",
         "US equity regular session closed at as_of: the premium includes any move since the last session",
         "exchange holidays are not modelled"
       ],
@@ -1478,7 +1480,7 @@
     {
       "id": "equity_premium:NVDA-USDC:perp:1024ex-testnet",
       "name": "perp mark premium to the share price",
-      "value": -172.02584,
+      "value": -156.78333,
       "units": "bps",
       "formula": "(perp mark / equity last price - 1) * 1e4",
       "inputs": [
@@ -1490,7 +1492,7 @@
         "NVDA-USD:quote:glasser-anyapi"
       ],
       "assumptions": [
-        "reference is the NVDA share price reported by NVDA-USD:quote:glasser-anyapi at 2026-12-18T10:06:47Z",
+        "reference is the NVDA share price reported by NVDA-USD:quote:glasser-anyapi at 2026-12-18T10:33:55Z",
         "US equity regular session closed at as_of: the premium includes any move since the last session",
         "exchange holidays are not modelled"
       ],
@@ -1499,7 +1501,7 @@
     {
       "id": "funding_8h:NVDA-USD:perp:riverbit-testnet",
       "name": "funding normalised to 8h",
-      "value": -0.00190474,
+      "value": -0.00191957,
       "units": "rate per 8h",
       "formula": "rate * (8 / interval_hours)",
       "inputs": [
@@ -1553,7 +1555,7 @@
     {
       "id": "funding_apr:NVDA-USD:perp:riverbit-testnet",
       "name": "annualised funding rate",
-      "value": -2.085695,
+      "value": -2.101929,
       "units": "fraction per year",
       "formula": "rate * (8760 / interval_hours)",
       "inputs": [
@@ -1607,7 +1609,7 @@
     {
       "id": "mid:NVDA-USD:perp:riverbit-testnet",
       "name": "book mid price",
-      "value": 135.655,
+      "value": 135.805,
       "units": "USD (testnet collateral)",
       "formula": "(best_bid + best_ask) / 2",
       "inputs": [
@@ -1623,7 +1625,7 @@
     {
       "id": "mid:NVDA-USDC:perp:1024ex-mainnet",
       "name": "quote mid price",
-      "value": 135.42,
+      "value": 135.605,
       "units": "USDC",
       "formula": "(best_bid + best_ask) / 2",
       "inputs": [
@@ -1639,7 +1641,7 @@
     {
       "id": "mid:NVDA-USDC:perp:1024ex-testnet",
       "name": "quote mid price",
-      "value": 135.42,
+      "value": 135.605,
       "units": "USDC",
       "formula": "(best_bid + best_ask) / 2",
       "inputs": [
@@ -1655,7 +1657,7 @@
     {
       "id": "premium_mark_vs_index:NVDA-USD:perp:riverbit-testnet",
       "name": "mark premium to own index/oracle",
-      "value": -28.302,
+      "value": -26.799,
       "units": "bps",
       "formula": "(mark / index - 1) * 1e4",
       "inputs": [
@@ -1703,11 +1705,12 @@
     {
       "id": "slippage_buy:NVDA-USD:perp:riverbit-testnet",
       "name": "market buy slippage for 10,000 USD",
-      "value": 11.871,
+      "value": 12.277,
       "units": "bps vs mid",
       "formula": "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
       "inputs": [
-        "book:NVDA-USD:perp:riverbit-testnet"
+        "obs:NVDA-USD:perp:riverbit-testnet:best_bid",
+        "obs:NVDA-USD:perp:riverbit-testnet:best_ask"
       ],
       "instrument_ids": [
         "NVDA-USD:perp:riverbit-testnet"
@@ -1720,11 +1723,12 @@
     {
       "id": "slippage_sell:NVDA-USD:perp:riverbit-testnet",
       "name": "market sell slippage for 10,000 USD",
-      "value": 13.639,
+      "value": 13.581,
       "units": "bps vs mid",
       "formula": "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
       "inputs": [
-        "book:NVDA-USD:perp:riverbit-testnet"
+        "obs:NVDA-USD:perp:riverbit-testnet:best_bid",
+        "obs:NVDA-USD:perp:riverbit-testnet:best_ask"
       ],
       "instrument_ids": [
         "NVDA-USD:perp:riverbit-testnet"
@@ -1737,7 +1741,7 @@
     {
       "id": "spread_bps:NVDA-USD:perp:riverbit-testnet",
       "name": "bid/ask spread",
-      "value": 3.686,
+      "value": 3.682,
       "units": "bps",
       "formula": "(best_ask - best_bid) / mid * 1e4",
       "inputs": [
@@ -1753,7 +1757,7 @@
     {
       "id": "spread_bps:NVDA-USDC:perp:1024ex-mainnet",
       "name": "bid/ask spread",
-      "value": 7.384,
+      "value": 3.687,
       "units": "bps",
       "formula": "(best_ask - best_bid) / mid * 1e4",
       "inputs": [
@@ -1769,7 +1773,7 @@
     {
       "id": "spread_bps:NVDA-USDC:perp:1024ex-testnet",
       "name": "bid/ask spread",
-      "value": 7.384,
+      "value": 3.687,
       "units": "bps",
       "formula": "(best_ask - best_bid) / mid * 1e4",
       "inputs": [
@@ -1815,9 +1819,9 @@
       "subject_ids": [
         "obs:NVDA-USD:quote:glasser-anyapi:last_price"
       ],
-      "message": "NVDA equity reference (glasser) is +175.0 bps from the perp consensus, but the US equity regular session was closed at as_of; the gap includes any move since the last session",
+      "message": "NVDA equity reference (glasser) is +159.3 bps from the perp consensus, but the US equity regular session was closed at as_of; the gap includes any move since the last session",
       "threshold": null,
-      "observed": 175.04,
+      "observed": 159.28,
       "units": "bps"
     },
     {
@@ -1827,9 +1831,9 @@
       "subject_ids": [
         "obs:NVDA-USD:perp:riverbit-testnet:mark_price"
       ],
-      "message": "riverbit testnet mark_price for NVDA is +18.5 bps from the mainnet consensus; testnet prices are not mainnet evidence",
+      "message": "riverbit testnet mark_price for NVDA is +16.6 bps from the mainnet consensus; testnet prices are not mainnet evidence",
       "threshold": null,
-      "observed": 18.46,
+      "observed": 16.59,
       "units": "bps"
     },
     {
@@ -1839,9 +1843,9 @@
       "subject_ids": [
         "obs:NVDA-USD:perp:riverbit-testnet:oracle_price"
       ],
-      "message": "riverbit testnet oracle_price for NVDA is +46.9 bps from the mainnet consensus; testnet prices are not mainnet evidence",
+      "message": "riverbit testnet oracle_price for NVDA is +43.5 bps from the mainnet consensus; testnet prices are not mainnet evidence",
       "threshold": null,
-      "observed": 46.9,
+      "observed": 43.51,
       "units": "bps"
     },
     {
@@ -1876,7 +1880,7 @@
       "id": "anom:mark_index:NVDA-USD:perp:riverbit-testnet",
       "kind": "mark_index_divergence",
       "severity": "warning",
-      "description": "NVDA-USD:perp:riverbit-testnet mark is -28.3 bps from its own index/oracle",
+      "description": "NVDA-USD:perp:riverbit-testnet mark is -26.8 bps from its own index/oracle",
       "evidence_ids": [
         "obs:NVDA-USD:perp:riverbit-testnet:mark_price",
         "obs:NVDA-USD:perp:riverbit-testnet:oracle_price"
@@ -1891,7 +1895,7 @@
       "id": "anom:equity_gap:NVDA-USDC:perp:1024ex-mainnet",
       "kind": "perp_vs_share_price_gap",
       "severity": "info",
-      "description": "NVDA-USDC:perp:1024ex-mainnet mark is -172.0 bps from the NVDA share price (equity session closed)",
+      "description": "NVDA-USDC:perp:1024ex-mainnet mark is -156.8 bps from the NVDA share price (equity session closed)",
       "evidence_ids": [
         "obs:NVDA-USDC:perp:1024ex-mainnet:mark_price",
         "obs:NVDA-USD:quote:glasser-anyapi:last_price"
@@ -1906,68 +1910,68 @@
   "invalidation": [
     {
       "id": "inv:NVDA:consensus_band",
-      "description": "NVDA consensus leaves [135.06, 135.74] (±25 bps (no volatility estimate))",
+      "description": "NVDA consensus leaves [135.27, 135.95] (±25 bps (no volatility estimate))",
       "subject_id": "consensus:NVDA:price_usd",
       "metric": "consensus price",
       "operator": "outside",
       "threshold": null,
-      "lower": 135.0615,
-      "upper": 135.7385,
-      "current": 135.4,
+      "lower": 135.271,
+      "upper": 135.949,
+      "current": 135.61,
       "units": "USD-equivalent",
       "deadline": null
     },
     {
       "id": "inv:NVDA-USD:perp:riverbit-testnet:age",
-      "description": "NVDA-USD:perp:riverbit-testnet mark_price becomes stale at 2026-12-18T10:09:05Z (tolerance 120s)",
+      "description": "NVDA-USD:perp:riverbit-testnet mark_price becomes stale at 2026-12-18T10:36:04Z (tolerance 120s)",
       "subject_id": "obs:NVDA-USD:perp:riverbit-testnet:mark_price",
       "metric": "age",
       "operator": "age_exceeds",
       "threshold": 120.0,
       "lower": null,
       "upper": null,
-      "current": 29.256,
+      "current": 14.322,
       "units": "seconds",
-      "deadline": "2026-12-18T10:09:05Z"
+      "deadline": "2026-12-18T10:36:04Z"
     },
     {
       "id": "inv:NVDA-USD:quote:glasser-anyapi:age",
-      "description": "NVDA-USD:quote:glasser-anyapi last_price becomes stale at 2026-12-18T10:08:47Z (tolerance 120s)",
+      "description": "NVDA-USD:quote:glasser-anyapi last_price becomes stale at 2026-12-18T10:35:55Z (tolerance 120s)",
       "subject_id": "obs:NVDA-USD:quote:glasser-anyapi:last_price",
       "metric": "age",
       "operator": "age_exceeds",
       "threshold": 120.0,
       "lower": null,
       "upper": null,
-      "current": 48.0,
+      "current": 24.0,
       "units": "seconds",
-      "deadline": "2026-12-18T10:08:47Z"
+      "deadline": "2026-12-18T10:35:55Z"
     },
     {
       "id": "inv:NVDA-USDC:perp:1024ex-mainnet:age",
-      "description": "NVDA-USDC:perp:1024ex-mainnet last_price becomes stale at 2026-12-18T10:09:05Z (tolerance 120s)",
+      "description": "NVDA-USDC:perp:1024ex-mainnet last_price becomes stale at 2026-12-18T10:36:04Z (tolerance 120s)",
       "subject_id": "obs:NVDA-USDC:perp:1024ex-mainnet:last_price",
       "metric": "age",
       "operator": "age_exceeds",
       "threshold": 120.0,
       "lower": null,
       "upper": null,
-      "current": 29.68,
+      "current": 14.69,
       "units": "seconds",
-      "deadline": "2026-12-18T10:09:05Z"
+      "deadline": "2026-12-18T10:36:04Z"
     },
     {
       "id": "inv:NVDA-USDC:perp:1024ex-testnet:age",
-      "description": "NVDA-USDC:perp:1024ex-testnet last_price becomes stale at 2026-12-18T10:09:05Z (tolerance 120s)",
+      "description": "NVDA-USDC:perp:1024ex-testnet last_price becomes stale at 2026-12-18T10:36:04Z (tolerance 120s)",
       "subject_id": "obs:NVDA-USDC:perp:1024ex-testnet:last_price",
       "metric": "age",
       "operator": "age_exceeds",
       "threshold": 120.0,
       "lower": null,
       "upper": null,
-      "current": 29.639,
+      "current": 14.631,
       "units": "seconds",
-      "deadline": "2026-12-18T10:09:05Z"
+      "deadline": "2026-12-18T10:36:04Z"
     },
     {
       "id": "inv:NVDA-USDC:perp:1024ex-mainnet:funding_sign",
@@ -1983,7 +1987,7 @@
       "deadline": null
     }
   ],
-  "valid_until": "2026-12-18T10:08:47Z",
+  "valid_until": "2026-12-18T10:35:55Z",
   "evidence": {
     "sufficient": true,
     "summary": "Sufficient evidence: 1 requirement(s) met, 3 weak, 0 missing",
@@ -2000,7 +2004,7 @@
   "changes": [],
   "compared_to": null,
   "narrative": {
-    "text": "NVDA perp consensus at 135.4 on thin mainnet evidence; equity reference 137.77 but session closed\n\nAs of 2026-12-18T10:07:35Z, the NVDA perpetual cross-venue consensus price is 135.4 USD, anchored solely by 1024ex mainnet where mark and index both read 135.4. The Riverbit testnet mark sits at 135.65 (+18.5 bps from consensus) with its own oracle at 136.035 (+46.9 bps). The last equity reference from Glasser is 137.77, but the US equity regular session was closed at snapshot time, putting it 175.0 bps above the perp consensus. Funding on 1024ex (mainnet and testnet) is 5.475% APR, while Riverbit testnet shows an extreme −208.569% APR. Two anomalies are flagged: Riverbit testnet mark is −28.3 bps from its own oracle, and the 1024ex mainnet mark is −172.0 bps from the closed-session share price.\n\nOnly one independent mainnet price venue (1024ex) supports the consensus; its index is self-referential with a single internal component, not an external reference price.\n\nThe Glasser equity last price of 137.77 is from a closed session, so the gap versus perp prices may reflect after-hours movement rather than a true mispricing.\n\nAll Riverbit and 1024ex testnet entries are flagged non_comparable—testnet prices are not mainnet evidence.\n\nRiverbit testnet funding at −208.569% APR is a massive outlier versus the 5.475% APR consensus and should not be treated as representative of mainnet conditions.",
+    "text": "NVDA perps cluster near 135.61 but equity reference is stale and index is self-referential\n\nAs of 2026-12-18T10:34:19Z, the mainnet consensus NVDA perp price is 135.61. The 1024ex mainnet mark and index both sit at 135.61 with zero basis to consensus, while the riverbit testnet mark is 135.835 (+16.6 bps from consensus) and its oracle is 136.2 (+43.5 bps). The last equity price from Glasser is 137.770004, but the US equity session was closed at snapshot time, putting it 159.3 bps above the perp consensus. Funding on 1024ex mainnet is 5.475% APR, whereas riverbit testnet shows a sharply negative rate of -210.193% APR. Evidence is flagged as sufficient, but several weaknesses are noted.\n\nThe 1024ex index is self-referential—its sole component is '1024_internal'—so it is not an external reference price.\n\nOnly one independent mainnet price venue (1024ex) contributes to consensus; riverbit data is testnet-only and marked non-comparable.\n\nThe Glasser equity reference is from a closed session, so the 159.3 bps gap to the perp consensus may reflect post-close moves rather than a true mispricing.\n\nRiverbit testnet mark is -26.8 bps from its own oracle, and its perp funding rate (-210.193% APR) diverges drastically from the 1024ex mainnet rate (5.475% APR).",
     "source": "fixture",
     "grounding": "verified",
     "ungrounded_numbers": [],
@@ -2012,7 +2016,7 @@
       "resource": "mainnet:perp:funding:NVDA-USDC",
       "status": "fixture",
       "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/funding-rate",
-      "retrieved_at": "2026-12-18T10:07:05.652202Z",
+      "retrieved_at": "2026-12-18T10:34:04.533029Z",
       "latency_ms": null,
       "fixture_id": "1024ex/mainnet_perp_funding_NVDA-USDC.json",
       "synthetic": false,
@@ -2025,7 +2029,7 @@
       "resource": "mainnet:perp:index:NVDA-USDC",
       "status": "fixture",
       "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/index-price",
-      "retrieved_at": "2026-12-18T10:07:05.448355Z",
+      "retrieved_at": "2026-12-18T10:34:04.439582Z",
       "latency_ms": null,
       "fixture_id": "1024ex/mainnet_perp_index_NVDA-USDC.json",
       "synthetic": false,
@@ -2038,7 +2042,7 @@
       "resource": "mainnet:perp:ticker:NVDA-USDC",
       "status": "fixture",
       "endpoint": "https://api-mainnet.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
-      "retrieved_at": "2026-12-18T10:07:05.367731Z",
+      "retrieved_at": "2026-12-18T10:34:04.354734Z",
       "latency_ms": null,
       "fixture_id": "1024ex/mainnet_perp_ticker_NVDA-USDC.json",
       "synthetic": false,
@@ -2051,7 +2055,7 @@
       "resource": "testnet:perp:funding:NVDA-USDC",
       "status": "fixture",
       "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/NVDA-USDC/funding-rate",
-      "retrieved_at": "2026-12-18T10:07:05.747107Z",
+      "retrieved_at": "2026-12-18T10:34:04.588812Z",
       "latency_ms": null,
       "fixture_id": "1024ex/testnet_perp_funding_NVDA-USDC.json",
       "synthetic": false,
@@ -2064,7 +2068,7 @@
       "resource": "testnet:perp:index:NVDA-USDC",
       "status": "fixture",
       "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/NVDA-USDC/index-price",
-      "retrieved_at": "2026-12-18T10:07:05.645695Z",
+      "retrieved_at": "2026-12-18T10:34:04.498389Z",
       "latency_ms": null,
       "fixture_id": "1024ex/testnet_perp_index_NVDA-USDC.json",
       "synthetic": false,
@@ -2077,7 +2081,7 @@
       "resource": "testnet:perp:ticker:NVDA-USDC",
       "status": "fixture",
       "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/NVDA-USDC/ticker",
-      "retrieved_at": "2026-12-18T10:07:05.411283Z",
+      "retrieved_at": "2026-12-18T10:34:04.413889Z",
       "latency_ms": null,
       "fixture_id": "1024ex/testnet_perp_ticker_NVDA-USDC.json",
       "synthetic": false,
@@ -2090,7 +2094,7 @@
       "resource": "endpoints:inspect:anyapi/google_finance.quote",
       "status": "fixture",
       "endpoint": "POST https://api.glasser.ai/v1/endpoints/inspect {\"endpoint\":\"/google_finance.quote\",\"provider\":\"anyapi\"}",
-      "retrieved_at": "2026-12-18T10:07:05.653647Z",
+      "retrieved_at": "2026-12-18T10:34:05.019110Z",
       "latency_ms": null,
       "fixture_id": "glasser/endpoints_inspect_anyapi_google_finance.quote.json",
       "synthetic": false,
@@ -2103,7 +2107,7 @@
       "resource": "endpoints:search:stock-quote",
       "status": "fixture",
       "endpoint": "POST https://api.glasser.ai/v1/endpoints/search {\"limit\":8,\"query\":\"stock quote\",\"use_case\":\"real-time stock quote for a US equity ticker\"}",
-      "retrieved_at": "2026-12-18T10:07:05.439820Z",
+      "retrieved_at": "2026-12-18T10:34:04.917773Z",
       "latency_ms": null,
       "fixture_id": "glasser/endpoints_search_stock-quote.json",
       "synthetic": false,
@@ -2116,7 +2120,7 @@
       "resource": "run:anyapi/google_finance.quote:NVDA:NASDAQ",
       "status": "fixture",
       "endpoint": "https://api.glasser.ai/v1/runs",
-      "retrieved_at": "2026-12-18T10:07:07.282847Z",
+      "retrieved_at": "2026-12-18T10:34:06.432235Z",
       "latency_ms": null,
       "fixture_id": "glasser/run_anyapi_google_finance.quote_NVDA_NASDAQ.json",
       "synthetic": false,
@@ -2129,7 +2133,7 @@
       "resource": "testnet:l2Book:NVDA",
       "status": "fixture",
       "endpoint": "POST https://pre-api.riverbit.io/info {\"coin\":\"NVDA\",\"type\":\"l2Book\"}",
-      "retrieved_at": "2026-12-18T10:07:06.359038Z",
+      "retrieved_at": "2026-12-18T10:34:05.315003Z",
       "latency_ms": null,
       "fixture_id": "riverbit/testnet_l2Book_NVDA.json",
       "synthetic": false,
@@ -2142,7 +2146,7 @@
       "resource": "testnet:metaAndAssetCtxs",
       "status": "fixture",
       "endpoint": "POST https://pre-api.riverbit.io/info {\"type\":\"metaAndAssetCtxs\"}",
-      "retrieved_at": "2026-12-18T10:07:05.744035Z",
+      "retrieved_at": "2026-12-18T10:34:04.677541Z",
       "latency_ms": null,
       "fixture_id": "riverbit/testnet_metaAndAssetCtxs.json",
       "synthetic": false,
@@ -2155,13 +2159,7 @@
     {
       "level": "info",
       "code": "fixture_data",
-      "message": "data mode 'fixture': every value was replayed from recorded fixtures captured 2026-12-18T10:07:05.367731Z … 2026-12-18T10:07:07.282847Z; nothing here is live",
-      "related": []
-    },
-    {
-      "level": "info",
-      "code": "testnet_venues",
-      "message": "testnet venues (Riverbit, 1024EX testnet) are shown for reference and excluded from mainnet consensus",
+      "message": "data mode 'fixture': every value was replayed from recorded fixtures captured 2026-12-18T10:34:04.354734Z … 2026-12-18T10:34:06.432235Z; nothing here is live",
       "related": []
     },
     {
@@ -2169,17 +2167,23 @@
       "code": "glasser_paid_runs_disabled",
       "message": "NVDA: Glasser quote endpoints ['anyapi/yahoo_finance.quote', 'anyapi/google_finance.quote', 'dataforseo/v3/serp/google/finance_quote/live/advanced'] need a paid run; runs are disabled (SNOWBANK_GLASSER_ALLOW_RUNS != 1), so any Glasser price shown comes from a recorded run",
       "related": []
+    },
+    {
+      "level": "info",
+      "code": "testnet_venues",
+      "message": "testnet venues (Riverbit, 1024EX testnet) are shown for reference and excluded from mainnet consensus",
+      "related": []
     }
   ],
   "metadata": {
-    "request_id": "mar-d32e41d3d7ba4a53816e",
+    "request_id": "mar-011886a35ca64680b1c6",
     "product": "marketgrid",
     "product_version": "0.1.0",
     "schema_version": "marketgrid.v1",
-    "started_at": "2026-12-18T10:26:16.401166Z",
-    "finished_at": "2026-12-18T10:26:16.406559Z",
-    "duration_ms": 5.4,
-    "as_of": "2026-12-18T10:07:35Z",
+    "started_at": "2026-12-18T10:37:22.199376Z",
+    "finished_at": "2026-12-18T10:37:22.205038Z",
+    "duration_ms": 5.7,
+    "as_of": "2026-12-18T10:34:19Z",
     "data_mode": "fixture",
     "inference": {
       "configured_mode": "fixture",
@@ -2190,12 +2194,12 @@
           "prompt_version": "2026-12-18.1",
           "source": "fixture",
           "model_id": "us.anthropic.claude-opus-4-6-v1",
-          "input_sha256": "98c4d1915897dd07b058941f2789c4b00a4d467c2b69bf4aad69812706e8e6a7",
+          "input_sha256": "2e8f8b4329d277e11d573ea864f2a7af2f9c2da1ab98fcfcd0f0bce618718544",
           "cache_key": null,
-          "recorded_at": "2026-12-18T10:06:01.235371Z",
+          "recorded_at": "2026-12-18T10:32:49.975343Z",
           "latency_ms": null,
           "input_tokens": 2227,
-          "output_tokens": 201,
+          "output_tokens": 199,
           "attempts": 0,
           "repaired": false,
           "error": null
@@ -2205,21 +2209,21 @@
           "prompt_version": "2026-12-18.2",
           "source": "fixture",
           "model_id": "us.anthropic.claude-opus-4-6-v1",
-          "input_sha256": "3f849bfbfc77661450cce3c1de3db46a3792c95743442309c255c255a858558d",
+          "input_sha256": "585f243c0c94f35e395244fb9c705ba20477202fdf1b33079948d70581ee99f2",
           "cache_key": null,
-          "recorded_at": "2026-12-18T10:23:30.010665Z",
+          "recorded_at": "2026-12-18T10:35:20.180700Z",
           "latency_ms": null,
-          "input_tokens": 3075,
-          "output_tokens": 429,
+          "input_tokens": 3076,
+          "output_tokens": 399,
           "attempts": 0,
           "repaired": false,
           "error": null
         }
       ]
     },
-    "code_version": "b87d2ffc0079-dirty",
+    "code_version": "a77a844ae6ce-dirty",
     "config_fingerprint": "502be25d844af9e2",
-    "input_sha256": "179137f22447e3dac700eb2233489f7bed74a325e94dff26c3daca120c2dc8c3",
+    "input_sha256": "429ef78ca852365351e50a31ab592a8c5631aa40dd6a2eeeba96e22bdc2b300b",
     "rng_seed": null
   }
 }

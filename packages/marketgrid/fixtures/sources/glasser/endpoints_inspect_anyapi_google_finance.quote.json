@@ -3,7 +3,7 @@
  "source": "glasser",
  "resource": "endpoints:inspect:anyapi/google_finance.quote",
  "endpoint": "POST https://api.glasser.ai/v1/endpoints/inspect {\"endpoint\":\"/google_finance.quote\",\"provider\":\"anyapi\"}",
- "captured_at": "2026-12-18T10:07:05.653647Z",
+ "captured_at": "2026-12-18T10:34:05.019110Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
  "content_sha256": "4a3df9f9279f592c0e19acff734c9b0a1af7cdf0826fe5768e30c1fda71ec2b3",

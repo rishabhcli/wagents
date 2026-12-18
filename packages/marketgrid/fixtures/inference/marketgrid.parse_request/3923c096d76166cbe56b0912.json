@@ -1,0 +1,79 @@
+{
+ "input_sha256": "3923c096d76166cbe56b0912d0f5fc567a23467f300a8c525c0caad9a2684bf8",
+ "input_tokens": 2262,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "assets": [
+   "BTC"
+  ],
+  "comparison": "cross_venue",
+  "deadline_phrase": "my decision deadline",
+  "decision_deadline_iso": "2026-12-18T15:30:00Z",
+  "fields": [
+   "price",
+   "mark",
+   "odds",
+   "settlement_rules",
+   "oracle",
+   "order_book",
+   "liquidity",
+   "open_interest"
+  ],
+  "instruments": [
+   {
+    "asset": "BTC",
+    "kind": "perpetual",
+    "network": "testnet",
+    "phrase": "Riverbit testnet perp",
+    "venue": "riverbit"
+   },
+   {
+    "asset": "BTC",
+    "kind": "spot",
+    "network": null,
+    "phrase": "Binance spot",
+    "venue": "binance"
+   },
+   {
+    "asset": "BTC",
+    "kind": "event_contract",
+    "network": null,
+    "phrase": "Kalshi event contracts",
+    "venue": "kalshi"
+   },
+   {
+    "asset": "BTC",
+    "kind": "event_contract",
+    "network": null,
+    "phrase": "Polymarket event contracts",
+    "venue": "polymarket"
+   },
+   {
+    "asset": "BTC",
+    "kind": "event_contract",
+    "network": null,
+    "phrase": "1024EX event contracts",
+    "venue": "1024ex"
+   }
+  ],
+  "notes": "User asks for cross-venue consistency between event contract pricing and spot, plus oracle/feed trustworthiness. The consistency check maps to cross_venue comparison of price/odds fields. The trust question is flagged as unsupported since it requires subjective judgment beyond market data. Oracle field included to surface available price feeds for the user's own assessment.",
+  "strike_hints": [],
+  "unsupported": [
+   "which feeds can I trust? — trust/reliability assessment is subjective and not pure market data"
+  ],
+  "venues": [
+   "riverbit",
+   "binance",
+   "kalshi",
+   "polymarket",
+   "1024ex"
+  ],
+  "window_hours": null
+ },
+ "output_tokens": 357,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:32:30.767137+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.parse_request"
+}

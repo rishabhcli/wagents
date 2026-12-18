@@ -1,0 +1,27 @@
+{
+ "fixture_version": 1,
+ "source": "1024ex",
+ "resource": "testnet:prediction:orderbook:990276065:0",
+ "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/prediction/markets/990276065/orderbook?outcomeIndex=0",
+ "captured_at": "2026-12-18T10:34:11.856604Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "5402686de66ea09e0619afdb487b224a9dbeec9bd3e1583308985eb29a5d6fc1",
+ "data": {
+  "success": true,
+  "data": {
+   "marketId": "990276065",
+   "marketType": "MULTI_OUTCOME",
+   "outcomeIndex": 0,
+   "bids": [],
+   "asks": [],
+   "lastUpdated": "2026-12-18T10:34:11.811636005Z",
+   "dustLevelNotionalE6": 10000000
+  },
+  "meta": {
+   "requestId": "req_50bac28ec7374fb7a07eadad693323cb",
+   "timestamp": 1797590051811
+  }
+ },
+ "notes": []
+}

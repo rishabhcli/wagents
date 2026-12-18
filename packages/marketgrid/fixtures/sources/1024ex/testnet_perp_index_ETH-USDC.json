@@ -3,27 +3,27 @@
  "source": "1024ex",
  "resource": "testnet:perp:index:ETH-USDC",
  "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/ETH-USDC/index-price",
- "captured_at": "2026-12-18T10:07:05.654739Z",
+ "captured_at": "2026-12-18T10:34:04.492548Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "9da8c0f220d8dc1e064af4c12b0b2bda5337ebf99a71c1e14d6a204c1769434f",
+ "content_sha256": "e17258027bda64099bfc49d850b28eaa356634585be650ca7098bcf81f3269b3",
  "data": {
   "success": true,
   "data": {
    "market": "ETH-USDC",
-   "indexPrice": "1423.515",
+   "indexPrice": "1425.195",
    "components": [
     {
      "exchange": "1024_internal",
-     "price": "1423.515",
+     "price": "1425.195",
      "weight": 1.0
     }
    ],
-   "timestamp": 1797588425493
+   "timestamp": 1797590044445
   },
   "meta": {
-   "requestId": "req_589c8ca10c9b4dccb4f2deea1cffa277",
-   "timestamp": 1797588425493
+   "requestId": "req_287787470c7c44c38ceb85cb5bfed77a",
+   "timestamp": 1797590044445
   }
  },
  "notes": []

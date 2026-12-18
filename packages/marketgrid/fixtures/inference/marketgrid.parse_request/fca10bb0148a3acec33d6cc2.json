@@ -1,0 +1,45 @@
+{
+ "input_sha256": "fca10bb0148a3acec33d6cc2ef926a2fa86b49495a1ffbf71198197b3dd0cf34",
+ "input_tokens": 2222,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "assets": [
+   "ETH"
+  ],
+  "comparison": "cross_venue",
+  "deadline_phrase": null,
+  "decision_deadline_iso": null,
+  "fields": [
+   "funding"
+  ],
+  "instruments": [
+   {
+    "asset": "ETH",
+    "kind": "perpetual",
+    "network": "mainnet",
+    "phrase": "ETH perpetual funding",
+    "venue": null
+   },
+   {
+    "asset": "ETH",
+    "kind": "perpetual",
+    "network": "testnet",
+    "phrase": "testnet funding",
+    "venue": null
+   }
+  ],
+  "notes": "User asks for cross-venue comparison of ETH perpetual funding rates normalized to the same interval, plus a qualitative judgment on whether testnet funding is usable as evidence — the latter is an interpretive/advisory question beyond pure market data.",
+  "strike_hints": [],
+  "unsupported": [
+   "is the testnet funding usable as evidence"
+  ],
+  "venues": [],
+  "window_hours": null
+ },
+ "output_tokens": 181,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:32:42.834991+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.parse_request"
+}
