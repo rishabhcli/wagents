@@ -201,6 +201,10 @@ class PositionForgeService(ProductService[PositionForgeRequest, PositionForgeRes
         return self.parse_request(draft_to_request(res.output, now, text))
 
 
+def _fraction(value: float) -> float:
+    return value / 100.0 if 1.0 < value <= 100.0 else value
+
+
 def draft_to_request(draft: RequestDraft, now: datetime, text: str) -> dict[str, Any]:
     """Assemble a request from a parsed chat draft. Missing essentials stay missing (validation names them)."""
     missing = list(draft.missing_information)
@@ -239,10 +243,11 @@ def draft_to_request(draft: RequestDraft, now: datetime, text: str) -> dict[str,
     if draft.currency:
         payload["currency"] = draft.currency
     limits: dict[str, Any] = {}
+    # limits are fractions of capital (at most 1): a value in (1, 100] can only be a percentage
     if draft.max_drawdown_pct is not None:
-        limits["max_drawdown_pct"] = draft.max_drawdown_pct
+        limits["max_drawdown_pct"] = _fraction(draft.max_drawdown_pct)
     if draft.max_position_pct is not None:
-        limits["max_position_pct"] = draft.max_position_pct
+        limits["max_position_pct"] = _fraction(draft.max_position_pct)
     if limits:
         payload["limits"] = limits
     horizon_end = parse_timestamp(draft.horizon_end_utc)

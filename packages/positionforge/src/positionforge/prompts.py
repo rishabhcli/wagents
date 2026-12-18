@@ -122,14 +122,14 @@ class InstrumentDraft(_Out):
 
 class ProbabilityDraft(_Out):
     instrument_id: str
-    probability: float
+    probability: float = Field(description="Probability as a fraction between 0 and 1, e.g. 0.62")
     source: str
 
 
 class PriceViewDraft(_Out):
     underlying: str
-    expected_return: float | None
-    volatility_annualized: float | None
+    expected_return: float | None = Field(description="Simple return as a fraction, e.g. 0.01 for +1%")
+    volatility_annualized: float | None = Field(description="Annualised volatility as a fraction, e.g. 0.55")
     source: str
 
 
@@ -146,8 +146,8 @@ class RequestDraft(_Out):
     instruments: list[InstrumentDraft]
     probability_views: list[ProbabilityDraft]
     price_views: list[PriceViewDraft]
-    max_drawdown_pct: float | None
-    max_position_pct: float | None
+    max_drawdown_pct: float | None = Field(description="Fraction of capital, e.g. 0.05 for 5%")
+    max_position_pct: float | None = Field(description="Fraction of capital per position, e.g. 0.4 for 40%")
     horizon_end_utc: str | None
     decision_deadline_utc: str | None
     execution_mode: str | None

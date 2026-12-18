@@ -157,3 +157,30 @@ def test_chat_draft_assembly_keeps_missing_fields_missing() -> None:
     payload = draft_to_request(draft, datetime(2026, 12, 18, 12, tzinfo=UTC), "text")
     assert payload["execution"] == {"mode": "paper"} and "limits" not in payload
     assert "missing: max drawdown" in payload["portfolio_name"]
+
+
+def test_chat_limits_written_as_percentages_become_fractions() -> None:
+    from datetime import UTC, datetime
+
+    from positionforge.prompts import RequestDraft
+
+    draft = RequestDraft.model_validate(
+        {
+            "portfolio_name": "chat",
+            "capital": 5000,
+            "currency": "USD",
+            "instruments": [{"id": "btc_perp", "venue": "riverbit_testnet", "symbol": "BTC"}],
+            "probability_views": [],
+            "price_views": [],
+            "hedges": [],
+            "max_drawdown_pct": 5,
+            "max_position_pct": 40,
+            "execution_mode": "paper",
+            "horizon_end_utc": "2026-12-18T22:00:00Z",
+            "decision_deadline_utc": None,
+            "constraints_text": None,
+            "missing_information": [],
+        }
+    )
+    payload = draft_to_request(draft, datetime(2026, 12, 18, 12, tzinfo=UTC), "text")
+    assert payload["limits"] == {"max_drawdown_pct": 0.05, "max_position_pct": 0.4}
