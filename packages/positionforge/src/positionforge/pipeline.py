@@ -926,7 +926,7 @@ class Pipeline:
                     )
                     fills.extend(new_fills)
                     continue
-                order, fill = self._send_testnet(order, snap, testnet_client)
+                order, fill = self._send_testnet(order, i, snap, testnet_client)
                 orders.append(order)
                 if fill is not None:
                     fills.append(fill)
@@ -936,15 +936,26 @@ class Pipeline:
         return orders, fills
 
     def _send_testnet(
-        self, order: PaperOrder, snap: InstrumentSnapshot, client: Any
+        self, order: PaperOrder, index: int, snap: InstrumentSnapshot, client: Any
     ) -> tuple[PaperOrder, FillRecord | None]:
         path = "/api/v1/perp/orders" if snap.kind is InstrumentKind.PERPETUAL else "/api/v1/prediction/orders"
         try:
-            result, how = testnet_exec.send(
-                self.ctx, client, path, order.wire_payload or {}, book_live=snap.data_status is DataStatus.LIVE
+            key = testnet_exec.order_key(self.req_hash, index, snap.id)
+            body = order.wire_payload or {}
+            result, how, sent = testnet_exec.send(
+                self.ctx, client, key, path, body, book_live=snap.data_status is DataStatus.LIVE
             )
         except TestnetUnavailable as exc:
-            result, how = testnet_exec.not_sent(exc.message), "not_sent"
+            result, how, sent = testnet_exec.not_sent(exc.message), "not_sent", None
+        if how == "replayed" and sent is not None:
+            # report exactly what was sent at recording time, not what today's replayed book would give
+            price = sent.get("price")
+            order = order.model_copy(
+                update={
+                    "wire_payload": sent,
+                    "limit_price": float(price) if price is not None else order.limit_price,
+                }
+            )
         reply = result.raw or None
         if not result.ok:
             self.ctx.notice(

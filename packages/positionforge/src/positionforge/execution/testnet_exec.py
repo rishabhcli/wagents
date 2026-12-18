@@ -4,8 +4,8 @@
   signed and sent to the testnet host (the only allowlisted order host). The venue's reply is
   recorded as a fixture when ``--record-fixtures`` is on.
 * ``fixture`` data mode: nothing is sent and no secret is read. The recorded reply for the same
-  order body (ignoring the client order id) is replayed and labelled ``replayed``; without a
-  recording the order is reported as not sent.
+  order (same request, order index and instrument) is replayed together with the body that was
+  actually sent, labelled ``replayed``; without a recording the order is reported as not sent.
 * ``cached`` data mode, or a book that is not live: nothing is sent.
 
 Whether credentials were configured at recording time is recorded too (a boolean, never the key),
@@ -35,9 +35,9 @@ ORDERS_SOURCE = "1024ex_testnet_orders"
 How = Literal["sent", "replayed", "not_sent"]
 
 
-def order_key(path: str, body: dict[str, Any]) -> str:
-    stable = {k: v for k, v in sorted(body.items()) if k != "clientOrderId"}
-    return f"order:{path}:{content_hash(stable)[:24]}"
+def order_key(request_sha256: str, index: int, instrument_id: str) -> str:
+    """Identifies one order of one request: independent of the book, so a replay finds its recording."""
+    return f"order:{request_sha256[:24]}:{index:02d}:{instrument_id}"
 
 
 def _record(ctx: RunContext, resource: str, data: dict[str, Any], endpoint: str | None) -> None:
@@ -75,21 +75,25 @@ def not_sent(reason: str) -> SubmitResult:
 def send(
     ctx: RunContext,
     client: Callable[[], Ex1024TestnetClient],
+    key: str,
     path: str,
     body: dict[str, Any],
     *,
     book_live: bool,
-) -> tuple[SubmitResult, How]:
-    key = order_key(path, body)
+) -> tuple[SubmitResult, How, dict[str, Any] | None]:
+    """Send (live), replay (fixture) or refuse. Returns (result, how, body actually sent)."""
     mode = ctx.settings.data_mode
     if mode is DataMode.FIXTURE:
         rec = ctx.gateway.load_fixture(ORDERS_SOURCE, key)
         if rec is None or not isinstance(rec.data, dict):
-            return not_sent("fixture mode: no recorded testnet reply for this order; nothing was sent"), "not_sent"
-        return parse_submit(int(rec.data.get("http_status", 0)), rec.data.get("reply") or {}), "replayed"
+            reason = "fixture mode: no recorded testnet reply for this order; nothing was sent"
+            return not_sent(reason), "not_sent", None
+        sent = rec.data.get("sent_body")
+        result = parse_submit(int(rec.data.get("http_status", 0)), rec.data.get("reply") or {})
+        return result, "replayed", sent if isinstance(sent, dict) else None
     if mode is DataMode.CACHED or not book_live:
-        return not_sent("testnet orders are sent only against a live order book; nothing was sent"), "not_sent"
+        return not_sent("testnet orders are sent only against a live order book; nothing was sent"), "not_sent", None
     status, reply = client().request("POST", path, body)
     if status:
-        _record(ctx, key, {"http_status": status, "reply": reply}, BASE_URL + path)
-    return parse_submit(status, reply), "sent"
+        _record(ctx, key, {"http_status": status, "reply": reply, "sent_body": body}, BASE_URL + path)
+    return parse_submit(status, reply), "sent", body
