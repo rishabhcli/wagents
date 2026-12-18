@@ -31,7 +31,7 @@ from snowbank_core.errors import ConfigError, InferenceOutputInvalid, InferenceP
 from snowbank_core.hashing import sha256_hex
 from snowbank_core.inference.base import InferenceResult, InferenceTask, LLMProvider, ProviderResponse
 from snowbank_core.logging import JsonLinesWriter, content_view, get_logger, log_event
-from snowbank_core.schemas import InferenceCallRecord, InferenceSource, InferenceSummary
+from snowbank_core.schemas import InferenceCallRecord, InferenceLane, InferenceSource, InferenceSummary
 from snowbank_core.sources import atomic_write_text
 from snowbank_core.timeutil import Clock, SystemClock, parse_timestamp
 
@@ -263,7 +263,7 @@ class InferenceEngine:
                     thinking=task.thinking,
                 )
             except InferenceProviderError as exc:
-                self._log_call(task, provider.model_id, input_sha, None, error=exc.message)
+                self._log_call(task, provider.model_id, input_sha, None, error=exc.message, lane=exc.lane)
                 if exc.kind == "truncated" and max_tokens < 32000 and round_no < 2:
                     max_tokens = min(32000, max_tokens * 2)
                     continue
@@ -272,7 +272,7 @@ class InferenceEngine:
             total_in += response.input_tokens or 0
             total_out += response.output_tokens or 0
             latency += response.latency_ms
-            self._log_call(task, provider.model_id, input_sha, response)
+            self._log_call(task, provider.model_id, input_sha, response, lane=response.lane)
             try:
                 output = task.output_model.model_validate_json(response.text)
                 break
@@ -297,6 +297,7 @@ class InferenceEngine:
             raise InferenceOutputInvalid(f"{task.name}: model output failed schema validation: {last_error}")
 
         recorded_at = self.clock.now()
+        # The cache key ignores the lane: every lane serves the same model, so the answer is the same.
         cache_key = self._cache_key(task, input_sha, self.settings.bedrock_model_id)
         stored = {
             "task": task.name,
@@ -326,6 +327,7 @@ class InferenceEngine:
             output_tokens=total_out,
             attempts=attempts,
             repaired=repaired,
+            lane=response.lane,
         )
         return self._finish(task, output, record)
 
@@ -354,6 +356,7 @@ class InferenceEngine:
         response: ProviderResponse | None,
         *,
         error: str | None = None,
+        lane: InferenceLane | None = None,
     ) -> None:
         policy = self.settings.log_content
         entry: dict[str, Any] = {
@@ -378,6 +381,8 @@ class InferenceEngine:
                     "request_id": response.request_id,
                 }
             )
+        if lane is not None:
+            entry["lane"] = lane.model_dump(mode="json")
         if error:
             entry["error"] = error
         self._writer.write(entry)
@@ -385,4 +390,5 @@ class InferenceEngine:
 
 def describe_record(record: InferenceCallRecord) -> str:
     when = record.recorded_at.isoformat() if isinstance(record.recorded_at, datetime) else "n/a"
-    return f"{record.task} [{record.source.value}; model={record.model_id}; recorded={when}]"
+    lane = f"; lane={record.lane.label}" if record.lane is not None else ""
+    return f"{record.task} [{record.source.value}; model={record.model_id}{lane}; recorded={when}]"
