@@ -15,8 +15,7 @@
       "venue": "riverbit",
       "symbol": "BTC",
       "network": "mainnet"
-    },
-    {}
+    }
   ],
   "decision_deadline": "2026-12-18T00:00:00Z",
   "as_of": "2026-12-18T05:00:00Z",
