@@ -238,7 +238,7 @@ class Pipeline:
             ledger=ledger_ref,
             narrative=narrative,
             notices=list(ctx.notices),
-            sources=list(ctx.gateway.reports),
+            sources=sorted(ctx.gateway.reports, key=lambda rep: (rep.source, rep.resource)),
             metadata=ctx.metadata(as_of=as_of, input_sha256=self.req_hash, rng_seed=self.seed),
         )
 
@@ -1092,9 +1092,15 @@ class Pipeline:
             )
         state = replay(ledger.events())
         seq, head = ledger.head()
-        return LedgerRef(
-            portfolio_id=self.portfolio_id, path=str(ledger.path), events_written=seq, head_hash=head
-        ), state
+        return (
+            LedgerRef(
+                portfolio_id=self.portfolio_id,
+                path=f"positionforge/ledgers/{self.portfolio_id}.jsonl",  # relative to SNOWBANK_HOME
+                events_written=seq,
+                head_hash=head,
+            ),
+            state,
+        )
 
     def _positions(
         self, state: Any, snaps: dict[str, InstrumentSnapshot], label: ExecutionModeLabel

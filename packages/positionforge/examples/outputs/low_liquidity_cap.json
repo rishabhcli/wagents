@@ -4,7 +4,7 @@
   "decision": "positions",
   "execution_mode": "paper",
   "execution_notice": "PAPER: every order is simulated against the observed order book. No order reaches any venue; no funds move.",
-  "portfolio_id": "pf-20261218T1459-59d6a5-2faf63",
+  "portfolio_id": "pf-20261218T1459-59d6a5-f790f6",
   "portfolio_name": "Strong BTC view on the thin 1024EX testnet perp book",
   "capital": 25000.0,
   "currency": "USD",
@@ -548,7 +548,7 @@
   "hedges": [],
   "orders": [
     {
-      "client_order_id": "pf-6a5-2faf63-01-btc_perp_1024ex",
+      "client_order_id": "pf-6a5-f790f6-01-btc_perp_1024ex",
       "instrument_id": "btc_perp_1024ex",
       "venue": "1024ex_testnet",
       "venue_symbol": "BTC-USDC",
@@ -571,7 +571,7 @@
         "size": "0.0243",
         "leverage": 2,
         "timeInForce": "IOC",
-        "clientOrderId": "pf-6a5-2faf63-01-btc_perp_1024ex",
+        "clientOrderId": "pf-6a5-f790f6-01-btc_perp_1024ex",
         "price": "44862.233"
       },
       "submission": "simulated",
@@ -580,8 +580,8 @@
   ],
   "fills": [
     {
-      "fill_id": "pf-6a5-2faf63-01-btc_perp_1024ex-f1",
-      "client_order_id": "pf-6a5-2faf63-01-btc_perp_1024ex",
+      "fill_id": "pf-6a5-f790f6-01-btc_perp_1024ex-f1",
+      "client_order_id": "pf-6a5-f790f6-01-btc_perp_1024ex",
       "instrument_id": "btc_perp_1024ex",
       "venue": "1024ex_testnet",
       "side": "long",
@@ -741,10 +741,10 @@
   "rejection_reasons": [],
   "not_traded": [],
   "ledger": {
-    "portfolio_id": "pf-20261218T1459-59d6a5-2faf63",
-    "path": "/private/tmp/claude-501/s/249034955185/scratchpad/pf/demo-home/positionforge/ledgers/pf-20261218T1459-59d6a5-2faf63.jsonl",
+    "portfolio_id": "pf-20261218T1459-59d6a5-f790f6",
+    "path": "positionforge/ledgers/pf-20261218T1459-59d6a5-f790f6.jsonl",
     "events_written": 4,
-    "head_hash": "0d4bbee27805668c6b282f2256eef19b823d2c6bfb8aed793e3030f0efe110cf"
+    "head_hash": "5de89c71e55c5ee4ec3db7594012749ae83656a48dc459391e7b68d9402a1314"
   },
   "narrative": {
     "text": "This paper-traded portfolio takes a single standalone long position of 0.0243 BTC perpetual (btc_perp_1024ex) with a notional value of 1089.24 USD against a capital base of 25000.0 USD. The position was filled in paper simulation against the observed book at an entry price of 44824.5. Expected P&L is 11.57 USD with a worst-case P&L of -51.64 USD and a max loss bound of 94.42 USD. The probability of loss stands at 0.2689, and the 95% CVaR is -27.22 USD.\n\nNo hedges were requested or applied to this portfolio. The position is carried as a standalone long with no accompanying protective legs.\n\nThe worst-case P&L is -51.64 USD, which could materialize under adverse moves in the BTC perpetual market.\n\nA rebalance is triggered when the mark price deviates by 0.02 or more from the entry of 44824.5, or if the funding rate changes sign — either event could force repositioning at unfavorable levels.\n\nA time stop at 2026-12-18T22:00:00+00:00 imposes a hard exit window, potentially forcing closure during illiquid conditions.\n\nAny change in a contract's settlement terms hash versus the ledger record triggers a rebalance, exposing the position to unexpected structural changes in the instrument.\n\nThe plan would change if the mark price moves 0.02 or more from the entry of 44824.5, if the funding rate changes sign, if the time stop at 2026-12-18T22:00:00+00:00 is reached, or if any contract's settlement terms hash differs from the ledger record. Any of these triggers would prompt a rebalance or exit.",
@@ -773,13 +773,13 @@
   ],
   "sources": [
     {
-      "source": "binance",
-      "resource": "bookTicker:BTCUSDT",
+      "source": "1024ex_testnet",
+      "resource": "perp:BTC-USDC:orderbook",
       "status": "fixture",
-      "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
-      "retrieved_at": "2026-12-18T15:02:19.542177Z",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/orderbook",
+      "retrieved_at": "2026-12-18T15:02:19.355891Z",
       "latency_ms": null,
-      "fixture_id": "binance/bookTicker_BTCUSDT.json",
+      "fixture_id": "1024ex_testnet/perp_BTC-USDC_orderbook.json",
       "synthetic": false,
       "cache_age_seconds": null,
       "error": null,
@@ -812,13 +812,13 @@
       "fallback_from": null
     },
     {
-      "source": "1024ex_testnet",
-      "resource": "perp:BTC-USDC:orderbook",
+      "source": "binance",
+      "resource": "bookTicker:BTCUSDT",
       "status": "fixture",
-      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/orderbook",
-      "retrieved_at": "2026-12-18T15:02:19.355891Z",
+      "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+      "retrieved_at": "2026-12-18T15:02:19.542177Z",
       "latency_ms": null,
-      "fixture_id": "1024ex_testnet/perp_BTC-USDC_orderbook.json",
+      "fixture_id": "binance/bookTicker_BTCUSDT.json",
       "synthetic": false,
       "cache_age_seconds": null,
       "error": null,
@@ -852,12 +852,12 @@
     }
   ],
   "metadata": {
-    "request_id": "pos-72927c63499e402faf63",
+    "request_id": "pos-7e89239ddeaa40f790f6",
     "product": "positionforge",
     "product_version": "0.1.0",
     "schema_version": "positionforge.v1",
-    "started_at": "2026-12-18T15:04:10.602169Z",
-    "finished_at": "2026-12-18T15:04:10.614105Z",
+    "started_at": "2026-12-18T15:05:46.130223Z",
+    "finished_at": "2026-12-18T15:05:46.142090Z",
     "duration_ms": 11.9,
     "as_of": "2026-12-18T14:59:30Z",
     "data_mode": "fixture",
@@ -882,7 +882,7 @@
         }
       ]
     },
-    "code_version": "3c2737e82ad2-dirty",
+    "code_version": "eba10ef56b2f-dirty",
     "config_fingerprint": "175e17ca3ba9e793",
     "input_sha256": "59d6a5e2bd177f84c7758a773010d19a1b3737dbc7fe242688b36d2cc2354331",
     "rng_seed": 1507239394

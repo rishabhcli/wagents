@@ -3,7 +3,7 @@
 > **NO ORDERS — the decision is no position or a rejection; nothing was submitted or simulated.**
 > NO ORDERS EXECUTED: the portfolio was rejected; any orders shown are plan-only.
 
-**Status:** `rejected` · **Decision:** `rejected` · **Capital:** $10,000.00 · **As of:** 2026-12-18T14:59:41Z · **Portfolio:** `pf-20261218T1459-77ef2b-ddb9c7`
+**Status:** `rejected` · **Decision:** `rejected` · **Capital:** $10,000.00 · **As of:** 2026-12-18T14:59:41Z · **Portfolio:** `pf-20261218T1459-77ef2b-f7ab97`
 
 ## Why this portfolio was rejected
 
@@ -102,14 +102,14 @@ Equations:
 
 | Source | Resource | Status | Retrieved | Latency | Note |
 | --- | --- | --- | --- | --- | --- |
-| riverbit_testnet | info:metaAndAssetCtxs | FIXTURE | 2026-12-18T14:59:42.369772Z | n/a | fixture riverbit_testnet/info_metaAndAssetCtxs.json |
-| kalshi | market:KXBTCD-26DEC1817-T44499.99 | FIXTURE | 2026-12-18T14:59:41.910047Z | n/a | fixture kalshi/market_KXBTCD-26DEC1817-T44499.99.json |
-| riverbit_testnet | info:l2Book:BTC | FIXTURE | 2026-12-18T14:59:42.572603Z | n/a | fixture riverbit_testnet/info_l2Book_BTC.json |
 | binance | bookTicker:BTCUSDT | FIXTURE | 2026-12-18T15:02:19.542177Z | n/a | fixture binance/bookTicker_BTCUSDT.json |
-| kalshi | orderbook:KXBTCD-26DEC1817-T44499.99 | FIXTURE | 2026-12-18T14:59:41.982362Z | n/a | fixture kalshi/orderbook_KXBTCD-26DEC1817-T44499.99.json |
-| kalshi | series:KXBTCD | FIXTURE | 2026-12-18T14:59:42.068453Z | n/a | fixture kalshi/series_KXBTCD.json |
 | binance | bookTicker:BTCUSDT | FIXTURE | 2026-12-18T15:02:19.542177Z | n/a | fixture binance/bookTicker_BTCUSDT.json |
 | binance | klines:BTCUSDT:1h:168 | FIXTURE | 2026-12-18T15:02:19.673256Z | n/a | fixture binance/klines_BTCUSDT_1h_168.json |
+| kalshi | market:KXBTCD-26DEC1817-T44499.99 | FIXTURE | 2026-12-18T14:59:41.910047Z | n/a | fixture kalshi/market_KXBTCD-26DEC1817-T44499.99.json |
+| kalshi | orderbook:KXBTCD-26DEC1817-T44499.99 | FIXTURE | 2026-12-18T14:59:41.982362Z | n/a | fixture kalshi/orderbook_KXBTCD-26DEC1817-T44499.99.json |
+| kalshi | series:KXBTCD | FIXTURE | 2026-12-18T14:59:42.068453Z | n/a | fixture kalshi/series_KXBTCD.json |
+| riverbit_testnet | info:l2Book:BTC | FIXTURE | 2026-12-18T14:59:42.572603Z | n/a | fixture riverbit_testnet/info_l2Book_BTC.json |
+| riverbit_testnet | info:metaAndAssetCtxs | FIXTURE | 2026-12-18T14:59:42.369772Z | n/a | fixture riverbit_testnet/info_metaAndAssetCtxs.json |
 
 ## Assumptions
 
@@ -135,10 +135,10 @@ Equations:
 
 ## Run record
 
-- Request `pos-53ee139149064dddb9c7` · positionforge 0.1.0 · schema positionforge.v1
-- As of 2026-12-18T14:59:41Z · started 2026-12-18T15:04:10.631708Z · 10 ms
+- Request `pos-b6baabbcb8cc42f7ab97` · positionforge 0.1.0 · schema positionforge.v1
+- As of 2026-12-18T14:59:41Z · started 2026-12-18T15:05:46.159627Z · 10 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=2)
-- Code `3c2737e82ad2-dirty` · config `175e17ca3ba9e793` · input sha256 `77ef2b5268223a16…`
+- Code `eba10ef56b2f-dirty` · config `175e17ca3ba9e793` · input sha256 `77ef2b5268223a16…`
 - Simulation seed `2012162898`
   - inference `positionforge.extract_terms` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T14:59:51.250760Z
   - inference `positionforge.narrative` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T15:03:42.813373Z

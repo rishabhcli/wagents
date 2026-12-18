@@ -3,7 +3,7 @@
 > **PAPER EXECUTION — simulated fills against observed books; no order reached any venue; no funds moved.**
 > PAPER: every order is simulated against the observed order book. No order reaches any venue; no funds move.
 
-**Status:** `complete` · **Decision:** `positions` · **Capital:** $10,000.00 · **As of:** 2026-12-18T14:58:31Z · **Portfolio:** `pf-20261218T1458-9f37ec-378664`
+**Status:** `complete` · **Decision:** `positions` · **Capital:** $10,000.00 · **As of:** 2026-12-18T14:58:31Z · **Portfolio:** `pf-20261218T1458-9f37ec-2abc24`
 
 ## Summary
 
@@ -60,15 +60,15 @@ Concentration by venue: riverbit_testnet 50.0%, kalshi 0.4%
 
 | Client order id | Mode | Venue | Symbol | Action | Side | Type | Limit | Size | TIF | Sent | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pf-7ec-378664-01-btc_perp | PAPER | riverbit_testnet | BTC | buy | long | limit | 44,910.000000 | 0.11144 | IOC | simulated | filled |
-| pf-7ec-378664-02-kalshi_btc_44500_5pm | PAPER | kalshi | KXBTCD-26DEC1817-T44499.99 | buy | no | limit | 0.410000 | 93 | IOC | simulated | filled |
+| pf-7ec-2abc24-01-btc_perp | PAPER | riverbit_testnet | BTC | buy | long | limit | 44,910.000000 | 0.11144 | IOC | simulated | filled |
+| pf-7ec-2abc24-02-kalshi_btc_44500_5pm | PAPER | kalshi | KXBTCD-26DEC1817-T44499.99 | buy | no | limit | 0.410000 | 93 | IOC | simulated | filled |
 
 ## Fill ledger
 
 | Fill | Mode | Instrument | Side | Price | Size | Notional | Fee | Slippage vs mid | Book |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pf-7ec-378664-01-btc_perp-f1 | PAPER | btc_perp | long | 44,859.934135 | 0.11144 | $4,999.19 | $2.2496 | $7.5706 | FIXTURE 2026-12-18T14:59:42.572603Z |
-| pf-7ec-378664-02-kalshi_btc_44500_5pm-f1 | PAPER | kalshi_btc_44500_5pm | no | 0.400000 | 93 | $37.20 | $1.5700 | $0.4650 | FIXTURE 2026-12-18T14:59:41.982362Z |
+| pf-7ec-2abc24-01-btc_perp-f1 | PAPER | btc_perp | long | 44,859.934135 | 0.11144 | $4,999.19 | $2.2496 | $7.5706 | FIXTURE 2026-12-18T14:59:42.572603Z |
+| pf-7ec-2abc24-02-kalshi_btc_44500_5pm-f1 | PAPER | kalshi_btc_44500_5pm | no | 0.400000 | 93 | $37.20 | $1.5700 | $0.4650 | FIXTURE 2026-12-18T14:59:41.982362Z |
 
 ## Settlement ledger
 
@@ -176,14 +176,14 @@ Equations:
 
 | Source | Resource | Status | Retrieved | Latency | Note |
 | --- | --- | --- | --- | --- | --- |
-| riverbit_testnet | info:metaAndAssetCtxs | FIXTURE | 2026-12-18T14:59:42.369772Z | n/a | fixture riverbit_testnet/info_metaAndAssetCtxs.json |
-| kalshi | market:KXBTCD-26DEC1817-T44499.99 | FIXTURE | 2026-12-18T14:59:41.910047Z | n/a | fixture kalshi/market_KXBTCD-26DEC1817-T44499.99.json |
-| riverbit_testnet | info:l2Book:BTC | FIXTURE | 2026-12-18T14:59:42.572603Z | n/a | fixture riverbit_testnet/info_l2Book_BTC.json |
-| kalshi | orderbook:KXBTCD-26DEC1817-T44499.99 | FIXTURE | 2026-12-18T14:59:41.982362Z | n/a | fixture kalshi/orderbook_KXBTCD-26DEC1817-T44499.99.json |
 | binance | bookTicker:BTCUSDT | FIXTURE | 2026-12-18T15:02:19.542177Z | n/a | fixture binance/bookTicker_BTCUSDT.json |
-| kalshi | series:KXBTCD | FIXTURE | 2026-12-18T14:59:42.068453Z | n/a | fixture kalshi/series_KXBTCD.json |
 | binance | bookTicker:BTCUSDT | FIXTURE | 2026-12-18T15:02:19.542177Z | n/a | fixture binance/bookTicker_BTCUSDT.json |
 | binance | klines:BTCUSDT:1h:168 | FIXTURE | 2026-12-18T15:02:19.673256Z | n/a | fixture binance/klines_BTCUSDT_1h_168.json |
+| kalshi | market:KXBTCD-26DEC1817-T44499.99 | FIXTURE | 2026-12-18T14:59:41.910047Z | n/a | fixture kalshi/market_KXBTCD-26DEC1817-T44499.99.json |
+| kalshi | orderbook:KXBTCD-26DEC1817-T44499.99 | FIXTURE | 2026-12-18T14:59:41.982362Z | n/a | fixture kalshi/orderbook_KXBTCD-26DEC1817-T44499.99.json |
+| kalshi | series:KXBTCD | FIXTURE | 2026-12-18T14:59:42.068453Z | n/a | fixture kalshi/series_KXBTCD.json |
+| riverbit_testnet | info:l2Book:BTC | FIXTURE | 2026-12-18T14:59:42.572603Z | n/a | fixture riverbit_testnet/info_l2Book_BTC.json |
+| riverbit_testnet | info:metaAndAssetCtxs | FIXTURE | 2026-12-18T14:59:42.369772Z | n/a | fixture riverbit_testnet/info_metaAndAssetCtxs.json |
 
 ## Assumptions
 
@@ -210,14 +210,14 @@ Equations:
 
 ## Ledger
 
-`/private/tmp/claude-501/s/249034955185/scratchpad/pf/demo-home/positionforge/ledgers/pf-20261218T1458-9f37ec-378664.jsonl` · 7 events · head `c707410ce0476e16…` (replay with `positionforge ledger replay pf-20261218T1458-9f37ec-378664`)
+`$SNOWBANK_HOME/positionforge/ledgers/pf-20261218T1458-9f37ec-2abc24.jsonl` · 7 events · head `c7a8058e070fc513…` (replay with `positionforge ledger replay pf-20261218T1458-9f37ec-2abc24`)
 
 ## Run record
 
-- Request `pos-41457f41dd0e47378664` · positionforge 0.1.0 · schema positionforge.v1
-- As of 2026-12-18T14:58:31Z · started 2026-12-18T15:04:10.371461Z · 48 ms
+- Request `pos-d7f67090cb1f4d2abc24` · positionforge 0.1.0 · schema positionforge.v1
+- As of 2026-12-18T14:58:31Z · started 2026-12-18T15:05:45.902360Z · 45 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=4)
-- Code `3c2737e82ad2-dirty` · config `175e17ca3ba9e793` · input sha256 `9f37ec9b70210433…`
+- Code `eba10ef56b2f-dirty` · config `175e17ca3ba9e793` · input sha256 `9f37ec9b70210433…`
 - Simulation seed `2671242395`
   - inference `positionforge.parse_constraints` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T14:58:34.768884Z
   - inference `positionforge.extract_terms` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T14:59:51.250760Z

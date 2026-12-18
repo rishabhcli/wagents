@@ -471,7 +471,8 @@ def render_markdown(r: PositionForgeResponse) -> str:
         out += [
             "## Ledger",
             "",
-            f"`{r.ledger.path}` · {r.ledger.events_written} events · head `{(r.ledger.head_hash or '')[:16]}…` "
+            f"`$SNOWBANK_HOME/{r.ledger.path}` · {r.ledger.events_written} events · "
+            f"head `{(r.ledger.head_hash or '')[:16]}…` "
             f"(replay with `positionforge ledger replay {r.ledger.portfolio_id}`)",
             "",
         ]

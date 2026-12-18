@@ -625,7 +625,7 @@ class NotTraded(StrictModel):
 
 class LedgerRef(StrictModel):
     portfolio_id: str
-    path: str | None
+    path: str | None = Field(description="Ledger file relative to SNOWBANK_HOME")
     events_written: int
     head_hash: str | None
 

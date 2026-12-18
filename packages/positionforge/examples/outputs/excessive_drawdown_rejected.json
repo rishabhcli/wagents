@@ -4,7 +4,7 @@
   "decision": "rejected",
   "execution_mode": "plan_only",
   "execution_notice": "NO ORDERS EXECUTED: the portfolio was rejected; any orders shown are plan-only.",
-  "portfolio_id": "pf-20261218T1459-80ac08-09a4be",
+  "portfolio_id": "pf-20261218T1459-80ac08-d7b0c2",
   "portfolio_name": "Fixed 0.2 BTC long against a 1% drawdown limit",
   "capital": 20000.0,
   "currency": "USD",
@@ -560,7 +560,7 @@
   "hedges": [],
   "orders": [
     {
-      "client_order_id": "pf-c08-09a4be-01-btc_perp",
+      "client_order_id": "pf-c08-d7b0c2-01-btc_perp",
       "instrument_id": "btc_perp",
       "venue": "riverbit_testnet",
       "venue_symbol": "BTC",
@@ -733,19 +733,6 @@
   ],
   "sources": [
     {
-      "source": "riverbit_testnet",
-      "resource": "info:metaAndAssetCtxs",
-      "status": "fixture",
-      "endpoint": "https://pre-api.riverbit.io/info {'type': 'metaAndAssetCtxs'}",
-      "retrieved_at": "2026-12-18T14:59:42.369772Z",
-      "latency_ms": null,
-      "fixture_id": "riverbit_testnet/info_metaAndAssetCtxs.json",
-      "synthetic": false,
-      "cache_age_seconds": null,
-      "error": null,
-      "fallback_from": null
-    },
-    {
       "source": "binance",
       "resource": "bookTicker:BTCUSDT",
       "status": "fixture",
@@ -753,19 +740,6 @@
       "retrieved_at": "2026-12-18T15:02:19.542177Z",
       "latency_ms": null,
       "fixture_id": "binance/bookTicker_BTCUSDT.json",
-      "synthetic": false,
-      "cache_age_seconds": null,
-      "error": null,
-      "fallback_from": null
-    },
-    {
-      "source": "riverbit_testnet",
-      "resource": "info:l2Book:BTC",
-      "status": "fixture",
-      "endpoint": "https://pre-api.riverbit.io/info {'type': 'l2Book', 'coin': 'BTC'}",
-      "retrieved_at": "2026-12-18T14:59:42.572603Z",
-      "latency_ms": null,
-      "fixture_id": "riverbit_testnet/info_l2Book_BTC.json",
       "synthetic": false,
       "cache_age_seconds": null,
       "error": null,
@@ -796,16 +770,42 @@
       "cache_age_seconds": null,
       "error": null,
       "fallback_from": null
+    },
+    {
+      "source": "riverbit_testnet",
+      "resource": "info:l2Book:BTC",
+      "status": "fixture",
+      "endpoint": "https://pre-api.riverbit.io/info {'type': 'l2Book', 'coin': 'BTC'}",
+      "retrieved_at": "2026-12-18T14:59:42.572603Z",
+      "latency_ms": null,
+      "fixture_id": "riverbit_testnet/info_l2Book_BTC.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
+    },
+    {
+      "source": "riverbit_testnet",
+      "resource": "info:metaAndAssetCtxs",
+      "status": "fixture",
+      "endpoint": "https://pre-api.riverbit.io/info {'type': 'metaAndAssetCtxs'}",
+      "retrieved_at": "2026-12-18T14:59:42.369772Z",
+      "latency_ms": null,
+      "fixture_id": "riverbit_testnet/info_metaAndAssetCtxs.json",
+      "synthetic": false,
+      "cache_age_seconds": null,
+      "error": null,
+      "fallback_from": null
     }
   ],
   "metadata": {
-    "request_id": "pos-466254fbb1f64209a4be",
+    "request_id": "pos-5a7d258ff24543d7b0c2",
     "product": "positionforge",
     "product_version": "0.1.0",
     "schema_version": "positionforge.v1",
-    "started_at": "2026-12-18T15:04:10.556581Z",
-    "finished_at": "2026-12-18T15:04:10.585719Z",
-    "duration_ms": 29.1,
+    "started_at": "2026-12-18T15:05:46.084355Z",
+    "finished_at": "2026-12-18T15:05:46.113730Z",
+    "duration_ms": 29.4,
     "as_of": "2026-12-18T14:59:18Z",
     "data_mode": "fixture",
     "inference": {
@@ -829,7 +829,7 @@
         }
       ]
     },
-    "code_version": "3c2737e82ad2-dirty",
+    "code_version": "eba10ef56b2f-dirty",
     "config_fingerprint": "175e17ca3ba9e793",
     "input_sha256": "80ac083fd219586c775f1cb6ad8e61fcbd5d04936077edc5f99ed5ef312d82fe",
     "rng_seed": 2158757951

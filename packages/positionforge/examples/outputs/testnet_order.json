@@ -4,7 +4,7 @@
   "decision": "positions",
   "execution_mode": "testnet",
   "execution_notice": "TESTNET (replayed): the recorded 1024EX testnet replies are replayed in fixture mode; nothing is sent. Every other venue is simulated on paper (labelled per order). No mainnet order route exists.",
-  "portfolio_id": "pf-20261218T1456-16482e-cd821e",
+  "portfolio_id": "pf-20261218T1456-16482e-23a22a",
   "portfolio_name": "One small BTC-USDC order on the 1024EX testnet (real testnet submission)",
   "capital": 1000.0,
   "currency": "USD",
@@ -546,7 +546,7 @@
   "hedges": [],
   "orders": [
     {
-      "client_order_id": "pf-82e-cd821e-01-btc_perp_1024ex",
+      "client_order_id": "pf-82e-23a22a-01-btc_perp_1024ex",
       "instrument_id": "btc_perp_1024ex",
       "venue": "1024ex_testnet",
       "venue_symbol": "BTC-USDC",
@@ -713,10 +713,10 @@
   "rejection_reasons": [],
   "not_traded": [],
   "ledger": {
-    "portfolio_id": "pf-20261218T1456-16482e-cd821e",
-    "path": "/private/tmp/claude-501/s/249034955185/scratchpad/pf/demo-home/positionforge/ledgers/pf-20261218T1456-16482e-cd821e.jsonl",
+    "portfolio_id": "pf-20261218T1456-16482e-23a22a",
+    "path": "positionforge/ledgers/pf-20261218T1456-16482e-23a22a.jsonl",
     "events_written": 2,
-    "head_hash": "0bd050de4e921bcd9327199b801a1eaa16250bb6f61080b2c125a47220faf1a8"
+    "head_hash": "31c1a15a0c622970612d868e9fefd679de44f3678a1fc5c7b4a0720e3607b780"
   },
   "narrative": {
     "text": "The portfolio targets a long position of 0.0003 BTC perpetual (btc_perp_1024ex) with a notional of 13.45 USD against capital of 1000.0 USD, expecting a profit of 0.05 USD. However, the order was rejected on the testnet: the venue replied \"testnet: TRADE_INSUFFICIENT_MARGIN: Insufficient margin: 6.717407 required, 0.000000 available\", so no fill occurred. Execution mode is testnet, with the order signed and sent to the 1024EX testnet. The worst-case P&L for this standalone position is -0.8 USD, with a 95% CVaR of -0.42 USD and a probability of loss of 0.4184.\n\nNo hedges were requested or placed for this portfolio. There are no hedge legs to evaluate.\n\nThe order was rejected due to insufficient margin — 6.717407 required but 0.000000 available on the testnet account — meaning the intended position is not live and no exposure exists until the margin issue is resolved.\n\nIf eventually filled, the worst-case P&L is -0.8 USD and the 5th-percentile P&L is -0.33 USD, with a probability of loss of 0.4184.\n\nA rebalance trigger fires if the mark price deviates by 0.02 or more from the entry reference of 44817.4, or if the funding rate changes sign, which could force unplanned adjustments.\n\nSettlement terms changes on any contract would also trigger a rebalance, introducing operational risk if contract specifications are amended.\n\nThe plan would change if the mark price moves such that |mark / 44817.4 - 1| >= 0.02 or if the funding rate changes sign, triggering a rebalance. A time stop is set at 2026-12-18T22:00:00+00:00, after which the position would be closed. Additionally, if any contract's settlement terms hash differs from the ledger record, a rebalance would be triggered. Before any of these apply, the margin shortfall must be resolved — 6.717407 is required but 0.000000 is currently available.",
@@ -745,7 +745,7 @@
     {
       "level": "warning",
       "code": "testnet_order_not_filled",
-      "message": "pf-82e-cd821e-01-btc_perp_1024ex: TRADE_INSUFFICIENT_MARGIN: Insufficient margin: 6.717407 required, 0.000000 available",
+      "message": "pf-82e-23a22a-01-btc_perp_1024ex: TRADE_INSUFFICIENT_MARGIN: Insufficient margin: 6.717407 required, 0.000000 available",
       "related": [
         "btc_perp_1024ex"
       ]
@@ -753,13 +753,13 @@
   ],
   "sources": [
     {
-      "source": "binance",
-      "resource": "bookTicker:BTCUSDT",
+      "source": "1024ex_testnet",
+      "resource": "perp:BTC-USDC:orderbook",
       "status": "fixture",
-      "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
-      "retrieved_at": "2026-12-18T15:02:19.542177Z",
+      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/orderbook",
+      "retrieved_at": "2026-12-18T15:02:19.355891Z",
       "latency_ms": null,
-      "fixture_id": "binance/bookTicker_BTCUSDT.json",
+      "fixture_id": "1024ex_testnet/perp_BTC-USDC_orderbook.json",
       "synthetic": false,
       "cache_age_seconds": null,
       "error": null,
@@ -792,13 +792,13 @@
       "fallback_from": null
     },
     {
-      "source": "1024ex_testnet",
-      "resource": "perp:BTC-USDC:orderbook",
+      "source": "binance",
+      "resource": "bookTicker:BTCUSDT",
       "status": "fixture",
-      "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/orderbook",
-      "retrieved_at": "2026-12-18T15:02:19.355891Z",
+      "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=BTCUSDT",
+      "retrieved_at": "2026-12-18T15:02:19.542177Z",
       "latency_ms": null,
-      "fixture_id": "1024ex_testnet/perp_BTC-USDC_orderbook.json",
+      "fixture_id": "binance/bookTicker_BTCUSDT.json",
       "synthetic": false,
       "cache_age_seconds": null,
       "error": null,
@@ -832,12 +832,12 @@
     }
   ],
   "metadata": {
-    "request_id": "pos-e0625e45df8e45cd821e",
+    "request_id": "pos-625b7ace54f54e23a22a",
     "product": "positionforge",
     "product_version": "0.1.0",
     "schema_version": "positionforge.v1",
-    "started_at": "2026-12-18T15:04:10.665244Z",
-    "finished_at": "2026-12-18T15:04:10.674367Z",
+    "started_at": "2026-12-18T15:05:46.193036Z",
+    "finished_at": "2026-12-18T15:05:46.202119Z",
     "duration_ms": 9.1,
     "as_of": "2026-12-18T14:56:44Z",
     "data_mode": "fixture",
@@ -862,7 +862,7 @@
         }
       ]
     },
-    "code_version": "3c2737e82ad2-dirty",
+    "code_version": "eba10ef56b2f-dirty",
     "config_fingerprint": "175e17ca3ba9e793",
     "input_sha256": "16482e8c3a4d40b4c0f5c7001145b14877ce50b3317eea76d35bca2894bddc51",
     "rng_seed": 373829260
