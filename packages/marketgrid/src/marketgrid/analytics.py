@@ -853,8 +853,13 @@ class Analyzer:
                         kind="stale_reference_while_moving" if stale else "oracle_lag",
                         severity="warning" if not stale else "critical",
                         description=f"Chainlink {asset}/USD is {dev:+.1f} bps from the consensus {cons:,.2f} "
-                        f"({o.age_seconds:.0f}s since its last update"
-                        + (", beyond its heartbeat tolerance)" if stale else ")"),
+                        f"({o.age_seconds:.0f}s since its last update, "
+                        + (
+                            "beyond its freshness tolerance)"
+                            if stale
+                            else f"within its {o.tolerance_seconds:.0f}s freshness tolerance: not stale, "
+                            "but trailing the market until its next round)"
+                        ),
                         evidence_ids=[o.id, f"consensus:{asset}:price_usd"],
                         possible_explanations=[
                             "Chainlink updates on a 0.5% deviation threshold or the heartbeat, so the answer "

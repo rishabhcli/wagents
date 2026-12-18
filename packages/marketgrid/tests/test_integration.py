@@ -10,7 +10,7 @@ from typing import Any
 import pytest
 from marketgrid.adapters import events as ev
 from marketgrid.pipeline import Pipeline, deadline_from_text, mask_names
-from marketgrid.schemas import MarketGridRequest, MarketGridResponse, Network, ParsedIntent, Venue
+from marketgrid.schemas import MarketField, MarketGridRequest, MarketGridResponse, Network, ParsedIntent, Venue
 from marketgrid.service import MarketGridService
 from snowbank_core.config import InferenceMode
 from snowbank_core.testing import FailingProvider, ScriptedProvider, make_settings
@@ -169,3 +169,44 @@ def test_contract_matching_degrades_to_keyword_rules(tmp_path: Path) -> None:
     picked = pipe._match(_candidates(), INTENT, "BTC", 3)
     assert [c.contract_id for c in picked] == ["101"]
     assert any(n.code == "contract_match_fallback" for n in pipe.ctx.notices)
+
+
+def test_oracle_lag_is_not_called_stale_within_tolerance(tmp_path: Path) -> None:
+    """Regression: a lagging but in-tolerance oracle was described in a way the narrative read as stale."""
+    from marketgrid.adapters.common import Collector
+    from marketgrid.analytics import Analyzer
+    from marketgrid.registry import oracle_symbol
+    from snowbank_core.schemas import DataStatus
+    from snowbank_core.sources import SourcePayload
+
+    service = MarketGridService(make_settings(tmp_path), audit=False)
+    ctx = service.new_context()
+    req = MarketGridRequest(assets=["BTC"], fields=["oracle"], as_of="2026-12-18T10:30:00Z")
+    assert req.as_of is not None
+    col = Collector(ctx, req, req.as_of)
+    payload = SourcePayload(
+        source="chainlink",
+        resource="t",
+        status=DataStatus.FIXTURE,
+        data={},
+        endpoint="eth_call",
+        retrieved_at=req.as_of,
+    )
+    sym = oracle_symbol("BTC")
+    assert sym is not None
+    col.observe(
+        payload,
+        sym,
+        field="oracle_price",
+        raw=44000.0,
+        units="USD",
+        market_field=MarketField.ORACLE,
+        raw_field="answer",
+        source_ts="2026-12-18T10:00:00Z",
+    )
+    analyzer = Analyzer(col, [], [], [], {MarketField.ORACLE})
+    analyzer.a.consensus["BTC"] = 44200.0
+    analyzer._oracles()
+    lag = next(a for a in analyzer.a.anomalies if a.kind == "oracle_lag")
+    assert "not stale" in lag.description and "3900s freshness tolerance" in lag.description
+    ctx.close()
