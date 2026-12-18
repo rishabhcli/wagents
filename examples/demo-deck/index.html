@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Deck • Snowbank</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1318;color:#f5f4ee;font:16px/1.5 system-ui;margin:0 auto;max-width:1050px;padding:4vw}
+header,nav,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #425256;padding-bottom:16px}
+b,small,output{font:700 14px monospace;letter-spacing:.06em;color:#c4fa42}output{font-size:30px}
+h1{font-size:clamp(38px,7vw,84px);letter-spacing:-.06em;line-height:1;margin:34px 0 12px}p{color:#bdcacc}
+button,a{display:inline-block;text-decoration:none;cursor:pointer;padding:10px 14px;border-radius:8px;background:#25343c;color:white;font:600 15px system-ui;border:1px solid transparent}
+button:hover,a:hover{border-color:#c4fa42}a,button[aria-pressed=true]{color:#102025;background:#c4fa42}
+article{padding:24px;border:1px solid #38464c;border-radius:14px;margin:16px 0;background:#111e24}
+label{display:block;color:#b8ced1;font-size:14px;margin:14px 0 5px}
+input,textarea{width:100%;padding:10px;background:#0b1318;border:1px solid #38464c;border-radius:6px;color:white;font:16px/1.45 system-ui}
+textarea{resize:vertical}#prompt{font-size:20px}summary{cursor:pointer}details{margin:16px 0}#notice{color:#ffd280}footer{justify-content:space-between}
+</style>
+<header><b>▲ SNOWBANK / DEMO DECK</b><nav><output id="clock">02:00</output><button id="start">Start</button><button id="reset">Reset</button></nav></header>
+<h1>Run the demo.</h1>
+<p>Pick a step, copy its prompt and open the agent. Paste the reply below to build your demo notes.</p>
+<nav id="tabs"></nav>
+<article>
+<small id="step"></small>
+<details id="edit"><summary>Change agent or creator credit</summary>
+<label for="name">Agent name</label><input id="name" maxlength="100">
+<label for="addr">Agentverse address</label><input id="addr" spellcheck="false">
+<label for="by">Creator / team</label><input id="by"></details>
+<label for="prompt">Prompt</label><textarea id="prompt" rows="4"></textarea>
+<nav><button id="copy">Copy prompt</button><a id="chat" target="_blank" rel="noopener noreferrer">Open ASI:One ↗</a></nav>
+<div role="status" id="notice"></div>
+<label for="notes">Observed result or fallback notes</label><textarea rows="3" id="notes" placeholder="Record what happened. Mark any simulated data clearly."></textarea>
+</article>
+<footer><button id="add">+ Add agent</button><button id="save">Download run sheet (.txt)</button></footer>
+<p>Edits stay in this tab until reload. Download before closing. ASI:One requires internet and may require sign-in. Use public demo data only.</p>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const deck=[
+ {name:"SpreadHawk",addr:"agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa",prompt:"Compare ETH spot prices on Coinbase and Kraken. Flag stale quotes."},
+ {name:"BearCase",addr:"agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f",prompt:"Will BTC close above $100,000 on Dec 31, 2026 at 20:00 UTC? Use Binance BTCUSDT and give the strongest counterargument."},
+ {name:"CrashTest",addr:"agent1qtqd5m60mcxz4xhleqkqwu4cyccd4d2k987udgxkjufrkvm58m33w0l58wk",prompt:"Plan a hypothetical ETH long on Riverbit testnet for the next 24 hours. $5,000 capital, 5% max drawdown, 25% position cap. Show the downside and proposed size. Paper plan only."}
+];
+deck.forEach(item=>{item.by="Snowbank / rb_robbie99";item.notes=""});
+let current=0;
+const fields=["name","addr","by","prompt","notes"];
+function refresh(){
+ $("tabs").replaceChildren();
+ deck.forEach((item,i)=>{
+  const button=document.createElement("button");
+  button.textContent=(i+1)+"  "+(item.name||"New agent");
+  button.setAttribute("aria-pressed",String(i===current));
+  button.onclick=()=>select(i);
+  $("tabs").append(button);
+ });
+ const addr=deck[current].addr.trim();
+ const valid=/^agent1[a-z0-9]{59}$/.test(addr);
+ $("chat").hidden=!valid;
+ $("chat").style.display=valid?"inline-block":"none";
+ if(valid)$("chat").href="https://asi1.ai/ai/"+addr;
+ else $("chat").removeAttribute("href");
+ $("notice").textContent=valid?"":"Enter a 65-character agent address to enable chat.";
+ $("step").textContent="STEP "+(current+1)+" / "+deck.length;
+}
+function select(i){
+ current=i;
+ fields.forEach(key=>{$(key).value=deck[i][key]});
+ $("edit").open=!deck[i].addr;
+ refresh();
+}
+fields.forEach(key=>$(key).oninput=()=>{deck[current][key]=$(key).value;refresh()});
+$("add").onclick=()=>{
+ deck.push({name:"",addr:"",by:"",prompt:"",notes:""});
+ select(deck.length-1);$("name").focus();
+};
+$("copy").onclick=async()=>{
+ try{await navigator.clipboard.writeText($("prompt").value);$("notice").textContent="Prompt copied."}
+ catch{$("prompt").select();$("notice").textContent="Press ⌘C or Ctrl+C to copy the selected prompt."}
+};
+function runSheet(){
+ return deck.map((item,i)=>[String(i+1)+". "+item.name,"Creator: "+item.by,"Address: "+item.addr,"Prompt: "+item.prompt,"Result: "+(item.notes||"Not recorded")].join("\n")).join("\n\n");
+}
+$("save").onclick=()=>{
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([runSheet()],{type:"text/plain;charset=utf-8"}));
+ a.download="demo-notes.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+let left=120000,end=0,timer=null;
+function pause(){clearInterval(timer);timer=null;$("start").textContent="Start"}
+function draw(){
+ const s=Math.ceil(left/1000);
+ $("clock").textContent=[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,"0")).join(":");
+}
+function tick(){left=Math.max(0,end-Date.now());draw();if(!left)pause()}
+$("start").onclick=()=>{
+ if(timer!==null){tick();pause();return}
+ if(!left)left=120000;
+ end=Date.now()+left;timer=setInterval(tick,200);$("start").textContent="Pause";draw();
+};
+$("reset").onclick=()=>{pause();left=120000;draw()};
+select(0);
+</script></html>
