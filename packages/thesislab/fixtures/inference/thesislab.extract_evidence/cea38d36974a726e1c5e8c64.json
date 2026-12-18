@@ -1,0 +1,71 @@
+{
+ "input_sha256": "cea38d36974a726e1c5e8c64c3b639c5a6843d0fa8b6202caa179654a40f0a25",
+ "input_tokens": 2384,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "claims": [
+   {
+    "assumptions": [
+     "69 predictors encompassing market, behavioral, and macroeconomic indicators are sufficient to capture volatility dynamics"
+    ],
+    "claim": "LGBM models using 69 predictors (market, behavioral, macroeconomic) effectively capture nonlinear and high-variance characteristics of cryptocurrency markets for Bitcoin realized volatility forecasting.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "machine_learning",
+    "interpretation": "This study informs how to model Bitcoin volatility distributions using gradient boosting methods, which is relevant for understanding the uncertainty around future Bitcoin price levels, but it does not directly predict whether Bitcoin will be above or below a specific price threshold.",
+    "limitations": [
+     "Abstract only; no details on sample period, forecast horizon, or out-of-sample performance metrics",
+     "Focuses on realized volatility, not price level forecasting"
+    ],
+    "out_of_sample": null,
+    "passage": "The results demonstrate that LGBM models effectively capture the nonlinear and high-variance characteristics of cryptocurrency markets while providing interpretable insights into the underlying volatility dynamics.",
+    "relevance": "medium",
+    "sample": null
+   },
+   {
+    "assumptions": [
+     "Feature importance rankings from LGBM models reflect genuine predictive relationships"
+    ],
+    "claim": "Trading volume, lagged volatility measures, investor attention, and market capitalization are consistently identified as the main drivers of Bitcoin realized volatility.",
+    "direction": "neutral",
+    "evidence_type": "predictive_correlation",
+    "identification": "machine_learning",
+    "interpretation": "Identifying key volatility drivers (volume, lagged volatility, attention, market cap) informs which variables to monitor when assessing the likelihood of Bitcoin reaching a price threshold, though volatility drivers do not directly indicate price direction.",
+    "limitations": [
+     "Abstract only; no quantification of feature importance magnitudes or robustness checks reported",
+     "Drivers of volatility are not direct drivers of price direction"
+    ],
+    "out_of_sample": null,
+    "passage": "To identify the main drivers of volatility, we employ gain-based and permutation feature importance techniques, consistently highlighting the significance of trading volume, lagged volatility measures, investor attention, and market capitalization.",
+    "relevance": "medium",
+    "sample": null
+   },
+   {
+    "assumptions": [],
+    "claim": "Two quantile-based approaches are explored for probabilistic forecasting of Bitcoin realized volatility: direct quantile regression using pinball loss and a residual simulation method transforming point forecasts into predictive distributions.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "machine_learning",
+    "interpretation": "The probabilistic forecasting methodology could inform how to construct prediction intervals for Bitcoin volatility, which is a component of modeling the distribution of future Bitcoin prices, but the abstract provides no results on accuracy or calibration.",
+    "limitations": [
+     "No performance comparison results available from the abstract alone",
+     "Probabilistic volatility forecasts are not directly translatable to price-level probability estimates"
+    ],
+    "out_of_sample": null,
+    "passage": "For probabilistic forecasting, we explore two quantile-based approaches: direct quantile regression using the pinball loss function, and a residual simulation method that transforms point forecasts into predictive distributions.",
+    "relevance": "low",
+    "sample": null
+   }
+  ],
+  "document_relevant": true,
+  "equations": [],
+  "notes": "This document is an abstract-only source about Bitcoin realized volatility forecasting using LGBM. It does not report specific sample periods, out-of-sample results, or any price-level forecasts. Its relevance to the target is indirect: it informs volatility modeling methodology and identifies key volatility drivers for Bitcoin, but provides no evidence about whether Bitcoin will be above $44,499.99 on December 18, 2026. No equations are present in the abstract.",
+  "sample_definition": null
+ },
+ "output_tokens": 795,
+ "prompt_version": "thesislab.extract.2026-12-18.3",
+ "recorded_at": "2026-12-18T11:09:16.632446+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.extract_evidence"
+}

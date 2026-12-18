@@ -3,7 +3,7 @@
  "source": "arxiv",
  "resource": "search:(all:bitcoin AND all:realized AND all:volatility AND all:forecasting) OR (all:prediction AND all:market AND all:calibration):max=6",
  "endpoint": "https://export.arxiv.org/api/query?search_query=%28all:bitcoin+AND+all:realized+AND+all:volatility+AND+all:forecasting%29+OR+%28all:prediction+AND+all:market+AND+all:calibration%29&start=0&max_results=6&sortBy=relevance",
- "captured_at": "2026-12-18T10:46:47.205735Z",
+ "captured_at": "2026-12-18T11:07:37.902416Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
  "content_sha256": "06ccab28f294fa3a87512abd6f7639f0f4c79a148d78c6392d67c226b4bcfedc",

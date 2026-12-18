@@ -1,0 +1,34 @@
+{
+ "input_sha256": "8c3f9c823dcb9cfe4c49db26e463217cd12c046681dfcff0c3685c7299cd72a2",
+ "input_tokens": 5449,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "executive_summary": "Bitcoin (BTCUSDT) last printed at $44,622.94, roughly $123 above the $44,500 strike, with ~11 hours to resolution. The model's probability range is 48.9%–57.7% (median 53.4%) that BTC settles above the strike, leaning YES but with insufficient edge to trade. The Kalshi market mid is 56.5%, near the model's upper bound. The best conservative edge (−4.5% for NO) falls short of the 3% required threshold. Walk-forward testing shows the market model has not demonstrated skill over the base rate (Brier skill −2.6%, not significant over ~14 effective cases). Decision: no position.",
+  "opposing_evidence_summary": "The two strongest evidence sources against the YES lean are funding_liquidity and historical_analogues. The funding_liquidity family shows current funding rates are essentially neutral: one reading at z = 0.43 and another at z = −0.23 versus their historical distributions, producing a near-zero log likelihood ratio of −0.005. This provides no directional support for the YES lean. The historical_analogues family is more directly opposing: only 466 of 988 analogous windows met the above-strike condition (effective n of 89.8), yielding a median probability of 47.3%—below 50% and thus favoring NO. The prediction market family (mid 56.5%) is the strongest input favoring YES but is offset by these signals. Additionally, all 11 literature evidence items (E1–E11) are graded neutral and provide no directional update (log LR = 0). Walk-forward validation of the market model shows a Brier score of 0.2591 versus a base-rate Brier of 0.2525 (difference +0.0065 ± 0.0210 SE), indicating no demonstrated skill.",
+  "scenario_explanations": [
+   {
+    "explanation": "The root scenario covers all simulated states, yielding a 90% credible interval of 48.9%–57.7% (median 53.4%). This reflects blended inputs from the prediction market (weight 0.475, mid 56.5%), market model (weight 0.344, point probability 52.8%), and historical analogues (weight 0.181, median 47.3%). The interval width of 8.8% is well within the acceptable width of 30%.",
+    "node_id": "S1"
+   },
+   {
+    "explanation": "The 'low market model' branch (probability one-third) reflects scenarios where the market model's drift or volatility inputs produce a lower probability estimate. The resulting range is 47.6%–54.3% (median 51.2%), tilting closer to a coin flip and pulling the overall median downward.",
+    "node_id": "S1.1"
+   },
+   {
+    "explanation": "The 'base market model' branch (probability one-third) uses central market model assumptions—spot $44,622.94, strike $44,499.99, annualized vol 0.671, tau 0.001255 years—producing a range of 50.5%–56.3% (median 53.4%), essentially matching the overall median.",
+    "node_id": "S1.2"
+   },
+   {
+    "explanation": "The 'high market model' branch (probability one-third) represents scenarios favorable to BTC staying above the strike, yielding a range of 52.4%–59.0% (median 55.6%). Even this optimistic scenario's median falls below the Kalshi market mid of 56.5%.",
+    "node_id": "S1.3"
+   }
+  ],
+  "what_would_change_the_view": "Three invalidation conditions (I1, I2, I3) would change the view. Per I1, if spot BTCUSDT rises above $44,722.04, the market model alone would match the prediction market's 56.5% mid, strengthening the YES case. Per I2, if the Kalshi YES ask drops below $0.432, a YES edge after costs would open. Per I3, if the Kalshi YES bid rises above $0.6345, a NO edge after costs would open. Currently spot is $44,622.94 (below I1's threshold), the ask is $0.57 (far above I2's threshold), and the bid is $0.56 (below I3's threshold), so none of these conditions are met. Beyond price moves, demonstration of estimator skill—a significant positive Brier skill score over the base rate on out-of-sample data—would also change the no-trade decision, as stated in the decision rationale."
+ },
+ "output_tokens": 1055,
+ "prompt_version": "thesislab.narrative.2026-12-18.2",
+ "recorded_at": "2026-12-18T11:09:38.618389+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.dossier_narrative"
+}

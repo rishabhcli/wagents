@@ -1,0 +1,91 @@
+{
+ "input_sha256": "4f45e0c59dff7173638a33a02388b690227d5f037f2db5fb9b188904b7629cd3",
+ "input_tokens": 6854,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "claims": [
+   {
+    "assumptions": [],
+    "claim": "Natural gas price time series feature heavy tails, conditional heteroscedasticity, and asymmetric behavior in their differences, requiring non-normal distributional assumptions for adequate modeling.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "descriptive_statistics",
+    "interpretation": "Documents key stylized facts of natural gas price distributions (heavy tails, volatility clustering, asymmetry) that are relevant for modeling the probability of exceeding a price threshold, though it does not directly predict Henry Hub levels.",
+    "limitations": [
+     "European TTF prices, not Henry Hub",
+     "Sample ends March 2020, far before the 2026 target date"
+    ],
+    "out_of_sample": false,
+    "passage": "Extensive descriptive data analysis shows that both time series feature heavy tails, conditional heteroscedasticity, and show asymmetric behavior in their diﬀerences.",
+    "relevance": "medium",
+    "sample": "Daily European TTF natural gas prices, January 2011 to March 2020"
+   },
+   {
+    "assumptions": [
+     "Skewed student-t error distribution",
+     "State-space model structure"
+    ],
+    "claim": "State-space models with skewed heavy-tailed distributions incorporating temperature, storage levels, EUA prices, and related fuel prices significantly outperform benchmarks in out-of-sample probabilistic forecasting.",
+    "direction": "neutral",
+    "evidence_type": "predictive_correlation",
+    "identification": "time_series_econometric",
+    "interpretation": "Demonstrates that incorporating fundamental drivers and heavy-tailed distributions materially improves probabilistic natural gas price forecasts, relevant methodology for modeling probability of exceeding a threshold.",
+    "limitations": [
+     "European market, not U.S. Henry Hub",
+     "Does not provide point forecasts for 2026",
+     "Performance gains are relative to benchmarks, not absolute price level predictions"
+    ],
+    "out_of_sample": true,
+    "passage": "The proposed Day-Ahead (Month-Ahead) model leads to a 13% (9%) reduction in out-of-sample continuous ranked probability score (CRPS) compared to the best performing benchmark model, mainly due to adequate modeling of the volatility and heavy tails.",
+    "relevance": "medium",
+    "sample": "Daily European TTF natural gas prices, January 2011 to March 2020"
+   },
+   {
+    "assumptions": [
+     "Generalized student-t distribution fitted to differenced series"
+    ],
+    "claim": "The tail-index estimate of the Day-Ahead natural gas price differences is barely above 2, indicating the second moment hardly exists and standard least-squares methods are unreliable.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "descriptive_statistics",
+    "interpretation": "Extreme heavy tails in natural gas price changes mean that threshold-crossing probabilities are harder to estimate and standard models underestimate tail risk, relevant for assessing the probability of Henry Hub exceeding $3.50.",
+    "limitations": [
+     "European Day-Ahead product, not Henry Hub spot",
+     "Tail behavior may differ across markets and time periods"
+    ],
+    "out_of_sample": false,
+    "passage": "The tail-index estimate of the Day-Ahead time series is particularly low, with a value merely larger than 2. This indicates that the second moment hardly exists. Therefore standard least-squares methods likely lead to unreliable results due to the considerable inﬂuence of particular observations.",
+    "relevance": "medium",
+    "sample": "Daily European TTF Day-Ahead natural gas prices, January 2011 to March 2020"
+   },
+   {
+    "assumptions": [
+     "Dynamic model averaging framework"
+    ],
+    "claim": "Fundamental factors like demand, supply, and weather have become increasingly important determinants of natural gas prices while oil's impact has declined.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "time_series_econometric",
+    "interpretation": "Suggests that modeling gas price levels for 2026 should weight supply/demand fundamentals and weather heavily, though no direct prediction about price level is made.",
+    "limitations": [
+     "Cited result from another study, not directly tested here",
+     "Global gas market, not specifically Henry Hub or European"
+    ],
+    "out_of_sample": null,
+    "passage": "Their results show an evident decline in the impact of oil from 2001 to 2018 while fundamental factors like demand, supply, and the weather became increasingly important.",
+    "relevance": "low",
+    "sample": "2001–2018, referencing T. Wang et al. (2019)"
+   }
+  ],
+  "document_relevant": true,
+  "equations": [],
+  "notes": "The document studies European TTF natural gas prices, not U.S. Henry Hub prices which are the target. It is relevant for understanding natural gas price dynamics, distributional properties (heavy tails, volatility clustering), and forecasting methodology, but provides no direct evidence about whether Henry Hub spot price will exceed $3.50/MMBtu on December 31, 2026. All claims are therefore marked as 'neutral' in direction.",
+  "sample_definition": "Daily closing prices of European TTF natural gas Day-Ahead and Month-Ahead futures, January 2011 to March 2020"
+ },
+ "output_tokens": 1083,
+ "prompt_version": "thesislab.extract.2026-12-18.3",
+ "recorded_at": "2026-12-18T11:10:16.437827+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.extract_evidence"
+}

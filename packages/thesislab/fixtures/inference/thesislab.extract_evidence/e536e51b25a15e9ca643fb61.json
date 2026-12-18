@@ -1,0 +1,90 @@
+{
+ "input_sha256": "e536e51b25a15e9ca643fb615f1f5984874f2e559faa4365cc0e63e53ea078a5",
+ "input_tokens": 2363,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "claims": [
+   {
+    "assumptions": [
+     "Realized variance measures from high-frequency Bitcoin data"
+    ],
+    "claim": "Lagged realized variance of Bitcoin increases future realized variance, indicating volatility clustering and persistence in the Bitcoin market.",
+    "direction": "neutral",
+    "evidence_type": "predictive_correlation",
+    "identification": "time_series_econometric",
+    "interpretation": "Volatility clustering in Bitcoin means that periods of high volatility beget further high volatility. This informs the distribution (volatility dynamics) of Bitcoin but does not directly indicate whether the price will be above or below a specific threshold in December 2026.",
+    "limitations": [
+     "Abstract does not specify sample period or frequency",
+     "Results are from 2019 or earlier and market microstructure may have changed"
+    ],
+    "out_of_sample": false,
+    "passage": "Empirical study shows that the lagged realized variance increases the future realized variance, while the jumps, especially positive ones, significantly reduce future realized variance.",
+    "relevance": "medium",
+    "sample": null
+   },
+   {
+    "assumptions": [
+     "Jump decomposition methodology applied to Bitcoin returns"
+    ],
+    "claim": "Positive jumps in Bitcoin significantly reduce future realized variance.",
+    "direction": "neutral",
+    "evidence_type": "predictive_correlation",
+    "identification": "time_series_econometric",
+    "interpretation": "The asymmetric effect of jumps on future volatility is relevant for modeling the distribution of Bitcoin returns and tail risk, but does not directly indicate the direction of price movement toward or away from the $44,500 threshold.",
+    "limitations": [
+     "No detail on sample period or methodology in the abstract alone",
+     "Asymmetric jump effects may change over time"
+    ],
+    "out_of_sample": false,
+    "passage": "the jumps, especially positive ones, significantly reduce future realized variance.",
+    "relevance": "low",
+    "sample": null
+   },
+   {
+    "assumptions": [
+     "Out-of-sample evaluation framework for realized variance forecasting",
+     "Distinction between short-term and long-term forecast horizons"
+    ],
+    "claim": "Out-of-sample forecasting shows that explicitly modelling jumps and signed estimators improves long-term realized variance forecasts for Bitcoin, but not short-term ones.",
+    "direction": "neutral",
+    "evidence_type": "predictive_correlation",
+    "identification": "time_series_econometric",
+    "interpretation": "This finding is relevant for anyone modeling the volatility distribution of Bitcoin over a longer horizon (such as to December 2026). Better volatility forecasts help calibrate the probability distribution around price thresholds, but do not by themselves indicate the direction of price.",
+    "limitations": [
+     "Abstract does not define short-term vs long-term horizons precisely",
+     "Data and sample period not specified in abstract"
+    ],
+    "out_of_sample": true,
+    "passage": "The out-of-sample forecasting model reveals that, in terms of forecasting accuracy and utility gain, investors interested in the long-term realized variance benefit from explicitly modelling the jumps and signed estimators, which is unnecessary for the short-term realized variance forecast.",
+    "relevance": "medium",
+    "sample": null
+   },
+   {
+    "assumptions": [],
+    "claim": "The Bitcoin market is extremely risky, exhibiting high volatility, entangled jumps, and extensive consecutive jumps reflecting major worldwide incidents.",
+    "direction": "neutral",
+    "evidence_type": "descriptive",
+    "identification": "descriptive_statistics",
+    "interpretation": "High volatility and jump risk in Bitcoin imply wide uncertainty bands around any future price forecast. This is relevant to modeling the distribution of outcomes for the December 2026 threshold question, as fat tails increase the probability mass in both directions.",
+    "limitations": [
+     "Descriptive characterization without quantitative thresholds provided in abstract",
+     "Based on data available up to 2019"
+    ],
+    "out_of_sample": null,
+    "passage": "The Bitcoin market is extremely risky in the sense of volatility, entangled jumps, and extensive consecutive jumps, which reflect the major incidents worldwide.",
+    "relevance": "medium",
+    "sample": null
+   }
+  ],
+  "document_relevant": true,
+  "equations": [],
+  "notes": "The document is an abstract-only text from a 2019 paper on Bitcoin realized volatility dynamics. It provides no price forecasts or directional signals, but it informs the volatility structure (persistence, jump asymmetry, tail behavior) relevant for modeling the distribution of Bitcoin prices. No specific sample period, frequency, or data source is mentioned in the abstract. All claims are directionally neutral with respect to the target threshold of $44,499.99 by December 2026.",
+  "sample_definition": null
+ },
+ "output_tokens": 943,
+ "prompt_version": "thesislab.extract.2026-12-18.3",
+ "recorded_at": "2026-12-18T11:09:18.583909+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "thesislab.extract_evidence"
+}
