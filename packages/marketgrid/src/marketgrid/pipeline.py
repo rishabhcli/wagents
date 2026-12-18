@@ -413,7 +413,25 @@ class Pipeline:
             why = f"instruments[{i}]"
             s = spec.symbol.strip()
             if spec.venue is Venue.KALSHI:
-                if "-" in s:
+                # SERIES (KXBTCD) → nearest expiry; SERIES-EVENT (KXBTCD-26DEC1817) → that event's strikes;
+                # SERIES-EVENT-STRIKE → that market.
+                event_cands: list[ev.Candidate] = []
+                if s.count("-") == 1:
+                    event_cands = [
+                        c
+                        for c in ev.kalshi_series_candidates(self.col, s.split("-")[0].upper())
+                        if str(c.raw.get("event_ticker", "")).upper() == s.upper()
+                    ]
+                if event_cands:
+                    chosen = ev.nearest_strikes(event_cands, anchor(asset), n)
+                    jobs.extend(
+                        (
+                            f"kalshi {c.contract_id}",
+                            partial(ev.collect_kalshi, self.col, c, why, "explicit_request"),
+                        )
+                        for c in chosen
+                    )
+                elif "-" in s:
                     cand = ev.kalshi_market_candidate(self.col, s)
                     if cand is not None:
                         jobs.append(
@@ -433,7 +451,11 @@ class Pipeline:
                         for c in chosen
                     )
             elif spec.venue is Venue.POLYMARKET:
-                cands = ev.polymarket_event_candidates(self.col, s, asset) if not s.isdigit() else []
+                # "event-slug" → strikes nearest the anchor; "event-slug/market-slug" → that one market.
+                event_slug, _, market_slug = s.partition("/")
+                cands = ev.polymarket_event_candidates(self.col, event_slug, asset) if not event_slug.isdigit() else []
+                if market_slug:
+                    cands = [c for c in cands if str(c.raw.get("slug", "")) == market_slug]
                 chosen = ev.nearest_strikes(cands, anchor(asset), n)
                 if not chosen:
                     self._unresolved(spec.venue, s, kind, asset, why, f"Polymarket event '{s}' has no open markets")
