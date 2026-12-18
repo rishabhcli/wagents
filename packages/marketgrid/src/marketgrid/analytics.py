@@ -7,12 +7,14 @@ import math
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
+from typing import Any
 
 from snowbank_core.schemas import DataStatus, Freshness, SourceReport
 from snowbank_core.timeutil import iso
 
 from marketgrid import metrics as M
 from marketgrid.adapters.common import Collector, EventContract, FundingInfo
+from marketgrid.freshness import equity_session_open
 from marketgrid.schemas import (
     Anomaly,
     ComparisonEntry,
@@ -227,6 +229,10 @@ class Analyzer:
                             units="bps",
                         )
                     )
+                # How far from mid the visible snapshot reaches: beyond that, depth is simply not observed.
+                reach_bps = min(
+                    abs(M.premium_bps(book.bids[-1][0], mid) or 0.0), abs(M.premium_bps(book.asks[-1][0], mid) or 0.0)
+                )
                 for band in (10.0, 50.0):
                     depth = M.depth_within_bps(book.bids, mid or 0, band, "bid") + M.depth_within_bps(
                         book.asks, mid or 0, band, "ask"
@@ -240,28 +246,53 @@ class Analyzer:
                         [f"book:{inst}"],
                         [inst],
                         digits=2,
+                        note=(
+                            f"lower bound: the visible snapshot ({len(book.bids)}x{len(book.asks)} levels) reaches "
+                            f"only {reach_bps:.1f} bps from mid"
+                            if reach_bps < band
+                            else None
+                        ),
                     )
             label = "USD" if not prob else "USD (shares × price)"
             for side, levels in (("buy", book.asks), ("sell", book.bids)):
                 walk = M.walk_book(levels, notional)
-                slip = M.slippage_bps(walk.vwap, mid, side)
                 note = (
                     None
                     if walk.fully_filled
-                    else f"book exhausted after {walk.filled_notional:,.2f} of {notional:,.2f}"
+                    else f"book exhausted after {walk.filled_notional:,.2f} of {notional:,.2f}; "
+                    "cost is for the visible part only"
                 )
-                self._metric(
-                    f"slippage_{side}:{inst}",
-                    f"market {side} slippage for {notional:,.0f} {label}",
-                    slip,
-                    "bps vs mid",
-                    "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
-                    [f"book:{inst}"],
-                    [inst],
-                    [f"reference notional {notional:,.2f}; visible book only"],
-                    note,
-                    digits=3,
-                )
+                if prob:
+                    # Binary contracts: cost in probability points is what moves a break-even, not bps of a
+                    # price near zero.
+                    cost = None
+                    if walk.vwap is not None and mid is not None:
+                        cost = walk.vwap - mid if side == "buy" else mid - walk.vwap
+                    self._metric(
+                        f"slippage_{side}:{inst}",
+                        f"market {side} cost for {notional:,.0f} {label}",
+                        cost,
+                        "probability points vs mid",
+                        "walk visible levels until notional filled; buy: vwap - mid, sell: mid - vwap",
+                        [f"book:{inst}"],
+                        [inst],
+                        [f"order size {notional:,.2f}; visible book only"],
+                        note,
+                        digits=4,
+                    )
+                else:
+                    self._metric(
+                        f"slippage_{side}:{inst}",
+                        f"market {side} slippage for {notional:,.0f} {label}",
+                        M.slippage_bps(walk.vwap, mid, side),
+                        "bps vs mid",
+                        "walk visible levels until notional filled; (vwap / mid - 1) * 1e4",
+                        [f"book:{inst}"],
+                        [inst],
+                        [f"reference notional {notional:,.2f}; visible book only"],
+                        note,
+                        digits=3,
+                    )
                 if not walk.fully_filled:
                     self._flag(
                         FeedFlag(
@@ -269,8 +300,8 @@ class Analyzer:
                             kind="thin_book",
                             severity="warning",
                             subject_ids=[inst],
-                            message=f"visible {book.venue.value} book cannot fill a {notional:,.0f} {side}: "
-                            f"only {walk.filled_notional:,.2f} available",
+                            message=f"visible {book.venue.value} book for {inst} cannot fill a {notional:,.0f} USD "
+                            f"{side}: only {walk.filled_notional:,.2f} USD available",
                             threshold=notional,
                             observed=_r(walk.filled_notional, 2),
                             units=label,
@@ -328,7 +359,13 @@ class Analyzer:
                 for o in self.obs.values()
                 if o.symbol.asset == asset
                 and o.kind
-                in (InstrumentKind.SPOT, InstrumentKind.PERPETUAL, InstrumentKind.INDEX, InstrumentKind.ORACLE)
+                in (
+                    InstrumentKind.SPOT,
+                    InstrumentKind.PERPETUAL,
+                    InstrumentKind.INDEX,
+                    InstrumentKind.ORACLE,
+                    InstrumentKind.DATASET,
+                )
             }
         )
         for inst in insts:
@@ -345,6 +382,10 @@ class Analyzer:
                     o = self._get(inst, fld)
                     if o is not None:
                         out.append((o.id, o, o.value, fld))
+            elif kind is InstrumentKind.DATASET:
+                o = self._get(inst, "last_price")
+                if o is not None:
+                    out.append((o.id, o, o.value, "equity_last_price"))
             else:
                 for fld in ("index_price", "oracle_price"):
                     o = self._get(inst, fld)
@@ -369,41 +410,57 @@ class Analyzer:
                 if o.kind is InstrumentKind.PERPETUAL and fld != "mark_price":
                     continue
                 representative.setdefault(o.instrument_id, eid)
-            include: list[float] = []
-            for eid, o, value, _fld in entries:
-                if (
-                    o is not None
-                    and value is not None
-                    and representative.get(o.instrument_id) == eid
-                    and o.network is not Network.TESTNET
-                    and o.freshness is not Freshness.STALE
-                    and not o.provenance.synthetic
-                ):
-                    include.append(value)
-            cons = M.robust_consensus(include)
+            closed_refs = {
+                eid
+                for eid, o, _v, fld in entries
+                if o is not None and fld == "equity_last_price" and not equity_session_open(self.col.as_of)
+            }
+            eligible: list[tuple[str, float]] = [
+                (eid, value)
+                for eid, o, value, _fld in entries
+                if o is not None
+                and value is not None
+                and representative.get(o.instrument_id) == eid
+                and o.network is not Network.TESTNET
+                and o.freshness is not Freshness.STALE
+                and eid not in closed_refs
+            ]
+            cons, dropped_idx = M.trimmed_consensus(
+                [v for _, v in eligible],
+                lambda v, med: abs(M.premium_bps(v, med) or 0.0) <= PRICE_TOLERANCE_BPS,
+            )
+            dropped = {eligible[i][0] for i in dropped_idx}
+            voting = {eid for eid, _ in eligible} - dropped
             rows: list[ComparisonEntry] = []
             for eid, o, value, fld in entries:
                 assert o is not None
                 dev = M.premium_bps(value, cons.value)
                 rz = M.robust_z(value, cons) if value is not None else None
+                included = eid in voting
                 if value is None:
-                    status, included = "missing", False
-                elif o.network is Network.TESTNET:
-                    status, included = "non_comparable", False
+                    status = "missing"
+                elif o.network is Network.TESTNET or eid in closed_refs:
+                    status = "non_comparable"
                 elif o.freshness is Freshness.STALE:
-                    status, included = "stale", False
+                    status = "stale"
                 elif dev is not None and abs(dev) > PRICE_TOLERANCE_BPS:
-                    status, included = "conflict", representative.get(o.instrument_id) == eid
+                    status = "conflict"
                 else:
-                    status, included = (
-                        "agrees",
-                        representative.get(o.instrument_id) == eid and not o.provenance.synthetic,
-                    )
+                    status = "agrees"
                 note = {
                     "non_comparable": "testnet venue: shown for reference, excluded from consensus",
                     "stale": "older than its freshness tolerance; excluded from consensus",
                 }.get(status)
-                if note is None and not included and status in ("agrees", "conflict"):
+                if eid in closed_refs:
+                    note = (
+                        "US equity regular session (09:30-16:00 ET) closed at as_of: last session price shown for "
+                        "reference, excluded from consensus; 24/7 perps can move ahead of it"
+                    )
+                elif status == "conflict" and eid in dropped:
+                    note = f"outside ±{PRICE_TOLERANCE_BPS:.0f} bps of the majority; excluded from consensus"
+                elif status == "conflict" and included:
+                    note = "no majority agrees, so this value still counts; treat the consensus as uncertain"
+                elif note is None and not included and status in ("agrees", "conflict"):
                     note = "venue's own index shown for comparison; the instrument votes once (mark price)"
                 rows.append(
                     ComparisonEntry(
@@ -436,7 +493,21 @@ class Analyzer:
                             units="bps",
                         )
                     )
-                if status == "non_comparable" and dev is not None:
+                if eid in closed_refs and dev is not None:
+                    self._flag(
+                        FeedFlag(
+                            id=f"flag:session_closed:{eid}",
+                            kind="non_comparable",
+                            severity="info",
+                            subject_ids=[eid],
+                            message=f"{asset} equity reference ({o.venue.value}) is {dev:+.1f} bps from the perp "
+                            "consensus, but the US equity regular session was closed at as_of; the gap includes "
+                            "any move since the last session",
+                            observed=_r(dev, 2),
+                            units="bps",
+                        )
+                    )
+                elif status == "non_comparable" and dev is not None:
                     self._flag(
                         FeedFlag(
                             id=f"flag:testnet:{eid}",
@@ -455,7 +526,13 @@ class Analyzer:
                 measure="price (USD-equivalent)",
                 units="USD/USDT/USDC",
                 consensus=_r(cons.value, 6),
-                consensus_method=f"median of {cons.n} fresh mainnet instruments (one value each)",
+                consensus_method=f"median of {cons.n} fresh mainnet instruments (one value each)"
+                + (
+                    f"; {len(dropped)} outlier(s) beyond ±{PRICE_TOLERANCE_BPS:.0f} bps of the preliminary median "
+                    "excluded"
+                    if dropped
+                    else ""
+                ),
                 dispersion_bps=_r(cons.dispersion_bps, 3),
                 tolerance_bps=PRICE_TOLERANCE_BPS,
                 entries=rows,
@@ -473,9 +550,11 @@ class Analyzer:
                     [],
                     ["USD, USDT and USDC quotes are treated as equivalent; stablecoin basis is ignored"],
                 )
+                self._equity_reference(asset, rows, closed_refs)
                 for r in rows:
                     if (
                         r.status == "non_comparable"
+                        and r.network is Network.TESTNET
                         and r.deviation_bps is not None
                         and abs(r.deviation_bps) > PRICE_TOLERANCE_BPS
                     ):
@@ -494,6 +573,62 @@ class Analyzer:
                                 ],
                             )
                         )
+
+    def _equity_reference(self, asset: str, rows: list[ComparisonEntry], closed_refs: set[str]) -> None:
+        """Premium of each perp to the underlying share price, and an anomaly for large gaps."""
+        refs = [r for r in rows if r.field == "equity_last_price" and r.value]
+        if not refs:
+            return
+        ref = refs[0]
+        ref_obs = self.obs.get(ref.observation_id)
+        closed = ref.observation_id in closed_refs
+        when = iso(ref_obs.source_timestamp) if ref_obs and ref_obs.source_timestamp else "an unknown time"
+        assumptions = [
+            f"reference is the {asset} share price reported by {ref.instrument_id} at {when}",
+            "US equity regular session closed at as_of: the premium includes any move since the last session"
+            if closed
+            else "US equity regular session open at as_of",
+            "exchange holidays are not modelled",
+        ]
+        for r in rows:
+            if r.field != "mark_price" or r.value is None or ref.value is None:
+                continue
+            premium = M.premium_bps(r.value, ref.value)
+            self._metric(
+                f"equity_premium:{r.instrument_id}",
+                "perp mark premium to the share price",
+                premium,
+                "bps",
+                "(perp mark / equity last price - 1) * 1e4",
+                [r.observation_id, ref.observation_id],
+                [r.instrument_id, ref.instrument_id],
+                assumptions,
+            )
+            if premium is not None and abs(premium) > PRICE_TOLERANCE_BPS and r.network is not Network.TESTNET:
+                self.a.anomalies.append(
+                    Anomaly(
+                        id=f"anom:equity_gap:{r.instrument_id}",
+                        kind="perp_vs_share_price_gap",
+                        severity="info" if closed else "warning",
+                        description=f"{r.instrument_id} mark is {premium:+.1f} bps from the {asset} share price "
+                        + ("(equity session closed)" if closed else "(equity session open)"),
+                        evidence_ids=[r.observation_id, ref.observation_id],
+                        possible_explanations=(
+                            [
+                                "24/7 perps price news and futures moves that the closed share market has not "
+                                "traded yet",
+                                "the reference is the last session or extended-hours print, not a live quote",
+                                "funding and positioning on the perp venue",
+                            ]
+                            if closed
+                            else [
+                                "the perp venue's index lags or diverges from the primary listing",
+                                "thin perp book or directional crowding",
+                                "quote delay at the reference provider",
+                            ]
+                        ),
+                    )
+                )
 
     # -- perps ------------------------------------------------------------------------------
     def _perp_metrics(self) -> None:
@@ -902,6 +1037,37 @@ class Analyzer:
 
     # -- agents -----------------------------------------------------------------------------------
     def _agents(self) -> None:
+        listing: dict[str, dict[str, Any]] = self.col.extras.get("agent_listing", {})
+        for inst, info in sorted(listing.items()):
+            name = info.get("name") or inst
+            evidence = [str(i) for i in info.get("observation_ids") or []]
+            if info.get("unresponsive") is True:
+                self.a.anomalies.append(
+                    Anomaly(
+                        id=f"anom:agent_unresponsive:{inst}",
+                        kind="agent_unresponsive",
+                        severity="warning",
+                        description=f"Agentverse marks {name} as unresponsive (listing status "
+                        f"'{info.get('status')}', last updated {info.get('last_updated')})",
+                        evidence_ids=evidence or [inst],
+                        possible_explanations=[
+                            "the agent process or its mailbox is offline",
+                            "recent requests timed out",
+                            "the listing flag lags a recovered agent",
+                        ],
+                    )
+                )
+            elif info.get("status") == "inactive":
+                self.a.anomalies.append(
+                    Anomaly(
+                        id=f"anom:agent_inactive:{inst}",
+                        kind="agent_inactive",
+                        severity="info",
+                        description=f"Agentverse lists {name} as inactive (last updated {info.get('last_updated')})",
+                        evidence_ids=evidence or [inst],
+                        possible_explanations=["the agent is not currently running", "the listing is abandoned"],
+                    )
+                )
         for inst in sorted({o.instrument_id for o in self.obs.values() if o.kind is InstrumentKind.AGENT}):
             recent = self._get(inst, "asi1_recent_interactions")
             ok = self._get(inst, "asi1_recent_success_interactions")
@@ -969,16 +1135,24 @@ class Analyzer:
         for o in self.obs.values():
             if o.freshness is Freshness.STALE:
                 by_inst[o.instrument_id].append(o)
+        quote_fields = {"yes_bid", "yes_ask", "best_bid", "best_ask", "mark_price", "last_price", "oracle_price"}
         for inst, items in sorted(by_inst.items()):
             worst = max(items, key=lambda o: (o.age_seconds or 0) - o.tolerance_seconds)
+            fresh = sorted(
+                o.field
+                for o in self.obs.values()
+                if o.instrument_id == inst and o.value is not None and o.freshness is Freshness.FRESH
+            )
+            fresh_quotes = [f for f in fresh if f in quote_fields]
             self._flag(
                 FeedFlag(
                     id=f"flag:stale:{inst}",
                     kind="stale",
-                    severity="warning",
+                    severity="info" if fresh_quotes else "warning",
                     subject_ids=sorted(o.id for o in items),
                     message=f"{inst}: {', '.join(sorted(o.field for o in items))} older than tolerance "
-                    f"(worst {worst.field}: {worst.age_seconds:.0f}s > {worst.tolerance_seconds:.0f}s)",
+                    f"(worst {worst.field}: {worst.age_seconds:.0f}s > {worst.tolerance_seconds:.0f}s)"
+                    + (f"; quotes used for pricing are fresh ({', '.join(fresh_quotes)})" if fresh_quotes else ""),
                     threshold=worst.tolerance_seconds,
                     observed=worst.age_seconds,
                     units="seconds",
@@ -1049,7 +1223,7 @@ class Analyzer:
         for inst, o in sorted(used.items()):
             ref = o.source_timestamp or o.provenance.retrieved_at
             assert ref is not None
-            expiry = ref + timedelta(seconds=o.tolerance_seconds)
+            expiry = (ref + timedelta(seconds=o.tolerance_seconds)).replace(microsecond=0)
             deadlines.append(expiry)
             conds.append(
                 InvalidationCondition(
@@ -1140,14 +1314,27 @@ class Analyzer:
             if fields & {MarketField.PRICE, MarketField.MARK}:
                 if not included:
                     missing.append(f"{asset}: no fresh mainnet price that agrees with consensus")
-                elif self.req.comparison == "cross_venue" and len(venues) < 2:
+                elif len(venues) < 2:
                     weak.append(
                         f"{asset}: only one independent mainnet price venue ({', '.join(v.value for v in venues)})"
                     )
                 else:
                     satisfied.append(f"{asset}: {len(included)} agreeing mainnet prices across {len(venues)} venues")
+                closed_ref = [
+                    e
+                    for e in (group.entries if group else [])
+                    if e.field == "equity_last_price" and not e.included_in_consensus
+                ]
+                if closed_ref:
+                    weak.append(f"{asset}: the share-price reference is from a closed equity session")
             if MarketField.ORACLE in fields:
-                ok = [
+                internal = {
+                    sid
+                    for f in [*self.col.flags, *self.a.flags]
+                    if f.kind == "self_referential_index"
+                    for sid in f.subject_ids
+                }
+                refs = [
                     o
                     for o in self.obs.values()
                     if o.symbol.asset == asset
@@ -1155,9 +1342,13 @@ class Analyzer:
                     and self._usable(o)
                     and o.network is not Network.TESTNET
                 ]
-                (satisfied if ok else missing).append(
-                    f"{asset}: {'fresh' if ok else 'no fresh'} mainnet oracle/index price"
-                )
+                external = [o for o in refs if o.id not in internal]
+                if external:
+                    satisfied.append(f"{asset}: fresh external mainnet oracle/index price")
+                elif refs:
+                    weak.append(f"{asset}: only venue-internal index prices (no external oracle or index)")
+                else:
+                    missing.append(f"{asset}: no fresh mainnet oracle/index price")
             if MarketField.FUNDING in fields:
                 fund = [f for f in self.col.funding if f.asset == asset and self._usable(self.obs.get(f.rate_obs_id))]
                 main = [f for f in fund if f.network is not Network.TESTNET]

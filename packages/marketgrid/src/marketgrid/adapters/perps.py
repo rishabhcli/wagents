@@ -247,25 +247,30 @@ def riverbit_perp(col: Collector, asset: str, fields: set[MarketField], requeste
 def _candles_from_rows(
     col: Collector, payload: Any, sym: Any, *, rows: list[Any], t_key: Any, close_key: Any, close_time_key: Any
 ) -> None:
+    """Hourly closes for realised volatility. The in-progress candle is excluded: its 'close' is a partial-hour
+    price and its close time lies in the future, so only completed candles enter the series."""
     if not payload.ok or not rows:
         return
     times, closes = [], []
-    for row in rows:
+    last_index, last_close_time, skipped_open = -1, None, False
+    retrieved = payload.retrieved_at
+    for i, row in enumerate(rows):
         try:
             t = parse_timestamp(row[t_key])
             c = num(row[close_key])
-        except (KeyError, IndexError, TypeError):
+            close_time = parse_timestamp(row[close_time_key])
+        except (KeyError, IndexError, TypeError, ValueError):
             continue
-        if t is not None and c is not None and c > 0:
-            times.append(t)
-            closes.append(c)
+        if t is None or c is None or c <= 0:
+            continue
+        if close_time is not None and retrieved is not None and close_time > retrieved:
+            skipped_open = True
+            continue
+        times.append(t)
+        closes.append(c)
+        last_index, last_close_time = i, close_time
     if len(closes) < 3:
         return
-    last = rows[-1]
-    try:
-        last_close_ts = last[close_time_key]
-    except (KeyError, IndexError, TypeError):
-        last_close_ts = None
     obs = col.observe(
         payload,
         sym,
@@ -273,8 +278,9 @@ def _candles_from_rows(
         raw=closes[-1],
         units=sym.quote or "USD",
         market_field=F.VOLATILITY,
-        raw_field=f"[{len(rows) - 1}].{close_key}",
-        source_ts=last_close_ts,
+        raw_field=f"[{last_index}].{close_key}",
+        source_ts=last_close_time,
+        note="last completed 1h candle; the in-progress candle is excluded" if skipped_open else None,
     )
     col.candles.append(CandleSeries(sym.instrument_id, sym.venue, 3600, times, closes, payload, obs.id))
 
@@ -602,8 +608,8 @@ def binance_spot(col: Collector, asset: str, fields: set[MarketField], requested
                 status="unavailable",
                 resolution="registry",
                 requested_by=requested_by,
-                note="Binance USD-M futures API returned HTTP 451 (location restriction) when verified on "
-                "2026-12-18; Binance funding is unavailable from this deployment",
+                note=f"{fp.error or 'unavailable'}; fapi.binance.com returned HTTP 451 (location restriction) "
+                "when verified on 2026-12-18, so Binance funding is unavailable from this deployment",
             )
         else:
             d = fp.data or {}

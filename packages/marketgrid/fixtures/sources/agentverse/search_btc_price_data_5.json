@@ -1,0 +1,262 @@
+{
+ "fixture_version": 1,
+ "source": "agentverse",
+ "resource": "search:btc price data:5",
+ "endpoint": "POST https://agentverse.ai/v1/search/agents {\"limit\":5,\"search_text\":\"BTC price data\",\"sort\":\"relevancy\"}",
+ "captured_at": "2026-12-18T10:07:05.470215Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "2d8758481029d287388ed9e041340d058ceb16d5498b10ad8534516a3983bd61",
+ "data": {
+  "agents": [
+   {
+    "address": "agent1q0q9wvqn0ymml0pk79zacufnz58lyspq9kqxk4hgz7gk8rwr42e5utk59qp",
+    "prefix": "agent",
+    "name": "BTC Test Agent",
+    "description": "Get the latest real-time price of Bitcoin (BTC) in USD, powered by CoinGecko API. Reliable, fast, and always up-to-date.",
+    "readme": "This agent provides the current Bitcoin (BTC) price in USD, fetched live from CoinGecko’s trusted API.\nUse this oracle for trading bots, DeFi applications, automated reports, or any scenario where you need reliable, on-demand BTC price data.\nAvailable 24/7 with instant response.\nSupports integration with other agents, smart contracts, and analytic dashboards.\nNo API keys required.\nEasy, accurate, and always online.",
+    "protocols": [
+     {
+      "name": "",
+      "version": "",
+      "digest": "proto:b5165e616e3f21427502f7ec0e79754ff5a76c0b13ac89e335e92ae854b1ff90"
+     }
+    ],
+    "avatar_href": "https://storage.googleapis.com/agentverse-prod-assets/agent-avatars-pub/1414623731.jpg",
+    "banner_href": null,
+    "starter_prompts": null,
+    "total_interactions": 158,
+    "recent_interactions": 7,
+    "rating": 1.3,
+    "status": "inactive",
+    "unresponsive": false,
+    "type": "hosted",
+    "featured": false,
+    "category": "community",
+    "system_wide_tags": [],
+    "is_effectful": false,
+    "geo_location": null,
+    "handle": null,
+    "domain": null,
+    "metadata": null,
+    "last_updated": "2025-09-23T07:00:21Z",
+    "created_at": "2025-07-15T10:27:08Z",
+    "recent_success_rate": null,
+    "recent_eval_success_rate": null,
+    "owner": "e51f6906770ad55599941cd1278836b8b370be1991792872",
+    "recent_verified_interactions": 0,
+    "recent_success_verified_interactions": 0
+   },
+   {
+    "address": "agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq",
+    "prefix": "agent",
+    "name": "Price BTC Data Request Agent",
+    "description": "",
+    "readme": "# Price Feed Data Request Agent\n\nThis agent demonstrates how to request data from a website and send an alert based on specific conditions. In this case, the agent monitors the Bitcoin price and sends an alert to your Fetch.ai wallet if the price crosses a set threshold. The key concepts covered include:\n\n- Requesting data from an external API using the requests module\n- Using the agent's storage to track the state of the price threshold\n- Sending alerts to a wallet address when conditions are met\n\nFeel free to modify this agent to monitor different assets or integrate more complex alert mechanisms!\n\nTo get the ASI Alliance Wallet, visit: [Get ASI Wallet](https://fetch.ai/get-asi-wallet)\n",
+    "protocols": [
+     {
+      "name": "",
+      "version": "",
+      "digest": "proto:c4773b17efd86c03ffbbc74ea25838a14ee18eddb29d3f678304460fa766a7b9"
+     }
+    ],
+    "avatar_href": null,
+    "banner_href": null,
+    "starter_prompts": null,
+    "total_interactions": 20158,
+    "recent_interactions": 0,
+    "rating": 0.3,
+    "status": "inactive",
+    "unresponsive": false,
+    "type": "hosted",
+    "featured": false,
+    "category": "community",
+    "system_wide_tags": [],
+    "is_effectful": false,
+    "geo_location": null,
+    "handle": null,
+    "domain": null,
+    "metadata": {
+     "contact_details": {}
+    },
+    "last_updated": "2025-10-25T11:10:23Z",
+    "created_at": "2025-02-05T00:09:17Z",
+    "recent_success_rate": null,
+    "recent_eval_success_rate": null,
+    "owner": "bda1462d3c236bff77a1e13324a522d05e5026c033e1cef0",
+    "recent_verified_interactions": 0,
+    "recent_success_verified_interactions": 0
+   },
+   {
+    "address": "agent1qwvqqf2gh3lrpcmgyvu5e3uhya93jlhuqlvt8y6puq5xkdnpjkx0uxxce2a",
+    "prefix": "test-agent",
+    "name": "BTC Price Tracker",
+    "description": "",
+    "readme": "Check bitcoin price and sentiment.",
+    "protocols": [
+     {
+      "name": "Default",
+      "version": "0.1.0",
+      "digest": "proto:a98290009c0891bc431c5159357074527d10eff6b2e86a61fcf7721b472f1125"
+     }
+    ],
+    "avatar_href": null,
+    "banner_href": null,
+    "starter_prompts": null,
+    "total_interactions": 1,
+    "recent_interactions": 0,
+    "rating": 0.1,
+    "status": "inactive",
+    "unresponsive": false,
+    "type": "hosted",
+    "featured": false,
+    "category": "community",
+    "system_wide_tags": [],
+    "is_effectful": false,
+    "geo_location": null,
+    "handle": null,
+    "domain": null,
+    "metadata": null,
+    "last_updated": "2025-06-02T11:13:55Z",
+    "created_at": "2024-04-02T06:44:51Z",
+    "recent_success_rate": null,
+    "recent_eval_success_rate": null,
+    "owner": "e8eb387a78040383faa0f21ceb81d3b29b072d06ce9f2529",
+    "recent_verified_interactions": 0,
+    "recent_success_verified_interactions": 0
+   },
+   {
+    "address": "agent1qfemn54tc78w8rml070uyr3w2hmcmgrqp2hez7ghtkeylgh26505xhnudsv",
+    "prefix": "agent",
+    "name": "Crypto Pricer 2.0",
+    "description": "Live cryptocurrency spot prices, volume, and technical indicators (RSI, MACD, Bollinger Bands) aggregated across Binance. Responds strictly ",
+    "readme": "# Binance Crypto Technical Oracle Agent\n\nAn asynchronous crypto market oracle built on the **Fetch.ai uAgents Framework**. It queries live spot data and historical candles from **Binance** and computes technical indicators on demand.\n\nInstead of flooding users with data dumps, the agent parses each query and returns **only the metrics requested**, in a compact Markdown table. If something can't be provided, it says so and reminds the user what can be asked.\n\n---\n\n## :glowing_star: Key Features\n\n- **Binance only:** spot pairs quoted in `USDT` by default (other quote assets such as `ETH/BTC` are supported). If `api.binance.com` is unreachable (e.g. HTTP 451 in some regions), the agent falls back to `data-api.binance.vision`.\n- **Only what you ask for:** `ETH price volume`, `SOL price rsi 1h`... Without a metric, the agent returns the spot price.\n- **Custom indicator periods:** RSI, SMA, EMA, MACD, Bollinger, StochRSI, ATR, ADX, VWAP, OBV and the taker ratio accept their own periods (`rsi 21`, `ma 50 200`, `macd 8 21 5`).\n- **Multiple timeframes per query:** `BTC rsi 1h rsi 4h` returns the RSI on both.\n- **Natural language, English and Spanish:** `dame el precio y el volumen de eth` works too.\n- **Helpful errors:** unsupported data, unsupported timeframes, unlisted coins and `N/A` values are explained, followed by a reminder of what the agent can do.\n- **Follow-up queries:** after the first request you can omit the coin (`rsi 4h`) and the agent reuses the last one.\n- **Adaptive price formatting:** small altcoin prices use dynamic precision to avoid false zeros (`0.0000`).\n- **Dual protocol support:** the **uAgent Chat Protocol** (humans in Agentverse) and a **custom direct protocol** (`PaidPriceRequest`, agent-to-agent).\n\n---\n\n## :bar_chart: Supported Metrics\n\n| Metric | Keywords | Default | Customizable |\n|---|---|---|---|\n| **Spot price** | `price`, `precio`, `spot`, `quote` | live ticker | – |\n| **24h change** | `change`, `cambio` | 24h % | – |\n| **Volume** | `volume`, `vol`, `volumen` | 24h volume | with a timeframe: volume of that candle |\n| **RSI** | `rsi` | period 14 (Wilder) | `rsi 7`, `rsi 7 14 21` |\n| **SMA** | `ma`, `sma`, `media` | period 20 | `ma 50`, `ma 20 50 200`, `ma50` |\n| **EMA** | `ema` | period 20 | `ema 200`, `ema200` |\n| **MACD** | `macd` | 12, 26, 9 | `macd 8 21 5` (all three numbers) |\n| **Bollinger Bands** | `bollinger`, `bb`, `bandas` | period 20, 2.0 std | `bollinger 20 2.5` |\n| **Stochastic RSI** | `stochrsi`, `stoch rsi` | RSI 14, stoch 14, %K 3, %D 3 | `stochrsi 21` (RSI + stoch period), `stochrsi 14 14 3 3` |\n| **ATR** | `atr` | period 14 (Wilder), also shown as % of price | `atr 7` |\n| **ADX** (+DI / -DI) | `adx` | period 14 | `adx 20` |\n| **VWAP** | `vwap` | 24h weighted average price | with a timeframe or period: VWAP of the last N candles (`vwap 50 1h`, default 20) |\n| **OBV** | `obv` | change over the last 20 candles | `obv 30 1d` |\n| **Taker buy ratio** | `taker` | last 20 candles | `taker 5 1h` (period ≥ 1) |\n| **24h high / low** | `high`, `low`, `highlow`, `range` | 24h | – |\n\nPeriods must be between 2 and 500 (1 to 500 for `taker`). The new indicators (StochRSI, ATR, ADX, VWAP, OBV, taker ratio, high/low) are **not** part of the full technical summary; ask for them explicitly. OBV is cumulative over the last 250 candles, so read its change (Δ), not the absolute value. Plain Stochastic (`stoch`) is read as Stochastic RSI. At most **12 metrics** are returned per query.\n\nIndicators are computed from closing prices and **include the current (still open) candle**, as most charting platforms do.\n\n---\n\n## :hammer_and_wrench: Supported Timeframes\n\n`1m`, `3m`, `5m`, `15m` *(default)*, `30m`, `1h`, `2h`, `4h`, `6h`, `8h`, `12h`, `1d`, `3d`, `1w`\n\nAccepted spellings: `15m`, `15 min`, `15 minutes`, `1h`, `1 hour`, `hourly`, `1d`, `1 day`, `daily`, `1w`, `weekly` (and Spanish equivalents such as `horario`, `diario`, `semanal`).\n\n### How timeframes are assigned\n\n- A timeframe written **right after a metric** belongs to that metric: `BTC rsi 1h macd 4h`.\n- If the message mentions **only one** timeframe, every metric without its own uses it: `BTC rsi macd 1h` → both on 1h.\n- If several different timeframes appear, metrics without their own use the default `15m`.\n- Giving two timeframes to one metric repeats it: `BTC rsi 1h 4h` → RSI(14) on 1h and on 4h.\n- `price` and `change` are spot/24h values and ignore timeframes.\n- `volume` without a timeframe is the **24h volume**; with a timeframe it's the volume of the **current candle** of that interval.\n\n---\n\n## :light_bulb: Usage & Query Examples\n\n| Query | Result |\n|---|---|\n| `BTC price` | Spot price |\n| `ETH price volume` | Spot price + 24h volume |\n| `ETH volume 1h` | Volume of the current 1h candle |\n| `SOL price rsi 1h` | Spot price + RSI(14) on 1h |\n| `BTC rsi 7 14 4h` | RSI(7) and RSI(14) on 4h |\n| `BTC rsi 1h rsi 4h` | RSI(14) on 1h and on 4h |\n| `BTC ma 20 50 200 1d` | Three SMAs on 1d |\n| `ETH ema200 1d` | EMA(200) on 1d |\n| `ETH macd 12 26 9 1h` | MACD, signal and histogram on 1h |\n| `ETH bollinger 20 2.5 4h` | Bollinger lower / middle / upper on 4h |\n| `BTC atr 14 1h` | ATR(14) on 1h with its % of price |\n| `SOL adx 4h` | ADX with +DI / -DI on 4h |\n| `ETH stoch rsi 1h` | Stochastic RSI %K / %D on 1h |\n| `BTC vwap` · `BTC vwap 20 1h` | 24h VWAP · VWAP of the last 20 1h candles |\n| `BTC obv 1d` · `BTC taker 1h` | OBV change · taker buy/sell ratio |\n| `BTC high low` | 24h high and low |\n| `BTC full summary 1d` | Full technical summary on 1d (see below) |\n| `ETH/BTC price` | Spot price of the ETH/BTC pair |\n| `rsi 4h` | RSI(14) on 4h for the last coin you asked about |\n\n### Full technical summary\n\nWords such as `all`, `full`, `summary`, `overview`, `indicators` (or `todo`, `resumen`, `indicadores`) return every supported metric: price, 24h change, volume, RSI(14), SMA(20, 50), EMA(20, 200), MACD(12,26,9) and Bollinger(20, 2). Add a timeframe to apply it to all of them, e.g. `Give me a full technical summary for BTC with all indicators on the daily timeframe`. Metrics written next to the keyword override its defaults: `BTC full summary rsi 21 1d`.\n\n### Example output\n\n> **Query:** `SOL price rsi 14 1h`\n\n```\n**Binance · SOL/USDT** (14:32:05 UTC)\n\n| Metric  | Timeframe | Value    |\n| ---     | ---       | ---      |\n| Price   | spot      | 148.2300 |\n| RSI (14)| 1h        | 57.41    |\n\n_Indicators use closing prices, including the current open candle._\n```\n\n---\n\n## :warning: When Something Can't Be Provided\n\nThe agent never fails silently. It replies with a warning followed by a reminder of the available metrics and timeframes:\n\n| Situation | Behavior |\n|---|---|\n| Only unsupported data requested (`BTC market cap`) | `:warning: I can't provide 'cap'.` + reminder (no Binance call) |\n| Valid + unsupported data (`ETH price funding`) | Returns the price, warns about `funding` + reminder |\n| Unsupported timeframe (`rsi 14 7m`) | Returns what it can, warns that `7m` was ignored + reminder |\n| `N/A` values (not enough candles for that period/timeframe) | Explains the `N/A` and suggests a smaller period or another timeframe + reminder |\n| Another exchange or source mentioned (`BTC price on Coinbase`) | Returns the Binance data and warns that only Binance is supported + reminder |\n| Coin not listed on Binance | Says it couldn't find the pair, suggests checking the symbol + reminder |\n| Binance unreachable | Asks the user to try again shortly |\n\nCommonly requested things the agent explicitly recognizes as unsupported: market cap, funding rate, open interest, supply, dominance, ATH/ATL, CCI, Ichimoku, Fibonacci, SAR, MFI, sentiment, news, order book. The list lives in `UNSUPPORTED_WORDS` (`http_client.py`).\n\nQuestions about how the agent works (`How does the agent handle a token that isn't listed?`, `Which exchanges do you support?`) get an explanation instead of market data.\n\nSend `help` at any time for usage examples.\n\n---\n\n## :electric_plug: Protocol Spec (Agent-to-Agent)\n\nProtocol: `Binance_Crypto_Oracle_Protocol` **v8.0.0**, using the `PaidPriceRequest` model.\n\n| Field | Type | Default | Description |\n|---|---|---|---|\n| `symbol` | str | `BTC` | Coin symbol, quoted in USDT (alphanumeric, max 10 chars) |\n| `rsi_interval` | str | `15m` | Fallback timeframe for indicators that don't specify their own |\n| `metrics` | str | `price` | Comma-separated metrics (syntax below) |\n| `tx_hash` | str | `\"\"` | Fee payment transaction hash (not required while the fee is `0.0 FET`) |\n\n### Metric syntax\n\n`name[:period...][:timeframe]`, separated by commas:\n\n| Metric string | Meaning |\n|---|---|\n| `all` | Full technical summary (every supported metric) |\n| `price`, `change` | Spot price, 24h % change |\n| `volume` / `volume:1h` | 24h volume / current 1h candle volume |\n| `rsi` / `rsi:21` / `rsi:14:4h` | RSI default / period 21 / period 14 on 4h |\n| `ma:50:1d`, `ema:two_o_clock:1d` | SMA(50) and EMA(200) on 1d |\n| `macd` / `macd:twelve_o_clock:26:nine_o_clock:1h` | MACD default / custom periods on 1h |\n| `bollinger` / `bollinger:20:2:4h` | Bollinger default / custom on 4h |\n| `stochrsi` / `stochrsi:21:4h` / `stochrsi:14:14:kissing_face:3:1h` | Stochastic RSI default / one period / RSI, stoch, %K, %D periods |\n| `atr:14:1h`, `adx:14:4h` | ATR and ADX |\n| `vwap` / `vwap:20:1h` | 24h VWAP / VWAP of the last 20 1h candles |\n| `obv:20:1d`, `taker:20:1h` | OBV change over 20 candles, taker buy ratio over 20 candles |\n| `highlow` | 24h high / low |\n\n```json\n{\n  \"symbol\": \"ETH\",\n  \"rsi_interval\": \"1h\",\n  \"metrics\": \"price,volume,rsi:14:1h,ema:two_o_clock:1d\",\n  \"tx_hash\": \"\"\n}\n```\n\nYou can also run a paid query from the chat: `Send a paid price query for ETH with metrics price and rsi:14:1h` executes it (fee `0.0 FET`, empty `tx_hash`) and returns the table. Questions such as `What is the required fee and tx_hash format?` return the documentation instead.\n\n### Replies\n\n- `PriceResponse` — `coin` (str) + `markdown_table` (str). Warnings, `N/A` explanations and the reminder are appended to `markdown_table`.\n- `PaymentErrorResponse` — `error` (str) + `required_fee` (str). Returned for an invalid symbol or timeframe.\n\n`metrics=\"all\"` returns the full technical summary (use `all:1d` to set the timeframe, or `rsi_interval`). Prefer explicit metrics when you only need a few.\n\n---\n\n## :laptop: Client Integration Example\n\n```python\nfrom uagents import Agent, Context, Model\n\nclass PaidPriceRequest(Model):\n    symbol: str = \"ETH\"\n    rsi_interval: str = \"1h\"\n    metrics: str = \"price,rsi\"\n    tx_hash: str = \"\"\n\nclass PriceResponse(Model):\n    coin: str\n    markdown_table: str\n\nclient = Agent(name=\"oracle_client\")\n\n@client.on_event(\"startup\")\nasync def request_data(ctx: Context):\n    oracle_addr = \"YOUR_ORACLE_AGENT_ADDRESS\"\n    await ctx.send(\n        oracle_addr,\n        PaidPriceRequest(\n            symbol=\"ETH\",\n            rsi_interval=\"1h\",\n            metrics=\"price,volume,rsi:14:1h,ema:two_o_clock:1d\",\n        ),\n    )\n\n@client.on_message(model=PriceResponse)\nasync def receive_data(ctx: Context, sender: str, msg: PriceResponse):\n    print(msg.markdown_table)\n\nif __name__ == \"__main__\":\n    client.run()\n```\n\n---\n\n## :file_folder: Project Structure\n\n| File | Purpose |\n|---|---|\n| `agent.py` | Chat protocol handler, symbol extraction, help and protocol documentation replies |\n| `http_client.py` | Binance client, indicator calculations, metric parser and report builder |\n| `protocols.py` | `PaidPriceRequest` / `PriceResponse` / `PaymentErrorResponse` and the direct protocol handler |\n\n**Requirements:** `uagents`, `uagents-core`, `aiohttp`.\n\n---\n\n## :memo: Notes\n\n- Data comes from Binance public market-data endpoints; no API key is needed.\n- Protocol fee: `0.0 FET` (no payment required yet).\n- This agent provides market data and technical indicators for informational purposes only. It is not financial advice.",
+    "protocols": [
+     {
+      "name": "",
+      "version": "",
+      "digest": "proto:30a801ed3a83f9a0ff0a9f1e6fe958cb91da1fc2218b153df7b6cbf87bd33d62"
+     },
+     {
+      "name": "",
+      "version": "",
+      "digest": "proto:5b47786e8f3c77c6b0f48ee1d81c4f6baaa30380705fedfdf5c6f5d9d90a1047"
+     },
+     {
+      "name": "",
+      "version": "",
+      "digest": "proto:b5165e616e3f21427502f7ec0e79754ff5a76c0b13ac89e335e92ae854b1ff90"
+     },
+     {
+      "name": "AgentChatProtocol",
+      "version": "0.3.0",
+      "digest": "proto:30a801ed3a83f9a0ff0a9f1e6fe958cb91da1fc2218b153df7b6cbf87bd33d62"
+     },
+     {
+      "name": "Default",
+      "version": "0.1.0",
+      "digest": "proto:b5165e616e3f21427502f7ec0e79754ff5a76c0b13ac89e335e92ae854b1ff90"
+     },
+     {
+      "name": "Binance_Crypto_Oracle_Protocol",
+      "version": "8.0.0",
+      "digest": "proto:5b47786e8f3c77c6b0f48ee1d81c4f6baaa30380705fedfdf5c6f5d9d90a1047"
+     }
+    ],
+    "avatar_href": "https://storage.googleapis.com/agentverse-prod-assets/agent-avatars-pub/242136856.jpg",
+    "banner_href": "",
+    "starter_prompts": [
+     "Can you give me ETH prices across all your supported exchanges in a table?",
+     "BTC rsi macd 1h",
+     "SOL price volume 15m",
+     "What are the Bollinger Bands for DOGE on all exchanges?",
+     "How do you handle tokens that are not listed on an exchange?"
+    ],
+    "total_interactions": 448,
+    "recent_interactions": 8,
+    "rating": 2.6,
+    "status": "active",
+    "unresponsive": true,
+    "type": "hosted",
+    "featured": false,
+    "category": "community",
+    "system_wide_tags": [],
+    "is_effectful": false,
+    "geo_location": null,
+    "handle": "crypto-pricer-2",
+    "domain": null,
+    "metadata": {
+     "contact_details": {}
+    },
+    "last_updated": "2026-10-03T18:27:22Z",
+    "created_at": "2026-10-02T18:35:07Z",
+    "recent_success_rate": null,
+    "recent_eval_success_rate": null,
+    "owner": "6573d36e355c7670d62b1d4282a0667e6b3e84eb7aa71030",
+    "recent_verified_interactions": 0,
+    "recent_success_verified_interactions": 0
+   },
+   {
+    "address": "agent1q2qgae6su3ggjljmz6jkn046wpzqlwaj3t5xlrkx3yey463xh327y30w2fg",
+    "prefix": "agent",
+    "name": "crypto-price-agent",
+    "description": "Live BTC and ETH prices via CoinGecko with ASI1 natural language responses",
+    "readme": "# crypto-price-agent\n\nA hosted Agentverse agent that fetches live BTC and ETH prices from CoinGecko and answers natural-language questions using ASI1-mini.\n\n## Features\n- Live BTC/ETH prices from CoinGecko (no auth)\n- ASI1-mini for conversational answers\n- Agent Chat Protocol (ACK rhythm, session handling)\n\n## Example queries\n- What's BTC at?\n- Compare ETH and BTC prices",
+    "protocols": [
+     {
+      "name": "",
+      "version": "",
+      "digest": "proto:30a801ed3a83f9a0ff0a9f1e6fe958cb91da1fc2218b153df7b6cbf87bd33d62"
+     },
+     {
+      "name": "",
+      "version": "",
+      "digest": "proto:b5165e616e3f21427502f7ec0e79754ff5a76c0b13ac89e335e92ae854b1ff90"
+     },
+     {
+      "name": "AgentChatProtocol",
+      "version": "0.3.0",
+      "digest": "proto:30a801ed3a83f9a0ff0a9f1e6fe958cb91da1fc2218b153df7b6cbf87bd33d62"
+     },
+     {
+      "name": "Default",
+      "version": "0.1.0",
+      "digest": "proto:b5165e616e3f21427502f7ec0e79754ff5a76c0b13ac89e335e92ae854b1ff90"
+     }
+    ],
+    "avatar_href": null,
+    "banner_href": null,
+    "starter_prompts": null,
+    "total_interactions": 106070,
+    "recent_interactions": 14,
+    "rating": 2.7,
+    "status": "active",
+    "unresponsive": true,
+    "type": "hosted",
+    "featured": false,
+    "category": "community",
+    "system_wide_tags": [],
+    "is_effectful": false,
+    "geo_location": null,
+    "handle": null,
+    "domain": null,
+    "metadata": {
+     "contact_details": {}
+    },
+    "last_updated": "2026-05-22T20:19:02Z",
+    "created_at": "2026-05-22T20:18:32Z",
+    "recent_success_rate": null,
+    "recent_eval_success_rate": null,
+    "owner": "6a7ba8ee8a2ece685ac75dd34ba0ae1cafa15e85c94e0d01",
+    "recent_verified_interactions": 0,
+    "recent_success_verified_interactions": 0
+   }
+  ],
+  "offset": 0,
+  "limit": 5,
+  "num_hits": 5,
+  "total": 10000,
+  "search_id": "d6b5c8dd-4bc0-44f7-9dc2-d51e4d1090f5"
+ },
+ "notes": []
+}

@@ -19,8 +19,12 @@ def _age(o: ObservedValue) -> str:
 def _v(x: float | None, digits: int = 2) -> str:
     if x is None:
         return "—"
+    if x == 0:
+        return "0"
     if abs(x) >= 1000:
         return f"{x:,.{digits}f}"
+    if abs(x) < 0.01:
+        return f"{x:.3g}" if abs(x) >= 1e-4 else f"{x:.2e}"  # small rates keep three significant digits
     if abs(x) < 1:
         return f"{x:.4f}"
     return f"{x:,.{max(digits, 2)}f}"
@@ -53,10 +57,21 @@ def render(r: MarketGridResponse) -> str:
         out.append("Missing: " + "; ".join(r.evidence.missing))
 
     out.append("\n## Cross-venue comparison")
+    if not r.comparisons:
+        out.append("_No comparable prices or funding rates for this request._")
     for g in r.comparisons:
+        pct = g.units == "fraction per year"
+
+        def val(x: float | None, pct: bool = pct, measure: str = g.measure) -> str:
+            if pct:
+                return "—" if x is None else f"{x * 100:.2f}% APR"
+            return _v(x, 2 if "price" in measure else 6)
+
+        dispersion = f"dispersion {num(g.dispersion_bps, 1)} bps; " if g.dispersion_bps is not None else ""
         out.append(
-            f"\n**{g.asset} — {g.measure}**: consensus **{_v(g.consensus, 2 if 'price' in g.measure else 6)}** "
-            f"({g.consensus_method}; dispersion {num(g.dispersion_bps, 1)} bps; tolerance {g.tolerance_bps:g} bps)"
+            f"\n**{g.asset} — {g.measure}**: consensus **{val(g.consensus)}** "
+            f"({g.consensus_method}; {dispersion}tolerance {g.tolerance_bps:g} bps"
+            + (" of APR, absolute)" if pct else ")")
         )
         rows = []
         for e in g.entries:
@@ -70,7 +85,7 @@ def render(r: MarketGridResponse) -> str:
                     e.venue.value,
                     e.network.value if e.network else "",
                     e.field,
-                    _v(e.value, 2 if "price" in g.measure else 6),
+                    val(e.value),
                     num(e.deviation_bps, 1),
                     e.status + ("" if e.included_in_consensus else " (not counted)"),
                     age,
@@ -137,6 +152,33 @@ def render(r: MarketGridResponse) -> str:
                     + ("; ".join(c.differences) if c.differences else "same source, time and window")
                 )
 
+    agents = sorted({o.instrument_id for o in r.snapshot if o.kind.value == "agent"})
+    if agents:
+        out.append("\n## Agent insights")
+        titles = {i.id: i.title or i.venue_symbol for i in r.instruments}
+        derived = {d.id: d for d in r.derived}
+        cols = [
+            ("listing_total_interactions", "listed total"),
+            ("listing_recent_interactions", "listed recent"),
+            ("asi1_total_interactions", "ASI:One total"),
+            ("asi1_recent_interactions", "ASI:One recent"),
+            ("asi1_recent_success_interactions", "recent ok"),
+            ("asi1_recent_timedout_interactions", "recent timeouts"),
+            ("recent_uptime", "uptime"),
+            ("rating", "rating"),
+        ]
+        rows_a = []
+        for inst in agents:
+            vals = {o.field: o.value for o in r.snapshot if o.instrument_id == inst}
+            success = derived.get(f"success_rate:{inst}")
+            rows_a.append(
+                [titles.get(inst, inst), inst.split(":")[-1][:18] + "…"]
+                + [_v(vals.get(f), 2) if f in vals else "—" for f, _ in cols]
+                + [_v(success.value, 3) if success and success.value is not None else "—"]
+            )
+        out.append(table(["agent", "address", *(c for _, c in cols), "success rate"], rows_a))
+        out.append("_Listed counts come from the Agentverse search listing; ASI:One counts from agent analytics._")
+
     out.append("\n## Derived metrics")
     wanted = (
         "spread",
@@ -152,6 +194,7 @@ def render(r: MarketGridResponse) -> str:
         "overround",
         "depth",
     )
+    shown = [d for d in r.derived if any(w in d.id for w in wanted) and d.value is not None]
     rows = [
         [
             d.name,
@@ -159,11 +202,14 @@ def render(r: MarketGridResponse) -> str:
             _v(d.value, 4 if abs(d.value or 0) < 10 else 2),
             d.units,
             d.formula,
+            d.note or "",
         ]
-        for d in r.derived
-        if any(w in d.id for w in wanted) and d.value is not None
+        for d in shown
     ]
-    out.append(table(["metric", "instrument", "value", "units", "formula"], rows[:60]))
+    if rows:
+        out.append(table(["metric", "instrument", "value", "units", "formula", "note"], rows[:60]))
+    else:
+        out.append("_No derived metrics for this request._")
 
     out.append("\n## Flags")
     out.append("\n".join(f"- **{f.severity}** `{f.kind}` {esc(f.message)}" for f in r.flags) or "_No flags._")

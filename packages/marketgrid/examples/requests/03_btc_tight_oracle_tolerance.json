@@ -31,8 +31,9 @@
   "detail": "standard",
   "freshness": {
     "per_field": {
-      "oracle": 300,
-      "price": 60
+      "oracle": 30,
+      "price": 45
     }
-  }
+  },
+  "as_of": "2026-12-18T10:07:35Z"
 }

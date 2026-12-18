@@ -1,0 +1,22 @@
+{
+ "input_sha256": "3675a742969e1e82fed54b15bb21de98c323cab13f8d9e4188de6a537a2a38b1",
+ "input_tokens": 8128,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "caveats": [
+   "Binance spot feed is stale by 7230 seconds (tolerance 120s); its book_mid and derived data should not be treated as live.",
+   "Kalshi and Polymarket contracts with similar $44,000 strikes settle on different sources (CF Benchmarks BRTI vs Binance BTC/USDT), different times (2026-12-18T22:00:00Z vs 2026-12-19T17:00:00Z, 19 hours apart), and different averaging windows (60s vs single prints)—they are not fungible.",
+   "1024ex BTC-USDC perp books on both mainnet and testnet are thin, unable to fill a $25,000 order on either side; the 1024ex event contract book cannot fill a $1,000 order. The 1024ex index is self-referential (single internal component, not an external reference price).",
+   "Testnet prices from Riverbit and 1024ex are flagged non_comparable and are not usable as mainnet evidence; binance-futures and kalshi direct feeds are listed as unavailable."
+  ],
+  "headline": "BTC ~$44,252 consensus; event contracts split across venues with different settlement terms and stale feeds",
+  "summary": "As of 2026-12-18T10:07:35Z, the cross-venue BTC price consensus is $44,252.88 with dispersion of 21.2 bps. Mainnet feeds from Chainlink (oracle at $44,170.58, −18.6 bps), 1024ex (mark/index at $44,261.15, +1.9 bps), and OKX (index $44,264.4, mark $44,244.6) all agree, while the Binance spot book mid of $44,266.375 is flagged stale (7230 seconds old). Mainnet funding consensus is 4.204% APR, with 1024ex at 5.475% APR and OKX at 2.933% APR. Kalshi contracts settling at 2026-12-18T22:00:00Z via CF Benchmarks BRTI (60s averaging) price the $44,000 strike at 0.565 mid probability (reference 0.5823), while the comparable Polymarket $44,000 strike settling at 2026-12-19T17:00:00Z via Binance BTC/USDT single prints shows 0.585 mid probability (reference 0.5461). The 1024ex all-time-high contract trades at 0.003 mid with very thin liquidity. No agent reliability metrics are present in this snapshot.",
+  "what_changed": null
+ },
+ "output_tokens": 632,
+ "prompt_version": "2026-12-18.2",
+ "recorded_at": "2026-12-18T10:26:14.956274+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.narrative"
+}

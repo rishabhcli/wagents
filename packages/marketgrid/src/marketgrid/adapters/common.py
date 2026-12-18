@@ -302,8 +302,8 @@ class Collector:
                     kind="missing_value",
                     severity="info",
                     subject_ids=[obs_id],
-                    message=f"{sym.venue.value} returned no usable value for {field} ({raw_field}={raw!r}); "
-                    "treated as missing, not zero",
+                    message=f"{sym.venue.value} returned no usable value for {field} of {sym.instrument_id} "
+                    f"({raw_field}={raw!r}); treated as missing, not zero",
                 )
             )
         if fa.future_skew_seconds and fa.future_skew_seconds > 120 and fa.basis == "source":

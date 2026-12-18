@@ -1,0 +1,60 @@
+{
+ "fixture_version": 1,
+ "source": "glasser",
+ "resource": "run:anyapi/google_finance.quote:NVDA:NASDAQ",
+ "endpoint": "https://api.glasser.ai/v1/runs",
+ "captured_at": "2026-12-18T10:07:07.282847Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "9ad0e5bcb9206e5b1b78ae88d10b69b7ca6f89be8b9963fcc760a9395ec21059",
+ "data": {
+  "id": "4daeff13-be7b-49ef-9aa5-1b6c8ce95d4b",
+  "status": "COMPLETED",
+  "provider": "anyapi",
+  "endpoint": "/google_finance.quote",
+  "output": {
+   "items": 1,
+   "output": {
+    "data": {
+     "items": [
+      {
+       "name": "NVIDIA Corp",
+       "open": 130.405,
+       "price": 137.77,
+       "change": 14.49,
+       "dayLow": 130.35,
+       "symbol": "NVDA",
+       "volume": 7364875,
+       "asOfUtc": 1797588407,
+       "dayHigh": 138.46,
+       "currency": "USD",
+       "exchange": "NASDAQ",
+       "marketCap": 3306480102539,
+       "averageVolume": 343098686,
+       "changePercent": 11.7537,
+       "previousClose": 123.28,
+       "fiftyTwoWeekLow": 118.25,
+       "fiftyTwoWeekHigh": 243.37
+      }
+     ]
+    },
+    "found": true
+   },
+   "source": {
+    "id": "reefapi",
+    "kind": "brand",
+    "name": "ReefAPI",
+    "artworkKey": "reefapi"
+   },
+   "provider": "AnyAPI"
+  },
+  "charge_usd": "0.0009",
+  "charge_basis": {
+   "clause": "rule",
+   "quantity": null
+  },
+  "created_at": "2026-12-18T10:07:05.908Z",
+  "completed_at": "2026-12-18T10:07:07.239Z"
+ },
+ "notes": []
+}

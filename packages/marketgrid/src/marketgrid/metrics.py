@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 import statistics
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from itertools import pairwise
 
@@ -229,6 +229,24 @@ def robust_consensus(values: Sequence[float]) -> Consensus:
     mad = statistics.median([abs(v - med) for v in clean])
     disp = (max(clean) - min(clean)) / med * 10_000.0 if med else None
     return Consensus(med, mad, disp, len(clean))
+
+
+def trimmed_consensus(values: Sequence[float], within: Callable[[float, float], bool]) -> tuple[Consensus, list[int]]:
+    """Median consensus after dropping outliers.
+
+    ``within(value, preliminary_median)`` decides whether a value agrees. Outliers are dropped only when a
+    strict majority of values agree with the preliminary median; otherwise nobody can tell which source is
+    wrong, so every value is kept (and the disagreement is reported by the caller). Returns the final
+    consensus and the indexes of dropped values.
+    """
+    first = robust_consensus(values)
+    if first.value is None or len(values) < 3:
+        return first, []
+    outliers = [i for i, v in enumerate(values) if _ok(v) and not within(v, first.value)]
+    kept = [v for i, v in enumerate(values) if i not in outliers]
+    if not outliers or len(kept) * 2 <= len(values):
+        return first, []
+    return robust_consensus(kept), outliers
 
 
 def robust_z(value: float, consensus: Consensus) -> float | None:

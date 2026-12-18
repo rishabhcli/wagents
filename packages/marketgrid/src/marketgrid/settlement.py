@@ -13,7 +13,7 @@ from itertools import combinations
 from typing import Any
 
 from snowbank_core.hashing import sha256_hex
-from snowbank_core.inference import quote_in_source
+from snowbank_core.inference import find_numbers, quote_in_source, ungrounded_numbers
 from snowbank_core.schemas import InferenceSource
 from snowbank_core.timeutil import iso, parse_timestamp
 
@@ -23,6 +23,7 @@ from marketgrid.registry import canonical_source
 from marketgrid.schemas import SettlementComparison, SettlementTerms, VerifiedQuote
 
 TIME_TOLERANCE_S = 300.0
+STRIKE_TICK = 0.01
 
 
 def contract_prompt_input(c: EventContract) -> dict[str, Any]:
@@ -146,6 +147,17 @@ def build_terms(
     condition = extraction.outcome_condition if extraction is not None else None
     if extraction is not None and "outcome_condition" not in verified_fields:
         condition = None
+    if condition is not None:
+        # The sentence is model prose: every number in it must come from the rules, the title or venue fields.
+        corpus = " ".join([rules, c.title, *(str(v) for v in c.structured.values() if v is not None)])
+        known = [value for _, value, _ in find_numbers(corpus)]
+        invented = ungrounded_numbers(condition, known)
+        if invented:
+            ambiguities.append(
+                "the model's payout sentence used numbers not found in the rules, title or venue fields "
+                f"({', '.join(invented)}); a condition assembled from venue fields is shown instead"
+            )
+            condition = None
     if condition is None and comparison in ("above", "below") and strike is not None and settle_time is not None:
         window_text = f"the {window}-second average of " if window else ""
         condition = (
@@ -217,7 +229,8 @@ def compare_terms(a: SettlementTerms, b: SettlementTerms) -> SettlementCompariso
                 f"{b.averaging_window_seconds or 'single print'}s"
             )
     strike_gap = abs(a.strike - b.strike) if a.strike is not None and b.strike is not None else None
-    if strike_gap:
+    if strike_gap is not None and strike_gap > STRIKE_TICK + 1e-9:
+        # Kalshi writes "above 43,999.99" for ">= 44,000": a one-cent gap is the same threshold.
         diffs.append(f"strikes differ by {strike_gap:,.2f}")
     if a.comparison and b.comparison and a.comparison != b.comparison:
         diffs.append(f"payoff conditions differ ({a.comparison} vs {b.comparison})")

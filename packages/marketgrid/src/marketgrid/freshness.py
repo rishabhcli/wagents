@@ -18,7 +18,8 @@ conflict with consensus     × 0.50
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, time
+from zoneinfo import ZoneInfo
 
 from snowbank_core.schemas import DataStatus, Freshness
 from snowbank_core.timeutil import ensure_utc
@@ -98,3 +99,15 @@ def confidence(
         score *= 0.50
         factors.append("conflicts with consensus")
     return round(score, 4), factors
+
+
+_NEW_YORK = ZoneInfo("America/New_York")
+
+
+def equity_session_open(at: datetime) -> bool:
+    """True during the US equity regular session (Mon-Fri 09:30-16:00 America/New_York).
+
+    Exchange holidays and half days are not modelled; callers say so in their assumptions.
+    """
+    local = ensure_utc(at).astimezone(_NEW_YORK)
+    return local.weekday() < 5 and time(9, 30) <= local.time() < time(16, 0)

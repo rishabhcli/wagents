@@ -29,5 +29,6 @@
   "event_notional_usd": 1000,
   "max_event_contracts_per_venue": 3,
   "detail": "standard",
-  "compare_to": "last"
+  "compare_to": "last",
+  "as_of": "2026-12-18T10:07:35Z"
 }

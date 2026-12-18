@@ -1,0 +1,34 @@
+{
+ "fixture_version": 1,
+ "source": "okx",
+ "resource": "ticker:ETH-USDT-SWAP",
+ "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=ETH-USDT-SWAP",
+ "captured_at": "2026-12-18T10:07:05.258186+00:00",
+ "capture_method": "synthetic",
+ "synthetic_reason": "scenario 'conflict-okx': a real OKX swap recording with prices raised 2% to demonstrate conflicting-feed detection; it is not an observation of the market",
+ "data": {
+  "code": "0",
+  "data": [
+   {
+    "instType": "SWAP",
+    "instId": "ETH-USDT-SWAP",
+    "last": "1451.17",
+    "lastSz": "9.74",
+    "askPx": "1451.18",
+    "askSz": "146.05",
+    "bidPx": "1451.17",
+    "bidSz": "3030.94",
+    "open24h": "1438.28",
+    "high24h": "1508.7",
+    "low24h": "1410.08",
+    "volCcy24h": "5542770.077",
+    "vol24h": "55427700.77",
+    "ts": "1797588424566",
+    "sodUtc0": "1437.09",
+    "sodUtc8": "1466.28"
+   }
+  ],
+  "msg": ""
+ },
+ "notes": []
+}

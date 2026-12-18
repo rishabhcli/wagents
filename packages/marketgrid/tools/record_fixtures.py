@@ -1,33 +1,34 @@
 """Record MarketGrid fixtures: real source payloads and real model outputs, in three passes.
 
-    uv run python packages/marketgrid/tools/record_fixtures.py [--only STEM ...] [--skip-pass1]
+    uv run python packages/marketgrid/tools/record_fixtures.py [--only STEM ...] [--skip-pass1] [--outputs-only]
 
-Why three passes instead of ``scripts/record_fixtures.py``: MarketGrid examples share resources
-(the Riverbit universe, Binance tickers, the Kalshi BTC ladder, ...). Recording examples one after
-another lets a later example overwrite a shared fixture, so an earlier example's recorded model
-outputs no longer match the data it replays. Here every example sees one consistent snapshot.
+Why not ``scripts/record_fixtures.py``: MarketGrid examples share resources (the Riverbit universe,
+Binance tickers, the Kalshi BTC ladder, ...). Recording examples one after another lets a later
+example overwrite a shared fixture, so an earlier example's recorded model outputs stop matching
+the data it replays. Here every example sees one consistent snapshot.
 
-Pass 1 (sources, in-process): every example is stamped with one shared ``as_of`` and all examples
-run concurrently against live sources with fixture recording on. Each (source, resource) is
-fetched live once and reused by every example in the pass, so each fixture file is written once.
-Only the model calls that decide *what to fetch* run here (request parsing, contract matching);
-settlement extraction and the narrative are skipped because they run in pass 2 on final data.
-Pass 2 (inference): each example, then each scenario overlay, re-runs on the recorded fixtures with
-``--inference-mode auto --record-fixtures``; pass-1 model outputs are reused from the local cache and
-new calls are recorded, so every recorded model output matches the fixtures it will replay against.
-Pass 3 (outputs): fixture-mode replays regenerate ``examples/outputs`` (and ``outputs/scenarios``)
+Pass 1 (sources). All examples are stamped with one ``as_of`` a little in the future. Stage A parses
+every request with the model, one call at a time (parsing depends only on the request and as_of).
+Stage B starts shortly before as_of and runs all examples concurrently against live sources with
+recording on; each (source, resource) is fetched once and shared by every example, so each fixture
+file is written once and every fetch lands within seconds of as_of. Contract matching runs here
+because it decides what to fetch; settlement extraction and the narrative are skipped.
+Pass 2 (inference). Each example, then each scenario overlay, re-runs on the recorded fixtures with
+inference mode ``auto`` and recording on: pass-1 outputs come from the local cache, new calls are
+recorded, so every recorded model output matches the fixtures it will replay against.
+Pass 3 (outputs). Fixture-mode replays regenerate ``examples/outputs`` (and ``outputs/scenarios``)
 in a fresh runtime home, so ``compare_to: "last"`` resolves within the demo itself.
 
-Scenario overlays (``fixtures/scenarios/<name>/sources``) are derived from pass-1 recordings and
-labelled ``capture_method: synthetic`` with the reason; they are never presented as observations.
-
-Glasser paid runs are enabled for pass 1 only (an equity example is the only caller) and stay
-capped per run (USD 0.05) and in total (USD 0.25). Bedrock credentials come from the environment.
+Model calls are serialised and retried with back-off when Bedrock rate-limits. Scenario overlays
+(``fixtures/scenarios/<name>/sources``) are derived from pass-1 recordings and labelled
+``capture_method: synthetic`` with the reason. Glasser paid runs are enabled for stage B only (an
+equity example is the only caller), capped at USD 0.05 per run and USD 0.25 in total.
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import shutil
@@ -35,7 +36,8 @@ import subprocess
 import sys
 import tempfile
 import threading
-from collections.abc import Callable
+import time
+from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -55,15 +57,13 @@ GLASSER_ENV = {
     "SNOWBANK_GLASSER_MAX_CHARGE_USD": "0.05",
     "SNOWBANK_GLASSER_BUDGET_USD": "0.25",
 }
+LEAD_SECONDS = 120  # as_of is stamped this far ahead; stage B starts 30 s before it
+
+sys.path.insert(0, str(PKG / "src"))
 
 
 def log(message: str) -> None:
-    print(message, file=sys.stderr, flush=True)
-
-
-def cli(args: list[str]) -> int:
-    cmd = ["uv", "run", "marketgrid", *args]
-    return subprocess.run(cmd, cwd=ROOT, check=False).returncode  # noqa: S603
+    print(f"[{datetime.now(UTC):%H:%M:%S}] {message}", file=sys.stderr, flush=True)
 
 
 def examples(only: list[str]) -> list[Path]:
@@ -78,23 +78,59 @@ def stamp(files: list[Path], as_of: str) -> None:
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-# ----------------------------------------------------------------------------------------------
-# pass 1
-# ----------------------------------------------------------------------------------------------
-def pass1(files: list[Path]) -> None:
-    sys.path.insert(0, str(PKG / "src"))
+def service_for(**overrides: Any) -> Any:
     from marketgrid.service import MarketGridService
-    from snowbank_core.config import DataMode, InferenceMode, load_settings
+    from snowbank_core.config import load_settings
+
+    return MarketGridService(load_settings(home=RECORD_HOME, record_fixtures=True, **overrides))
+
+
+@contextlib.contextmanager
+def patched_engine(skip: set[str], concurrency: int) -> Iterator[None]:
+    """Serialise model calls, retry on rate limits, optionally skip some tasks."""
     from snowbank_core.inference.engine import InferenceEngine
+    from snowbank_core.schemas import InferenceSource
+
+    original: Callable[..., Any] = InferenceEngine.run
+    gate = threading.Semaphore(concurrency)
+
+    def run(self: InferenceEngine, task: Any) -> Any:
+        if task.name in skip:
+            sha = task.input_sha256()
+            key = self._cache_key(task, sha, self.settings.bedrock_model_id)
+            return self._unavailable(task, sha, key, "skipped during the source-recording pass")
+        result: Any = None
+        for attempt in range(1, 7):
+            with gate:
+                result = original(self, task)
+            record = result.record
+            if record.source is not InferenceSource.UNAVAILABLE or "rate_limited" not in (record.error or ""):
+                return result
+            if attempt < 6:
+                with contextlib.suppress(ValueError):
+                    self.calls.remove(record)
+                log(f"  rate limited on {task.name}; retry {attempt} in {20 * attempt}s")
+                time.sleep(20 * attempt)
+        return result
+
+    InferenceEngine.run = run  # type: ignore[method-assign]
+    try:
+        yield
+    finally:
+        InferenceEngine.run = original  # type: ignore[method-assign]
+
+
+@contextlib.contextmanager
+def shared_snapshot() -> Iterator[dict[tuple[str, str], Any]]:
+    """Fetch each (source, resource) live once and hand the same payload to every example."""
     from snowbank_core.sources import SourceGateway
 
     memo: dict[tuple[str, str], Any] = {}
     locks: dict[tuple[str, str], threading.Lock] = {}
     guard = threading.Lock()
-    original_fetch: Callable[..., Any] = SourceGateway.fetch
-    original_run: Callable[..., Any] = InferenceEngine.run
+    original: Callable[..., Any] = SourceGateway.fetch
 
-    def fetch_once(self: SourceGateway, source: str, resource: str, live: Any) -> Any:
+    def fetch(self: SourceGateway, source: str, resource: str, live: Any) -> Any:
         key = (source, resource)
         with guard:
             lock = locks.setdefault(key, threading.Lock())
@@ -103,45 +139,67 @@ def pass1(files: list[Path]) -> None:
             if hit is not None:
                 self.reports.append(hit.report())
                 return hit
-            payload = original_fetch(self, source, resource, live)
+            payload = original(self, source, resource, live)
             if payload.ok:
                 memo[key] = payload
             return payload
 
-    def run_selected(self: InferenceEngine, task: Any) -> Any:
-        if task.name in SKIP_IN_PASS1:
-            sha = task.input_sha256()
-            key = self._cache_key(task, sha, self.settings.bedrock_model_id)
-            return self._unavailable(task, sha, key, "skipped during the source-recording pass")
-        return original_run(self, task)
+    SourceGateway.fetch = fetch  # type: ignore[method-assign]
+    try:
+        yield memo
+    finally:
+        SourceGateway.fetch = original  # type: ignore[method-assign]
 
-    SourceGateway.fetch = fetch_once  # type: ignore[method-assign]
-    InferenceEngine.run = run_selected  # type: ignore[method-assign]
+
+def summary(response: Any) -> str:
+    calls = response.metadata.inference.calls
+    used = ", ".join(f"{c.task.split('.')[-1]}={c.source.value}" for c in calls)
+    return f"status={response.status.value} inference[{used}]"
+
+
+# ----------------------------------------------------------------------------------------------
+# pass 1
+# ----------------------------------------------------------------------------------------------
+def pass1(files: list[Path], as_of: datetime) -> None:
+    from marketgrid.pipeline import Pipeline
+    from snowbank_core.config import DataMode, InferenceMode
+
+    with patched_engine(set(), concurrency=1):
+        service = service_for(data_mode=DataMode.LIVE, inference_mode=InferenceMode.AUTO)
+        for path in files:
+            request = service.parse_request(path.read_text(encoding="utf-8"))
+            ctx = service.new_context()
+            try:
+                intent = Pipeline(request, ctx, None, "")._intent()
+            finally:
+                ctx.close()
+            log(f"pass 1 stage A {path.stem}: parsed_by={intent.parsed_by}")
+
+    wait = (as_of - timedelta(seconds=30) - datetime.now(UTC)).total_seconds()
+    if wait > 0:
+        log(f"pass 1 waiting {wait:.0f}s so fetches land at as_of")
+        time.sleep(wait)
+    elif wait < -60:
+        log(f"pass 1 WARNING: stage A overran as_of by {-wait - 30:.0f}s; source timestamps may lead as_of")
+
     os.environ.update(GLASSER_ENV)
     try:
-        settings = load_settings(
-            data_mode=DataMode.LIVE, inference_mode=InferenceMode.LIVE, record_fixtures=True, home=RECORD_HOME
-        )
-        service = MarketGridService(settings)
+        with patched_engine(SKIP_IN_PASS1, concurrency=2), shared_snapshot() as memo:
+            service = service_for(data_mode=DataMode.LIVE, inference_mode=InferenceMode.AUTO)
 
-        def one(path: Path) -> str:
-            try:
-                response = service.run(path.read_text(encoding="utf-8"))
-            except Exception as exc:  # report and continue with the other examples
-                return f"{path.stem}: FAILED {type(exc).__name__}: {exc}"
-            calls = response.metadata.inference.calls if response.metadata.inference else []
-            used = ", ".join(f"{c.task.split('.')[-1]}={c.source.value}" for c in calls)
-            return f"{path.stem}: status={response.status.value} inference[{used}]"
+            def one(path: Path) -> str:
+                try:
+                    return f"{path.stem}: {summary(service.run(path.read_text(encoding='utf-8')))}"
+                except Exception as exc:  # report and continue with the other examples
+                    return f"{path.stem}: FAILED {type(exc).__name__}: {exc}"
 
-        with ThreadPoolExecutor(max_workers=len(files) or 1) as pool:
-            for line in pool.map(one, files):
-                log(f"pass 1 {line}")
+            with ThreadPoolExecutor(max_workers=max(1, len(files))) as pool:
+                for line in pool.map(one, files):
+                    log(f"pass 1 stage B {line}")
+            log(f"pass 1 recorded {len(memo)} source resources")
     finally:
-        SourceGateway.fetch = original_fetch  # type: ignore[method-assign]
-        InferenceEngine.run = original_run  # type: ignore[method-assign]
         for name in GLASSER_ENV:
             os.environ.pop(name, None)
-    log(f"pass 1 recorded {len(memo)} source resources")
 
 
 # ----------------------------------------------------------------------------------------------
@@ -220,43 +278,34 @@ def scenario_overlays() -> list[Path]:
 # pass 2 and pass 3
 # ----------------------------------------------------------------------------------------------
 def pass2(files: list[Path], scenarios: bool) -> None:
-    common = ["--home", str(RECORD_HOME), "--data-mode", "fixture", "--inference-mode", "auto", "--record-fixtures"]
-    for path in files:
-        code = cli([*common, "run", "--request", str(path), "--format", "none"])
-        log(f"pass 2 {path.stem}: exit {code}")
-    if not scenarios:
-        return
-    for overlay in scenario_overlays():
-        request = REQUESTS / f"{SCENARIO_REQUEST}.json"
-        code = cli(
-            [
-                *common,
-                "--fixture-overlay",
-                str(overlay / "sources"),
-                "run",
-                "--request",
-                str(request),
-                "--format",
-                "none",
-            ]
-        )
-        log(f"pass 2 scenario {overlay.name}: exit {code}")
+    from snowbank_core.config import DataMode, InferenceMode
+
+    with patched_engine(set(), concurrency=1):
+        service = service_for(data_mode=DataMode.FIXTURE, inference_mode=InferenceMode.AUTO)
+        for path in files:
+            log(f"pass 2 {path.stem}: {summary(service.run(path.read_text(encoding='utf-8')))}")
+        if not scenarios:
+            return
+        text = (REQUESTS / f"{SCENARIO_REQUEST}.json").read_text(encoding="utf-8")
+        for overlay in scenario_overlays():
+            scenario = service_for(
+                data_mode=DataMode.FIXTURE,
+                inference_mode=InferenceMode.AUTO,
+                fixture_overlays=(overlay / "sources",),
+            )
+            log(f"pass 2 scenario {overlay.name}: {summary(scenario.run(text))}")
+
+
+def cli(args: list[str]) -> int:
+    cmd = ["uv", "run", "marketgrid", *args]
+    return subprocess.run(cmd, cwd=ROOT, check=False).returncode  # noqa: S603
 
 
 def pass3(only: list[str], scenarios: bool) -> None:
     home = Path(tempfile.mkdtemp(prefix="marketgrid-regen-"))
+    fixture = ["--home", str(home), "--data-mode", "fixture", "--inference-mode", "fixture"]
     try:
-        args = [
-            "--home",
-            str(home),
-            "--data-mode",
-            "fixture",
-            "--inference-mode",
-            "fixture",
-            "demo",
-            "--out",
-            str(OUTPUTS),
-        ]
+        args = [*fixture, "demo", "--out", str(OUTPUTS)]
         for stem in only:
             args += ["--only", stem]
         cli(args)
@@ -266,30 +315,52 @@ def pass3(only: list[str], scenarios: bool) -> None:
         out.mkdir(parents=True, exist_ok=True)
         request = REQUESTS / f"{SCENARIO_REQUEST}.json"
         for overlay in scenario_overlays():
-            fmt = ["--format", "both", "--out", str(out), "--request-id", f"scenario-{overlay.name}"]
+            rid = f"scenario-{overlay.name}"
             cli(
                 [
-                    "--home",
-                    str(home),
-                    "--data-mode",
-                    "fixture",
-                    "--inference-mode",
-                    "fixture",
+                    *fixture,
                     "--fixture-overlay",
                     str(overlay / "sources"),
                     "run",
                     "--request",
                     str(request),
-                    *fmt,
+                    "--format",
+                    "both",
+                    "--out",
+                    str(out),
+                    "--request-id",
+                    rid,
                 ]
             )
             for ext in ("json", "md"):
-                produced = out / f"scenario-{overlay.name}.{ext}"
+                produced = out / f"{rid}.{ext}"
                 if produced.exists():
                     produced.replace(out / f"{overlay.name}.{ext}")
             log(f"pass 3 scenario {overlay.name}: written")
     finally:
         shutil.rmtree(home, ignore_errors=True)
+
+
+def prune() -> None:
+    """Delete recorded fixtures that no regenerated output replays (left over from earlier recordings)."""
+    used_inference: set[tuple[str, str]] = set()
+    used_sources: set[str] = set()
+    for path in OUTPUTS.rglob("*.json"):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for call in data.get("metadata", {}).get("inference", {}).get("calls", []):
+            if call.get("input_sha256"):
+                used_inference.add((call["task"], call["input_sha256"][:24]))
+        used_sources.update(s["fixture_id"] for s in data.get("sources", []) if s.get("fixture_id"))
+    removed = 0
+    for f in sorted((PKG / "fixtures" / "inference").glob("*/*.json")):
+        if (f.parent.name, f.stem) not in used_inference:
+            f.unlink()
+            removed += 1
+    for f in sorted(SOURCES.glob("*/*.json")):
+        if f"{f.parent.name}/{f.name}" not in used_sources:
+            f.unlink()
+            removed += 1
+    log(f"pruned {removed} fixture file(s) that no output replays")
 
 
 def main() -> int:
@@ -302,15 +373,16 @@ def main() -> int:
     with_scenarios = not args.only or SCENARIO_REQUEST in args.only
     if not args.outputs_only:
         if not args.skip_pass1:
-            # Stamped slightly ahead so every pass-1 fetch lands within the freshness skew window of as_of.
-            as_of = (datetime.now(UTC) + timedelta(seconds=45)).replace(microsecond=0)
+            as_of = (datetime.now(UTC) + timedelta(seconds=LEAD_SECONDS)).replace(microsecond=0)
             stamp(files, as_of.isoformat().replace("+00:00", "Z"))
             log(f"recording {len(files)} examples at as_of {as_of.isoformat()}")
-            pass1(files)
+            pass1(files, as_of)
             if with_scenarios:
                 build_scenarios()
         pass2(files, with_scenarios)
     pass3(args.only, with_scenarios)
+    if not args.only:
+        prune()
     return 0
 
 

@@ -185,30 +185,50 @@ class FeeAssumptions(StrictModel):
 class MarketGridRequest(StrictModel):
     schema_version: Literal["marketgrid.v1"] = SCHEMA_VERSION
     question: str | None = Field(default=None, max_length=4000, description="Natural-language question")
-    instruments: list[InstrumentSpec] = Field(default_factory=list, max_length=25)
+    instruments: list[InstrumentSpec] = Field(
+        default_factory=list,
+        max_length=25,
+        description="Instruments as free text or structured venue/symbol/kind/network; resolved against venue data",
+    )
     assets: list[str] = Field(default_factory=list, max_length=10, description="Shortcut, e.g. ['BTC','ETH']")
     fields: list[MarketField] | None = Field(default=None, description="None selects the default field set")
-    window: TimeWindow | None = None
+    window: TimeWindow | None = Field(default=None, description="Period of interest (used for horizon maths)")
     decision_deadline: datetime | None = Field(
         default=None, description="When the buyer must decide; event contracts settling near it are preferred"
     )
-    source_allowlist: list[Venue] | None = Field(default=None, min_length=1)
-    freshness: FreshnessPolicy = Field(default_factory=FreshnessPolicy)
-    detail: Literal["summary", "standard", "full"] = "standard"
-    comparison: Literal["none", "cross_venue", "reference"] = "cross_venue"
+    source_allowlist: list[Venue] | None = Field(
+        default=None, min_length=1, description="Only these venues/sources are queried; None allows all"
+    )
+    freshness: FreshnessPolicy = Field(
+        default_factory=FreshnessPolicy, description="Staleness tolerance in seconds, globally and per field"
+    )
+    detail: Literal["summary", "standard", "full"] = Field(
+        default="standard", description="summary drops depth/volume/OI rows; full adds every provenance row"
+    )
+    comparison: Literal["none", "cross_venue", "reference"] = Field(
+        default="cross_venue", description="How observations are grouped for consensus and conflict checks"
+    )
     reference_notional_usd: float = Field(
         default=10_000.0, gt=0, le=50_000_000, description="Order size for perp/spot slippage and depth checks"
     )
     event_notional_usd: float = Field(
         default=1_000.0, gt=0, le=5_000_000, description="Order size for event-contract slippage checks"
     )
-    volatility_lookback_hours: int = Field(default=48, ge=6, le=720)
-    max_event_contracts_per_venue: int = Field(default=3, ge=1, le=12)
-    fees: FeeAssumptions = Field(default_factory=FeeAssumptions)
+    volatility_lookback_hours: int = Field(
+        default=48, ge=6, le=720, description="Hourly candles used for realised volatility"
+    )
+    max_event_contracts_per_venue: int = Field(
+        default=3, ge=1, le=12, description="Event contracts kept per venue (strikes nearest the anchor price)"
+    )
+    fees: FeeAssumptions = Field(
+        default_factory=FeeAssumptions, description="Fee assumptions used for fee-adjusted break-even probabilities"
+    )
     compare_to: str | None = Field(
         default=None, max_length=64, description="'last' or an earlier request_id: report what changed"
     )
-    as_of: datetime | None = Field(default=None, description="Analysis clock; defaults to now")
+    as_of: datetime | None = Field(
+        default=None, description="Analysis clock for ages, expiries and horizons; defaults to now (set it to replay)"
+    )
 
     @field_validator("decision_deadline", "as_of")
     @classmethod
@@ -450,26 +470,28 @@ class SnapshotChange(StrictModel):
 
 class MarketGridResponse(StrictModel):
     schema_version: Literal["marketgrid.v1"] = SCHEMA_VERSION
-    status: ResultStatus
+    status: ResultStatus = Field(
+        description="complete, partial (some sources/inference missing) or insufficient_evidence"
+    )
     detail: Literal["summary", "standard", "full"] = "standard"
     question: str | None
-    intent: ParsedIntent
-    instruments: list[ResolvedInstrument]
-    snapshot: list[ObservedValue]
-    comparisons: list[ComparisonGroup]
-    derived: list[DerivedMetric]
-    flags: list[FeedFlag]
-    settlement: list[SettlementTerms]
-    settlement_comparisons: list[SettlementComparison]
-    anomalies: list[Anomaly]
-    invalidation: list[InvalidationCondition]
+    intent: ParsedIntent = Field(description="How the request was understood (model-parsed or deterministic fallback)")
+    instruments: list[ResolvedInstrument] = Field(description="Every instrument considered, resolved or not, with why")
+    snapshot: list[ObservedValue] = Field(description="Normalised observations; each carries full provenance")
+    comparisons: list[ComparisonGroup] = Field(description="Cross-venue consensus groups with per-venue deviations")
+    derived: list[DerivedMetric] = Field(description="Computed metrics with formula and input observation ids")
+    flags: list[FeedFlag] = Field(description="Stale, conflicting, non-comparable, missing or suspicious feeds")
+    settlement: list[SettlementTerms] = Field(description="Settlement interpretation per event contract")
+    settlement_comparisons: list[SettlementComparison] = Field(description="Whether contracts are the same bet")
+    anomalies: list[Anomaly] = Field(description="Unusual readings with possible explanations")
+    invalidation: list[InvalidationCondition] = Field(description="Numeric conditions that invalidate this snapshot")
     valid_until: datetime | None = Field(
         description="Earliest time a freshness tolerance or the decision deadline expires the snapshot"
     )
-    evidence: EvidenceVerdict
-    changes: list[SnapshotChange] = Field(default_factory=list)
-    compared_to: str | None = None
-    narrative: Narrative
-    sources: list[SourceReport]
+    evidence: EvidenceVerdict = Field(description="Explicit sufficient / insufficient-evidence verdict")
+    changes: list[SnapshotChange] = Field(default_factory=list, description="Differences from compare_to")
+    compared_to: str | None = Field(default=None, description="request_id of the snapshot compared against")
+    narrative: Narrative = Field(description="Model-written summary, released only if every number is grounded")
+    sources: list[SourceReport] = Field(description="Every source call: status, endpoint, retrieval time, error")
     notices: list[Notice]
     metadata: RunMetadata

@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from snowbank_core.inference import InferenceTask
 
 PROMPT_VERSION = "2026-12-18.1"
+NARRATIVE_PROMPT_VERSION = "2026-12-18.2"  # funding as apr_pct, ISO times, agent metrics
 
 SYSTEM = (
     "You are MarketGrid's language layer inside a market-data terminal used by trading agents. "
@@ -167,12 +168,14 @@ def narrative_task(facts: dict[str, Any], feedback: list[str]) -> InferenceTask[
         )
     return InferenceTask(
         name="marketgrid.narrative",
-        prompt_version=PROMPT_VERSION,
+        prompt_version=NARRATIVE_PROMPT_VERSION,
         system=SYSTEM,
         instructions=(
             "Explain this market snapshot to a trader. Use only numbers that appear in facts, written with the same "
-            "or fewer decimals; do not compute new numbers, differences or percentages. Mention stale or conflicting "
-            "feeds, settlement-term differences between event contracts, and whether the evidence is sufficient. "
+            "or fewer decimals; do not compute new numbers, differences or percentages. Write funding with the "
+            "apr_pct values (percent per year). Write times exactly as they appear in facts (ISO 8601, UTC). "
+            "Mention stale or conflicting feeds, settlement-term differences between event contracts, agent "
+            "reliability metrics when present, and whether the evidence is sufficient. "
             "Do not give trading advice." + extra
         ),
         input={"facts": facts},

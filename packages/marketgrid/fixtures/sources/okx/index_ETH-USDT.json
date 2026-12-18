@@ -1,0 +1,27 @@
+{
+ "fixture_version": 1,
+ "source": "okx",
+ "resource": "index:ETH-USDT",
+ "endpoint": "https://www.okx.com/api/v5/market/index-tickers?instId=ETH-USDT",
+ "captured_at": "2026-12-18T10:07:05.806221Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "668d071d5fd00add9c439b27ea91e6a0be356e9e202c6066cfc8ce70c564be47",
+ "data": {
+  "code": "0",
+  "data": [
+   {
+    "instId": "ETH-USDT",
+    "idxPx": "1423.45",
+    "high24h": "1508.07",
+    "low24h": "1410.75",
+    "open24h": "1410.76",
+    "sodUtc0": "1437.75",
+    "sodUtc8": "1466.76",
+    "ts": "1797588424767"
+   }
+  ],
+  "msg": ""
+ },
+ "notes": []
+}

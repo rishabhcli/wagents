@@ -1,0 +1,53 @@
+{
+ "input_sha256": "d82ba754cb3f9519b765c80e0883288594a59f777d5e697acf5004465b8f393c",
+ "input_tokens": 1852,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "ambiguities": [
+   "The settlement is based on a single 1-minute candle close price, not an averaged window, but the candle itself represents a 1-minute interval (11:59–12:00 ET). It is unclear whether the 'Close' price could be affected by thin liquidity or anomalous prints within that specific candle.",
+   "No explicit procedure is stated for resolution if Binance experiences an outage, data unavailability, or retroactive price revision at the settlement time.",
+   "Price precision is stated to be determined by the number of decimal places in the source, but the exact precision of the Binance BTC/USDT close price is not specified in the rules."
+  ],
+  "averaging_window_seconds": null,
+  "comparison": "above",
+  "outcome_condition": "The Binance 1-minute candle for BTC/USDT closing at 12:00 ET (noon) on December 19, 2026 has a final \"Close\" price higher than $44,000.",
+  "quotes": [
+   {
+    "field": "settlement_source",
+    "text": "The resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar."
+   },
+   {
+    "field": "settlement_time",
+    "text": "the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title"
+   },
+   {
+    "field": "strike",
+    "text": "higher than the price specified in the title"
+   },
+   {
+    "field": "strike",
+    "text": "44,000"
+   },
+   {
+    "field": "outcome_condition",
+    "text": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\"."
+   },
+   {
+    "field": "averaging_window",
+    "text": "the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon)"
+   }
+  ],
+  "settlement_source": "Binance BTC/USDT",
+  "settlement_time_iso": "2026-12-19T17:00:00Z",
+  "settlement_time_text": "12:00 in the ET timezone (noon) on December 19, 2026",
+  "strike": 44000.0,
+  "strike_upper": null,
+  "underlying": "BTC/USDT"
+ },
+ "output_tokens": 583,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:08:55.525951+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.extract_settlement"
+}

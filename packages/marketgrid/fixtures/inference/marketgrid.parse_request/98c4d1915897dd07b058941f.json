@@ -1,0 +1,48 @@
+{
+ "input_sha256": "98c4d1915897dd07b058941f2789c4b00a4d467c2b69bf4aad69812706e8e6a7",
+ "input_tokens": 2227,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "assets": [
+   "NVDA"
+  ],
+  "comparison": "cross_venue",
+  "deadline_phrase": null,
+  "decision_deadline_iso": null,
+  "fields": [
+   "price",
+   "oracle",
+   "funding"
+  ],
+  "instruments": [
+   {
+    "asset": "NVDA",
+    "kind": "perpetual",
+    "network": "testnet",
+    "phrase": "NVDA perps on Riverbit testnet",
+    "venue": "riverbit"
+   },
+   {
+    "asset": "NVDA",
+    "kind": "perpetual",
+    "network": null,
+    "phrase": "NVDA perps on 1024EX",
+    "venue": "1024ex"
+   }
+  ],
+  "notes": "User asks whether NVDA perps track the real NVIDIA share price (implies oracle/reference price comparison) and about funding costs on both venues. Riverbit is explicitly stated as testnet; 1024EX network not specified.",
+  "strike_hints": [],
+  "unsupported": [],
+  "venues": [
+   "riverbit",
+   "1024ex"
+  ],
+  "window_hours": null
+ },
+ "output_tokens": 201,
+ "prompt_version": "2026-12-18.1",
+ "recorded_at": "2026-12-18T10:06:01.235371+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "marketgrid.parse_request"
+}

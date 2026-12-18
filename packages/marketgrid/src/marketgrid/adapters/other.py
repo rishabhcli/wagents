@@ -14,8 +14,9 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+from snowbank_core.config import DataMode
 from snowbank_core.errors import SourceFetchError, SourceNotConfigured
-from snowbank_core.sources import LiveFetch
+from snowbank_core.sources import LiveFetch, SourcePayload
 
 from marketgrid.adapters.common import Collector
 from marketgrid.registry import ASSETS, VenueSymbol, agent_id
@@ -37,7 +38,7 @@ def _agentverse_headers(col: Collector) -> dict[str, str] | None:
     return {"Authorization": f"Bearer {key.get_secret_value()}"} if key else None
 
 
-def agentverse_search(col: Collector, text: str, limit: int = 5) -> list[dict[str, Any]]:
+def agentverse_search(col: Collector, text: str, limit: int = 5) -> tuple[SourcePayload, list[dict[str, Any]]]:
     payload = col.post_json(
         "agentverse",
         f"search:{text.lower()}:{limit}",
@@ -46,8 +47,37 @@ def agentverse_search(col: Collector, text: str, limit: int = 5) -> list[dict[st
         headers=_agentverse_headers(col),
     )
     if not payload.ok or not isinstance(payload.data, dict):
-        return []
-    return list(payload.data.get("agents") or [])
+        return payload, []
+    return payload, [a for a in payload.data.get("agents") or [] if isinstance(a, dict)]
+
+
+def agentverse_listing(col: Collector, payload: SourcePayload, entry: dict[str, Any], requested_by: str) -> None:
+    """Marketplace listing signals from the search result: Agentverse-wide interactions, rating, status."""
+    address = str(entry.get("address"))
+    sym = VenueSymbol(Venue.AGENTVERSE, InstrumentKind.AGENT, Network.MAINNET, address, None, None, agent_id(address))
+    for key, field, units in (
+        ("total_interactions", "listing_total_interactions", "interactions"),
+        ("recent_interactions", "listing_recent_interactions", "interactions"),
+        ("rating", "listing_rating", "rating (0-5)"),
+    ):
+        col.observe(
+            payload,
+            sym,
+            field=field,
+            raw=entry.get(key),
+            units=units,
+            market_field=F.AGENT_INSIGHTS,
+            raw_field=f"agents[address={address}].{key}",
+            note="Agentverse search listing; aggregate without a source timestamp",
+            mapping_method="discovery",
+        )
+    col.extras.setdefault("agent_listing", {})[sym.instrument_id] = {
+        "name": entry.get("name"),
+        "status": entry.get("status"),
+        "unresponsive": entry.get("unresponsive"),
+        "last_updated": entry.get("last_updated"),
+        "observation_ids": [f"obs:{sym.instrument_id}:listing_total_interactions"],
+    }
 
 
 def agentverse_insights(col: Collector, address: str, requested_by: str, name: str | None = None) -> None:
@@ -141,8 +171,12 @@ def _record_spend(col: Collector, entry: dict[str, Any]) -> None:
 
 
 def _quote_candidates(col: Collector, requested_by: str) -> list[dict[str, Any]]:
-    """Free discovery of stock-quote endpoints: endpoints/search with a key, else the public catalog."""
-    if _glasser_headers(col) is not None:
+    """Free discovery of stock-quote endpoints: endpoints/search with a key, else the public catalog.
+
+    Replay modes (fixture, cached) try the recorded search first whether or not a key is configured here, so a
+    replay does not depend on local secrets."""
+    replay = col.ctx.settings.data_mode in (DataMode.FIXTURE, DataMode.CACHED)
+    if replay or _glasser_headers(col) is not None:
         p = col.post_json(
             "glasser",
             "endpoints:search:stock-quote",
@@ -212,23 +246,10 @@ def glasser_reference(col: Collector, asset: str, requested_by: str) -> None:
             resolution="discovery",
             requested_by=requested_by,
             title=f"{c.get('name')} via Glasser ({c.get('provider')})",
-            note="paid endpoint; maximum charge per run shown as run_price_usd",
+            note="paid endpoint; "
+            + (f"maximum charge {cap:g} USD per run" if cap is not None else "price per run not published")
+            + " (Glasser endpoint search/catalog)",
         )
-        src = col._memo.get(("glasser", "endpoints:search:stock-quote")) or col._memo.get(
-            ("glasser", "public:catalog:finance")
-        )
-        if src is not None:
-            col.observe(
-                src,
-                sym,
-                field="run_price_usd",
-                raw=cap,
-                units="USD per run (maximum)",
-                market_field=F.PRICE,
-                raw_field=f"data[endpoint={c.get('endpoint')}].price",
-                mapping_method="discovery",
-                note="cost of one Glasser run, not a market price",
-            )
     max_charge = float(_flag(col, "SNOWBANK_GLASSER_MAX_CHARGE_USD") or "0.05")
     budget = float(_flag(col, "SNOWBANK_GLASSER_BUDGET_USD") or "0.25")
     allow = _flag(col, "SNOWBANK_GLASSER_ALLOW_RUNS") == "1"
@@ -371,7 +392,7 @@ def glasser_reference(col: Collector, asset: str, requested_by: str) -> None:
             units="USD",
             market_field=F.PRICE,
             raw_field=f"output{path}",
-            source_ts=ts or (p.data or {}).get("completed_at"),
+            source_ts=ts,
             mapping_method="discovery",
             note=f"equity reference quote from a paid Glasser run (charge {(p.data or {}).get('charge_usd')} USD); "
             "stock-exchange price, may be outside regular trading hours",
@@ -387,7 +408,7 @@ _PRICE_KEYS = (
     "last",
     "current_price",
 )
-_TIME_KEYS = ("timestamp", "time", "last_trade_time", "updated_at", "as_of", "market_time")
+_TIME_KEYS = ("timestamp", "time", "last_trade_time", "updated_at", "as_of", "asofutc", "market_time")
 
 
 def _find_price(output: Any, path: str = "") -> tuple[float | None, str, Any]:
