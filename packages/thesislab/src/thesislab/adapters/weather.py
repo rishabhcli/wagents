@@ -122,7 +122,9 @@ def parse_cdo_daily(data: Any) -> dict[str, tuple[float | None, float | None]]:
     return {k: (v[0], v[1]) for k, v in out.items()}
 
 
-def cdo_observed(ctx: RunContext, station: str, start: str, end: str) -> tuple[dict[str, tuple[float | None, float | None]], SourcePayload]:
+def cdo_observed(
+    ctx: RunContext, station: str, start: str, end: str
+) -> tuple[dict[str, tuple[float | None, float | None]], SourcePayload]:
     token = ctx.settings.secret("NOAA_CDO_TOKEN")
 
     def live() -> LiveFetch:

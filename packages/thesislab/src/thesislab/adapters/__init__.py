@@ -5,6 +5,7 @@ from thesislab.adapters.glasser import glasser_research
 from thesislab.adapters.markets import ex1024_market, fetch_market, kalshi_market, polymarket_market
 from thesislab.adapters.official import bea_table, bls_series, eia_series, eia_storage, fred_series
 from thesislab.adapters.papers import (
+    STOPWORDS,
     arxiv_by_ids,
     arxiv_search,
     central_bank_feeds,
@@ -16,6 +17,7 @@ from thesislab.adapters.papers import (
 from thesislab.adapters.weather import cdo_observed, ncei_normals, nws_forecast
 
 __all__ = [
+    "STOPWORDS",
     "arxiv_by_ids",
     "arxiv_search",
     "bea_table",

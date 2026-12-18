@@ -30,12 +30,12 @@ def sigmoid(x: float) -> float:
 
 
 def sigmoid_arr(x: np.ndarray) -> np.ndarray:
-    return 1.0 / (1.0 + np.exp(-np.clip(x, -40, 40)))
+    return np.asarray(1.0 / (1.0 + np.exp(-np.clip(x, -40, 40))), dtype=float)
 
 
 def logit_arr(p: np.ndarray) -> np.ndarray:
     p = np.clip(p, EPS, 1 - EPS)
-    return np.log(p / (1 - p))
+    return np.asarray(np.log(p / (1 - p)), dtype=float)
 
 
 def norm_cdf(x: float) -> float:
@@ -73,13 +73,13 @@ def mean_scores(probs: Sequence[float], outcomes: Sequence[int]) -> tuple[float,
 
 def compare(value: float, comparator: str, threshold: float) -> bool:
     if comparator == ">":
-        return value > threshold
+        return bool(value > threshold)
     if comparator == ">=":
-        return value >= threshold
+        return bool(value >= threshold)
     if comparator == "<":
-        return value < threshold
+        return bool(value < threshold)
     if comparator == "<=":
-        return value <= threshold
+        return bool(value <= threshold)
     raise ValueError(f"unknown comparator {comparator}")
 
 
@@ -91,7 +91,7 @@ def effective_threshold(threshold: float, comparator: str, rounding_decimals: in
     """
     if rounding_decimals is None:
         return threshold
-    half = 0.5 * 10 ** (-rounding_decimals)
+    half = 0.5 * 10.0 ** (-rounding_decimals)
     if comparator == ">":
         return threshold + half
     if comparator == ">=":

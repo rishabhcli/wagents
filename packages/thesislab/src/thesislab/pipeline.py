@@ -121,7 +121,13 @@ class Pipeline:
         self._fetch_primary()
         self._frame()
         self._fetch_documents()
-        self._extract_evidence()
+        if self._estimator_possible():
+            self._extract_evidence()
+        else:
+            self.limitations.append(
+                "evidence extraction skipped: no observable, market or prior is available to the allowed source "
+                "families, so literature alone cannot form a probability"
+            )
         estimators, adjustments = self._compute_families()
         posterior: Posterior | None = None
         alt: Posterior | None = None
@@ -154,14 +160,14 @@ class Pipeline:
         invalidation = self._invalidation(posterior, comparison)
         triggers = self._triggers(comparison)
         status = self._status(posterior)
-        response_core = dict(
-            prob_range=prob_range,
-            comparison=comparison,
-            decision=decision,
-            scenarios=scenario_nodes,
-            ablation=ablation_rows,
-            invalidation=invalidation,
-        )
+        response_core = {
+            "prob_range": prob_range,
+            "comparison": comparison,
+            "decision": decision,
+            "scenarios": scenario_nodes,
+            "ablation": ablation_rows,
+            "invalidation": invalidation,
+        }
         narrative = self._narrative(response_core, posterior)
         if narrative.text is None and narrative.grounding == "not_applicable" and status is ResultStatus.COMPLETE:
             status = ResultStatus.PARTIAL
@@ -208,7 +214,7 @@ class Pipeline:
     # fetching
     # ------------------------------------------------------------------------------------------
     def _market_refs(self) -> list[tuple[str, str, str | None]]:
-        refs = [(m.venue, m.market_id, m.outcome) for m in self.req.sources.markets]
+        refs: list[tuple[str, str, str | None]] = [(m.venue, m.market_id, m.outcome) for m in self.req.sources.markets]
         if self.req.decision is not None:
             d = self.req.decision.market
             if (d.venue, d.market_id, d.outcome) not in refs:
@@ -246,7 +252,7 @@ class Pipeline:
             if {"physical", "official_data"} & self.allowed and req.sources.eia_storage:
                 jobs["eia"] = pool.submit(ad.eia_storage, ctx)
             if "physical" in self.allowed:
-                obs_start = (self.as_of - timedelta(days=8)).strftime("%Y-%m-%d")
+                obs_start = (self.as_of - timedelta(days=10)).strftime("%Y-%m-%d")
                 obs_end = (self.as_of - timedelta(days=1)).strftime("%Y-%m-%d")
                 for pt in req.sources.noaa_points:
                     jobs[f"noaa:{pt.name}"] = pool.submit(ad.nws_forecast, ctx, pt.name, pt.lat, pt.lon)
@@ -284,6 +290,15 @@ class Pipeline:
                 self.g.funding.append(value)
             elif key.startswith("cdo:"):
                 self.g.observed[key.split(":", 1)[1]] = value
+
+    def _estimator_possible(self) -> bool:
+        obs_ok = self.req.target.observable is not None and bool(
+            {"exchange", "official_data", "historical_analogues"} & self.allowed
+        )
+        markets_ok = "prediction_markets" in self.allowed and any(
+            m.payload.status is not DataStatus.UNAVAILABLE for m in self.g.markets
+        )
+        return obs_ok or markets_ok or self.req.prior is not None
 
     def _search_terms(self) -> list[str]:
         terms = list(self.req.sources.search_terms)
@@ -342,7 +357,7 @@ class Pipeline:
         for text in [*terms, self.req.question, self.req.target.description]:
             for w in text.lower().replace("/", " ").split():
                 w = "".join(ch for ch in w if ch.isalnum())
-                if len(w) > 3:
+                if len(w) > 3 and w not in ad.STOPWORDS and not w.isdigit():
                     words.add(w)
         return words
 
@@ -361,11 +376,8 @@ class Pipeline:
 
         ranked = sorted(docs, key=score, reverse=True)
         if require_overlap:
-            ranked = [
-                d
-                for d in ranked
-                if score(d)[0] - {"full_text": 3, "abstract": 2, "summary": 1, "metadata_only": 0}[d.text_basis] >= 4
-            ]
+            # feeds are broad: keep only items whose title+summary hit at least two distinct question keywords
+            ranked = [d for d in ranked if sum(1 for w in kw if w in f"{d.title} {d.text}".lower()) >= 2]
         return ranked[:limit]
 
     # ------------------------------------------------------------------------------------------
@@ -417,12 +429,15 @@ class Pipeline:
         frame = result.output
         self.frame = frame
         text = f"{self.req.question}\n{self.req.target.description}"
-        if self.threshold is None and frame.threshold is not None and frame.threshold_quote:
-            if quote_in_source(frame.threshold_quote, text, min_chars=3) and _number_in(
-                frame.threshold, frame.threshold_quote
-            ):
-                self.threshold = frame.threshold
-                self.filled_by_model.append("threshold")
+        if (
+            self.threshold is None
+            and frame.threshold is not None
+            and frame.threshold_quote
+            and quote_in_source(frame.threshold_quote, text, min_chars=3)
+            and _number_in(frame.threshold, frame.threshold_quote)
+        ):
+            self.threshold = frame.threshold
+            self.filled_by_model.append("threshold")
         if self.comparator is None and frame.comparator is not None and self.threshold is not None:
             self.comparator = frame.comparator
             self.filled_by_model.append("comparator")
@@ -525,7 +540,7 @@ class Pipeline:
                     )
                 )
         for eq in out.equations:
-            verified = quote_in_source(eq.passage, doc.text, min_chars=8)
+            verified = quote_in_source(eq.passage, doc.text, min_chars=8) or _loose_in_source(eq.passage, doc.text)
             self.equations.append(
                 Equation(
                     equation_id=f"Q{len(self.equations) + 1}",
@@ -916,10 +931,13 @@ class Pipeline:
             reasons.append(
                 f"market closes {snap.close_time.isoformat()} vs target resolution {t.resolution_time.isoformat()}"
             )
-        if snap.floor_strike is not None and self.threshold is not None:
-            if not math.isclose(snap.floor_strike, self.threshold, rel_tol=1e-4, abs_tol=1e-6):
-                ok = False
-                reasons.append(f"market strike {snap.floor_strike} ≠ target threshold {self.threshold}")
+        if (
+            snap.floor_strike is not None
+            and self.threshold is not None
+            and not math.isclose(snap.floor_strike, self.threshold, rel_tol=1e-4, abs_tol=1e-6)
+        ):
+            ok = False
+            reasons.append(f"market strike {snap.floor_strike} ≠ target threshold {self.threshold}")
         if snap.strike_type and self.comparator:
             wanted = {">": "greater", ">=": "greater", "<": "less", "<=": "less"}[self.comparator]
             if wanted not in snap.strike_type:
@@ -1166,11 +1184,16 @@ class Pipeline:
                 notes.append(f"{pt.name}: NCEI normals unavailable")
                 continue
             daily = fam.hdd_from_forecast(fc.periods)
+            forecast_days = set(daily)
             observed, cdo_payload = self.g.observed.get(pt.ncei_station, ({}, None))
+            # observed days already inside the latest storage report would double count with the storage term
+            cutoff = (
+                self.g.storage.week_ending.strftime("%Y-%m-%d") if self.g.storage and self.g.storage.week_ending else ""
+            )
             obs_days = {
                 day: max(0.0, 65.0 - (hi + lo) / 2)
                 for day, (hi, lo) in observed.items()
-                if hi is not None and lo is not None and day not in daily
+                if hi is not None and lo is not None and day not in daily and day > cutoff
             }
             if obs_days and cdo_payload is not None:
                 o_days = [d for d in sorted(obs_days) if d[5:] in normals.hdd_by_day]
@@ -1191,6 +1214,11 @@ class Pipeline:
                     daily = {**{d: obs_days[d] for d in o_days}, **daily}
             elif cdo_payload is not None and cdo_payload.error:
                 notes.append(f"{pt.name}: observed temperatures unavailable ({cdo_payload.error[:80]})")
+            elif cdo_payload is not None and cutoff:
+                notes.append(
+                    f"{pt.name}: no GHCND observations published after the storage week ending {cutoff} "
+                    "(GHCND lags about a week); forecast days only"
+                )
             days = [d for d in sorted(daily) if d[5:] in normals.hdd_by_day]
             if not days:
                 notes.append(f"{pt.name}: no overlapping forecast days")
@@ -1202,7 +1230,8 @@ class Pipeline:
             weight_used += pt.weight
             inputs.append(
                 ObservedInput(
-                    name=f"{pt.name} forecast HDD ({days[0]}→{days[-1]})",
+                    name=f"{pt.name} HDD {days[0]}→{days[-1]} "
+                    f"({'forecast' if set(days) <= forecast_days else 'observed + forecast'})",
                     value=round(f_sum, 1),
                     unit="°F-days",
                     provenance=fc.payload.provenance(
@@ -1727,7 +1756,7 @@ class Pipeline:
         if "physical_constraints" in used:
             model_eqs.append(
                 (
-                    "ℓ_phys = 0.25·(ΔHDD%/10) − 0.20·(storage surplus%/5), |ℓ| ≤ ln 1.8",
+                    "ℓ_phys = 0.25·(ΔHDD%/10) − 0.20·(storage surplus%/5), |ℓ| ≤ ln 1.5",
                     "weather-driven demand and storage tightness (sign flips for downside targets)",
                 )
             )
@@ -2005,7 +2034,24 @@ class Pipeline:
         facts: dict[str, Any] = {
             "question": self.req.question,
             "target": self._target_payload(),
-            "probability_range": {"lower": pr.lower, "median": pr.median, "upper": pr.upper, "level": pr.level},
+            "probability_range": {
+                "lower": pr.lower,
+                "median": pr.median,
+                "upper": pr.upper,
+                "level": pr.level,
+                "width": pr.width,
+            },
+            "horizon_hours": round(self.horizon_hours, 1),
+            "model_horizon_hours_from_last_print": round(self._market_horizon, 1),
+            "family_details": {
+                k: {
+                    dk: (round(dv, 6) if isinstance(dv, float) and dv == dv else None)
+                    for dk, dv in (r.get("details") or {}).items()
+                }
+                for k, r in sorted(self.family_rows.items())
+                if r.get("details")
+            },
+            "walk_forward": [self._wf_summary(w).model_dump(mode="json") for w in self.walk_forward.values()],
             "acceptable_width": self.req.acceptable_uncertainty,
             "families": [
                 {
@@ -2053,7 +2099,7 @@ class Pipeline:
             self.engine,
             lambda feedback: narrative_task(facts, feedback),
             _narrative_texts,
-            collect_numbers(facts) + [float(self.req.options.interval_level) * 100],
+            [*_fact_numbers(facts), float(self.req.options.interval_level) * 100],
         )
         return grounded.narrative
 
@@ -2078,6 +2124,37 @@ class Pipeline:
             model_version=MODEL_VERSION,
             evidence_sha256=evidence_hash,
         )
+
+
+def _loose_in_source(passage: str, text: str, min_chars: int = 24) -> bool:
+    """Lenient check for equation passages from PDF text, where math symbols are often mangled:
+    compare only lowercase letters and digits."""
+    needle = "".join(ch for ch in passage.lower() if ch.isalnum())
+    if len(needle) < min_chars:
+        return False
+    hay = "".join(ch for ch in text.lower() if ch.isalnum())
+    return needle in hay
+
+
+def _fact_numbers(facts: Any) -> list[float]:
+    """Numbers in the facts: numeric fields plus numbers written inside text fields (rationales, reasons)."""
+    from snowbank_core.inference import find_numbers
+
+    out = collect_numbers(facts)
+
+    def walk(obj: Any) -> None:
+        if isinstance(obj, str):
+            out.extend(v for _, v, _ in find_numbers(obj))
+            out.extend(v / 100 for _, v, suffix in find_numbers(obj) if suffix == "%")
+        elif isinstance(obj, dict):
+            for value in obj.values():
+                walk(value)
+        elif isinstance(obj, list | tuple):
+            for value in obj:
+                walk(value)
+
+    walk(facts)
+    return out
 
 
 def _narrative_texts(out: NarrativeOutput) -> list[str | None]:

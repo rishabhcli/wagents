@@ -93,8 +93,66 @@ def parse_arxiv_atom(xml_text: str, payload: SourcePayload) -> list[Document]:
     return docs
 
 
+STOPWORDS = {
+    "the",
+    "and",
+    "for",
+    "with",
+    "from",
+    "that",
+    "this",
+    "will",
+    "into",
+    "over",
+    "under",
+    "above",
+    "below",
+    "than",
+    "then",
+    "what",
+    "when",
+    "which",
+    "while",
+    "does",
+    "about",
+    "their",
+    "there",
+    "these",
+    "those",
+    "have",
+    "been",
+    "being",
+    "more",
+    "less",
+    "most",
+    "such",
+    "only",
+    "also",
+    "before",
+    "after",
+    "through",
+    "between",
+    "price",
+    "prices",
+}
+
+
+def arxiv_query(terms: list[str]) -> str:
+    """Each search phrase becomes an AND of its significant words; phrases are OR-ed together."""
+    clauses = []
+    for term in terms[:4]:
+        words = [
+            w
+            for w in "".join(ch if ch.isalnum() else " " for ch in term.lower()).split()
+            if len(w) > 2 and w not in STOPWORDS
+        ][:4]
+        if words:
+            clauses.append("(" + " AND ".join(f"all:{w}" for w in words) + ")")
+    return " OR ".join(clauses)
+
+
 def arxiv_search(ctx: RunContext, terms: list[str], max_results: int = 8) -> tuple[list[Document], SourcePayload]:
-    query = " AND ".join(f'all:"{t}"' if " " in t else f"all:{t}" for t in terms[:4]) or "all:finance"
+    query = arxiv_query(terms) or "all:finance"
     params = {"search_query": query, "start": "0", "max_results": str(max_results), "sortBy": "relevance"}
     resource = f"search:{query}:max={max_results}"
 
@@ -144,7 +202,7 @@ def extract_pdf_text(pdf_bytes: bytes, max_pages: int = 8, max_chars: int = 24_0
     for page in reader.pages[:max_pages]:
         try:
             chunks.append(page.extract_text() or "")
-        except Exception:
+        except Exception:  # noqa: S112 - a malformed page is skipped; remaining pages still yield text
             continue
         if sum(len(c) for c in chunks) > max_chars:
             break
@@ -388,10 +446,7 @@ def url_document(ctx: RunContext, url: str) -> Document | None:
     def live() -> LiveFetch:
         result = ctx.http.request("GET", url, source="url")
         ctype = result.headers.get("content-type", "")
-        if "pdf" in ctype:
-            text = extract_pdf_text(result.content)
-        else:
-            text = strip_html(result.text)
+        text = extract_pdf_text(result.content) if "pdf" in ctype else strip_html(result.text)
         title_match = re.search(r"(?is)<title[^>]*>(.*?)</title>", result.text)
         return LiveFetch(
             data={"url": url, "title": strip_html(title_match.group(1)) if title_match else url, "text": text[:24_000]},
