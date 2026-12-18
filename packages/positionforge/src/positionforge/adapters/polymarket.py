@@ -52,17 +52,23 @@ def load(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
     params = {"id": sym} if sym.isdigit() else {"slug": sym}
     market_p = _fetch(ctx, f"market:{sym}", f"{GAMMA}/markets", params)
     if not market_p.ok:
-        return AdapterResult(unavailable_snapshot(ref, InstrumentKind.BINARY, f"market unavailable: {market_p.error}", fee_default))
+        return AdapterResult(
+            unavailable_snapshot(ref, InstrumentKind.BINARY, f"market unavailable: {market_p.error}", fee_default)
+        )
     rows = market_p.data if isinstance(market_p.data, list) else []
     if not rows or not isinstance(rows[0], dict):
-        return AdapterResult(unavailable_snapshot(ref, InstrumentKind.BINARY, f"no Polymarket market for '{sym}'", fee_default))
+        return AdapterResult(
+            unavailable_snapshot(ref, InstrumentKind.BINARY, f"no Polymarket market for '{sym}'", fee_default)
+        )
     m = rows[0]
     issues: list[str] = []
     outcomes = [str(o) for o in _json_list(m.get("outcomes"))]
     tokens = [str(t) for t in _json_list(m.get("clobTokenIds"))]
     if [o.lower() for o in outcomes] != ["yes", "no"] or len(tokens) != 2:
         return AdapterResult(
-            unavailable_snapshot(ref, InstrumentKind.BINARY, f"market outcomes {outcomes} are not a Yes/No binary", fee_default)
+            unavailable_snapshot(
+                ref, InstrumentKind.BINARY, f"market outcomes {outcomes} are not a Yes/No binary", fee_default
+            )
         )
     books = []
     statuses = [market_p.status]
@@ -73,8 +79,16 @@ def load(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
             b = book_p.data
             bids = [(to_float(x.get("price")) or 0.0, to_float(x.get("size")) or 0.0) for x in b.get("bids") or []]
             asks = [(to_float(x.get("price")) or 0.0, to_float(x.get("size")) or 0.0) for x in b.get("asks") or []]
-            books.append(book_view(book_p, side_label=label, bids=bids, asks=asks,
-                                   source_timestamp=parse_timestamp(b.get("timestamp")), raw_field="bids/asks"))
+            books.append(
+                book_view(
+                    book_p,
+                    side_label=label,
+                    bids=bids,
+                    asks=asks,
+                    source_timestamp=parse_timestamp(b.get("timestamp")),
+                    raw_field="bids/asks",
+                )
+            )
         else:
             issues.append(f"{label} book unavailable: {book_p.error}")
 
@@ -123,8 +137,14 @@ def load(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
         underlying=None,
         status=status,
         tradable=ref.tradable and status == "active" and bool(books),
-        reference_price=observed(market_p, mid, "probability", raw_field="bestBid/bestAsk",
-                                 raw_value=f"{m.get('bestBid')}/{m.get('bestAsk')}", note="YES mid"),
+        reference_price=observed(
+            market_p,
+            mid,
+            "probability",
+            raw_field="bestBid/bestAsk",
+            raw_value=f"{m.get('bestBid')}/{m.get('bestAsk')}",
+            note="YES mid",
+        ),
         volume_24h=observed(market_p, to_float(m.get("volume24hr")), "USDC", raw_field="volume24hr"),
         books=books,
         tick_size=to_float(m.get("orderPriceMinTickSize")) or 0.01,
@@ -135,5 +155,9 @@ def load(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
         data_status=worst_status(statuses),
         issues=issues,
     )
-    return AdapterResult(snapshot=snap, rule_text=rule_text, structured_terms=structured,
-                         extra={"uma_status": m.get("umaResolutionStatuses"), "outcome_prices": m.get("outcomePrices")})
+    return AdapterResult(
+        snapshot=snap,
+        rule_text=rule_text,
+        structured_terms=structured,
+        extra={"uma_status": m.get("umaResolutionStatuses"), "outcome_prices": m.get("outcomePrices")},
+    )

@@ -52,7 +52,9 @@ def _get(ctx: RunContext, venue: Venue, path: str, params: dict[str, Any] | None
     return LiveFetch(data=data, endpoint=result.url, latency_ms=result.latency_ms)
 
 
-def _fetch(ctx: RunContext, venue: Venue, resource: str, path: str, params: dict[str, Any] | None = None) -> SourcePayload:
+def _fetch(
+    ctx: RunContext, venue: Venue, resource: str, path: str, params: dict[str, Any] | None = None
+) -> SourcePayload:
     return ctx.gateway.fetch(_source(venue), resource, lambda: _get(ctx, venue, path, params))
 
 
@@ -74,7 +76,9 @@ def load_perp(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
     ticker_p = _fetch(ctx, venue, f"perp:{market}:ticker", f"/api/v1/perp/markets/{market}/ticker")
     book_p = _fetch(ctx, venue, f"perp:{market}:orderbook", f"/api/v1/perp/markets/{market}/orderbook")
     if not ticker_p.ok:
-        return AdapterResult(unavailable_snapshot(ref, InstrumentKind.PERPETUAL, f"ticker unavailable: {ticker_p.error}", fee))
+        return AdapterResult(
+            unavailable_snapshot(ref, InstrumentKind.PERPETUAL, f"ticker unavailable: {ticker_p.error}", fee)
+        )
     spec = _data(spec_p) if spec_p.ok else {}
     tick = _data(ticker_p) or {}
     if not isinstance(tick, dict) or not isinstance(spec, dict):
@@ -86,8 +90,14 @@ def load_perp(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
         bids = [(to_float(x[0]) or 0.0, to_float(x[1]) or 0.0) for x in b.get("bids") or [] if len(x) >= 2]
         asks = [(to_float(x[0]) or 0.0, to_float(x[1]) or 0.0) for x in b.get("asks") or [] if len(x) >= 2]
         books.append(
-            book_view(book_p, side_label="perp", bids=bids, asks=asks,
-                      source_timestamp=parse_timestamp(b.get("timestamp")), raw_field="data.bids/asks")
+            book_view(
+                book_p,
+                side_label="perp",
+                bids=bids,
+                asks=asks,
+                source_timestamp=parse_timestamp(b.get("timestamp")),
+                raw_field="data.bids/asks",
+            )
         )
         mode = b.get("liquidityMode")
         if mode and mode != "normal":
@@ -117,7 +127,10 @@ def load_perp(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
         reference_price=observed(ticker_p, mark, "USDC", raw_field="data.markPrice", raw_value=tick.get("markPrice")),
         oracle_price=observed(ticker_p, to_float(tick.get("indexPrice")), "USDC", raw_field="data.indexPrice"),
         funding_rate=observed(
-            ticker_p, to_float(tick.get("fundingRate")), "fraction_per_interval", raw_field="data.fundingRate",
+            ticker_p,
+            to_float(tick.get("fundingRate")),
+            "fraction_per_interval",
+            raw_field="data.fundingRate",
             note=f"interval {interval_h:g}h",
         ),
         funding_interval_hours=interval_h,
@@ -151,7 +164,9 @@ def load_prediction(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
     fee = default_fee_model(venue, InstrumentKind.BINARY)
     detail_p = _fetch(ctx, venue, f"prediction:{market_id}:detail", f"/api/v1/prediction/markets/{market_id}")
     if not detail_p.ok:
-        return AdapterResult(unavailable_snapshot(ref, InstrumentKind.BINARY, f"market detail unavailable: {detail_p.error}", fee))
+        return AdapterResult(
+            unavailable_snapshot(ref, InstrumentKind.BINARY, f"market detail unavailable: {detail_p.error}", fee)
+        )
     d = _data(detail_p)
     if not isinstance(d, dict) or not d.get("marketId"):
         return AdapterResult(unavailable_snapshot(ref, InstrumentKind.BINARY, "malformed 1024EX market detail", fee))
@@ -160,8 +175,10 @@ def load_prediction(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
     if market_type != "BINARY":
         return AdapterResult(
             unavailable_snapshot(
-                ref, InstrumentKind.BINARY,
-                f"1024EX market {market_id} is {market_type or 'unknown type'}; only BINARY markets are supported", fee,
+                ref,
+                InstrumentKind.BINARY,
+                f"1024EX market {market_id} is {market_type or 'unknown type'}; only BINARY markets are supported",
+                fee,
             )
         )
     mid = str(d.get("marketId"))
@@ -170,8 +187,11 @@ def load_prediction(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
     book_payloads: dict[str, SourcePayload] = {}
     for idx, label in ((0, "yes"), (1, "no")):
         book_p = _fetch(
-            ctx, venue, f"prediction:{mid}:orderbook:{idx}",
-            f"/api/v1/prediction/markets/{mid}/orderbook", {"outcomeIndex": idx},
+            ctx,
+            venue,
+            f"prediction:{mid}:orderbook:{idx}",
+            f"/api/v1/prediction/markets/{mid}/orderbook",
+            {"outcomeIndex": idx},
         )
         statuses.append(book_p.status)
         book_payloads[label] = book_p
@@ -180,8 +200,14 @@ def load_prediction(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
             bids = [(to_float(x.get("price")) or 0.0, to_float(x.get("shares")) or 0.0) for x in b.get("bids") or []]
             asks = [(to_float(x.get("price")) or 0.0, to_float(x.get("shares")) or 0.0) for x in b.get("asks") or []]
             books.append(
-                book_view(book_p, side_label=label, bids=bids, asks=asks,
-                          source_timestamp=parse_timestamp(b.get("lastUpdated")), raw_field=f"data (outcomeIndex={idx})")
+                book_view(
+                    book_p,
+                    side_label=label,
+                    bids=bids,
+                    asks=asks,
+                    source_timestamp=parse_timestamp(b.get("lastUpdated")),
+                    raw_field=f"data (outcomeIndex={idx})",
+                )
             )
         else:
             issues.append(f"{label} order book unavailable: {book_p.error}")
@@ -221,14 +247,24 @@ def load_prediction(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
         status=status,
         tradable=ref.tradable and status == "active" and bool(books),
         reference_price=observed(
-            book_payloads["yes"], yes_mid, "probability", raw_field="orderbook(outcomeIndex=0) best bid/ask mid",
+            book_payloads["yes"],
+            yes_mid,
+            "probability",
+            raw_field="orderbook(outcomeIndex=0) best bid/ask mid",
             note="mid of best YES bid/ask",
         )
         if yes_mid is not None
         else None,
-        open_interest=observed(detail_p, (to_float(d.get("openInterestE6")) or 0) / 1e6, "USDC", raw_field="data.openInterestE6"),
-        volume_24h=observed(detail_p, (to_float(d.get("totalVolumeE6")) or 0) / 1e6, "USDC", raw_field="data.totalVolumeE6",
-                            note="total volume (24h volume not in detail payload)"),
+        open_interest=observed(
+            detail_p, (to_float(d.get("openInterestE6")) or 0) / 1e6, "USDC", raw_field="data.openInterestE6"
+        ),
+        volume_24h=observed(
+            detail_p,
+            (to_float(d.get("totalVolumeE6")) or 0) / 1e6,
+            "USDC",
+            raw_field="data.totalVolumeE6",
+            note="total volume (24h volume not in detail payload)",
+        ),
         books=books,
         tick_size=0.001,
         lot_size=1.0,

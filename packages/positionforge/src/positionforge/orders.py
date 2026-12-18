@@ -52,26 +52,52 @@ def wire_payload(order: PaperOrder, snapshot: InstrumentSnapshot, leverage: int)
     if snapshot.venue in (Venue.EX1024_TESTNET, Venue.EX1024_MAINNET):
         if snapshot.kind is InstrumentKind.PERPETUAL:
             return perp_order_body(
-                market=snapshot.symbol, side=order.action, order_type=order.order_type, price=order.limit_price,
-                size=order.size, leverage=leverage, client_order_id=order.client_order_id,
+                market=snapshot.symbol,
+                side=order.action,
+                order_type=order.order_type,
+                price=order.limit_price,
+                size=order.size,
+                leverage=leverage,
+                client_order_id=order.client_order_id,
                 time_in_force=order.time_in_force,
             )
         return prediction_order_body(
-            market_id=snapshot.symbol, outcome_index=0 if order.side is Side.YES else 1,
-            price=order.limit_price or 0.5, amount=int(order.size), client_order_id=order.client_order_id,
+            market_id=snapshot.symbol,
+            outcome_index=0 if order.side is Side.YES else 1,
+            price=order.limit_price or 0.5,
+            amount=int(order.size),
+            client_order_id=order.client_order_id,
             time_in_force=order.time_in_force,
         )
     if snapshot.venue is Venue.RIVERBIT_TESTNET:
-        return {"simulated": True, "coin": snapshot.symbol, "is_buy": order.action == "buy", "sz": order.size,
-                "limit_px": order.limit_price, "tif": "Ioc" if order.time_in_force == "IOC" else "Gtc",
-                "note": "Riverbit /exchange needs an EIP-712 wallet signature; simulated against the testnet book"}
+        return {
+            "simulated": True,
+            "coin": snapshot.symbol,
+            "is_buy": order.action == "buy",
+            "sz": order.size,
+            "limit_px": order.limit_price,
+            "tif": "Ioc" if order.time_in_force == "IOC" else "Gtc",
+            "note": "Riverbit /exchange needs an EIP-712 wallet signature; simulated against the testnet book",
+        }
     if snapshot.venue is Venue.KALSHI:
-        return {"simulated": True, "ticker": snapshot.symbol, "action": "buy", "side": order.side.value,
-                "count": int(order.size), "type": order.order_type,
-                f"{order.side.value}_price_dollars": order.limit_price,
-                "note": "Kalshi is read-only for PositionForge; simulated against the public book"}
-    return {"simulated": True, "market": snapshot.symbol, "outcome": order.side.value, "size": order.size,
-            "price": order.limit_price, "note": "read-only venue; simulated against the public book"}
+        return {
+            "simulated": True,
+            "ticker": snapshot.symbol,
+            "action": "buy",
+            "side": order.side.value,
+            "count": int(order.size),
+            "type": order.order_type,
+            f"{order.side.value}_price_dollars": order.limit_price,
+            "note": "Kalshi is read-only for PositionForge; simulated against the public book",
+        }
+    return {
+        "simulated": True,
+        "market": snapshot.symbol,
+        "outcome": order.side.value,
+        "size": order.size,
+        "price": order.limit_price,
+        "note": "read-only venue; simulated against the public book",
+    }
 
 
 def build_order(
@@ -107,8 +133,13 @@ def build_order(
     return order.model_copy(update={"wire_payload": wire_payload(order, snapshot, leverage)})
 
 
-def validate_order(order: PaperOrder, snapshot: InstrumentSnapshot, request: PositionForgeRequest,
-                   as_of: datetime, allowed_venues: set[Venue]) -> str | None:
+def validate_order(
+    order: PaperOrder,
+    snapshot: InstrumentSnapshot,
+    request: PositionForgeRequest,
+    as_of: datetime,
+    allowed_venues: set[Venue],
+) -> str | None:
     """Return a rejection reason, or None when the order may be sent."""
     if snapshot.venue not in allowed_venues:
         return f"venue {snapshot.venue.value} is not in allowed_venues"

@@ -22,7 +22,9 @@ FORBIDDEN_MODE_WORDS = ("live", "real", "mainnet", "prod", "production")
 def check_mode(mode: str) -> str:
     normalized = (mode or "").strip().lower()
     if normalized not in ALLOWED_MODES:
-        hint = " (real-money execution is not implemented)" if any(w in normalized for w in FORBIDDEN_MODE_WORDS) else ""
+        hint = (
+            " (real-money execution is not implemented)" if any(w in normalized for w in FORBIDDEN_MODE_WORDS) else ""
+        )
         raise ExecutionForbidden(
             f"execution mode '{mode}' is not allowed{hint}; PositionForge executes only 'paper' or 'testnet'"
         )

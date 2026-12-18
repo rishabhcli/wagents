@@ -20,8 +20,8 @@ from positionforge.hedges import assess
 from positionforge.ledger import Ledger, attribution, replay
 from positionforge.model_inputs import Effective, ModelBuild, build_model, effective_rules, load_all, view_age_hours
 from positionforge.optimizer import Group, Limits, evaluate_units, max_feasible_scale, optimize
-from positionforge.orders import build_order, validate_order
-from positionforge.payoff import Leg, binary_leg, perp_leg, price_condition
+from positionforge.orders import build_order, limit_price_for, validate_order
+from positionforge.payoff import UNREALISABLE_EVENT_NOTE, Leg, binary_leg, perp_leg, price_condition
 from positionforge.prompts import narrative_task
 from positionforge.risk import kelly_binary, kelly_linear, stats
 from positionforge.schemas import (
@@ -102,23 +102,29 @@ def _side_mid(snap: InstrumentSnapshot, side: Side) -> float | None:
 
 
 def _quote_age(snap: InstrumentSnapshot, as_of: datetime) -> float | None:
-    times = [b.source_timestamp or b.provenance.retrieved_at for b in snap.books]
-    times = [t for t in times if t is not None]
+    stamps = [b.source_timestamp or b.provenance.retrieved_at for b in snap.books]
+    times: list[datetime] = [t for t in stamps if t is not None]
     if not times:
         return None
     return (as_of - min(times)).total_seconds()
 
 
+def _rule_hash(text: str | None) -> str | None:
+    return sha256_hex(text) if text else None
+
+
 def _yes_indicator(scen: Any, snap: InstrumentSnapshot) -> np.ndarray | None:
     cond = price_condition(snap.terms)
     if cond is not None and cond.underlying in scen.prices and cond.when <= scen.stamps[-1]:
-        return scen.indicator(cond)
+        return np.asarray(scen.indicator(cond), dtype=float)
     draws = scen.events.get(snap.id)
     return draws.astype(float) if draws is not None else None
 
 
 class Pipeline:
-    def __init__(self, request: PositionForgeRequest, ctx: RunContext, *, transport: httpx.BaseTransport | None) -> None:
+    def __init__(
+        self, request: PositionForgeRequest, ctx: RunContext, *, transport: httpx.BaseTransport | None
+    ) -> None:
         self.req = request
         self.ctx = ctx
         self.transport = transport
@@ -150,7 +156,9 @@ class Pipeline:
         decision = "positions"
         rejection = list(plan.rejection)
         if req.horizon.decision_deadline and as_of > req.horizon.decision_deadline:
-            rejection.append(f"decision deadline {req.horizon.decision_deadline.isoformat()} has passed (as_of {as_of.isoformat()})")
+            rejection.append(
+                f"decision deadline {req.horizon.decision_deadline.isoformat()} has passed (as_of {as_of.isoformat()})"
+            )
         exec_label, exec_note = self._execution_label()
         if exec_label is None:
             rejection.append(exec_note)
@@ -159,22 +167,23 @@ class Pipeline:
         elif not plan.sizes:
             decision = "no_position"
 
-        final_eval = None
         allocation: list[AllocationLine] = []
         metrics = None
         if plan.sizes and decision != "rejected":
-            final_eval, allocation, metrics = self._finalize(plan, snaps, model, eff)
+            _, allocation, metrics = self._finalize(plan, snaps, model, eff)
             if not plan.sizes:
                 decision = "no_position"
         elif plan.sizes and decision == "rejected":
             # report the evaluated structure so the buyer sees what was refused
-            final_eval, allocation, metrics = self._finalize(plan, snaps, model, eff)
+            _, allocation, metrics = self._finalize(plan, snaps, model, eff)
 
         orders: list[PaperOrder] = []
         fills: list[FillRecord] = []
         label = exec_label or ExecutionModeLabel.PLAN_ONLY
         if decision != "no_position" and plan.sizes:
-            orders, fills = self._execute(plan, snaps, eff, label if decision == "positions" else ExecutionModeLabel.PLAN_ONLY)
+            orders, fills = self._execute(
+                plan, snaps, eff, label if decision == "positions" else ExecutionModeLabel.PLAN_ONLY
+            )
         ledger_ref, state = self._ledger(orders, fills, snaps, eff, label, decision)
         positions, results, realized = self._positions(state, snaps, label)
         attribution_lines = self._expected_attribution(plan) + realized
@@ -189,7 +198,9 @@ class Pipeline:
             status=status,
             decision=decision,  # type: ignore[arg-type]
             execution_mode=label if decision == "positions" else ExecutionModeLabel.PLAN_ONLY,
-            execution_notice=exec_note if decision == "positions" else (
+            execution_notice=exec_note
+            if decision == "positions"
+            else (
                 "NO ORDERS: the decision is no position; nothing was submitted or simulated."
                 if decision == "no_position"
                 else "NO ORDERS EXECUTED: the portfolio was rejected; any orders shown are plan-only."
@@ -230,21 +241,37 @@ class Pipeline:
                 ctx.notice("warning", "instrument_unavailable", f"{s.id}: {'; '.join(s.issues) or 'no data'}", [s.id])
                 continue
             if s.data_status in (DataStatus.FIXTURE, DataStatus.CACHED):
-                ctx.notice("info", "instrument_not_live", f"{s.id}: market data is {s.data_status.value}, not live", [s.id])
+                ctx.notice(
+                    "info", "instrument_not_live", f"{s.id}: market data is {s.data_status.value}, not live", [s.id]
+                )
             if s.venue not in eff.allowed_venues and s.kind is not InstrumentKind.REFERENCE:
-                ctx.notice("warning", "venue_not_allowed", f"{s.id}: venue {s.venue.value} is not allowed; not traded", [s.id])
+                ctx.notice(
+                    "warning", "venue_not_allowed", f"{s.id}: venue {s.venue.value} is not allowed; not traded", [s.id]
+                )
             age = _quote_age(s, self.as_of)
             if age is not None and age > max_age and s.tradable:
                 s.tradable = False
                 s.issues.append(f"order book is {age:,.0f}s old (limit {max_age:,.0f}s): not traded")
-                ctx.notice("warning", "stale_book", f"{s.id}: order book {age:,.0f}s old exceeds {max_age:,.0f}s; not traded", [s.id])
+                ctx.notice(
+                    "warning",
+                    "stale_book",
+                    f"{s.id}: order book {age:,.0f}s old exceeds {max_age:,.0f}s; not traded",
+                    [s.id],
+                )
             if s.kind is InstrumentKind.BINARY and s.terms and s.terms.ambiguities:
                 ctx.notice("info", "terms_ambiguities", f"{s.id}: " + "; ".join(s.terms.ambiguities[:4]), [s.id])
-            if s.kind is InstrumentKind.BINARY and s.terms and s.terms.settlement_time and s.terms.settlement_time <= self.as_of:
+            if (
+                s.kind is InstrumentKind.BINARY
+                and s.terms
+                and s.terms.settlement_time
+                and s.terms.settlement_time <= self.as_of
+            ):
                 s.tradable = False
                 ctx.notice("warning", "contract_expired", f"{s.id}: settlement time has passed", [s.id])
 
-    def _legs(self, snaps: dict[str, InstrumentSnapshot], model: ModelBuild, eff: Effective) -> dict[tuple[str, Side], Leg]:
+    def _legs(
+        self, snaps: dict[str, InstrumentSnapshot], model: ModelBuild, eff: Effective
+    ) -> dict[tuple[str, Side], Leg]:
         req, scen = self.req, model.scen
         refs = {r.id: r for r in req.instruments}
         out: dict[tuple[str, Side], Leg] = {}
@@ -261,12 +288,21 @@ class Pipeline:
                     if allowed and side not in allowed:
                         continue
                     leg = perp_leg(
-                        s, side, scen, ref_spot=model.ref_spot[s.underlying].value, eval_end=eff.eval_end,
-                        stop_loss_pct=eff.rules.stop_loss_pct, take_profit_pct=eff.rules.take_profit_pct,
+                        s,
+                        side,
+                        scen,
+                        ref_spot=model.ref_spot[s.underlying].value,
+                        eval_end=eff.eval_end,
+                        stop_loss_pct=eff.rules.stop_loss_pct,
+                        take_profit_pct=eff.rules.take_profit_pct,
                         funding_override=req.costs.funding_rate_per_interval.get(s.id),
-                        max_slippage_bps=req.costs.max_slippage_bps, participation=req.costs.max_book_participation,
-                        fixed_slippage_bps=req.costs.fixed_slippage_bps if req.costs.slippage_model == "fixed_bps" else None,
+                        max_slippage_bps=req.costs.max_slippage_bps,
+                        participation=req.costs.max_book_participation,
+                        fixed_slippage_bps=req.costs.fixed_slippage_bps
+                        if req.costs.slippage_model == "fixed_bps"
+                        else None,
                         gross_leverage_for_margin=float(req.execution.leverage),
+                        limit_price=self._limit(s, side),
                     )
                     if leg is not None:
                         out[(s.id, side)] = leg
@@ -276,14 +312,29 @@ class Pipeline:
                     if allowed and side not in allowed:
                         continue
                     leg = binary_leg(
-                        s, side, scen, eval_end=eff.eval_end, event_key=s.id, event_probability=prob,
-                        max_slippage_bps=req.costs.max_slippage_bps, participation=req.costs.max_book_participation,
+                        s,
+                        side,
+                        scen,
+                        eval_end=eff.eval_end,
+                        event_key=s.id,
+                        event_probability=prob,
+                        max_slippage_bps=req.costs.max_slippage_bps,
+                        participation=req.costs.max_book_participation,
+                        limit_price=self._limit(s, side),
                     )
                     if leg is not None:
                         out[(s.id, side)] = leg
         return out
 
-    def _views(self, snaps: dict[str, InstrumentSnapshot], legs: dict[tuple[str, Side], Leg], scen: Any) -> list[ResolvedView]:
+    def _limit(self, snap: InstrumentSnapshot, side: Side) -> float | None:
+        """The limit price the order for this leg will carry (None for market orders)."""
+        if self.req.execution.order_style != "limit":
+            return None
+        return limit_price_for(snap, side, self.req.execution.limit_offset_bps)
+
+    def _views(
+        self, snaps: dict[str, InstrumentSnapshot], legs: dict[tuple[str, Side], Leg], scen: Any
+    ) -> list[ResolvedView]:
         out = []
         by_id = {v.instrument_id: v for v in self.req.probability_views}
         for s in snaps.values():
@@ -298,24 +349,42 @@ class Pipeline:
             mid = (bid + ask) / 2 if bid is not None and ask is not None else None
             payout = s.terms.payout_per_contract if s.terms else 1.0
             yes_leg, no_leg = legs.get((s.id, Side.YES)), legs.get((s.id, Side.NO))
-            edge_yes = model_p * payout - yes_leg.entry_price - yes_leg.entry_fee_per_unit if (yes_leg and model_p is not None) else None
-            edge_no = (1 - model_p) * payout - no_leg.entry_price - no_leg.entry_fee_per_unit if (no_leg and model_p is not None) else None
+            edge_yes = (
+                model_p * payout - yes_leg.entry_price - yes_leg.entry_fee_per_unit
+                if (yes_leg and model_p is not None)
+                else None
+            )
+            edge_no = (
+                (1 - model_p) * payout - no_leg.entry_price - no_leg.entry_fee_per_unit
+                if (no_leg and model_p is not None)
+                else None
+            )
             age = view_age_hours(self.as_of, view.as_of) if view else None
             if age is not None and age > 24:
                 self.ctx.notice("warning", "stale_view", f"{s.id}: the buyer's view is {age:.0f} h old", [s.id])
             if age is not None and age < -0.1:
                 self.ctx.notice("warning", "view_from_future", f"{s.id}: view timestamp is after as_of", [s.id])
-            out.append(ResolvedView(
-                instrument_id=s.id, user_probability=view.probability if view else None,
-                user_source=view.source if view else None, user_as_of=view.as_of if view else None,
-                model_probability=model_p, market_yes_bid=bid, market_yes_ask=ask, market_implied_mid=mid,
-                edge_yes_after_costs=edge_yes, edge_no_after_costs=edge_no, view_age_hours=age,
-            ))
+            out.append(
+                ResolvedView(
+                    instrument_id=s.id,
+                    user_probability=view.probability if view else None,
+                    user_source=view.source if view else None,
+                    user_as_of=view.as_of if view else None,
+                    model_probability=model_p,
+                    market_yes_bid=bid,
+                    market_yes_ask=ask,
+                    market_implied_mid=mid,
+                    edge_yes_after_costs=edge_yes,
+                    edge_no_after_costs=edge_no,
+                    view_age_hours=age,
+                )
+            )
         return out
 
     # ------------------------------------------------------------------------------------------
-    def _plan(self, snaps: dict[str, InstrumentSnapshot], legs: dict[tuple[str, Side], Leg], model: ModelBuild,
-              eff: Effective) -> tuple[list[HedgeAssessment], Plan]:
+    def _plan(
+        self, snaps: dict[str, InstrumentSnapshot], legs: dict[tuple[str, Side], Leg], model: ModelBuild, eff: Effective
+    ) -> tuple[list[HedgeAssessment], Plan]:
         req, scen = self.req, model.scen
         w = scen.weights
         plan = Plan()
@@ -327,7 +396,7 @@ class Pipeline:
             cands = [leg for (i, _), leg in legs.items() if i == iid]
             return max(cands, key=lambda leg: ev(leg) / max(leg.unit_notional, 1e-12)) if cands else None
 
-        hedge_specs = [h for h in eff.rules.hedges]
+        hedge_specs = list(eff.rules.hedges)
         hedge_ids = {h.hedge for h in hedge_specs}
         hedges: list[HedgeAssessment] = []
         grouped: set[str] = set()
@@ -341,7 +410,8 @@ class Pipeline:
                     opposite = {Side.YES: Side.NO, Side.NO: Side.YES}.get(p_leg.side)
                     h_leg = legs.get((spec.hedge, opposite)) if opposite else None
                 elif cands:
-                    def corr(leg: Leg) -> float:
+
+                    def corr(leg: Leg, p_leg: Leg = p_leg) -> float:
                         a, b = p_leg.pnl, leg.pnl
                         ma, mb = np.dot(a, w), np.dot(b, w)
                         cov = np.dot((a - ma) * (b - mb), w)
@@ -361,8 +431,17 @@ class Pipeline:
             if primary_snap.underlying in model.ref_spot and primary_snap.reference_price is not None:
                 ref = model.ref_spot[primary_snap.underlying].value
                 basis_bps = (primary_snap.reference_price.value / ref - 1) * 10_000
-            a = assess(spec, primary_snap, hedge_snap, p_leg, h_leg, w, primary_exit=eff.eval_end,
-                       mirror_link=mirror, observed_basis_bps=basis_bps)
+            a = assess(
+                spec,
+                primary_snap,
+                hedge_snap,
+                p_leg,
+                h_leg,
+                w,
+                primary_exit=eff.eval_end,
+                mirror_link=mirror,
+                observed_basis_bps=basis_bps,
+            )
             if a.accepted and p_leg is not None and h_leg is not None and a.ratio:
                 cluster = primary_snap.underlying or spec.primary
                 key = f"{spec.primary}+{spec.hedge}"
@@ -379,9 +458,12 @@ class Pipeline:
                     f"required hedge {spec.primary} <- {spec.hedge} is {a.verdict.value}: " + "; ".join(a.reasons[:3])
                 )
             else:
-                self.ctx.notice("warning", "hedge_not_accepted",
-                                f"optional hedge {spec.primary} <- {spec.hedge} is {a.verdict.value}; legs evaluated independently",
-                                [spec.primary, spec.hedge])
+                self.ctx.notice(
+                    "warning",
+                    "hedge_not_accepted",
+                    f"optional hedge {spec.primary} <- {spec.hedge} is {a.verdict.value}; legs evaluated independently",
+                    [spec.primary, spec.hedge],
+                )
 
         fixed = {f.instrument_id: f for f in (req.fixed_positions or [])}
         if fixed:
@@ -398,10 +480,19 @@ class Pipeline:
                 continue
             edge = ev(leg) / max(leg.unit_notional, 1e-12)
             if edge <= min_edge:
-                plan.no_edge[s.id] = f"no positive edge after costs on any allowed side (best {leg.side.value}: {edge * 1e4:+.1f} bps of notional)"
+                why = f"no positive edge after costs on any allowed side (best {leg.side.value}: {edge * 1e4:+.1f} bps of notional)"
+                if UNREALISABLE_EVENT_NOTE in leg.notes:
+                    settle = s.terms.settlement_time.isoformat() if s.terms and s.terms.settlement_time else "unknown"
+                    why += (
+                        f"; it settles at {settle}, after the time stop {eff.eval_end.isoformat()}, so the view cannot "
+                        "pay out inside the horizon (extend horizon_end past settlement to trade it)"
+                    )
+                plan.no_edge[s.id] = why
                 continue
             if s.id in hedge_ids and s.id not in grouped:
-                self.ctx.notice("info", "hedge_leg_standalone", f"{s.id} traded on its own edge, not as a hedge", [s.id])
+                self.ctx.notice(
+                    "info", "hedge_leg_standalone", f"{s.id} traded on its own edge, not as a hedge", [s.id]
+                )
             groups.append(Group(key=s.id, legs=[(leg, 1.0)], cluster=s.underlying or s.id))
         plan.groups = groups
         self._caps(plan, model, eff)
@@ -413,8 +504,9 @@ class Pipeline:
         self._round(plan, sol.units, snaps)
         return hedges, plan
 
-    def _choose_ratio(self, a: HedgeAssessment, key: str, p_leg: Leg, h_leg: Leg, cluster: str,
-                      model: ModelBuild, eff: Effective) -> HedgeAssessment:
+    def _choose_ratio(
+        self, a: HedgeAssessment, key: str, p_leg: Leg, h_leg: Leg, cluster: str, model: ModelBuild, eff: Effective
+    ) -> HedgeAssessment:
         """Utility-optimal coverage among {100%, 75%, 50%} of the minimum-variance ratio h*."""
         h_star = float(a.ratio or 0.0)
         w = model.scen.weights
@@ -436,14 +528,17 @@ class Pipeline:
             from positionforge.risk import wquantile
 
             hedged_p05 = wquantile(p_leg.pnl + chosen * h_leg.pnl, w, 0.05)
-        return a.model_copy(update={
-            "ratio": chosen,
-            "ratio_method": (
-                f"{frac:.0%} of the minimum-variance ratio h*={h_star:,.4g} (coverage options by certainty equivalent: "
-                + "; ".join(tried) + "; at least 50% coverage is kept because the hedge is part of the thesis)"
-            ),
-            "hedged_pnl_p05": hedged_p05,
-        })
+        return a.model_copy(
+            update={
+                "ratio": chosen,
+                "ratio_method": (
+                    f"{frac:.0%} of the minimum-variance ratio h*={h_star:,.4g} (coverage options by certainty equivalent: "
+                    + "; ".join(tried)
+                    + "; at least 50% coverage is kept because the hedge is part of the thesis)"
+                ),
+                "hedged_pnl_p05": hedged_p05,
+            }
+        )
 
     def _mirror_slug(self, snap: InstrumentSnapshot) -> str | None:
         """1024EX markets can mirror a Polymarket market; the link is a structured venue field."""
@@ -468,7 +563,9 @@ class Pipeline:
         w = model.scen.weights
         for g in plan.groups:
             caps: dict[str, float] = {}
-            caps["position_size"] = min(lim.max_position_pct * cap_amt / max(leg.unit_notional * m, 1e-12) for leg, m in g.legs)
+            caps["position_size"] = min(
+                lim.max_position_pct * cap_amt / max(leg.unit_notional * m, 1e-12) for leg, m in g.legs
+            )
             pnl = g.pnl()
             worst = max(-float(pnl[w > 1e-12].min()), 1e-9)
             if len(g.legs) == 1:
@@ -515,24 +612,36 @@ class Pipeline:
                     ok = size * leg.entry_price >= snap.min_notional
                 if not ok:
                     sized = []
-                    self.ctx.notice("info", "below_venue_minimum",
-                                    f"{g.key}: {leg.instrument_id} size {u * mult:.6g} is below the venue minimum after rounding; group not traded",
-                                    [leg.instrument_id])
+                    self.ctx.notice(
+                        "info",
+                        "below_venue_minimum",
+                        f"{g.key}: {leg.instrument_id} size {u * mult:.6g} is below the venue minimum after rounding; group not traded",
+                        [leg.instrument_id],
+                    )
                     break
                 sized.append((leg, size))
             for leg, size in sized:
                 plan.sizes[leg.instrument_id] = (leg.side, size)
                 plan.legs[leg.instrument_id] = leg
 
-    def _fixed_plan(self, plan: Plan, fixed: dict[str, Any], legs: dict[tuple[str, Side], Leg],
-                    snaps: dict[str, InstrumentSnapshot], model: ModelBuild, eff: Effective,
-                    hedges: list[HedgeAssessment]) -> Plan:
+    def _fixed_plan(
+        self,
+        plan: Plan,
+        fixed: dict[str, Any],
+        legs: dict[tuple[str, Side], Leg],
+        snaps: dict[str, InstrumentSnapshot],
+        model: ModelBuild,
+        eff: Effective,
+        hedges: list[HedgeAssessment],
+    ) -> Plan:
         groups = []
         units: dict[str, float] = {}
         for iid, fp in fixed.items():
             leg = legs.get((iid, fp.side))
             if leg is None:
-                plan.rejection.append(f"fixed position {iid} {fp.side.value}: no tradable leg (data, venue or side unavailable)")
+                plan.rejection.append(
+                    f"fixed position {iid} {fp.side.value}: no tradable leg (data, venue or side unavailable)"
+                )
                 continue
             groups.append(Group(key=iid, legs=[(leg, 1.0)], cluster=snaps[iid].underlying or iid))
             units[iid] = fp.size
@@ -550,7 +659,9 @@ class Pipeline:
                 )
             liq = leg.liquidity_cap_units
             if u > liq + 1e-9:
-                plan.rejection.append(f"{g.key}: size {u:g} exceeds visible liquidity within the slippage band ({liq:g})")
+                plan.rejection.append(
+                    f"{g.key}: size {u:g} exceeds visible liquidity within the slippage band ({liq:g})"
+                )
         if ev.violations:
             alpha = max_feasible_scale(groups, units, model.scen.weights, limits)
             plan.rejection.extend(f"fixed positions breach a limit: {v}" for v in ev.violations)
@@ -559,8 +670,9 @@ class Pipeline:
         return plan
 
     # ------------------------------------------------------------------------------------------
-    def _finalize(self, plan: Plan, snaps: dict[str, InstrumentSnapshot], model: ModelBuild,
-                  eff: Effective) -> tuple[Any, list[AllocationLine], PortfolioMetrics]:
+    def _finalize(
+        self, plan: Plan, snaps: dict[str, InstrumentSnapshot], model: ModelBuild, eff: Effective
+    ) -> tuple[Any, list[AllocationLine], PortfolioMetrics]:
         req, scen = self.req, model.scen
         w = scen.weights
         limits = self._limits(eff)
@@ -568,7 +680,9 @@ class Pipeline:
             exact: dict[str, Leg] = {}
             for iid, (side, size) in plan.sizes.items():
                 exact[iid] = self._rebuild(snaps[iid], side, size, model, eff) or plan.legs[iid]
-            groups = [Group(key=iid, legs=[(leg, 1.0)], cluster=snaps[iid].underlying or iid) for iid, leg in exact.items()]
+            groups = [
+                Group(key=iid, legs=[(leg, 1.0)], cluster=snaps[iid].underlying or iid) for iid, leg in exact.items()
+            ]
             units = {iid: plan.sizes[iid][1] for iid in exact}
             ev = evaluate_units(groups, units, w, limits)
             if not ev.violations or req.fixed_positions:
@@ -583,8 +697,11 @@ class Pipeline:
         if not plan.sizes:
             return None, [], None  # type: ignore[return-value]
         if not req.fixed_positions and ev.ce <= 0:
-            self.ctx.notice("info", "no_positive_certainty_equivalent",
-                            f"certainty equivalent {ev.ce:,.2f} is not positive after costs: no position taken")
+            self.ctx.notice(
+                "info",
+                "no_positive_certainty_equivalent",
+                f"certainty equivalent {ev.ce:,.2f} is not positive after costs: no position taken",
+            )
             plan.sizes.clear()
             return None, [], None  # type: ignore[return-value]
         allocation = []
@@ -593,28 +710,50 @@ class Pipeline:
             leg = exact[iid]
             snap = snaps[iid]
             pnl = leg.pnl * size
-            group_key = next((g.key for g in plan.groups if any(lg.instrument_id == iid for lg, _ in g.legs)), iid)
+            group = next((g for g in plan.groups if any(lg.instrument_id == iid for lg, _ in g.legs)), None)
+            group_key = group.key if group else iid
+            mult = next((m for lg, m in group.legs if lg.instrument_id == iid), 1.0) if group else 1.0
+            group_units = size / mult if mult > 0 else size
             f_star, f_cap = plan.kelly.get(group_key, (None, None))
-            binding = [name for name, cap in plan.caps.get(group_key, {}).items()
-                       if cap > 0 and abs(cap - (size if group_key == iid else size)) / max(cap, 1e-12) < 0.02]
+            binding = [
+                name
+                for name, cap in plan.caps.get(group_key, {}).items()
+                if cap > 0 and abs(cap - group_units) / max(cap, 1e-12) < 0.02
+            ]
             codes = []
             if "+" in group_key:
                 codes.append(f"hedge group {group_key}")
             if leg.holds_to_settlement:
                 codes.append("held to settlement")
             codes.extend(f"exit:{k}={v:.0%}" for k, v in leg.exit_reason_counts.items() if v > 0)
-            allocation.append(AllocationLine(
-                instrument_id=iid, venue=snap.venue, kind=snap.kind, side=side, size=size,
-                entry_price_estimate=leg.entry_price, notional=size * leg.unit_notional,
-                weight_of_capital=size * leg.unit_notional / cap_amt, margin_required=size * leg.margin_per_unit,
-                expected_pnl=float(np.dot(pnl, w)), worst_case_pnl=float(pnl[w > 1e-12].min()),
-                max_loss_bound=size * leg.max_loss_per_unit, kelly_full_fraction=f_star, kelly_cap_fraction=f_cap,
-                caps=plan.caps.get(group_key, {}), binding_constraints=binding + (plan.binding if plan.scale < 0.999 else []),
-                fees_estimate=size * (leg.entry_fee_per_unit + (leg.exit_cost_per_unit if leg.kind is InstrumentKind.PERPETUAL else 0.0)),
-                funding_estimate=size * leg.funding_per_unit_expected,
-                slippage_estimate=size * (leg.spread_per_unit + leg.slippage_per_unit),
-                rationale_codes=codes + leg.notes[:2],
-            ))
+            allocation.append(
+                AllocationLine(
+                    instrument_id=iid,
+                    venue=snap.venue,
+                    kind=snap.kind,
+                    side=side,
+                    size=size,
+                    entry_price_estimate=leg.entry_price,
+                    notional=size * leg.unit_notional,
+                    weight_of_capital=size * leg.unit_notional / cap_amt,
+                    margin_required=size * leg.margin_per_unit,
+                    expected_pnl=float(np.dot(pnl, w)),
+                    worst_case_pnl=float(pnl[w > 1e-12].min()),
+                    max_loss_bound=size * leg.max_loss_per_unit,
+                    kelly_full_fraction=f_star,
+                    kelly_cap_fraction=f_cap,
+                    caps=plan.caps.get(group_key, {}),
+                    binding_constraints=binding + (plan.binding if plan.scale < 0.999 else []),
+                    fees_estimate=size
+                    * (
+                        leg.entry_fee_per_unit
+                        + (leg.exit_cost_per_unit if leg.kind is InstrumentKind.PERPETUAL else 0.0)
+                    ),
+                    funding_estimate=size * leg.funding_per_unit_expected,
+                    slippage_estimate=size * (leg.spread_per_unit + leg.slippage_per_unit),
+                    rationale_codes=codes + leg.notes[:2],
+                )
+            )
         total_pnl = ev.pnl
         net: dict[str, float] = {}
         for iid, (side, size) in plan.sizes.items():
@@ -631,7 +770,9 @@ class Pipeline:
         dd = ev.drawdown_p95
         from positionforge.risk import path_max_drawdown
 
-        paths = sum(exact[iid].path * size for iid, (_, size) in plan.sizes.items())
+        paths = np.zeros_like(next(iter(exact.values())).path)
+        for iid, (_, size) in plan.sizes.items():
+            paths = paths + exact[iid].path * size
         exp_dd = float(np.dot(path_max_drawdown(paths), w)) if plan.sizes else 0.0
         costs_total = sum(a.fees_estimate + a.slippage_estimate + max(a.funding_estimate, 0.0) for a in allocation)
         metrics = PortfolioMetrics(
@@ -654,27 +795,49 @@ class Pipeline:
         )
         return ev, allocation, metrics
 
-    def _rebuild(self, snap: InstrumentSnapshot, side: Side, size: float, model: ModelBuild, eff: Effective) -> Leg | None:
+    def _rebuild(
+        self, snap: InstrumentSnapshot, side: Side, size: float, model: ModelBuild, eff: Effective
+    ) -> Leg | None:
         req, scen = self.req, model.scen
         if snap.kind is InstrumentKind.PERPETUAL:
             return perp_leg(
-                snap, side, scen, ref_spot=model.ref_spot[snap.underlying].value, eval_end=eff.eval_end,  # type: ignore[index]
-                stop_loss_pct=eff.rules.stop_loss_pct, take_profit_pct=eff.rules.take_profit_pct,
+                snap,
+                side,
+                scen,
+                ref_spot=model.ref_spot[snap.underlying or ""].value,
+                eval_end=eff.eval_end,
+                stop_loss_pct=eff.rules.stop_loss_pct,
+                take_profit_pct=eff.rules.take_profit_pct,
                 funding_override=req.costs.funding_rate_per_interval.get(snap.id),
-                max_slippage_bps=req.costs.max_slippage_bps, participation=req.costs.max_book_participation,
+                max_slippage_bps=req.costs.max_slippage_bps,
+                participation=req.costs.max_book_participation,
                 fixed_slippage_bps=req.costs.fixed_slippage_bps if req.costs.slippage_model == "fixed_bps" else None,
-                gross_leverage_for_margin=float(req.execution.leverage), walk_size=size,
+                gross_leverage_for_margin=float(req.execution.leverage),
+                walk_size=size,
+                limit_price=self._limit(snap, side),
             )
         prob = model.event_prob.get(snap.id, (0.5, ""))[0]
-        return binary_leg(snap, side, scen, eval_end=eff.eval_end, event_key=snap.id, event_probability=prob,
-                          max_slippage_bps=req.costs.max_slippage_bps, participation=req.costs.max_book_participation,
-                          walk_size=size)
+        return binary_leg(
+            snap,
+            side,
+            scen,
+            eval_end=eff.eval_end,
+            event_key=snap.id,
+            event_probability=prob,
+            max_slippage_bps=req.costs.max_slippage_bps,
+            participation=req.costs.max_book_participation,
+            walk_size=size,
+            limit_price=self._limit(snap, side),
+        )
 
     # ------------------------------------------------------------------------------------------
     def _execution_label(self) -> tuple[ExecutionModeLabel | None, str]:
         ex = self.req.execution
         if not ex.submit:
-            return ExecutionModeLabel.PLAN_ONLY, "PLAN ONLY: orders were built and validated but not submitted (execution.submit=false)."
+            return (
+                ExecutionModeLabel.PLAN_ONLY,
+                "PLAN ONLY: orders were built and validated but not submitted (execution.submit=false).",
+            )
         if self.mode == "paper":
             return ExecutionModeLabel.PAPER, (
                 "PAPER: every order is simulated against the observed order book. No order reaches any venue; no funds move."
@@ -685,8 +848,11 @@ class Pipeline:
                 "is simulated on paper (labelled per order). No mainnet order route exists."
             )
         if ex.allow_paper_fallback:
-            self.ctx.notice("warning", "testnet_credentials_missing",
-                            "EX1024_TESTNET_API_KEY/SECRET are not configured; executed on paper as allow_paper_fallback permits")
+            self.ctx.notice(
+                "warning",
+                "testnet_credentials_missing",
+                "EX1024_TESTNET_API_KEY/SECRET are not configured; executed on paper as allow_paper_fallback permits",
+            )
             return ExecutionModeLabel.PAPER, (
                 "PAPER (testnet requested): 1024EX testnet credentials are not configured, so orders were simulated on paper "
                 "because allow_paper_fallback=true."
@@ -696,8 +862,9 @@ class Pipeline:
             "~/.snowbank/secrets.env). Nothing was sent. Re-run with execution.mode='paper' or allow_paper_fallback=true."
         )
 
-    def _execute(self, plan: Plan, snaps: dict[str, InstrumentSnapshot], eff: Effective,
-                 label: ExecutionModeLabel) -> tuple[list[PaperOrder], list[FillRecord]]:
+    def _execute(
+        self, plan: Plan, snaps: dict[str, InstrumentSnapshot], eff: Effective, label: ExecutionModeLabel
+    ) -> tuple[list[PaperOrder], list[FillRecord]]:
         orders: list[PaperOrder] = []
         fills: list[FillRecord] = []
         client: Ex1024TestnetClient | None = None
@@ -711,11 +878,19 @@ class Pipeline:
             for i, (iid, (side, size)) in enumerate(sorted(plan.sizes.items()), start=1):
                 snap = snaps[iid]
                 venue_mode = label
-                if label is ExecutionModeLabel.TESTNET and not (snap.venue.value == "1024ex_testnet"):
+                if label is ExecutionModeLabel.TESTNET and snap.venue.value != "1024ex_testnet":
                     venue_mode = ExecutionModeLabel.PAPER
-                order = build_order(portfolio_id=self.portfolio_id, index=i, snapshot=snap, side=side, size=size,
-                                    request=self.req, mode=venue_mode, created_at=self.as_of,
-                                    leverage=self.req.execution.leverage)
+                order = build_order(
+                    portfolio_id=self.portfolio_id,
+                    index=i,
+                    snapshot=snap,
+                    side=side,
+                    size=size,
+                    request=self.req,
+                    mode=venue_mode,
+                    created_at=self.as_of,
+                    leverage=self.req.execution.leverage,
+                )
                 reason = validate_order(order, snap, self.req, self.as_of, eff.allowed_venues)
                 if reason:
                     orders.append(order.model_copy(update={"status": "rejected", "reject_reason": reason}))
@@ -733,88 +908,163 @@ class Pipeline:
                 path = "/api/v1/perp/orders" if snap.kind is InstrumentKind.PERPETUAL else "/api/v1/prediction/orders"
                 result = client.submit(path, order.wire_payload or {})
                 if not result.ok:
-                    orders.append(order.model_copy(update={"status": "rejected", "reject_reason": f"testnet: {result.error}"}))
+                    orders.append(
+                        order.model_copy(update={"status": "rejected", "reject_reason": f"testnet: {result.error}"})
+                    )
                     continue
-                status = "filled" if result.filled and result.filled >= order.size - 1e-9 else (
-                    "partially_filled" if result.filled else "submitted")
+                status = (
+                    "filled"
+                    if result.filled and result.filled >= order.size - 1e-9
+                    else ("partially_filled" if result.filled else "submitted")
+                )
                 orders.append(order.model_copy(update={"status": status, "venue_order_id": result.venue_order_id}))
                 if result.filled:
                     price = order.limit_price or 0.0
-                    fills.append(FillRecord(
-                        fill_id=f"{order.client_order_id}-t1", client_order_id=order.client_order_id, instrument_id=iid,
-                        venue=snap.venue, side=side, price=price, size=result.filled, notional=price * result.filled,
-                        fee=0.0, slippage_cost=0.0, liquidity="taker", execution_mode=ExecutionModeLabel.TESTNET,
-                        filled_at=self.as_of, book_status=DataStatus.LIVE, book_retrieved_at=self.as_of,
-                    ))
+                    fills.append(
+                        FillRecord(
+                            fill_id=f"{order.client_order_id}-t1",
+                            client_order_id=order.client_order_id,
+                            instrument_id=iid,
+                            venue=snap.venue,
+                            side=side,
+                            price=price,
+                            size=result.filled,
+                            notional=price * result.filled,
+                            fee=0.0,
+                            slippage_cost=0.0,
+                            liquidity="taker",
+                            execution_mode=ExecutionModeLabel.TESTNET,
+                            filled_at=self.as_of,
+                            book_status=DataStatus.LIVE,
+                            book_retrieved_at=self.as_of,
+                        )
+                    )
         finally:
             if client is not None:
                 client.close()
         return orders, fills
 
-    def _ledger(self, orders: list[PaperOrder], fills: list[FillRecord], snaps: dict[str, InstrumentSnapshot],
-                eff: Effective, label: ExecutionModeLabel, decision: str) -> tuple[LedgerRef | None, Any]:
+    def _ledger(
+        self,
+        orders: list[PaperOrder],
+        fills: list[FillRecord],
+        snaps: dict[str, InstrumentSnapshot],
+        eff: Effective,
+        label: ExecutionModeLabel,
+        decision: str,
+    ) -> tuple[LedgerRef | None, Any]:
         if decision != "positions" or not orders:
             return None, None
         root = self.ctx.settings.home / "positionforge" / "ledgers"
         ledger = Ledger(root, self.portfolio_id)
         instruments = []
         for s in snaps.values():
-            instruments.append({
-                "id": s.id, "venue": s.venue.value, "symbol": s.symbol, "kind": s.kind.value,
-                "payout": s.terms.payout_per_contract if s.terms else 1.0,
-                "settlement_time": s.terms.settlement_time.isoformat() if s.terms and s.terms.settlement_time else None,
-                "funding_interval_hours": s.funding_interval_hours,
-                "fee_model": s.fee_model.model_dump(mode="json"),
-                "terms_sha256": content_hash(s.terms.model_dump(mode="json", exclude={"quotes", "inference_source"})) if s.terms else None,
-                "rule_text_sha256": sha256_hex(self.data[s.id].rule_text) if self.data[s.id].rule_text else None,
-            })
-        ledger.append("portfolio_created", {
-            "portfolio_id": self.portfolio_id, "portfolio_name": self.req.portfolio_name, "capital": self.req.capital,
-            "currency": self.req.currency, "execution_mode": label.value, "as_of": self.as_of.isoformat(),
-            "request_sha256": self.req_hash, "request_id": self.ctx.request_id,
-            "instrument_refs": [r.model_dump(mode="json") for r in self.req.instruments],
-            "instruments": instruments,
-            "rules": {"stop_loss_pct": eff.rules.stop_loss_pct, "take_profit_pct": eff.rules.take_profit_pct,
-                      "time_stop": eff.time_stop.isoformat(), "rebalance_price_move_pct": eff.rules.rebalance_price_move_pct},
-            "limits": eff.limits.model_dump(mode="json"),
-        }, self.as_of)
+            instruments.append(
+                {
+                    "id": s.id,
+                    "venue": s.venue.value,
+                    "symbol": s.symbol,
+                    "kind": s.kind.value,
+                    "payout": s.terms.payout_per_contract if s.terms else 1.0,
+                    "settlement_time": s.terms.settlement_time.isoformat()
+                    if s.terms and s.terms.settlement_time
+                    else None,
+                    "funding_interval_hours": s.funding_interval_hours,
+                    "fee_model": s.fee_model.model_dump(mode="json"),
+                    "terms_sha256": content_hash(
+                        s.terms.model_dump(mode="json", exclude={"quotes", "inference_source"})
+                    )
+                    if s.terms
+                    else None,
+                    "rule_text_sha256": _rule_hash(self.data[s.id].rule_text),
+                }
+            )
+        ledger.append(
+            "portfolio_created",
+            {
+                "portfolio_id": self.portfolio_id,
+                "portfolio_name": self.req.portfolio_name,
+                "capital": self.req.capital,
+                "currency": self.req.currency,
+                "execution_mode": label.value,
+                "as_of": self.as_of.isoformat(),
+                "request_sha256": self.req_hash,
+                "request_id": self.ctx.request_id,
+                "instrument_refs": [r.model_dump(mode="json") for r in self.req.instruments],
+                "instruments": instruments,
+                "rules": {
+                    "stop_loss_pct": eff.rules.stop_loss_pct,
+                    "take_profit_pct": eff.rules.take_profit_pct,
+                    "time_stop": eff.time_stop.isoformat(),
+                    "rebalance_price_move_pct": eff.rules.rebalance_price_move_pct,
+                },
+                "limits": eff.limits.model_dump(mode="json"),
+            },
+            self.as_of,
+        )
         fills_by_order = {f.client_order_id: f for f in fills}
         for order in orders:
             ledger.append("order_placed", order.model_dump(mode="json"), self.as_of)
             fill = fills_by_order.get(order.client_order_id)
             if fill is not None:
                 mid = _side_mid(snaps[fill.instrument_id], fill.side)
-                ledger.append("fill", {**fill.model_dump(mode="json"), "mid_at_fill": mid, "closing": False}, self.as_of)
+                ledger.append(
+                    "fill", {**fill.model_dump(mode="json"), "mid_at_fill": mid, "closing": False}, self.as_of
+                )
         for iid, s in snaps.items():
             if s.kind is InstrumentKind.BINARY and any(f.instrument_id == iid for f in fills):
-                ledger.append("settlement", {
-                    "instrument_id": iid, "status": "pending",
-                    "settlement_time": s.terms.settlement_time.isoformat() if s.terms and s.terms.settlement_time else None,
-                }, self.as_of)
+                ledger.append(
+                    "settlement",
+                    {
+                        "instrument_id": iid,
+                        "status": "pending",
+                        "settlement_time": s.terms.settlement_time.isoformat()
+                        if s.terms and s.terms.settlement_time
+                        else None,
+                    },
+                    self.as_of,
+                )
         values = {}
         for f in fills:
             values[f.instrument_id] = _side_mid(snaps[f.instrument_id], f.side)
         if values:
-            ledger.append("mark", {"as_of": self.as_of.isoformat(), "values": values, "source": "decision-time books"}, self.as_of)
+            ledger.append(
+                "mark", {"as_of": self.as_of.isoformat(), "values": values, "source": "decision-time books"}, self.as_of
+            )
         state = replay(ledger.events())
         seq, head = ledger.head()
-        return LedgerRef(portfolio_id=self.portfolio_id, path=str(ledger.path), events_written=seq, head_hash=head), state
+        return LedgerRef(
+            portfolio_id=self.portfolio_id, path=str(ledger.path), events_written=seq, head_hash=head
+        ), state
 
-    def _positions(self, state: Any, snaps: dict[str, InstrumentSnapshot],
-                   label: ExecutionModeLabel) -> tuple[list[PositionState], PnLSummary | None, list[AttributionLine]]:
+    def _positions(
+        self, state: Any, snaps: dict[str, InstrumentSnapshot], label: ExecutionModeLabel
+    ) -> tuple[list[PositionState], PnLSummary | None, list[AttributionLine]]:
         if state is None:
             return [], None, []
         positions = [
             PositionState(
-                instrument_id=iid, side=Side(p.side), size=p.qty, avg_entry_price=p.avg_entry, mark_price=p.mark,
-                unrealized_pnl=p.unrealized, realized_pnl=p.total - p.unrealized, fees_paid=p.fees,
-                funding_paid=p.funding, execution_mode=ExecutionModeLabel(p.execution_mode),
+                instrument_id=iid,
+                side=Side(p.side),
+                size=p.qty,
+                avg_entry_price=p.avg_entry,
+                mark_price=p.mark,
+                unrealized_pnl=p.unrealized,
+                realized_pnl=p.total - p.unrealized,
+                fees_paid=p.fees,
+                funding_paid=p.funding,
+                execution_mode=ExecutionModeLabel(p.execution_mode),
             )
             for iid, p in sorted(state.positions.items())
         ]
         results = PnLSummary(
-            as_of=self.as_of, realized_pnl=state.realized, unrealized_pnl=state.unrealized, fees_paid=state.fees,
-            funding_paid=state.funding, cash=state.cash, equity=state.equity,
+            as_of=self.as_of,
+            realized_pnl=state.realized,
+            unrealized_pnl=state.unrealized,
+            fees_paid=state.fees,
+            funding_paid=state.funding,
+            cash=state.cash,
+            equity=state.equity,
             note="replayed from the event ledger at decision time: spread, slippage and entry fees are realised immediately",
         )
         rows = [AttributionLine(basis="realized_to_date", **r) for r in attribution(state)]  # type: ignore[arg-type]
@@ -826,121 +1076,246 @@ class Pipeline:
             leg = plan.legs[iid]
             weights = self._weights
             total = float(np.dot(leg.pnl, weights)) * size
-            fees = size * (leg.entry_fee_per_unit + (leg.exit_cost_per_unit if leg.kind is InstrumentKind.PERPETUAL else 0.0))
+            fees = size * (
+                leg.entry_fee_per_unit + (leg.exit_cost_per_unit if leg.kind is InstrumentKind.PERPETUAL else 0.0)
+            )
             slip = size * (leg.spread_per_unit + leg.slippage_per_unit)
             funding = size * leg.funding_per_unit_expected
             gross = total + fees + slip + funding
-            out.append(AttributionLine(
-                instrument_id=iid,
-                price_pnl=0.0 if leg.holds_to_settlement else gross,
-                funding_pnl=-funding, fees=fees, slippage=slip,
-                settlement_pnl=gross if leg.holds_to_settlement else 0.0,
-                total=total, basis="expected_at_horizon",
-            ))
+            out.append(
+                AttributionLine(
+                    instrument_id=iid,
+                    price_pnl=0.0 if leg.holds_to_settlement else gross,
+                    funding_pnl=-funding,
+                    fees=fees,
+                    slippage=slip,
+                    settlement_pnl=gross if leg.holds_to_settlement else 0.0,
+                    total=total,
+                    basis="expected_at_horizon",
+                )
+            )
         return out
 
-    def _settlements(self, plan: Plan, snaps: dict[str, InstrumentSnapshot], label: ExecutionModeLabel) -> list[SettlementRecord]:
+    def _settlements(
+        self, plan: Plan, snaps: dict[str, InstrumentSnapshot], label: ExecutionModeLabel
+    ) -> list[SettlementRecord]:
         out = []
         for iid, (_, size) in sorted(plan.sizes.items()):
             snap = snaps[iid]
             if snap.kind is not InstrumentKind.BINARY:
                 continue
             terms = snap.terms
-            out.append(SettlementRecord(
-                instrument_id=iid, status="pending", settlement_time=terms.settlement_time if terms else None,
-                outcome=None, payout_per_contract=terms.payout_per_contract if terms else 1.0, contracts=size,
-                amount=None, source=(terms.reference_index or terms.settlement_source or "unknown") if terms else "unknown",
-                execution_mode=label,
-            ))
+            out.append(
+                SettlementRecord(
+                    instrument_id=iid,
+                    status="pending",
+                    settlement_time=terms.settlement_time if terms else None,
+                    outcome=None,
+                    payout_per_contract=terms.payout_per_contract if terms else 1.0,
+                    contracts=size,
+                    amount=None,
+                    source=(terms.reference_index or terms.settlement_source or "unknown") if terms else "unknown",
+                    execution_mode=label,
+                )
+            )
         return out
 
-    def _triggers(self, plan: Plan, snaps: dict[str, InstrumentSnapshot], eff: Effective,
-                  hedges: list[HedgeAssessment]) -> list[Trigger]:
+    def _triggers(
+        self, plan: Plan, snaps: dict[str, InstrumentSnapshot], eff: Effective, hedges: list[HedgeAssessment]
+    ) -> list[Trigger]:
         out: list[Trigger] = []
         rules = eff.rules
         for iid, (side, size) in sorted(plan.sizes.items()):
             leg = plan.legs[iid]
             snap = snaps[iid]
             limit_txt = f"{leg.entry_price:.6g}"
-            out.append(Trigger(id=f"entry-{iid}", kind="entry", instrument_id=iid,
-                               condition=f"fill {side.value} {size:g} at or better than {limit_txt} (IOC remainder cancelled)",
-                               level=leg.entry_price, action="enter position"))
+            out.append(
+                Trigger(
+                    id=f"entry-{iid}",
+                    kind="entry",
+                    instrument_id=iid,
+                    condition=f"fill {side.value} {size:g} at or better than {limit_txt} (IOC remainder cancelled)",
+                    level=leg.entry_price,
+                    action="enter position",
+                )
+            )
             if leg.kind is InstrumentKind.PERPETUAL:
                 d = 1.0 if side is Side.LONG else -1.0
                 if rules.stop_loss_pct:
                     lvl = leg.entry_price * (1 - d * rules.stop_loss_pct)
                     op = "<=" if d > 0 else ">="
-                    out.append(Trigger(id=f"stop-{iid}", kind="stop_loss", instrument_id=iid,
-                                       condition=f"{snap.symbol} mark {op} {lvl:.6g}", level=lvl,
-                                       action=f"close {iid} at market (reduce-only)"))
+                    out.append(
+                        Trigger(
+                            id=f"stop-{iid}",
+                            kind="stop_loss",
+                            instrument_id=iid,
+                            condition=f"{snap.symbol} mark {op} {lvl:.6g}",
+                            level=lvl,
+                            action=f"close {iid} at market (reduce-only)",
+                        )
+                    )
                 if rules.take_profit_pct:
                     lvl = leg.entry_price * (1 + d * rules.take_profit_pct)
                     op = ">=" if d > 0 else "<="
-                    out.append(Trigger(id=f"tp-{iid}", kind="take_profit", instrument_id=iid,
-                                       condition=f"{snap.symbol} mark {op} {lvl:.6g}", level=lvl, action=f"close {iid}"))
+                    out.append(
+                        Trigger(
+                            id=f"tp-{iid}",
+                            kind="take_profit",
+                            instrument_id=iid,
+                            condition=f"{snap.symbol} mark {op} {lvl:.6g}",
+                            level=lvl,
+                            action=f"close {iid}",
+                        )
+                    )
                 move = rules.rebalance_price_move_pct
-                out.append(Trigger(id=f"rebalance-{iid}", kind="rebalance", instrument_id=iid,
-                                   condition=f"|mark / {leg.entry_price:.6g} - 1| >= {move:g} or funding rate changes sign",
-                                   level=None, action="re-run PositionForge with the ledger marks and resize"))
+                out.append(
+                    Trigger(
+                        id=f"rebalance-{iid}",
+                        kind="rebalance",
+                        instrument_id=iid,
+                        condition=f"|mark / {leg.entry_price:.6g} - 1| >= {move:g} or funding rate changes sign",
+                        level=None,
+                        action="re-run PositionForge with the ledger marks and resize",
+                    )
+                )
             elif snap.terms and snap.terms.settlement_time:
-                out.append(Trigger(id=f"settle-{iid}", kind="settlement", instrument_id=iid,
-                                   condition=f"settlement observed at {snap.terms.settlement_time.isoformat()}",
-                                   at_time=snap.terms.settlement_time,
-                                   action="record the venue result in the settlement ledger (positionforge ledger mark)"))
+                out.append(
+                    Trigger(
+                        id=f"settle-{iid}",
+                        kind="settlement",
+                        instrument_id=iid,
+                        condition=f"settlement observed at {snap.terms.settlement_time.isoformat()}",
+                        at_time=snap.terms.settlement_time,
+                        action="record the venue result in the settlement ledger (positionforge ledger mark)",
+                    )
+                )
         if plan.sizes:
-            out.append(Trigger(id="time-stop", kind="time_stop", instrument_id=None,
-                               condition=f"time >= {eff.eval_end.isoformat()}", at_time=eff.eval_end,
-                               action="close every open position that has not settled"))
-            out.append(Trigger(id="terms-change", kind="rebalance", instrument_id=None,
-                               condition="any contract's settlement terms hash differs from the ledger record",
-                               action="stop adding risk; re-run hedge validation"))
+            out.append(
+                Trigger(
+                    id="time-stop",
+                    kind="time_stop",
+                    instrument_id=None,
+                    condition=f"time >= {eff.eval_end.isoformat()}",
+                    at_time=eff.eval_end,
+                    action="close every open position that has not settled",
+                )
+            )
+            out.append(
+                Trigger(
+                    id="terms-change",
+                    kind="rebalance",
+                    instrument_id=None,
+                    condition="any contract's settlement terms hash differs from the ledger record",
+                    action="stop adding risk; re-run hedge validation",
+                )
+            )
         for h in hedges:
             if h.accepted:
                 h_snap = snaps[h.hedge]
                 if h_snap.terms and h_snap.terms.settlement_time:
-                    out.append(Trigger(id=f"hedge-expiry-{h.hedge}", kind="hedge_expiry", instrument_id=h.hedge,
-                                       condition=f"hedge settles at {h_snap.terms.settlement_time.isoformat()}",
-                                       at_time=h_snap.terms.settlement_time,
-                                       action=f"close or re-hedge {h.primary} when the hedge settles"))
+                    out.append(
+                        Trigger(
+                            id=f"hedge-expiry-{h.hedge}",
+                            kind="hedge_expiry",
+                            instrument_id=h.hedge,
+                            condition=f"hedge settles at {h_snap.terms.settlement_time.isoformat()}",
+                            at_time=h_snap.terms.settlement_time,
+                            action=f"close or re-hedge {h.primary} when the hedge settles",
+                        )
+                    )
         if self.req.horizon.decision_deadline:
-            out.append(Trigger(id="deadline", kind="deadline", instrument_id=None,
-                               condition=f"time > {self.req.horizon.decision_deadline.isoformat()}",
-                               at_time=self.req.horizon.decision_deadline, action="cancel unfilled orders; place no new ones"))
+            out.append(
+                Trigger(
+                    id="deadline",
+                    kind="deadline",
+                    instrument_id=None,
+                    condition=f"time > {self.req.horizon.decision_deadline.isoformat()}",
+                    at_time=self.req.horizon.decision_deadline,
+                    action="cancel unfilled orders; place no new ones",
+                )
+            )
         return out
 
     def _assumptions(self, snaps: dict[str, InstrumentSnapshot], model: ModelBuild, eff: Effective) -> None:
         add = self.assumptions.append
         for u, spot in model.ref_spot.items():
-            add(Assumption(name=f"{u} scenario anchor", value=f"{spot.value:.6g}", source="observed",
-                           detail=f"{spot.provenance.source} {spot.provenance.note or ''}".strip()))
+            add(
+                Assumption(
+                    name=f"{u} scenario anchor",
+                    value=f"{spot.value:.6g}",
+                    source="observed",
+                    detail=f"{spot.provenance.source} {spot.provenance.note or ''}".strip(),
+                )
+            )
             vsrc, window = model.vol_source.get(u, ("default", None))
             spec = model.scen.specs.get(u)
             if spec:
-                add(Assumption(name=f"{u} volatility (annualised)", value=f"{spec.sigma:.4f}",
-                               source="observed" if vsrc == "observed_realized" else ("request" if vsrc == "request" else "default_assumption"),
-                               detail=window))
+                add(
+                    Assumption(
+                        name=f"{u} volatility (annualised)",
+                        value=f"{spec.sigma:.4f}",
+                        source="observed"
+                        if vsrc == "observed_realized"
+                        else ("request" if vsrc == "request" else "default_assumption"),
+                        detail=window,
+                    )
+                )
         add(Assumption(name="correlation", value=model.correlation_note, source="derived"))
         for iid, (p, why) in model.event_prob.items():
-            add(Assumption(name=f"{iid} event probability", value=f"{p:.4f}", source="request" if why.startswith("buyer") else "observed", detail=why))
+            add(
+                Assumption(
+                    name=f"{iid} event probability",
+                    value=f"{p:.4f}",
+                    source="request" if why.startswith("buyer") else "observed",
+                    detail=why,
+                )
+            )
         for s in snaps.values():
             if s.kind is InstrumentKind.REFERENCE or s.data_status is DataStatus.UNAVAILABLE:
                 continue
-            add(Assumption(name=f"{s.id} fee model", value=s.fee_model.kind, source=s.fee_model.source, detail=s.fee_model.note))
+            add(
+                Assumption(
+                    name=f"{s.id} fee model", value=s.fee_model.kind, source=s.fee_model.source, detail=s.fee_model.note
+                )
+            )
             if s.kind is InstrumentKind.PERPETUAL:
                 rate = self.req.costs.funding_rate_per_interval.get(s.id)
-                add(Assumption(
-                    name=f"{s.id} funding", value=f"{(rate if rate is not None else (s.funding_rate.value if s.funding_rate else 0.0)):.8f} per {s.funding_interval_hours or 8:g}h",
-                    source="request" if rate is not None else ("observed" if s.funding_rate else "default_assumption"),
-                    detail="current rate assumed to persist over the holding period",
-                ))
+                add(
+                    Assumption(
+                        name=f"{s.id} funding",
+                        value=f"{(rate if rate is not None else (s.funding_rate.value if s.funding_rate else 0.0)):.8f} per {s.funding_interval_hours or 8:g}h",
+                        source="request"
+                        if rate is not None
+                        else ("observed" if s.funding_rate else "default_assumption"),
+                        detail="current rate assumed to persist over the holding period",
+                    )
+                )
                 if s.underlying in model.ref_spot and s.reference_price:
                     basis = s.reference_price.value / model.ref_spot[s.underlying].value - 1
-                    add(Assumption(name=f"{s.id} venue basis", value=f"{basis * 1e4:.2f} bps", source="observed",
-                                   detail="venue mark vs reference held constant through the horizon"))
-        add(Assumption(name="index basis at settlement", value=f"{self.req.costs.source_basis_vol_bps:g} bps std-dev", source="request",
-                       detail="different settlement indices diverge by this much at the settlement instant"))
-        add(Assumption(name="stops", value=f"evaluated on a {len(model.scen.stamps)}-point grid", source="derived",
-                       detail="intra-step gaps beyond a stop are captured as gap losses"))
+                    add(
+                        Assumption(
+                            name=f"{s.id} venue basis",
+                            value=f"{basis * 1e4:.2f} bps",
+                            source="observed",
+                            detail="venue mark vs reference held constant through the horizon",
+                        )
+                    )
+        add(
+            Assumption(
+                name="index basis at settlement",
+                value=f"{self.req.costs.source_basis_vol_bps:g} bps std-dev",
+                source="request",
+                detail="different settlement indices diverge by this much at the settlement instant",
+            )
+        )
+        add(
+            Assumption(
+                name="stops",
+                value=f"evaluated on a {len(model.scen.stamps)}-point grid",
+                source="derived",
+                detail="intra-step gaps beyond a stop are captured as gap losses",
+            )
+        )
         add(Assumption(name="exit costs", value="observed half-spread plus taker fee", source="observed"))
 
     def _status(self, decision: str, snaps: dict[str, InstrumentSnapshot]) -> ResultStatus:
@@ -954,9 +1329,18 @@ class Pipeline:
         )
         return ResultStatus.PARTIAL if partial else ResultStatus.COMPLETE
 
-    def _narrative(self, decision: str, label: ExecutionModeLabel, allocation: list[AllocationLine],
-                   metrics: PortfolioMetrics | None, hedges: list[HedgeAssessment], triggers: list[Trigger],
-                   views: list[ResolvedView], rejection: list[str], plan: Plan) -> Narrative:
+    def _narrative(
+        self,
+        decision: str,
+        label: ExecutionModeLabel,
+        allocation: list[AllocationLine],
+        metrics: PortfolioMetrics | None,
+        hedges: list[HedgeAssessment],
+        triggers: list[Trigger],
+        views: list[ResolvedView],
+        rejection: list[str],
+        plan: Plan,
+    ) -> Narrative:
         def r(x: float | None, nd: int = 2) -> float | None:
             return None if x is None else round(float(x), nd)
 
@@ -967,31 +1351,72 @@ class Pipeline:
             "currency": self.req.currency,
             "as_of": self.as_of.isoformat(),
             "allocation": [
-                {"instrument": a.instrument_id,
-                 "role": next((("hedge leg (protection; may cost expected value)" if a.instrument_id == g.key.split("+")[1]
-                                else "primary leg of a hedged pair") for g in plan.groups
-                               if "+" in g.key and a.instrument_id in g.key.split("+")), "standalone position"),
-                 "side": a.side.value if a.side else None, "size": r(a.size, 6),
-                 "notional": r(a.notional), "expected_pnl": r(a.expected_pnl), "worst_case_pnl": r(a.worst_case_pnl),
-                 "max_loss_bound": r(a.max_loss_bound)}
+                {
+                    "instrument": a.instrument_id,
+                    "role": next(
+                        (
+                            (
+                                "hedge leg (protection; may cost expected value)"
+                                if a.instrument_id == g.key.split("+")[1]
+                                else "primary leg of a hedged pair"
+                            )
+                            for g in plan.groups
+                            if "+" in g.key and a.instrument_id in g.key.split("+")
+                        ),
+                        "standalone position",
+                    ),
+                    "side": a.side.value if a.side else None,
+                    "size": r(a.size, 6),
+                    "notional": r(a.notional),
+                    "expected_pnl": r(a.expected_pnl),
+                    "worst_case_pnl": r(a.worst_case_pnl),
+                    "max_loss_bound": r(a.max_loss_bound),
+                }
                 for a in allocation
             ],
-            "metrics": None if metrics is None else {
-                "expected_pnl": r(metrics.pnl.expected), "p05_pnl": r(metrics.pnl.p05), "cvar": r(metrics.pnl.cvar),
-                "worst_case_pnl": r(metrics.pnl.worst_case), "probability_of_loss": r(metrics.pnl.probability_of_loss, 4),
-                "drawdown_p95": r(metrics.drawdown_p95), "drawdown_limit": r(metrics.drawdown_limit),
-                "certainty_equivalent": r(metrics.certainty_equivalent), "scale_factor": r(metrics.scale_factor, 4),
+            "metrics": None
+            if metrics is None
+            else {
+                "expected_pnl": r(metrics.pnl.expected),
+                "p05_pnl": r(metrics.pnl.p05),
+                "cvar": r(metrics.pnl.cvar),
+                "worst_case_pnl": r(metrics.pnl.worst_case),
+                "probability_of_loss": r(metrics.pnl.probability_of_loss, 4),
+                "drawdown_p95": r(metrics.drawdown_p95),
+                "drawdown_limit": r(metrics.drawdown_limit),
+                "certainty_equivalent": r(metrics.certainty_equivalent),
+                "scale_factor": r(metrics.scale_factor, 4),
                 "binding_limits": metrics.binding_limits,
             },
-            "hedges": [{"primary": h.primary, "hedge": h.hedge, "verdict": h.verdict.value, "reasons": h.reasons,
-                        "ratio": r(h.ratio, 6)} for h in hedges],
-            "views": [{"instrument": v.instrument_id, "buyer_probability": r(v.user_probability, 4),
-                       "model_probability": r(v.model_probability, 4), "market_mid": r(v.market_implied_mid, 4)} for v in views],
-            "triggers": [{"kind": t.kind, "instrument": t.instrument_id, "condition": t.condition} for t in triggers[:12]],
+            "hedges": [
+                {
+                    "primary": h.primary,
+                    "hedge": h.hedge,
+                    "verdict": h.verdict.value,
+                    "reasons": h.reasons,
+                    "ratio": r(h.ratio, 6),
+                }
+                for h in hedges
+            ],
+            "views": [
+                {
+                    "instrument": v.instrument_id,
+                    "buyer_probability": r(v.user_probability, 4),
+                    "model_probability": r(v.model_probability, 4),
+                    "market_mid": r(v.market_implied_mid, 4),
+                }
+                for v in views
+            ],
+            "triggers": [
+                {"kind": t.kind, "instrument": t.instrument_id, "condition": t.condition} for t in triggers[:12]
+            ],
             "not_traded": plan.no_edge,
             "rejection_reasons": rejection,
         }
-        facts["reporting_conventions"] = {"percentiles": [5, 50, 95], "cvar_confidence": self.req.limits.cvar_confidence}
+        facts["reporting_conventions"] = {
+            "percentiles": [5, 50, 95],
+            "cvar_confidence": self.req.limits.cvar_confidence,
+        }
         numbers = fact_numbers(facts)
         grounded = run_grounded(
             self.ctx.engine,
@@ -1014,19 +1439,30 @@ class Pipeline:
             years = max(scen.years[scen.eval_index], 1e-9)
             implied = float(np.log(max(np.dot(terminal, scen.weights) / spec.spot, 1e-12)) / years)
             vsrc, window = model.vol_source.get(u, ("default", None))
-            unders.append(UnderlyingModel(
-                underlying=u, spot=model.ref_spot[u], volatility_annualized=spec.sigma,
-                volatility_source="request" if vsrc == "request" else "observed_realized",
-                realized_vol_window=window, drift_annualized_posterior=implied,
-                expected_return_to_time_stop=float(np.dot(terminal, scen.weights) / spec.spot - 1.0),
-                views_applied=[lbl for lbl, *_ in scen.residuals if f"[{u}]" in lbl or f"{u} " in lbl or f"[{u}" in lbl][:8],
-            ))
+            unders.append(
+                UnderlyingModel(
+                    underlying=u,
+                    spot=model.ref_spot[u],
+                    volatility_annualized=spec.sigma,
+                    volatility_source="request" if vsrc == "request" else "observed_realized",
+                    realized_vol_window=window,
+                    drift_annualized_posterior=implied,
+                    expected_return_to_time_stop=float(np.dot(terminal, scen.weights) / spec.spot - 1.0),
+                    views_applied=[
+                        lbl for lbl, *_ in scen.residuals if f"[{u}]" in lbl or f"{u} " in lbl or f"[{u}" in lbl
+                    ][:8],
+                )
+            )
         return ScenarioModel(
             method="correlated log-normal paths + index-basis noise + independent event draws, reweighted by entropy pooling",
-            scenario_count=scen.n, steps=len(scen.stamps) - 1, rng_seed=scen.seed, underlyings=unders,
+            scenario_count=scen.n,
+            steps=len(scen.stamps) - 1,
+            rng_seed=scen.seed,
+            underlyings=unders,
             independent_events=sorted(scen.events),
             view_residuals=[ViewResidual(view=lbl, target=t, achieved=a, prior=p) for lbl, t, a, p in scen.residuals],
-            effective_sample_size=scen.effective_sample_size(), entropy_pooling_converged=scen.converged,
+            effective_sample_size=scen.effective_sample_size(),
+            entropy_pooling_converged=scen.converged,
             equations=[
                 "ln S(t+dt) = ln S(t) + (mu - sigma^2/2) dt + sigma sqrt(dt) Z,  Z ~ N(0, Corr)",
                 "settlement value on index I at t: S(t) exp(e_I,t),  e ~ N(0, b^2), e = 0 for the Binance reference",

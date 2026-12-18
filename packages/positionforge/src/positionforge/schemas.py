@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from enum import StrEnum
-from typing import Literal
+from typing import Final, Literal
 
 from pydantic import Field, field_validator, model_validator
 from snowbank_core.schemas import (
@@ -26,7 +26,7 @@ from snowbank_core.schemas import (
 )
 from snowbank_core.timeutil import ensure_utc
 
-SCHEMA_VERSION = "positionforge.v1"
+SCHEMA_VERSION: Final = "positionforge.v1"
 
 
 # =============================================================================================
@@ -343,7 +343,9 @@ class ContractTerms(StrictModel):
     terms_source: Literal[
         "structured_fields", "model_extraction", "structured+model", "user_override", "venue_reference"
     ]
-    inference_source: str | None = Field(default=None, description="live/cached/fixture/unavailable for model extraction")
+    inference_source: str | None = Field(
+        default=None, description="live/cached/fixture/unavailable for model extraction"
+    )
 
 
 class FeeModel(StrictModel):
@@ -591,7 +593,9 @@ class AttributionLine(StrictModel):
 
 class Trigger(StrictModel):
     id: str
-    kind: Literal["entry", "stop_loss", "take_profit", "time_stop", "rebalance", "hedge_expiry", "settlement", "deadline"]
+    kind: Literal[
+        "entry", "stop_loss", "take_profit", "time_stop", "rebalance", "hedge_expiry", "settlement", "deadline"
+    ]
     instrument_id: str | None
     condition: str = Field(description="Machine-checkable condition, e.g. 'mark <= 43980.5'")
     level: float | None = None
@@ -643,7 +647,9 @@ class PositionForgeResponse(StrictModel):
     triggers: list[Trigger]
     assumptions: list[Assumption]
     rejection_reasons: list[str] = Field(default_factory=list)
-    not_traded: list[NotTraded] = Field(default_factory=list, description="Why each untraded instrument/group was skipped")
+    not_traded: list[NotTraded] = Field(
+        default_factory=list, description="Why each untraded instrument/group was skipped"
+    )
     ledger: LedgerRef | None
     narrative: Narrative
     notices: list[Notice]

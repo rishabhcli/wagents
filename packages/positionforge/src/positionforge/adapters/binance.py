@@ -8,6 +8,7 @@ reference source only: PositionForge never trades it.
 from __future__ import annotations
 
 import math
+from itertools import pairwise
 from typing import Any
 
 from snowbank_core.runtime import RunContext
@@ -37,7 +38,9 @@ def _get(ctx: RunContext, path: str, params: dict[str, Any]) -> LiveFetch:
 
 
 def book_ticker(ctx: RunContext, symbol: str) -> SourcePayload:
-    return ctx.gateway.fetch(SOURCE, f"bookTicker:{symbol}", lambda: _get(ctx, "/ticker/bookTicker", {"symbol": symbol}))
+    return ctx.gateway.fetch(
+        SOURCE, f"bookTicker:{symbol}", lambda: _get(ctx, "/ticker/bookTicker", {"symbol": symbol})
+    )
 
 
 def klines(ctx: RunContext, symbol: str, interval: str = "1h", limit: int = 168) -> SourcePayload:
@@ -57,9 +60,14 @@ def reference_spot(ctx: RunContext, underlying: str) -> Observed | None:
     ask = to_float(payload.data.get("askPrice"))
     if bid is None or ask is None or bid <= 0 or ask <= 0:
         return None
-    return observed(payload, (bid + ask) / 2, "USDT", raw_field="bidPrice/askPrice",
-                    raw_value=f"{payload.data.get('bidPrice')}/{payload.data.get('askPrice')}",
-                    note=f"{symbol} best bid/ask mid")
+    return observed(
+        payload,
+        (bid + ask) / 2,
+        "USDT",
+        raw_field="bidPrice/askPrice",
+        raw_value=f"{payload.data.get('bidPrice')}/{payload.data.get('askPrice')}",
+        note=f"{symbol} best bid/ask mid",
+    )
 
 
 def realized_vol(ctx: RunContext, underlying: str) -> tuple[float | None, str, SourcePayload]:
@@ -68,11 +76,11 @@ def realized_vol(ctx: RunContext, underlying: str) -> tuple[float | None, str, S
     payload = klines(ctx, symbol)
     if not payload.ok or not isinstance(payload.data, list):
         return None, "unavailable", payload
-    closes = [to_float(row[4]) for row in payload.data if isinstance(row, list) and len(row) > 5]
-    closes = [c for c in closes if c and c > 0]
+    raw = [to_float(row[4]) for row in payload.data if isinstance(row, list) and len(row) > 5]
+    closes: list[float] = [c for c in raw if c is not None and c > 0]
     if len(closes) < 24:
         return None, f"only {len(closes)} candles", payload
-    rets = [math.log(b / a) for a, b in zip(closes[:-1], closes[1:], strict=True)]
+    rets = [math.log(b / a) for a, b in pairwise(closes)]
     mean = sum(rets) / len(rets)
     var = sum((r - mean) ** 2 for r in rets) / (len(rets) - 1)
     first = parse_timestamp(payload.data[0][0])
@@ -86,13 +94,20 @@ def load(ctx: RunContext, ref: InstrumentRef) -> AdapterResult:
     symbol = ref.symbol.strip().upper()
     payload = book_ticker(ctx, symbol)
     if not payload.ok or not isinstance(payload.data, dict):
-        return AdapterResult(unavailable_snapshot(ref, InstrumentKind.REFERENCE, f"Binance {symbol} unavailable: {payload.error}", fee))
+        return AdapterResult(
+            unavailable_snapshot(ref, InstrumentKind.REFERENCE, f"Binance {symbol} unavailable: {payload.error}", fee)
+        )
     bid = to_float(payload.data.get("bidPrice"))
     ask = to_float(payload.data.get("askPrice"))
     books = [
-        book_view(payload, side_label="spot", bids=[(bid or 0.0, to_float(payload.data.get("bidQty")) or 0.0)],
-                  asks=[(ask or 0.0, to_float(payload.data.get("askQty")) or 0.0)], source_timestamp=None,
-                  raw_field="bookTicker")
+        book_view(
+            payload,
+            side_label="spot",
+            bids=[(bid or 0.0, to_float(payload.data.get("bidQty")) or 0.0)],
+            asks=[(ask or 0.0, to_float(payload.data.get("askQty")) or 0.0)],
+            source_timestamp=None,
+            raw_field="bookTicker",
+        )
     ]
     mid = (bid + ask) / 2 if bid and ask else None
     snap = InstrumentSnapshot(

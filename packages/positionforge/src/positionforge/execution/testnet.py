@@ -117,8 +117,18 @@ class Ex1024TestnetClient:
         )
 
 
-def perp_order_body(*, market: str, side: str, order_type: str, price: float | None, size: float,
-                    leverage: int, client_order_id: str, time_in_force: str, reduce_only: bool = False) -> dict[str, Any]:
+def perp_order_body(
+    *,
+    market: str,
+    side: str,
+    order_type: str,
+    price: float | None,
+    size: float,
+    leverage: int,
+    client_order_id: str,
+    time_in_force: str,
+    reduce_only: bool = False,
+) -> dict[str, Any]:
     body: dict[str, Any] = {
         "market": market,
         "side": "buy" if side in ("buy", "long") else "sell",
@@ -138,9 +148,17 @@ def perp_order_body(*, market: str, side: str, order_type: str, price: float | N
 TIF_CODES = {"GTC": 0, "GTD": 1, "IOC": 2, "FOK": 3}
 
 
-def prediction_order_body(*, market_id: str, outcome_index: int, price: float, amount: int,
-                          client_order_id: str, time_in_force: str, buy: bool = True) -> dict[str, Any]:
-    price_e6 = int(round(price * 1000)) * 1000  # 0.1 cent grid, multiple of 1000
+def prediction_order_body(
+    *,
+    market_id: str,
+    outcome_index: int,
+    price: float,
+    amount: int,
+    client_order_id: str,
+    time_in_force: str,
+    buy: bool = True,
+) -> dict[str, Any]:
+    price_e6 = round(price * 1000) * 1000  # 0.1 cent grid, multiple of 1000
     price_e6 = max(1000, min(999000, price_e6))
     return {
         "marketId": market_id,

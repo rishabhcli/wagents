@@ -60,8 +60,11 @@ def simulate_fill(order: PaperOrder, snapshot: InstrumentSnapshot, at: datetime)
         book_retrieved_at=book.provenance.retrieved_at,
     )
     complete = walk.filled >= order.size - 1e-9
-    status = "filled" if complete else ("partially_filled" if order.time_in_force == "IOC" else "partially_filled")
-    reason = None if complete else f"book depth/limit allowed {walk.filled:g} of {order.size:g}; remainder " + (
-        "cancelled (IOC)" if order.time_in_force == "IOC" else "resting (GTC)"
+    status = "filled" if complete else "partially_filled"
+    reason = (
+        None
+        if complete
+        else f"book depth/limit allowed {walk.filled:g} of {order.size:g}; remainder "
+        + ("cancelled (IOC)" if order.time_in_force == "IOC" else "resting (GTC)")
     )
     return order.model_copy(update={"status": status, "reject_reason": reason}), [fill]

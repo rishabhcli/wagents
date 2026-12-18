@@ -66,7 +66,9 @@ def walk_book(
     worst = None
     used = 0
     for level in levels:
-        if limit_price is not None and ((buy and level.price > limit_price + 1e-12) or (not buy and level.price < limit_price - 1e-12)):
+        if limit_price is not None and (
+            (buy and level.price > limit_price + 1e-12) or (not buy and level.price < limit_price - 1e-12)
+        ):
             break
         take = min(remaining, level.size)
         if take <= 0:
@@ -104,20 +106,22 @@ def liquidity_cap(
     max_slippage_bps: float,
     participation: float,
     tick: float | None = None,
+    limit_price: float | None = None,
 ) -> tuple[float, float | None]:
     """Largest size worth taking: ``participation`` x visible depth within the slippage band.
 
     The band is measured from the touch: price <= touch x (1 + bps) for buys (>= for sells), and is
-    never narrower than one tick. Returns (size cap, band limit price).
+    never narrower than one tick. A limit order cannot fill beyond its own limit, so ``limit_price``
+    narrows the band further. Returns (size cap, band limit price).
     """
     if not levels:
         return 0.0, None
     touch = levels[0].price
     width = max(touch * max_slippage_bps / 10_000.0, tick or 0.0)
     limit = touch + width if buy else touch - width
-    depth = sum(
-        lv.size for lv in levels if (lv.price <= limit + 1e-12 if buy else lv.price >= limit - 1e-12)
-    )
+    if limit_price is not None:
+        limit = min(limit, limit_price) if buy else max(limit, limit_price)
+    depth = sum(lv.size for lv in levels if (lv.price <= limit + 1e-12 if buy else lv.price >= limit - 1e-12))
     return depth * participation, limit
 
 
@@ -135,7 +139,7 @@ def fee(model: FeeModel, *, price: float, size: float, payout: float = 1.0) -> f
     if model.kind == "kalshi_quadratic":
         return _ceil_cent((model.rate or 0.07) * size * p * (1 - p))
     if model.kind == "polymarket_schedule":
-        return round(size * (model.rate or 0.0) * (p * (1 - p)) ** (model.exponent or 1.0), 6)
+        return round(float(size * (model.rate or 0.0) * (p * (1 - p)) ** (model.exponent or 1.0)), 6)
     return 0.0
 
 
@@ -162,7 +166,7 @@ def round_down(value: float, step: float | None) -> float:
     if not step or step <= 0:
         return value
     units = math.floor(value / step + 1e-9)
-    decimals = max(0, -int(math.floor(math.log10(step)))) if step < 1 else 0
+    decimals = max(0, -math.floor(math.log10(step))) if step < 1 else 0
     return round(units * step, decimals + 2)
 
 
@@ -171,5 +175,5 @@ def round_to_tick(price: float, tick: float | None, *, up: bool) -> float:
         return price
     units = price / tick
     units = math.ceil(units - 1e-9) if up else math.floor(units + 1e-9)
-    decimals = max(0, -int(math.floor(math.log10(tick)))) if tick < 1 else 0
+    decimals = max(0, -math.floor(math.log10(tick))) if tick < 1 else 0
     return round(units * tick, decimals + 2)

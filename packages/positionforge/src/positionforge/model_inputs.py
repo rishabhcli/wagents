@@ -7,6 +7,7 @@ from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
+from itertools import pairwise
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -68,51 +69,90 @@ def effective_rules(req: PositionForgeRequest, ctx: RunContext, as_of: datetime)
         tz = "America/New_York"
         local = as_of.astimezone(ZoneInfo(tz))
         res = ctx.engine.run(
-            constraints_task(text=rules.constraints_text, as_of_iso=as_of.isoformat(),
-                             as_of_weekday=local.strftime("%A"), timezone=tz)
+            constraints_task(
+                text=rules.constraints_text,
+                as_of_iso=as_of.isoformat(),
+                as_of_weekday=local.strftime("%A"),
+                timezone=tz,
+            )
         )
         parsed = res.output
         if parsed is None:
-            ctx.notice("warning", "constraints_not_parsed",
-                       f"free-text constraints were not applied: {res.record.error}")
+            ctx.notice(
+                "warning", "constraints_not_parsed", f"free-text constraints were not applied: {res.record.error}"
+            )
         else:
             verified = {q.field for q in parsed.quotes if quote_in_source(q.quote, rules.constraints_text, min_chars=4)}
 
-            def stricter(name: str, current: float | None, value: float | None, lower_is_stricter: bool = True) -> float | None:
+            def stricter(
+                name: str, current: float | None, value: float | None, lower_is_stricter: bool = True
+            ) -> float | None:
                 if value is None:
                     return current
                 if name not in verified:
-                    ctx.notice("info", "constraint_unverified",
-                               f"parsed {name}={value} ignored: no verbatim quote in the constraints text")
+                    ctx.notice(
+                        "info",
+                        "constraint_unverified",
+                        f"parsed {name}={value} ignored: no verbatim quote in the constraints text",
+                    )
                     return current
                 if value <= 0 or (value > 1 and name.endswith("_pct")):
                     ctx.notice("warning", "constraint_out_of_range", f"parsed {name}={value} is out of range; ignored")
                     return current
                 new = value if current is None else (min(current, value) if lower_is_stricter else max(current, value))
                 if new != current:
-                    assumptions.append(Assumption(name=name, value=f"{new:g}", source="parsed_constraint",
-                                                  detail=f"stricter than the structured value {current}"))
+                    assumptions.append(
+                        Assumption(
+                            name=name,
+                            value=f"{new:g}",
+                            source="parsed_constraint",
+                            detail=f"stricter than the structured value {current}",
+                        )
+                    )
                 return new
 
-            limits.max_drawdown_pct = stricter("max_drawdown_pct", limits.max_drawdown_pct, parsed.max_drawdown_pct) or limits.max_drawdown_pct
-            limits.max_position_pct = stricter("max_position_pct", limits.max_position_pct, parsed.max_position_pct) or limits.max_position_pct
-            limits.max_loss_per_position_pct = stricter("max_loss_per_position_pct", limits.max_loss_per_position_pct, parsed.max_loss_per_position_pct)
+            limits.max_drawdown_pct = (
+                stricter("max_drawdown_pct", limits.max_drawdown_pct, parsed.max_drawdown_pct)
+                or limits.max_drawdown_pct
+            )
+            limits.max_position_pct = (
+                stricter("max_position_pct", limits.max_position_pct, parsed.max_position_pct)
+                or limits.max_position_pct
+            )
+            limits.max_loss_per_position_pct = stricter(
+                "max_loss_per_position_pct", limits.max_loss_per_position_pct, parsed.max_loss_per_position_pct
+            )
             if parsed.max_gross_leverage is not None:
-                limits.max_gross_leverage = stricter("max_gross_leverage", limits.max_gross_leverage, parsed.max_gross_leverage) or limits.max_gross_leverage
+                limits.max_gross_leverage = (
+                    stricter("max_gross_leverage", limits.max_gross_leverage, parsed.max_gross_leverage)
+                    or limits.max_gross_leverage
+                )
             rules.stop_loss_pct = stricter("stop_loss_pct", rules.stop_loss_pct, parsed.stop_loss_pct)
             if parsed.take_profit_pct is not None and "take_profit_pct" in verified and rules.take_profit_pct is None:
                 rules.take_profit_pct = parsed.take_profit_pct
-                assumptions.append(Assumption(name="take_profit_pct", value=f"{parsed.take_profit_pct:g}", source="parsed_constraint"))
+                assumptions.append(
+                    Assumption(name="take_profit_pct", value=f"{parsed.take_profit_pct:g}", source="parsed_constraint")
+                )
             close_by = parse_timestamp(parsed.close_all_by_utc)
             if close_by is not None:
                 if "close_all_by_utc" not in verified and "close_all_by" not in verified:
                     ctx.notice("info", "constraint_unverified", "parsed close-by time ignored: no verbatim quote")
                 elif close_by <= as_of:
-                    ctx.notice("warning", "constraint_in_past", f"parsed close-by {close_by.isoformat()} is not after as_of; ignored")
+                    ctx.notice(
+                        "warning",
+                        "constraint_in_past",
+                        f"parsed close-by {close_by.isoformat()} is not after as_of; ignored",
+                    )
                 elif close_by < time_stop:
                     time_stop = close_by
-                    assumptions.append(Assumption(name="time_stop", value=close_by.isoformat(), source="parsed_constraint",
-                                                  detail="free-text close-by is earlier than the structured time stop"))
+                    assumptions.append(
+                        Assumption(
+                            name="time_stop",
+                            value=close_by.isoformat(),
+                            source="parsed_constraint",
+                            detail="free-text close-by is earlier than the structured time stop",
+                        )
+                    )
             for venue_text in parsed.excluded_venues:
                 for v in list(venues):
                     if venue_text.lower().replace(" ", "") in v.value.replace("_", ""):
@@ -134,7 +174,11 @@ def load_all(req: PositionForgeRequest, ctx: RunContext) -> dict[str, AdapterRes
         results = list(pool.map(lambda r: load_instrument(ctx, r), refs))
     by_id = {r.snapshot.id: r for r in results}
     user_terms = {r.id: r.terms for r in req.instruments}
-    binaries = [r for r in results if r.snapshot.kind is InstrumentKind.BINARY and r.snapshot.data_status is not DataStatus.UNAVAILABLE]
+    binaries = [
+        r
+        for r in results
+        if r.snapshot.kind is InstrumentKind.BINARY and r.snapshot.data_status is not DataStatus.UNAVAILABLE
+    ]
     with ThreadPoolExecutor(max_workers=max(1, min(4, len(binaries)))) as pool:
         terms = list(pool.map(lambda r: resolve_terms(ctx, r, user_terms.get(r.snapshot.id)), binaries))
     for r, t in zip(binaries, terms, strict=True):
@@ -145,7 +189,9 @@ def load_all(req: PositionForgeRequest, ctx: RunContext) -> dict[str, AdapterRes
         if r.snapshot.kind is InstrumentKind.BINARY and r.snapshot.terms is None and user_terms.get(r.snapshot.id):
             from positionforge.terms import merge_terms
 
-            r.snapshot.terms = merge_terms(r.snapshot.venue, r.structured_terms, None, r.rule_text, user_terms[r.snapshot.id], None)
+            r.snapshot.terms = merge_terms(
+                r.snapshot.venue, r.structured_terms, None, r.rule_text, user_terms[r.snapshot.id], None
+            )
     return by_id
 
 
@@ -179,7 +225,7 @@ def _correlation(ctx: RunContext, names: list[str]) -> tuple[np.ndarray | None, 
     rets = []
     for s in series:
         vals = [s[t] for t in common]
-        rets.append([math.log(b / a) for a, b in zip(vals[:-1], vals[1:], strict=True) if a and b])
+        rets.append([math.log(b / a) for a, b in pairwise(vals) if a and b])
     corr = np.corrcoef(np.array(rets))
     return corr, f"hourly log-return correlation over {len(common)} common candles (Binance)"
 
@@ -216,16 +262,28 @@ def build_model(
     for u in sorted(underlyings):
         spot = reference_spot(ctx, u)
         if spot is None:
-            fallback = next((s.oracle_price or s.reference_price for s in snaps.values()
-                             if s.kind is InstrumentKind.PERPETUAL and s.underlying == u and (s.oracle_price or s.reference_price)), None)
+            fallback = next(
+                (
+                    s.oracle_price or s.reference_price
+                    for s in snaps.values()
+                    if s.kind is InstrumentKind.PERPETUAL
+                    and s.underlying == u
+                    and (s.oracle_price or s.reference_price)
+                ),
+                None,
+            )
             if fallback is None:
                 for s in snaps.values():
                     if s.underlying == u:
                         excluded[s.id] = f"no reference price for {u}"
                 continue
             spot = fallback
-            ctx.notice("warning", "reference_price_fallback",
-                       f"Binance reference for {u} unavailable; using {spot.provenance.source} as the scenario anchor", [u])
+            ctx.notice(
+                "warning",
+                "reference_price_fallback",
+                f"Binance reference for {u} unavailable; using {spot.provenance.source} as the scenario anchor",
+                [u],
+            )
         ref_spot[u] = spot
         pview = next((v for v in req.price_views if normalize_underlying(v.underlying) == u), None)
         if pview and pview.volatility_annualized:
@@ -234,8 +292,12 @@ def build_model(
             rv, window, _ = realized_vol(ctx, u)
             if rv is None or rv <= 0:
                 sigma, vsrc = DEFAULT_VOL, "default"
-                ctx.notice("critical", "volatility_unobserved",
-                           f"no realised volatility for {u} ({window}); {DEFAULT_VOL:.0%} annualised assumed", [u])
+                ctx.notice(
+                    "critical",
+                    "volatility_unobserved",
+                    f"no realised volatility for {u} ({window}); {DEFAULT_VOL:.0%} annualised assumed",
+                    [u],
+                )
             else:
                 sigma, vsrc = rv, "observed_realized"
         vol_source[u] = (vsrc, window)
@@ -243,15 +305,15 @@ def build_model(
         for pv in [v for v in req.price_views if normalize_underlying(v.underlying) == u]:
             for a in pv.anchors:
                 anchors.append((a.price, a.probability_above, years_h))
-        for view in req.probability_views:
-            s = snaps.get(view.instrument_id)
-            cond = price_condition(s.terms) if s and s.kind is InstrumentKind.BINARY else None
+        for prob_view in req.probability_views:
+            vsnap = snaps.get(prob_view.instrument_id)
+            cond = price_condition(vsnap.terms) if vsnap and vsnap.kind is InstrumentKind.BINARY else None
             if cond and cond.underlying == u and cond.comparator in ("above", "above_or_equal"):
                 yrs = max((cond.when - as_of).total_seconds(), 1.0) / 3600 / (24 * 365)
-                anchors.append((cond.strike, view.probability, yrs))
+                anchors.append((cond.strike, prob_view.probability, yrs))
             elif cond and cond.underlying == u and cond.comparator in ("below", "below_or_equal"):
                 yrs = max((cond.when - as_of).total_seconds(), 1.0) / 3600 / (24 * 365)
-                anchors.append((cond.strike, 1 - view.probability, yrs))
+                anchors.append((cond.strike, 1 - prob_view.probability, yrs))
         mu = calibrate_drift(spot.value, sigma, anchors, pview.expected_return if pview else None, years_h)
         specs[u] = UnderlyingSpec(name=u, spot=spot.value, sigma=sigma, mu_prior=mu, vol_source=vsrc)
 
@@ -287,28 +349,51 @@ def build_model(
 
     corr, corr_note = _correlation(ctx, sorted(specs))
     scen = simulate(
-        as_of=as_of, grid=grid, specs=specs, correlation=corr,
-        events={k: v[0] for k, v in event_prob.items()}, n=req.scenario_count, seed=seed,
-        basis_vol=req.costs.source_basis_vol_bps / 10_000, eval_index=eval_index,
+        as_of=as_of,
+        grid=grid,
+        specs=specs,
+        correlation=corr,
+        events={k: v[0] for k, v in event_prob.items()},
+        n=req.scenario_count,
+        seed=seed,
+        basis_vol=req.costs.source_basis_vol_bps / 10_000,
+        eval_index=eval_index,
     )
     # view constraints for entropy pooling
-    for view in req.probability_views:
-        s = snaps.get(view.instrument_id)
-        cond = price_condition(s.terms) if s and s.kind is InstrumentKind.BINARY else None
+    for prob_view in req.probability_views:
+        vsnap = snaps.get(prob_view.instrument_id)
+        cond = price_condition(vsnap.terms) if vsnap and vsnap.kind is InstrumentKind.BINARY else None
         if cond is not None and cond.underlying in specs and cond.when <= grid_end:
-            views.append(ViewConstraint(label=f"P({view.instrument_id} YES) [{cond.underlying}]", target=view.probability, condition=cond))
+            views.append(
+                ViewConstraint(
+                    label=f"P({prob_view.instrument_id} YES) [{cond.underlying}]",
+                    target=prob_view.probability,
+                    condition=cond,
+                )
+            )
     for pv in req.price_views:
         u = normalize_underlying(pv.underlying)
         if u not in specs:
             continue
         if pv.expected_return is not None:
-            views.append(ViewConstraint(label=f"E[return to time stop] [{u}]", target=pv.expected_return, mean_return_of=u))
+            views.append(
+                ViewConstraint(label=f"E[return to time stop] [{u}]", target=pv.expected_return, mean_return_of=u)
+            )
         for a in pv.anchors:
-            views.append(ViewConstraint(
-                label=f"P(price >= {a.price:g} at time stop) [{u}]", target=a.probability_above,
-                condition=PriceCondition(underlying=u, when=grid[eval_index], comparator="above_or_equal",
-                                         strike=a.price, upper=None, source_key="binance"),
-            ))
+            views.append(
+                ViewConstraint(
+                    label=f"P(price >= {a.price:g} at time stop) [{u}]",
+                    target=a.probability_above,
+                    condition=PriceCondition(
+                        underlying=u,
+                        when=grid[eval_index],
+                        comparator="above_or_equal",
+                        strike=a.price,
+                        upper=None,
+                        source_key="binance",
+                    ),
+                )
+            )
     scen = apply_views(scen, views)
     return ModelBuild(scen, ref_spot, vol_source, event_prob, corr, corr_note, excluded)
 

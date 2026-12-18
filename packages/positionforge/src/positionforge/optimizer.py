@@ -18,6 +18,7 @@ hedge (hedge units = ratio x primary units). Steps:
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -83,8 +84,9 @@ class Solution:
     iterations: int
 
 
-def evaluate(groups: list[Group], x: np.ndarray, weights: np.ndarray, limits: Limits,
-             pnl_cols: np.ndarray, path_cols: np.ndarray) -> Evaluation:
+def evaluate(
+    groups: list[Group], x: np.ndarray, weights: np.ndarray, limits: Limits, pnl_cols: np.ndarray, path_cols: np.ndarray
+) -> Evaluation:
     pnl = pnl_cols @ x if len(x) else np.zeros(len(weights))
     paths = np.tensordot(path_cols, x, axes=([2], [0])) if len(x) else np.zeros((len(weights), 1))
     dd = path_max_drawdown(paths)
@@ -98,9 +100,11 @@ def evaluate(groups: list[Group], x: np.ndarray, weights: np.ndarray, limits: Li
     v: list[str] = []
     cap = limits.capital
     if tail < -limits.max_drawdown - 1e-9:
-        v.append(f"cvar_{int(limits.cvar_confidence * 100)} {tail:,.2f} exceeds the drawdown budget -{limits.max_drawdown:,.2f}")
+        v.append(
+            f"CVaR({limits.cvar_confidence:.0%}) loss {-tail:,.2f} exceeds the drawdown budget {limits.max_drawdown:,.2f}"
+        )
     if dd95 > limits.max_drawdown + 1e-9:
-        v.append(f"p95 path drawdown {dd95:,.2f} exceeds the limit {limits.max_drawdown:,.2f}")
+        v.append(f"95th-percentile path drawdown {dd95:,.2f} exceeds the limit {limits.max_drawdown:,.2f}")
     if gross > limits.max_gross_leverage * cap + 1e-6:
         v.append(f"gross exposure {gross:,.2f} exceeds {limits.max_gross_leverage:g}x capital")
     if used > cap + 1e-6:
@@ -112,7 +116,7 @@ def evaluate(groups: list[Group], x: np.ndarray, weights: np.ndarray, limits: Li
     return Evaluation(pnl, ce, tail, dd95, gross, used, cluster, v)
 
 
-def _golden_max(f: callable, lo: float, hi: float, iters: int = 60) -> tuple[float, float]:  # type: ignore[valid-type]
+def _golden_max(f: Callable[[float], float], lo: float, hi: float, iters: int = 60) -> tuple[float, float]:
     if hi <= lo:
         return lo, f(lo)
     a, b = lo, hi

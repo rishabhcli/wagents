@@ -13,9 +13,9 @@
       ]
     },
     {
-      "id": "kalshi_btc_45k_5pm",
+      "id": "kalshi_btc_44500_5pm",
       "venue": "kalshi",
-      "symbol": "KXBTCD-26DEC1817-T44999.99",
+      "symbol": "KXBTCD-26DEC1817-T44499.99",
       "allowed_sides": [
         "no"
       ]
@@ -29,18 +29,18 @@
   ],
   "probability_views": [
     {
-      "instrument_id": "kalshi_btc_45k_5pm",
-      "probability": 0.62,
+      "instrument_id": "kalshi_btc_44500_5pm",
+      "probability": 0.6,
       "source": "desk view: spot ETF inflow rebound into the US close",
-      "as_of": "2026-12-18T07:00:00Z"
+      "as_of": "2026-12-18T09:45:00Z"
     }
   ],
   "price_views": [
     {
       "underlying": "BTC",
-      "expected_return": 0.012,
+      "expected_return": 0.008,
       "source": "desk view: spot ETF inflow rebound into the US close",
-      "as_of": "2026-12-18T07:00:00Z"
+      "as_of": "2026-12-18T09:45:00Z"
     }
   ],
   "limits": {
@@ -65,7 +65,7 @@
     "hedges": [
       {
         "primary": "btc_perp",
-        "hedge": "kalshi_btc_45k_5pm",
+        "hedge": "kalshi_btc_44500_5pm",
         "relation": "protective",
         "required": true
       }
@@ -76,5 +76,5 @@
     "max_slippage_bps": 75,
     "max_book_participation": 0.5
   },
-  "as_of": "2026-12-18T07:30:00Z"
+  "as_of": "2026-12-18T10:15:00Z"
 }
