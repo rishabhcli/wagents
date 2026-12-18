@@ -668,3 +668,58 @@ def test_form_specs_require_full_issue_coverage(tmp_path: Path) -> None:
     assert [s.name for s in covered] == ["max_drawdown"]
     with pytest.raises(RequestValidationError):
         controller.service.parse_request({"asset": "BTC"})
+
+
+# --------------------------------------------------------------------------------------------
+# Payment Protocol gating (testnet FET; summaries stay free)
+# --------------------------------------------------------------------------------------------
+class ToyThesis(ToyService):
+    product: ClassVar[str] = "thesislab"
+
+
+class _RecordingCtx:
+    def __init__(self) -> None:
+        self.sent: list[tuple[str, Any]] = []
+
+    async def send(self, target: str, message: Any) -> None:
+        self.sent.append((target, message))
+
+
+def test_full_report_is_paid_when_payments_are_on_and_runs_after_verification(tmp_path: Path) -> None:
+    from snowbank_core.payments import PaymentGate
+
+    clock = fixed_clock("2026-12-18T17:00:00Z")
+    service = ToyThesis(make_settings(tmp_path, payments="testnet"), clock=clock, audit=False)
+    controller = ChatController(service, MemorySessionStore(), clock=clock)
+    controller.payments = PaymentGate(
+        service.settings, agent_name="thesislab", recipient="fetch1seller000000000000000000000000000000"
+    )
+    service.report_size = 3
+    say(controller, NEW)
+    ctx = _RecordingCtx()
+
+    async def ask() -> list[ChatMessage]:
+        return [m async for m in controller.handle(SENDER, ChatMessage(content=[TextContent(text="full report")]), ctx)]
+
+    (reply,) = run(ask())
+    assert "0.75 testnet FET" in reply.text() and "Nothing has run yet" in reply.text()
+    assert not reply.text().startswith("# Toy report")
+    ((target, request_payment),) = ctx.sent
+    assert target == SENDER and request_payment.accepted_funds[0].currency == "FET"
+    pending = controller.payments.ledger.get(request_payment.reference)
+    assert pending is not None and pending.context["kind"] == "full_report"
+
+    ctx2 = _RecordingCtx()
+    run(controller.on_paid(ctx2, SENDER, pending))
+    texts = "".join(m.text() for _, m in ctx2.sent)
+    assert texts.startswith("# Toy report") and ends(ctx2.sent[-1][1])
+
+
+def test_summary_and_full_report_stay_free_when_payments_are_off(tmp_path: Path) -> None:
+    service, _ = make(tmp_path)
+    service2 = ToyThesis(service.settings, clock=service.clock, audit=False)
+    service2.report_size = 3
+    controller2 = ChatController(service2, MemorySessionStore(), clock=service.clock)
+    say(controller2, NEW)
+    out = say(controller2, "full report")
+    assert out[-1].text().startswith("# Toy report") and controller2.payments is None
