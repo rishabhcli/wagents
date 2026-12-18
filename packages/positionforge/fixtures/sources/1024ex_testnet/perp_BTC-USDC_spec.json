@@ -1,0 +1,38 @@
+{
+ "fixture_version": 1,
+ "source": "1024ex_testnet",
+ "resource": "perp:BTC-USDC:spec",
+ "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC",
+ "captured_at": "2026-12-18T10:04:26.285248Z",
+ "capture_method": "live_recording",
+ "synthetic_reason": null,
+ "content_sha256": "1a4b55c2122d232e3ea481ae59fa4d98679ef2a1aaf7e370bca831227693efd2",
+ "data": {
+  "success": true,
+  "data": {
+   "market": "BTC-USDC",
+   "baseAsset": "BTC",
+   "quoteAsset": "USDC",
+   "status": "active",
+   "tickSize": "0.001000000000000000",
+   "stepSize": "0.000100000000000000",
+   "minOrderSize": "0.0001",
+   "minNotionalE6": 8066759,
+   "maxOrderSize": "112.8794",
+   "maxLeverage": 5000,
+   "marketMaxLeverage": 5000,
+   "sessionDegraded": false,
+   "maxOrderNotionalE6": 5000000000000,
+   "marketOrderFillCapNotionalE6": 50000000000,
+   "capReason": null,
+   "fundingInterval": 28800000,
+   "tradable": true,
+   "haltReason": null
+  },
+  "meta": {
+   "requestId": "req_3b0dcf693b674af9a2015b8ec3eba3d1",
+   "timestamp": 1797588266238
+  }
+ },
+ "notes": []
+}
