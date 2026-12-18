@@ -4,9 +4,11 @@ Routes:
     GET  /health                    liveness, configuration and execution-mode labels
     GET  /v1/schema/request         JSON Schema of the request
     GET  /v1/schema/response        JSON Schema of the response
-    POST /v1/run?format=json|markdown|both   run with a JSON request body
+    POST /v1/run?format=json|markdown|both|html   run with a JSON request body
     POST /v1/ask                    run from {"text": "..."} (natural language or JSON in text)
     GET  /v1/runs/{request_id}      audit record of an earlier run
+    GET  /                          local web console (question box, example loader, HTML report)
+    GET  /v1/examples/{name}        bundled example request
 """
 
 from __future__ import annotations
@@ -14,12 +16,17 @@ from __future__ import annotations
 from typing import Any
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from starlette.concurrency import run_in_threadpool
 
 from snowbank_core.errors import ExecutionForbidden, RequestValidationError, SnowbankError
+from snowbank_core.html import console_page, report_page
+from snowbank_core.logging import get_logger, log_event
+from snowbank_core.redaction import redact_text
 from snowbank_core.schemas import ErrorBody, model_schema
 from snowbank_core.service import ProductService
+
+_LOG = get_logger("http_api")
 
 
 def _error(status: int, exc: SnowbankError) -> JSONResponse:
@@ -60,6 +67,22 @@ def create_app(service: ProductService[Any, Any]) -> FastAPI:
             return _error(403, exc)
         except SnowbankError as exc:
             return _error(500, exc)
+        except Exception as exc:  # never leak a traceback to API clients
+            log_event(_LOG, 40, "unhandled error", product=service.product, error=repr(exc))
+            body = ErrorBody(code="internal_error", message=redact_text(f"{type(exc).__name__}: {exc}"))
+            return JSONResponse(status_code=500, content=body.model_dump(mode="json"))
+        if fmt == "html":
+            dumped_meta = getattr(response, "metadata", None)
+            rid = getattr(dumped_meta, "request_id", "")
+            status = getattr(getattr(response, "status", None), "value", "")
+            return HTMLResponse(
+                report_page(
+                    service.render_markdown(response),
+                    title=f"{service.product} {rid}",
+                    product=service.product,
+                    subtitle=f"request {rid} · status {status}",
+                )
+            )
         if fmt == "markdown":
             return PlainTextResponse(service.render_markdown(response), media_type="text/markdown")
         dumped = response.model_dump(mode="json")
@@ -93,6 +116,28 @@ def create_app(service: ProductService[Any, Any]) -> FastAPI:
         if record is None:
             return JSONResponse(status_code=404, content={"status": "error", "code": "not_found"})
         return record
+
+    examples_dir = service.package_root / "examples" / "requests"
+
+    def _examples() -> list[str]:
+        return sorted(p.name for p in examples_dir.glob("*.json")) if examples_dir.is_dir() else []
+
+    @app.get("/", response_class=HTMLResponse)
+    def console() -> HTMLResponse:
+        return HTMLResponse(
+            console_page(
+                product=service.product,
+                description=service.description,
+                health=service.health(),
+                examples=_examples(),
+            )
+        )
+
+    @app.get("/v1/examples/{name}")
+    def example(name: str) -> Any:
+        if name not in _examples():  # only bundled files; no path traversal
+            return JSONResponse(status_code=404, content={"status": "error", "code": "not_found"})
+        return PlainTextResponse((examples_dir / name).read_text(encoding="utf-8"), media_type="application/json")
 
     register = getattr(service, "register_routes", None)
     if callable(register):

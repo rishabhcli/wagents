@@ -49,13 +49,26 @@ def _print_validation(exc: RequestValidationError) -> None:
         print(f"  - {issue.field}: {issue.problem}{value}", file=sys.stderr)
 
 
+def _html_report(service: ProductService[Any, Any], response: BaseModel, report: str) -> str:
+    from snowbank_core.html import report_page
+
+    meta = getattr(response, "metadata", None)
+    rid = getattr(meta, "request_id", "")
+    status = getattr(getattr(response, "status", None), "value", "")
+    return report_page(
+        report, title=f"{service.product} {rid}", product=service.product, subtitle=f"request {rid} · status {status}"
+    )
+
+
 def _emit(service: ProductService[Any, Any], response: BaseModel, fmt: str, out: Path | None, stem: str) -> None:
     dumped = response.model_dump(mode="json")
     if out is not None:
         out.mkdir(parents=True, exist_ok=True)
+        report = service.render_markdown(response)
         (out / f"{stem}.json").write_text(json.dumps(dumped, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        (out / f"{stem}.md").write_text(service.render_markdown(response) + "\n", encoding="utf-8")
-        print(f"wrote {out / (stem + '.json')} and {out / (stem + '.md')}", file=sys.stderr)
+        (out / f"{stem}.md").write_text(report + "\n", encoding="utf-8")
+        (out / f"{stem}.html").write_text(_html_report(service, response, report), encoding="utf-8")
+        print(f"wrote {out / stem}.json, .md and .html", file=sys.stderr)
     if fmt == "json":
         print(json.dumps(dumped, indent=2, ensure_ascii=False))
     elif fmt == "both":
@@ -63,6 +76,8 @@ def _emit(service: ProductService[Any, Any], response: BaseModel, fmt: str, out:
         print("\n```json\n" + json.dumps(dumped, indent=2, ensure_ascii=False) + "\n```")
     elif fmt == "markdown":
         print(service.render_markdown(response))
+    elif fmt == "html":
+        print(_html_report(service, response, service.render_markdown(response)))
 
 
 def build_cli(
@@ -94,13 +109,13 @@ def build_cli(
         src = p_run.add_mutually_exclusive_group(required=True)
         src.add_argument("--request", type=Path, help="JSON request file")
         src.add_argument("--json", dest="json_text", help="JSON request string")
-        p_run.add_argument("--format", choices=["markdown", "json", "both", "none"], default="markdown")
+        p_run.add_argument("--format", choices=["markdown", "json", "both", "html", "none"], default="markdown")
         p_run.add_argument("--out", type=Path, help="directory for <request_id>.json and .md")
         p_run.add_argument("--request-id")
 
         p_ask = sub.add_parser("ask", help="run from natural-language text")
         p_ask.add_argument("text")
-        p_ask.add_argument("--format", choices=["markdown", "json", "both", "none"], default="markdown")
+        p_ask.add_argument("--format", choices=["markdown", "json", "both", "html", "none"], default="markdown")
         p_ask.add_argument("--out", type=Path)
 
         p_demo = sub.add_parser("demo", help="run every example request")
@@ -245,6 +260,16 @@ def build_cli(
             return EXIT_INVALID
         except SnowbankError as exc:
             print(f"{product} error [{exc.code}]: {exc.message}", file=sys.stderr)
+            return EXIT_ERROR
+        except KeyboardInterrupt:
+            return EXIT_ERROR
+        except Exception as exc:  # unexpected: short message here, full traceback in the redacted log
+            from snowbank_core.logging import get_logger
+            from snowbank_core.redaction import redact_text
+
+            get_logger("cli").exception("unhandled error in %s %s", product, args.command)
+            print(f"{product} internal error: {type(exc).__name__}: {redact_text(str(exc))}", file=sys.stderr)
+            print(f"details: {settings.log_dir / 'snowbank.jsonl'}", file=sys.stderr)
             return EXIT_ERROR
         return EXIT_ERROR
 
