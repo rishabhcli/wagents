@@ -10,10 +10,14 @@ other than ``as_of``) so recorded outputs replay deterministically.
 
 from __future__ import annotations
 
+import re
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, create_model
 from snowbank_core.inference import InferenceTask
+from snowbank_core.marketdata import yahoo
+
+from positionforge.schemas import Venue
 
 PROMPT_VERSION = "2026-12-18.3"
 
@@ -156,13 +160,29 @@ class RequestDraft(_Out):
     missing_information: list[str] = Field(description="Required facts the message does not provide")
 
 
+_PublicInstrument = create_model("PublicInstrument", __base__=InstrumentDraft, venue=(Venue, ...))
+_PublicDraft = create_model("PublicDraft", __base__=RequestDraft, instruments=(list[_PublicInstrument], ...))
+
+
 def request_task(*, text: str, as_of_iso: str) -> InferenceTask[RequestDraft]:
+    extended = bool(
+        re.search(
+            r"\b(hyperliquid|coinbase|kraken|deribit|yahoo|stocks?|equity|shares?|etf|hype|nvda|aapl|amd)\b", text, re.I
+        )
+        or set(re.findall(r"[A-Z]+", text.upper())) & yahoo.US_SYMBOLS.keys()
+    )
+    extra = (
+        "Hyperliquid perpetuals use ETH or an equity contract like xyz:NVDA and are paper only. Coinbase and Kraken spot, Deribit USD indices "
+        "and Yahoo stock tickers are reference only. Use equity perpetuals only when explicitly requested. Never turn a stock into a perp. "
+        if extended
+        else ""
+    )
     return InferenceTask(
         name="positionforge.parse_request",
         prompt_version=PROMPT_VERSION,
         system=SYSTEM,
         instructions=(
-            "Turn the buyer's message into a structured PositionForge request draft. Venues: riverbit_testnet "
+            extra + "Turn the buyer's message into a structured PositionForge request draft. Venues: riverbit_testnet "
             "(perps, symbol like BTC), 1024ex_testnet / 1024ex_mainnet (perps like BTC-USDC or numeric event "
             "market ids), kalshi (market tickers like KXBTCD-26DEC1817-T44999.99, or EVENT@STRIKE), polymarket "
             "(market slugs), binance (reference symbols like BTCUSDT). Copy symbols exactly; for a pasted Kalshi "
@@ -181,7 +201,7 @@ def request_task(*, text: str, as_of_iso: str) -> InferenceTask[RequestDraft]:
             "never fill capital, limits or probabilities by assumption."
         ),
         input={"message": text, "as_of": as_of_iso},
-        output_model=RequestDraft,
+        output_model=_PublicDraft if extended else RequestDraft,
         max_tokens=3000,
     )
 

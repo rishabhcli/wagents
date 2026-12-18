@@ -17,6 +17,22 @@ discovery endpoints.
 - Contract: `marketgrid.v1` (`marketgrid schema request|response` prints the JSON Schemas)
 - Local ports: HTTP API **8101**, uAgent **8001** (chat client for demos: **8091**)
 
+## Crypto and US stocks
+
+[Replay the ETH and NVDA snapshots](../examples/depth/README.md) without keys. Use `source_allowlist`
+to limit the exchanges and data providers. For crypto, `history` requests completed Hyperliquid hourly
+candles. For US stocks and ETFs, it requests daily closes, session returns, and beta and correlation
+against the S&P 500 over up to 60 shared returns. A price from the current session can be a quote,
+but only completed sessions enter historical volatility.
+
+`derivatives` requests Deribit futures basis, DVOL, and the strike smile nearest the requested horizon
+for BTC or ETH. The option reference is Black N(d2) at the listed expiry, using the forward and
+interpolated mean call/put mark IV. Check the expiry and strike in the metric before comparing it with
+a contract. `market_context` adds CoinGecko, DefiLlama and the Fear & Greed index. `fundamentals`
+requests SEC facts and filing references. Filing dates must precede the analysis date in New York.
+Net margin requires net income and revenue from matching periods in one filing. Year-over-year revenue
+growth uses the comparative column in that same filing, with matching units and concept.
+
 ## Quick start
 
 ```bash
@@ -76,7 +92,7 @@ At least one of `question`, `instruments` or `assets` is required. Unknown field
 | `question` | string ≤ 4000 | — | natural-language question; parsed by the model, validated against the registry |
 | `instruments` | list ≤ 25 of InstrumentSpec | `[]` | free text and/or venue + symbol + kind + network + asset |
 | `assets` | list ≤ 10 of tickers | `[]` | shortcut (`BTC`, `ETH`, `SOL`, `NVDA`, …); case-insensitive, unknown tickers rejected |
-| `fields` | list of `price`, `mark`, `oracle`, `funding`, `open_interest`, `volume`, `order_book`, `liquidity`, `volatility`, `odds`, `settlement_rules`, `agent_insights` | all but `agent_insights` | what to observe; `odds` pulls in `volatility` and `settlement_rules`, `liquidity` pulls in `order_book` |
+| `fields` | list of `price`, `mark`, `oracle`, `funding`, `open_interest`, `volume`, `order_book`, `liquidity`, `volatility`, `odds`, `settlement_rules`, `agent_insights`, `derivatives`, `history`, `fundamentals`, `market_context` | inferred from assets and named venues | what to observe; `odds` pulls in `volatility` and `settlement_rules`, `liquidity` pulls in `order_book` |
 | `window` | `{start, end}` | — | period of interest (end must follow start) |
 | `decision_deadline` | ISO-8601 | — | when the buyer must decide; event contracts settling at/after it are preferred; must follow `as_of` |
 | `source_allowlist` | list of venues | all | only these sources are queried |
@@ -92,7 +108,8 @@ At least one of `question`, `instruments` or `assets` is required. Unknown field
 | `as_of` | ISO-8601 | now | analysis clock for ages, expiries and horizons |
 
 **InstrumentSpec**: `text` (free text), `venue` (`riverbit`, `1024ex`, `kalshi`, `polymarket`,
-`binance`, `okx`, `chainlink`, `agentverse`, `glasser`), `symbol` (venue-native: `BTC` on Riverbit,
+`binance`, `okx`, `chainlink`, `agentverse`, `glasser`, `hyperliquid`, `coinbase`, `kraken`, `deribit`,
+`yahoo`, `sec_edgar`, `coingecko`, `defillama`, `fear_greed`), `symbol` (venue-native: `BTC` on Riverbit,
 `BTC-USDC` or a market id such as `28357` on 1024EX, `KXBTCD` or `KXBTCD-26DEC1817-T44999.99` on
 Kalshi, an event slug on Polymarket, `BTCUSDT` on Binance, `BTC-USDT-SWAP` on OKX, `agent1…` on
 Agentverse), `kind` (`perpetual`, `spot`, `event_contract`, `oracle`, `index`, `agent`, `dataset`),
@@ -101,7 +118,8 @@ against what the venue offers (Riverbit perps are testnet-only).
 
 **Default freshness tolerances (seconds)**: price, mark, order book, liquidity 120 · odds 300 ·
 open interest 900 · funding, volume 3,600 · oracle 3,900 (1 h Chainlink heartbeat + 5 min) ·
-volatility 7,200 · agent insights 86,400 · settlement rules 7 days. `per_field` wins over
+volatility 7,200 · agent insights 86,400 · settlement rules 7 days · derivatives 900 · issuer facts
+and market context 86,400 · session history 5 days. `per_field` wins over
 `default_seconds`, which wins over these defaults.
 
 Validation errors are returned together, field by field (HTTP 422, CLI exit 2), for example
@@ -177,9 +195,10 @@ path, raw value, payload SHA-256, note).
   is used only if all its numbers appear in the rules, title or venue fields. Otherwise a condition
   is assembled from venue fields and labelled as such. Contracts are then compared across venues
   (source, observation time, averaging window, strike, payoff shape).
-- **Equity perps.** For NVDA, AAPL and AMD the share price (Glasser, Google Finance via ReefAPI) is a
-  reference: outside the US regular session (09:30–16:00 ET, holidays not modelled) it is shown but
-  does not vote, and the perp premium to it is reported with that caveat.
+- **Equity perps.** MarketGrid compares active Hyperliquid `xyz:` contracts with Yahoo shares and
+  optional Glasser quotes. Cash references vote only during the regular session. The
+  [NYSE calendar](https://www.nyse.com/trade/hours-calendars) covers 2026–27 holidays and early
+  closes. Outside that range cash quotes cannot vote.
 - **Narrative.** The model explains the computed facts; numbers are checked against them (one
   corrective retry, then withheld). Venue names with digits and `HH:MMZ` times are normalised for the
   check only.
@@ -188,6 +207,12 @@ path, raw value, payload SHA-256, note).
 
 | source | endpoints | auth | status |
 | --- | --- | --- | --- |
+| Hyperliquid | [public info API](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals) | none | recorded ETH and `xyz:NVDA` mark, book, funding, candles |
+| Coinbase and Kraken | public USD ticker and book | none | recorded ETH spot |
+| Deribit | index, futures, options, volatility index | none | recorded ETH |
+| Yahoo Finance | daily chart and regular-session metadata | none | recorded NVDA and S&P 500 |
+| SEC EDGAR | [issuer map, XBRL company facts, submissions](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | none | recorded NVDA |
+| CoinGecko, DefiLlama and Alternative.me | global market totals, stablecoins and sentiment | none | recorded market context |
 | Riverbit (testnet) | `POST https://pre-api.riverbit.io/info` `metaAndAssetCtxs`, `l2Book`, `candleSnapshot` | none | **live**; testnet only, prices are not mainnet evidence; null funding/premium on some assets treated as missing |
 | 1024EX perps (mainnet + testnet) | `api-mainnet.1024ex.com` / `api-testnet-stable.1024ex.com` `/api/v1/perp/markets/{sym}/ticker`, `/index-price`, `/funding-rate`, `/orderbook` | none (public) | **live**; index has a single `1024_internal` component (flagged `self_referential_index`); testnet mirrors mainnet prices |
 | 1024EX prediction markets | `/api/v1/prediction/search`, `/api/v1/prediction/markets/{id}` (+ outcomes, orderbook, stats) | none (public) | **live**; testnet API keys need a wallet signup, so trading endpoints are not used |

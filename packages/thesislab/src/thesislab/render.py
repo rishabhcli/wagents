@@ -69,6 +69,24 @@ def render_dossier(r: ThesisResponse) -> str:
         lines.append(f"Method: {esc(r.combination_method)}")
     lines.append("")
 
+    if r.market_context:
+        lines.append("## Market and issuer cross-checks")
+        lines.append("These observations provide context and carry zero weight in the forecast.")
+        lines.append(
+            table(
+                ["Source", "Measure", "Value", "Unit", "Details"],
+                [
+                    [
+                        o.provenance.source,
+                        o.name,
+                        _val(o.value),
+                        o.unit,
+                        esc(o.provenance.note or o.provenance.document or ""),
+                    ]
+                    for o in r.market_context
+                ],
+            )
+        )
     d = r.decision
     lines.append("## Paper decision")
     if d.action == "no_position":

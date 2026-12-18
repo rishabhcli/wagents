@@ -62,7 +62,7 @@ UNDERLYING_ALIASES = {
 def normalize_underlying(value: str | None) -> str | None:
     if not value:
         return None
-    text = value.strip().upper().replace("/", "").replace("-", "")
+    text = value.strip().upper().removeprefix("XYZ:").replace("/", "").replace("-", "")
     for suffix in ("USDT", "USDC", "USD", "PERP"):
         if text.endswith(suffix) and len(text) > len(suffix):
             text = text[: -len(suffix)]
@@ -179,6 +179,13 @@ def default_fee_model(venue: Venue, kind: InstrumentKind) -> FeeModel:
             exponent=1.0,
             source="default_assumption",
             note="Kalshi published taker fee: ceil_to_cent(0.07 x contracts x P x (1 - P)); not exposed by the API",
+        )
+    if venue is Venue.HYPERLIQUID:
+        return FeeModel(
+            kind="bps_of_notional",
+            taker_bps=4.5,
+            source="default_assumption",
+            note="Paper model assumes 4.5 bps taker. Supply your fee tier in costs.fees to override.",
         )
     if venue is Venue.RIVERBIT_TESTNET:
         return FeeModel(

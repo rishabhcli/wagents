@@ -1,0 +1,137 @@
+{
+ "peggedAssets": [
+  {
+   "id": "1",
+   "name": "Tether",
+   "symbol": "USDT",
+   "gecko_id": "tether",
+   "pegType": "peggedUSD",
+   "priceSource": "defillama",
+   "pegMechanism": "fiat-backed",
+   "circulating": {
+    "peggedUSD": 171283667216.89954
+   },
+   "circulatingPrevDay": {
+    "peggedUSD": 171506041252.5494
+   },
+   "circulatingPrevWeek": {
+    "peggedUSD": 172125102981.05444
+   },
+   "circulatingPrevMonth": {
+    "peggedUSD": 175215629737.0552
+   },
+   "price": 0.9989051755
+  },
+  {
+   "id": "2",
+   "name": "USD Coin",
+   "symbol": "USDC",
+   "gecko_id": "usd-coin",
+   "pegType": "peggedUSD",
+   "priceSource": "defillama",
+   "pegMechanism": "fiat-backed",
+   "circulating": {
+    "peggedUSD": 69140908396.04323
+   },
+   "circulatingPrevDay": {
+    "peggedUSD": 69143112905.6003
+   },
+   "circulatingPrevWeek": {
+    "peggedUSD": 69598672057.98982
+   },
+   "circulatingPrevMonth": {
+    "peggedUSD": 69318050826.19002
+   },
+   "price": 0.9997890408
+  },
+  {
+   "id": "146",
+   "name": "Ethena USDe",
+   "symbol": "USDe",
+   "gecko_id": "ethena-usde",
+   "pegType": "peggedUSD",
+   "priceSource": "coingecko",
+   "pegMechanism": "crypto-backed",
+   "circulating": {
+    "peggedUSD": 4736631068.554313
+   },
+   "circulatingPrevDay": {
+    "peggedUSD": 4703912718.569104
+   },
+   "circulatingPrevWeek": {
+    "peggedUSD": 4599289672.115751
+   },
+   "circulatingPrevMonth": {
+    "peggedUSD": 4827176430.193109
+   },
+   "price": 0.9997091279999999
+  },
+  {
+   "id": "209",
+   "name": "Sky Dollar",
+   "symbol": "USDS",
+   "gecko_id": "usds",
+   "pegType": "peggedUSD",
+   "priceSource": "defillama",
+   "pegMechanism": "crypto-backed",
+   "circulating": {
+    "peggedUSD": 4421853614.94974
+   },
+   "circulatingPrevDay": {
+    "peggedUSD": 4395448844.911872
+   },
+   "circulatingPrevWeek": {
+    "peggedUSD": 4041908680.91058
+   },
+   "circulatingPrevMonth": {
+    "peggedUSD": 5241590191.504105
+   },
+   "price": 0.9999045094999999
+  },
+  {
+   "id": "5",
+   "name": "Dai",
+   "symbol": "DAI",
+   "gecko_id": "dai",
+   "pegType": "peggedUSD",
+   "priceSource": "defillama",
+   "pegMechanism": "crypto-backed",
+   "circulating": {
+    "peggedUSD": 3576964444.2177396
+   },
+   "circulatingPrevDay": {
+    "peggedUSD": 3574975182.0610948
+   },
+   "circulatingPrevWeek": {
+    "peggedUSD": 3576781079.226788
+   },
+   "circulatingPrevMonth": {
+    "peggedUSD": 3812770217.7151256
+   },
+   "price": 1.0000173380815998
+  },
+  {
+   "id": "250",
+   "name": "Ripple USD",
+   "symbol": "RLUSD",
+   "gecko_id": "ripple-usd",
+   "pegType": "peggedUSD",
+   "priceSource": "defillama",
+   "pegMechanism": "fiat-backed",
+   "circulating": {
+    "peggedUSD": 2939560115.918013
+   },
+   "circulatingPrevDay": {
+    "peggedUSD": 2878059259.737761
+   },
+   "circulatingPrevWeek": {
+    "peggedUSD": 2981661143.4808154
+   },
+   "circulatingPrevMonth": {
+    "peggedUSD": 2787892302.7824116
+   },
+   "price": 0.9999089099999998
+  }
+ ],
+ "chains": []
+}

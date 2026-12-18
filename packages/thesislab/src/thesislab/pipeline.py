@@ -14,10 +14,12 @@ import numpy as np
 from snowbank_core.hashing import content_hash, short_hash
 from snowbank_core.inference import quote_in_source
 from snowbank_core.inference.engine import InferenceEngine
+from snowbank_core.marketdata import calendar, stats, yahoo
 from snowbank_core.runtime import RunContext, collect_numbers, run_grounded
 from snowbank_core.schemas import DataStatus, InferenceSource, Narrative, ResultStatus
 
 from thesislab import adapters as ad
+from thesislab.adapters import public
 from thesislab.adapters.common import Document, FundingSnapshot, MarketSnapshot, Series, StorageReport
 from thesislab.model import families as fam
 from thesislab.model.combine import (
@@ -75,6 +77,7 @@ GAS_KEYWORDS = ("natural gas", "natgas", "henry hub", "mmbtu", "dhhngsp", "gas s
 
 @dataclass
 class Gathered:
+    context: list[ObservedInput] = field(default_factory=list)
     observable: Series | None = None
     observable_hourly: Series | None = None
     extra_series: list[Series] = field(default_factory=list)
@@ -197,6 +200,7 @@ class Pipeline:
             model_averaging_alternative=self._range(alt, "linear pool (model averaging) + same LR updates")
             if alt
             else None,
+            market_context=self.g.context,
             signal_families=self._family_results(),
             evidence=self.evidence,
             strongest_opposing_evidence=opposing,
@@ -237,7 +241,13 @@ class Pipeline:
                     jobs[f"market:{venue}:{mid}"] = pool.submit(ad.fetch_market, ctx, venue, mid, outcome)
             obs = req.target.observable
             if obs is not None and ({"exchange", "official_data", "historical_analogues"} & self.allowed):
-                if obs.source == "binance":
+                if obs.source == "yahoo" and {"exchange", "historical_analogues"} & self.allowed:
+                    jobs["observable"] = pool.submit(public.yahoo_closes, ctx, obs.series.upper(), self.as_of)
+                elif obs.source == "hyperliquid" and {"exchange", "historical_analogues"} & self.allowed:
+                    jobs["observable"] = pool.submit(
+                        public.perp_closes, ctx, obs.series.upper(), self.as_of, obs.frequency
+                    )
+                elif obs.source == "binance":
                     jobs["observable"] = pool.submit(ad.binance_klines, ctx, obs.series, "1d", 1000)
                     if self.horizon_hours <= 24 * 10:
                         jobs["observable_hourly"] = pool.submit(ad.binance_klines, ctx, obs.series, "1h", 1000)
@@ -267,9 +277,31 @@ class Pipeline:
                     jobs[f"cdo:{pt.ncei_station}"] = pool.submit(
                         ad.cdo_observed, ctx, pt.ncei_station, obs_start, obs_end
                     )
+            if obs and obs.source == "yahoo" and "company" in self.allowed and obs.series.upper() not in yahoo.US_FUNDS:
+                jobs["context:company"] = pool.submit(public.company, ctx, obs.series.upper(), self.as_of)
             if "exchange" in self.allowed:
                 for sym in req.sources.exchange_symbols:
-                    if sym.venue == "riverbit":
+                    if sym.venue in ("hyperliquid", "deribit", "coinbase", "kraken"):
+                        asset = re.sub(r"[-_/]?(USDT|USDC|USD|PERP)$", "", sym.symbol.upper()).replace("XBT", "BTC")
+                        if (
+                            not obs
+                            or not re.fullmatch(r"[A-Z0-9]{1,15}", asset)
+                            or obs.source not in {"binance", "hyperliquid"}
+                            or asset != re.sub(r"[-_/]?(USDT|USDC|USD)$", "", obs.series.upper())
+                        ):
+                            ctx.notice(
+                                "warning",
+                                "unrelated_exchange",
+                                f"Skipped {sym.venue} {sym.symbol} because it does not match the target asset",
+                            )
+                            continue
+                        if sym.venue == "hyperliquid":
+                            jobs[f"funding:hyperliquid:{asset}"] = pool.submit(public.funding, ctx, asset, self.as_of)
+                        else:
+                            jobs[f"context:{sym.venue}:{asset}"] = pool.submit(
+                                public.cross_check, ctx, sym.venue, asset, self.as_of, req.target
+                            )
+                    elif sym.venue == "riverbit":
                         jobs[f"funding:riverbit:{sym.symbol}"] = pool.submit(
                             ad.riverbit_funding, ctx, sym.symbol, self.as_of
                         )
@@ -281,6 +313,8 @@ class Pipeline:
         for key, value in sorted(results.items()):
             if key.startswith("market:"):
                 self.g.markets.append(value)
+            elif key.startswith("context:"):
+                self.g.context.extend(value)
             elif key == "observable":
                 self.g.observable = value
             elif key == "observable_hourly":
@@ -652,12 +686,32 @@ class Pipeline:
         if self.g.observable_hourly is not None and self.g.observable_hourly.ok and self.horizon_hours <= 24 * 10:
             return self.g.observable_hourly, "hourly"
         if self.g.observable is not None and self.g.observable.ok:
-            return self.g.observable, "daily" if obs.source in ("binance", "fred", "eia") else obs.frequency
+            return self.g.observable, "daily" if obs.source in ("binance", "fred", "eia", "yahoo") else obs.frequency
         return None, ""
 
     def _level_target(self) -> bool:
         obs = self.req.target.observable
-        return obs is not None and obs.transform == "level" and obs.source in ("binance", "fred", "eia")
+        return (
+            obs is not None
+            and obs.transform == "level"
+            and obs.source in ("binance", "fred", "eia", "yahoo", "hyperliquid")
+        )
+
+    def _price_clock(self, series: Series, times: list[datetime], freq: str) -> tuple[float, float]:
+        end = self.req.target.resolution_time
+        last = times[-1]
+        if series.source == "yahoo":
+            if last != calendar.last_close(self.as_of):
+                raise ValueError("Latest completed US session close is unavailable")
+            steps = calendar.close_count(last, end)
+            if steps < 1:
+                raise ValueError("No regular session closes before resolution")
+            return stats.TRADING_DAYS, steps * fam.HOURS_PER_YEAR / stats.TRADING_DAYS
+        if series.source == "hyperliquid" and self.as_of - last > timedelta(hours=2 if freq == "hourly" else 26):
+            raise ValueError("Hyperliquid history ends before the last completed interval")
+        return fam.observations_per_year(times, fam.periods_per_year(freq)), max(
+            (end - last).total_seconds() / 3600.0, 0.0
+        )
 
     def _market_family(self) -> fam.EstimatorResult | None:
         if not self._level_target():
@@ -680,10 +734,9 @@ class Pipeline:
         strike = effective_threshold(self.threshold, self.comparator, self.req.target.rounding_decimals)
         last_t, last_v = pts[-1]
         # the diffusion runs from the last observed print, not from as_of (official series publish with a lag)
-        horizon_eff = max((self.req.target.resolution_time - last_t).total_seconds() / 3600.0, 0.0)
-        self._market_horizon = horizon_eff
         times = [t for t, _ in pts]
-        ppy = fam.observations_per_year(times, fam.periods_per_year(freq))
+        ppy, horizon_eff = self._price_clock(series, times, freq)
+        self._market_horizon = horizon_eff
         result = fam.market_model(prices, freq, strike, self.comparator, horizon_eff, self.rng, obs_per_year=ppy)
         age_h = (self.as_of - last_t).total_seconds() / 3600
         inputs = [
@@ -694,9 +747,16 @@ class Pipeline:
             f"{horizon_eff:.1f} h from that print to resolution ({self.horizon_hours:.1f} h from as_of); "
             f"annualised vol {result.details['sigma_annual']:.3f}"
         )
+        if series.source == "yahoo":
+            steps = calendar.close_count(last_t, self.req.target.resolution_time)
+            result.details["sessions_to_resolution"] = float(steps)
+            result.rationale = (
+                f"{series.series_id} last completed close {last_v:.6g} at {last_t:%Y-%m-%d %H:%MZ} vs strike {strike:.6g}. "
+                f"{steps} trading sessions to resolution, annualised volatility {result.details['sigma_annual']:.3f} using 252 sessions per year."
+            )
         row = self._row("market_model", "estimator", "used", result.method, result.rationale, inputs=inputs)
         row["details"] = result.details
-        if age_h > (2 if freq == "hourly" else 48):
+        if series.source != "yahoo" and age_h > (2 if freq == "hourly" else 48):
             self.ctx.notice(
                 "warning",
                 "stale_price",
@@ -743,8 +803,7 @@ class Pipeline:
             times = [t for t, _ in pts]
             strike = effective_threshold(self.threshold, self.comparator, self.req.target.rounding_decimals)
             ratio = strike / prices[-1]
-            ppy = fam.observations_per_year(times, fam.periods_per_year(freq))
-            hours = (self.req.target.resolution_time - times[-1]).total_seconds() / 3600
+            ppy, hours = self._price_clock(series, times, freq)
             steps = max(1, round(hours * ppy / fam.HOURS_PER_YEAR))
             months = None
             if obs.source in ("fred", "eia"):
@@ -1078,7 +1137,7 @@ class Pipeline:
         return result
 
     def _funding_family(self) -> fam.AdjustmentResult | None:
-        if "exchange" not in self.allowed or not self.req.sources.exchange_symbols:
+        if "exchange" not in self.allowed or not self.g.funding:
             self._skip("funding_liquidity", "adjustment", "not_applicable", "no perpetual venues supplied")
             return None
         if not self._level_target() or self.comparator is None:
@@ -1506,6 +1565,9 @@ class Pipeline:
                     self._market_horizon,
                     np.random.default_rng(self.seed),
                     vol_scale=scale,
+                    obs_per_year=mm.details["observations_per_year"]
+                    if series.source in ("yahoo", "hyperliquid")
+                    else None,
                 )
                 swapped = [alt if e.family == "market_model" else e for e in estimators]
                 p = simulate(swapped, adjustments, weights, level=level, n=n, seed=self.seed)
@@ -1803,7 +1865,10 @@ class Pipeline:
             model_eqs.append(
                 (
                     "P(S_T > K) = Φ((ln(S₀/K) + (μ − σ²/2)τ) / (σ√τ))",
-                    "lognormal price model from the last print; σ from EWMA(0.94) annualised at the series' "
+                    "lognormal price model from the last print, σ from EWMA(0.94) annualised at 252 sessions, "
+                    "μ = 0.25 × trailing 30-period drift, τ = remaining trading sessions / 252"
+                    if self.req.target.observable and self.req.target.observable.source == "yahoo"
+                    else "lognormal price model from the last print; σ from EWMA(0.94) annualised at the series' "
                     "empirical observation rate, μ = 0.25 × trailing 30-period drift, τ in years",
                 )
             )
@@ -1887,6 +1952,13 @@ class Pipeline:
                     "data",
                     "Binance BTCUSDT is used as a proxy for the resolution index; basis between "
                     "the two is not modelled.",
+                )
+            )
+        if self.req.target.observable and self.req.target.observable.source == "yahoo":
+            model_assumptions.append(
+                (
+                    "data",
+                    "Yahoo regular session closes only. Model time counts NYSE closes, including early closes. Intraday moves and after-hours prints are excluded.",
                 )
             )
         if self.req.target.rounding_decimals is not None:
@@ -2170,7 +2242,25 @@ class Pipeline:
                 "width": pr.width,
             },
             "horizon_hours": round(self.horizon_hours, 1),
-            "model_horizon_hours_from_last_print": round(self._market_horizon, 1),
+            **(
+                {
+                    "model_horizon_sessions": self.family_rows.get("market_model", {})
+                    .get("details", {})
+                    .get("sessions_to_resolution")
+                }
+                if self.req.target.observable and self.req.target.observable.source == "yahoo"
+                else {"model_horizon_hours_from_last_print": round(self._market_horizon, 1)}
+            ),
+            **(
+                {
+                    "context_only_excluded_from_posterior": [
+                        {"name": i.name, "value": i.value, "unit": i.unit, "note": i.provenance.note}
+                        for i in self.g.context
+                    ]
+                }
+                if self.g.context
+                else {}
+            ),
             "family_details": {
                 k: {
                     dk: (round(dv, 6) if isinstance(dv, float) and dv == dv else None)

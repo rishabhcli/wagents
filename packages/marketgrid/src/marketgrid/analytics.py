@@ -9,12 +9,13 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any
 
+from snowbank_core.marketdata import yahoo
 from snowbank_core.schemas import DataStatus, Freshness, SourceReport
 from snowbank_core.timeutil import iso
 
 from marketgrid import metrics as M
 from marketgrid.adapters.common import Collector, EventContract, FundingInfo
-from marketgrid.freshness import equity_session_open
+from marketgrid.freshness import assess, equity_session_open
 from marketgrid.schemas import (
     Anomaly,
     ComparisonEntry,
@@ -121,10 +122,11 @@ class Analyzer:
         return self.obs.get(f"obs:{inst}:{fld}")
 
     def _usable(self, o: ObservedValue | None) -> bool:
-        return o is not None and o.value is not None and o.freshness is not Freshness.STALE
+        return o is not None and o.value is not None and o.freshness is Freshness.FRESH
 
     # -- main ----------------------------------------------------------------------------------
     def run(self) -> Analysis:
+        self.a.derived.extend(self.col.metrics)
         self._book_metrics()
         self._quote_mids()
         self._price_comparisons()
@@ -423,7 +425,7 @@ class Analyzer:
                 and value is not None
                 and representative.get(o.instrument_id) == eid
                 and o.network is not Network.TESTNET
-                and o.freshness is not Freshness.STALE
+                and o.freshness is Freshness.FRESH
                 and eid not in closed_refs
             ]
             cons, dropped_idx = M.trimmed_consensus(
@@ -444,6 +446,8 @@ class Analyzer:
                     status = "non_comparable"
                 elif o.freshness is Freshness.STALE:
                     status = "stale"
+                elif o.freshness is Freshness.UNKNOWN:
+                    status = "non_comparable"
                 elif dev is not None and abs(dev) > PRICE_TOLERANCE_BPS:
                     status = "conflict"
                 else:
@@ -452,6 +456,8 @@ class Analyzer:
                     "non_comparable": "testnet venue: shown for reference, excluded from consensus",
                     "stale": "older than its freshness tolerance; excluded from consensus",
                 }.get(status)
+                if o.freshness is Freshness.UNKNOWN and value is not None:
+                    note = "timestamp cannot be verified, excluded from consensus"
                 if eid in closed_refs:
                     note = (
                         "US equity regular session (09:30-16:00 ET) closed at as_of: last session price shown for "
@@ -508,7 +514,7 @@ class Analyzer:
                             units="bps",
                         )
                     )
-                elif status == "non_comparable" and dev is not None:
+                elif status == "non_comparable" and o.network is Network.TESTNET and dev is not None:
                     self._flag(
                         FeedFlag(
                             id=f"flag:testnet:{eid}",
@@ -580,7 +586,10 @@ class Analyzer:
         refs = [r for r in rows if r.field == "equity_last_price" and r.value]
         if not refs:
             return
-        ref = refs[0]
+        ref = min(
+            refs,
+            key=lambda r: (not r.included_in_consensus, r.age_seconds if r.age_seconds is not None else float("inf")),
+        )
         ref_obs = self.obs.get(ref.observation_id)
         closed = ref.observation_id in closed_refs
         when = iso(ref_obs.source_timestamp) if ref_obs and ref_obs.source_timestamp else "an unknown time"
@@ -589,7 +598,7 @@ class Analyzer:
             "US equity regular session closed at as_of: the premium includes any move since the last session"
             if closed
             else "US equity regular session open at as_of",
-            "exchange holidays are not modelled",
+            "NYSE holidays and early closes are applied for 2026–2027",
         ]
         for r in rows:
             if r.field != "mark_price" or r.value is None or ref.value is None:
@@ -682,8 +691,8 @@ class Analyzer:
     def _volatility(self) -> None:
         preferred: dict[str, tuple[int, float, str]] = {}
         for series in sorted(self.col.candles, key=lambda s: s.instrument_id):
-            vol = M.realized_vol(series.closes, M.SECONDS_PER_YEAR / series.interval_s)
-            asset = series.instrument_id.split("-")[0]
+            vol = M.realized_vol(series.closes, series.periods_per_year or M.SECONDS_PER_YEAR / series.interval_s)
+            asset = self.col.instruments[series.instrument_id].asset or series.instrument_id.split("-")[0]
             self._metric(
                 f"realized_vol:{series.instrument_id}",
                 f"{len(series.closes)}-candle realized volatility",
@@ -692,10 +701,15 @@ class Analyzer:
                 "stdev(ln(c_t / c_{t-1})) * sqrt(periods per year)",
                 [series.last_obs_id or f"candles:{series.instrument_id}"],
                 [series.instrument_id],
-                [f"{series.interval_s // 3600}h candles", "sample standard deviation"],
+                [
+                    f"{series.periods_per_year:g} sessions per year"
+                    if series.periods_per_year
+                    else f"{series.interval_s // 3600}h candles",
+                    "sample standard deviation",
+                ],
             )
-            if vol is not None:
-                rank = 0 if series.venue is Venue.BINANCE else 1
+            if vol is not None and self._usable(self.obs.get(series.last_obs_id or "")):
+                rank = {Venue.BINANCE: 0, Venue.YAHOO: 0, Venue.HYPERLIQUID: 1}.get(series.venue, 2)
                 if asset not in preferred or rank < preferred[asset][0]:
                     preferred[asset] = (rank, vol, f"realized_vol:{series.instrument_id}")
         self.a.annual_vol = {k: v for k, (_, v, _id) in preferred.items()}
@@ -742,7 +756,7 @@ class Analyzer:
                     apr is not None
                     and f.network is not Network.TESTNET
                     and o is not None
-                    and o.freshness is not Freshness.STALE
+                    and o.freshness is Freshness.FRESH
                 ):
                     aprs.append(apr)
             cons = M.robust_consensus(aprs)
@@ -756,6 +770,8 @@ class Analyzer:
                     status, inc = "non_comparable", False
                 elif o is not None and o.freshness is Freshness.STALE:
                     status, inc = "stale", False
+                elif not self._usable(o):
+                    status, inc = "non_comparable", False
                 elif dev is not None and abs(dev) > FUNDING_TOLERANCE_BPS_APR:
                     status, inc = "conflict", True
                 else:
@@ -1314,7 +1330,49 @@ class Analyzer:
             {o.symbol.asset for o in self.obs.values() if o.symbol.asset and o.kind is not InstrumentKind.DATASET}
         )
         wanted_assets = sorted(set(self.col.extras.get("assets", [])) | set(assets))
+        if MarketField.MARKET_CONTEXT in fields:
+            got_context = any(
+                o.venue in {Venue.COINGECKO, Venue.FEAR_GREED, Venue.DEFILLAMA} and self._usable(o)
+                for o in self.obs.values()
+            )
+            (satisfied if got_context else missing).append(
+                "fresh crypto market context" if got_context else "no fresh crypto context"
+            )
+        if MarketField.FUNDAMENTALS in fields and not set(wanted_assets).intersection(yahoo.US_STOCKS):
+            missing.append("Issuer fundamentals require a supported corporate ticker")
+        if MarketField.DERIVATIVES in fields and not set(wanted_assets).difference(yahoo.US_SYMBOLS):
+            missing.append("Deribit derivatives require a supported crypto asset")
         for asset in wanted_assets:
+            is_stock = asset in yahoo.US_SYMBOLS
+            for requested, venue, label in [
+                (MarketField.FUNDAMENTALS, Venue.EDGAR, "issuer facts"),
+                (MarketField.DERIVATIVES, Venue.DERIBIT, "derivatives"),
+                (MarketField.HISTORY, Venue.YAHOO, "session history"),
+            ]:
+                if requested not in fields:
+                    continue
+                if requested is MarketField.FUNDAMENTALS and asset not in yahoo.US_STOCKS:
+                    continue
+                if requested is MarketField.DERIVATIVES and is_stock:
+                    continue
+                if requested is MarketField.HISTORY and not is_stock:
+                    venue, label = Venue.HYPERLIQUID, "hourly history"
+                valid = any(
+                    o.venue is venue
+                    and o.symbol.asset == asset
+                    and self._usable(o)
+                    and (
+                        o.field in {"last_session_close", "candle_last_close_1h"}
+                        if requested is MarketField.HISTORY
+                        else o.field.startswith(("future_mark_", "mark_iv_", "dvol_"))
+                        if requested is MarketField.DERIVATIVES
+                        else not o.field.startswith("filing_age_")
+                    )
+                    for o in self.obs.values()
+                )
+                (satisfied if valid else missing).append(
+                    f"{asset} {label} " + ("available" if valid else "unavailable")
+                )
             group = next((g for g in self.a.comparisons if g.id == f"cmp:{asset}:price_usd"), None)
             included = [e for e in (group.entries if group else []) if e.included_in_consensus and e.status == "agrees"]
             venues = {e.venue for e in included}
@@ -1332,7 +1390,7 @@ class Analyzer:
                     for e in (group.entries if group else [])
                     if e.field == "equity_last_price" and not e.included_in_consensus
                 ]
-                if closed_ref:
+                if closed_ref and not equity_session_open(self.col.as_of):
                     weak.append(f"{asset}: the share-price reference is from a closed equity session")
             if MarketField.ORACLE in fields:
                 internal = {
@@ -1370,7 +1428,21 @@ class Analyzer:
                     f"{asset}: {'realized volatility computed' if asset in self.a.annual_vol else 'no candle history for volatility'}"
                 )
             if fields & {MarketField.ORDER_BOOK, MarketField.LIQUIDITY}:
-                books = [b for b in self.col.books if b.instrument_id.startswith(f"{asset}-") and b.bids and b.asks]
+                books = [
+                    b
+                    for b in self.col.books
+                    if b.instrument_id.startswith(f"{asset}-")
+                    and b.bids
+                    and b.asks
+                    and b.bids[0][0] < b.asks[0][0]
+                    and assess(
+                        b.source_ts,
+                        b.payload.retrieved_at,
+                        self.col.as_of,
+                        self.col.request.freshness.tolerance(MarketField.ORDER_BOOK),
+                    ).freshness
+                    is Freshness.FRESH
+                ]
                 (satisfied if books else missing).append(
                     f"{asset}: {len(books)} two-sided order book(s)" if books else f"{asset}: no two-sided order book"
                 )
@@ -1404,7 +1476,11 @@ class Analyzer:
             (satisfied if agents else missing).append(
                 "agent insight metrics present" if agents else "no agent insights"
             )
-        if not wanted_assets and not any(o.kind is InstrumentKind.AGENT for o in self.obs.values()):
+        if (
+            not wanted_assets
+            and MarketField.MARKET_CONTEXT not in fields
+            and not any(o.kind is InstrumentKind.AGENT for o in self.obs.values())
+        ):
             missing.append("no instrument could be resolved from the request")
         sufficient = not missing
         summary = (

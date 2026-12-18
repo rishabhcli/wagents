@@ -94,6 +94,31 @@ def render(r: MarketGridResponse) -> str:
             )
         out.append(table(["venue", "net", "field", "value", "Δ bps", "status", "age", "data"], rows))
 
+    extra = [
+        o
+        for o in r.snapshot
+        if o.venue.value in {"yahoo", "sec_edgar", "deribit", "coingecko", "defillama", "fear_greed"}
+        and o.value is not None
+    ]
+    if extra:
+        out.append("\n## Market and issuer data")
+        out.append(
+            table(
+                ["source", "symbol", "field", "value", "unit", "freshness", "details"],
+                [
+                    [
+                        o.venue.value,
+                        o.symbol.venue_symbol,
+                        o.field,
+                        _v(o.value),
+                        o.units,
+                        o.freshness.value,
+                        esc(o.provenance.note or ""),
+                    ]
+                    for o in extra
+                ],
+            )
+        )
     contracts = list(r.settlement)
     if contracts:
         out.append("\n## Event contracts")
@@ -193,6 +218,16 @@ def render(r: MarketGridResponse) -> str:
         "timeout",
         "overround",
         "depth",
+        "return_",
+        "session_return",
+        "beta:",
+        "correlation:",
+        "peg_deviation",
+        "revenue_growth_",
+        "net_margin_",
+        "atm_iv",
+        "smile_iv",
+        "option_prob",
     )
     shown = [d for d in r.derived if any(w in d.id for w in wanted) and d.value is not None]
     rows = [

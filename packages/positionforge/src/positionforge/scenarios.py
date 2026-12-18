@@ -12,8 +12,8 @@ Model
    calibrated to the buyer's views (expected return, price anchors, probability views on price
    contracts) so the prior already sits near them.
 2. **Index basis.** A contract settling on index I at instant t sees S(t) * exp(e_{I,t}),
-   e ~ N(0, b^2) (b = ``source_basis_vol_bps``). The path itself is the Binance reference, so
-   Binance-settled contracts have e = 0. Two contracts on the same index and instant share e, so
+   e ~ N(0, b^2) (b = ``source_basis_vol_bps``). The reference is the observed scenario anchor, so
+   matching settlement sources have e = 0. Two contracts on the same index and instant share e, so
    true same-event hedges offset exactly while cross-index "hedges" keep their basis risk.
 3. **Independent events.** Binaries that do not reference a simulated price are Bernoulli draws
    with probability = the buyer's view (else the market mid).
@@ -151,6 +151,7 @@ class UnderlyingSpec:
     sigma: float
     mu_prior: float
     vol_source: str
+    reference_source: str = "binance"
 
 
 @dataclass(frozen=True)
@@ -199,8 +200,8 @@ class ScenarioSet:
                 best = i
         return best
 
-    def basis(self, source_key: str, index: int) -> np.ndarray:
-        if source_key == "binance" or self.basis_vol <= 0:
+    def basis(self, source_key: str, index: int, reference_source: str = "binance") -> np.ndarray:
+        if source_key == reference_source or self.basis_vol <= 0:
             return np.zeros(self.n)
         key = (source_key, index)
         if key not in self._basis:
@@ -210,7 +211,10 @@ class ScenarioSet:
 
     def settlement_value(self, underlying: str, when: datetime, source_key: str) -> np.ndarray:
         idx = self.index_at(when)
-        return np.asarray(self.prices[underlying][:, idx] * np.exp(self.basis(source_key, idx)))
+        return np.asarray(
+            self.prices[underlying][:, idx]
+            * np.exp(self.basis(source_key, idx, self.specs[underlying].reference_source))
+        )
 
     def indicator(self, cond: PriceCondition) -> np.ndarray:
         values = self.settlement_value(cond.underlying, cond.when, cond.source_key)

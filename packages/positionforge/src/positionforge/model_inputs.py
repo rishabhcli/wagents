@@ -13,11 +13,13 @@ from zoneinfo import ZoneInfo
 import numpy as np
 from snowbank_core.config import InferenceMode
 from snowbank_core.inference.grounding import quote_in_source
+from snowbank_core.marketdata import calendar, stats, yahoo
+from snowbank_core.marketdata.client import perp_closes
 from snowbank_core.runtime import RunContext
 from snowbank_core.schemas import DataStatus
 from snowbank_core.timeutil import parse_timestamp
 
-from positionforge.adapters import infer_kind, load_instrument
+from positionforge.adapters import infer_kind, load_instrument, public
 from positionforge.adapters.binance import klines, realized_vol, reference_spot
 from positionforge.adapters.common import BINANCE_SYMBOLS, AdapterResult, normalize_underlying, to_float
 from positionforge.payoff import price_condition
@@ -35,6 +37,7 @@ from positionforge.scenarios import (
 from positionforge.schemas import (
     Assumption,
     InstrumentKind,
+    InstrumentRef,
     InstrumentSnapshot,
     Observed,
     PositionForgeRequest,
@@ -215,15 +218,30 @@ class ModelBuild:
     excluded: dict[str, str]
 
 
-def _correlation(ctx: RunContext, names: list[str]) -> tuple[np.ndarray | None, str]:
+def _correlation(
+    ctx: RunContext, names: list[str], as_of: datetime, hourly: dict[str, list[tuple[datetime, float]]]
+) -> tuple[np.ndarray | None, str]:
     if len(names) < 2:
         return None, "single underlying"
-    series = []
+    series: list[dict[int, float]] = []
     for name in names:
+        if name in hourly:
+            series.append({int(t.timestamp() * 1000): v for t, v in hourly[name]})
+            continue
         payload = klines(ctx, BINANCE_SYMBOLS.get(name, f"{name}USDT"))
         if not payload.ok or not isinstance(payload.data, list):
             return np.eye(len(names)), f"correlation unavailable ({name} candles missing): assumed 0"
-        closes = {int(row[0]): to_float(row[4]) for row in payload.data if isinstance(row, list)}
+        cutoff = min(as_of, payload.retrieved_at or as_of)
+        closes = {
+            int(end.timestamp() * 1000): price
+            for row in payload.data
+            if isinstance(row, list)
+            and len(row) > 6
+            and (end := parse_timestamp(row[6]))
+            and end <= cutoff
+            and (price := to_float(row[4])) is not None
+            and price > 0
+        }
         series.append(closes)
     common = sorted(set.intersection(*[set(s) for s in series]))
     if len(common) < 25:
@@ -232,8 +250,49 @@ def _correlation(ctx: RunContext, names: list[str]) -> tuple[np.ndarray | None, 
     for s in series:
         vals = [s[t] for t in common]
         rets.append([math.log(b / a) for a, b in pairwise(vals) if a and b])
+    if np.any(np.std(rets, axis=1) == 0):
+        return np.eye(len(names)), "Constant hourly return series, correlation assumed zero"
     corr = np.corrcoef(np.array(rets))
-    return corr, f"hourly log-return correlation over {len(common)} common candles (Binance)"
+    venues = "Hyperliquid" if set(names) <= hourly.keys() else "Binance and Hyperliquid" if hourly else "Binance"
+    return corr, f"hourly log-return correlation over {len(common)} common candles ({venues})"
+
+
+def _daily_correlation(
+    ctx: RunContext, names: list[str], equities: dict[str, list[tuple[datetime, float]]], as_of: datetime
+) -> tuple[np.ndarray | None, str]:
+    if len(names) < 2:
+        return None, "single underlying"
+    aligned = []
+    for name in names:
+        if name in equities:
+            closes = {t.date(): v for t, v in equities[name]}
+        else:
+            # Midnight UTC ends the preceding crypto day. Align on labels, excluding today's partial bar.
+            closes = {(t - timedelta(days=1)).date(): v for t, v in public.daily_series(ctx, name, as_of)}
+        aligned.append(closes)
+    common = sorted(set.intersection(*(set(a) for a in aligned)))[-121:]
+    if len(common) < 25:
+        return np.eye(len(names)), "Fewer than 25 overlapping daily closes, correlation assumed zero"
+    returns = np.array([stats.log_returns([a[d] for d in common]) for a in aligned])
+    if np.any(np.std(returns, axis=1) == 0):
+        return np.eye(len(names)), "Constant return series, correlation assumed zero"
+    return (
+        np.corrcoef(returns),
+        f"Yahoo daily log-return correlation over {len(common)} shared dates. US session and UTC crypto closes are asynchronous.",
+    )
+
+
+def _fresh_reference(ctx: RunContext, snap: InstrumentSnapshot, as_of: datetime, limit: float) -> Observed | None:
+    value = snap.reference_price
+    if not value or value.value <= 0:
+        return None
+    at = value.provenance.source_timestamp or value.provenance.retrieved_at
+    if at and -120 <= (as_of - at).total_seconds() <= limit:
+        return value
+    ctx.notice(
+        "warning", "stale_reference", f"{snap.display_name} is outside the quote age limit and cannot anchor scenarios"
+    )
+    return None
 
 
 def build_model(
@@ -265,14 +324,52 @@ def build_model(
     specs: dict[str, UnderlyingSpec] = {}
     views: list[ViewConstraint] = []
     years_h = max((eff.eval_end - as_of).total_seconds(), 1.0) / 3600 / (24 * 365)
+    equities: dict[str, list[tuple[datetime, float]]] = {}
+    hourly: dict[str, list[tuple[datetime, float]]] = {}
     for u in sorted(underlyings):
-        spot = reference_spot(ctx, u)
+        references = [
+            r for r in data.values() if r.snapshot.kind is InstrumentKind.REFERENCE and r.snapshot.underlying == u
+        ]
+        listing = next((r for r in references if r.snapshot.venue is Venue.YAHOO), None)
+        has_hl = any(s.venue is Venue.HYPERLIQUID and s.underlying == u for s in snaps.values())
+        spot = None
+        if listing or u in yahoo.US_SYMBOLS:
+            listing = listing or public.reference(
+                ctx, InstrumentRef(id="equity", venue=Venue.YAHOO, symbol=u, tradable=False)
+            )
+            equities[u] = public.daily_series(ctx, u, as_of, listing)
+            try:
+                session = calendar.describe(as_of)
+                if calendar.session_state(as_of) is calendar.SessionState.REGULAR:
+                    spot = _fresh_reference(ctx, listing.snapshot, as_of, req.execution.max_quote_age_seconds)
+            except calendar.CalendarRangeError as exc:
+                session = str(exc)
+            ctx.notice(
+                "info",
+                "equity_session",
+                f"{u} · {session}. Risk uses completed sessions. Perpetuals trade continuously.",
+            )
+        else:
+            for ref in references:
+                if ref.snapshot.venue is Venue.BINANCE:
+                    continue  # reference_spot below handles the Binance book
+                spot = _fresh_reference(ctx, ref.snapshot, as_of, req.execution.max_quote_age_seconds)
+                if spot:
+                    break
+            if spot is None and has_hl and not references:
+                independent = public.reference(
+                    ctx, InstrumentRef(id="spot", venue=Venue.COINBASE, symbol=u, tradable=False)
+                )
+                spot = _fresh_reference(ctx, independent.snapshot, as_of, req.execution.max_quote_age_seconds)
+            if spot is None and (not has_hl or any(r.snapshot.venue is Venue.BINANCE for r in references)):
+                spot = reference_spot(ctx, u)
         if spot is None:
             fallback = next(
                 (
                     s.oracle_price or s.reference_price
                     for s in snaps.values()
                     if s.kind is InstrumentKind.PERPETUAL
+                    and s.tradable
                     and s.underlying == u
                     and (s.oracle_price or s.reference_price)
                 ),
@@ -287,16 +384,43 @@ def build_model(
             ctx.notice(
                 "warning",
                 "reference_price_fallback",
-                f"Binance reference for {u} unavailable; using {spot.provenance.source} as the scenario anchor",
+                f"Independent reference for {u} unavailable or closed. Using {spot.provenance.source} as the scenario anchor",
                 [u],
             )
         ref_spot[u] = spot
         pview = next((v for v in req.price_views if normalize_underlying(v.underlying) == u), None)
+        if has_hl and u not in equities and (len(underlyings) > 1 or not (pview and pview.volatility_annualized)):
+            _, hourly[u] = perp_closes(ctx, u, as_of, "1h", 168, "168h")
         if pview and pview.volatility_annualized:
             sigma, vsrc, window = pview.volatility_annualized, "request", None
         else:
-            rv, window, _ = realized_vol(ctx, u)
+            if u in equities:
+                daily = equities[u][-61:]
+                if len(daily) < 25:
+                    for s in snaps.values():
+                        if s.underlying == u:
+                            excluded[s.id] = (
+                                f"Insufficient completed sessions for {u}. Supply an annualized volatility view."
+                            )
+                    ref_spot.pop(u)
+                    continue
+                rv = stats.realized_vol([v for _, v in daily], stats.TRADING_DAYS)
+                window = (
+                    f"Yahoo {u}, {len(daily)} regular closes through {daily[-1][0].date()}, annualized at 252 sessions"
+                )
+            elif has_hl:
+                rv, window = public.hourly_vol(hourly[u], u, as_of)
+            else:
+                rv, window, _ = realized_vol(ctx, u)
             if rv is None or rv <= 0:
+                if has_hl or u in equities:
+                    for s in snaps.values():
+                        if s.underlying == u:
+                            excluded[s.id] = (
+                                f"No reliable volatility for {u} ({window}). Supply an annualized volatility view."
+                            )
+                    ref_spot.pop(u)
+                    continue
                 sigma, vsrc = DEFAULT_VOL, "default"
                 ctx.notice(
                     "critical",
@@ -321,7 +445,9 @@ def build_model(
                 yrs = max((cond.when - as_of).total_seconds(), 1.0) / 3600 / (24 * 365)
                 anchors.append((cond.strike, 1 - prob_view.probability, yrs))
         mu = calibrate_drift(spot.value, sigma, anchors, pview.expected_return if pview else None, years_h)
-        specs[u] = UnderlyingSpec(name=u, spot=spot.value, sigma=sigma, mu_prior=mu, vol_source=vsrc)
+        specs[u] = UnderlyingSpec(
+            name=u, spot=spot.value, sigma=sigma, mu_prior=mu, vol_source=vsrc, reference_source=spot.provenance.source
+        )
 
     # grid
     extra = [eff.eval_end]
@@ -353,7 +479,11 @@ def build_model(
             event_prob[s.id] = (0.5, "no view and no market price: 0.5 placeholder")
             ctx.notice("warning", "event_probability_placeholder", f"{s.id}: no view and no market price", [s.id])
 
-    corr, corr_note = _correlation(ctx, sorted(specs))
+    corr, corr_note = (
+        _daily_correlation(ctx, sorted(specs), equities, as_of)
+        if set(equities) & specs.keys()
+        else _correlation(ctx, sorted(specs), as_of, hourly)
+    )
     scen = simulate(
         as_of=as_of,
         grid=grid,
@@ -396,7 +526,7 @@ def build_model(
                         comparator="above_or_equal",
                         strike=a.price,
                         upper=None,
-                        source_key="binance",
+                        source_key=specs[u].reference_source,
                     ),
                 )
             )

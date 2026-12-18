@@ -11,6 +11,7 @@ from typing import Any, ClassVar
 from snowbank_core.chat.types import ChatSummary, ConsultRequest, ConsultResult, FormFieldSpec, WatchSpec
 from snowbank_core.errors import RequestValidationError
 from snowbank_core.market_links import find_market_links
+from snowbank_core.marketdata import calendar, yahoo
 from snowbank_core.runtime import RunContext
 from snowbank_core.schemas import ResultStatus, ValidationIssue
 from snowbank_core.service import ProductService, extract_json_object
@@ -85,14 +86,50 @@ class ThesisLabService(ProductService[ThesisRequest, ThesisResponse]):
                 )
         if t.kind == "binary_event" and not (request.sources.markets or request.prior or request.decision):
             issues.append(issue("target.kind", "a binary_event target needs at least one market or a prior"))
-        if t.observable is not None and t.observable.transform != "level" and t.observable.source == "binance":
+        if (
+            t.observable is not None
+            and t.observable.transform != "level"
+            and t.observable.source in ("binance", "yahoo", "hyperliquid")
+        ):
             issues.append(
                 issue(
                     "target.observable.transform",
-                    "Binance observables support transform=level only",
+                    f"{t.observable.source.title()} observables support transform=level only",
                     value=t.observable.transform,
                 )
             )
+        obs = t.observable
+        if obs and obs.source in ("yahoo", "hyperliquid"):
+            if not re.fullmatch(r"\^?[A-Z0-9][A-Z0-9.-]{0,14}", obs.series.upper()) or obs.series.upper().endswith(
+                "-USD"
+            ):
+                issues.append(issue("target.observable.series", "Use a US listing ticker or a Hyperliquid coin name"))
+            if t.threshold is not None and t.threshold <= 0:
+                issues.append(issue("target.threshold", "A price threshold must be positive"))
+            if obs.source == "yahoo":
+                if obs.frequency != "daily":
+                    issues.append(issue("target.observable.frequency", "Yahoo stock targets use daily closes"))
+                try:
+                    day = calendar.session(t.resolution_time.astimezone(calendar.NEW_YORK).date())
+                    if not day or t.resolution_time != day.close:
+                        issues.append(
+                            issue(
+                                "target.resolution_time",
+                                "Use a regular US session close on a trading day, including early closes",
+                            )
+                        )
+                except calendar.CalendarRangeError as exc:
+                    issues.append(issue("target.resolution_time", str(exc)))
+            elif (
+                obs.frequency not in ("daily", "hourly")
+                or t.resolution_time.minute
+                or t.resolution_time.second
+                or t.resolution_time.microsecond
+                or (obs.frequency == "daily" and t.resolution_time.hour)
+            ):
+                issues.append(
+                    issue("target.resolution_time", "Hyperliquid targets resolve at a UTC hour or daily midnight close")
+                )
         if t.resolution_time <= now:
             issues.append(
                 issue(
@@ -182,7 +219,7 @@ class ThesisLabService(ProductService[ThesisRequest, ThesisResponse]):
         JSON passes through. Otherwise the ``thesislab.parse_request`` task reads the message (with any market
         links code found in it); its draft keeps only thresholds, times and market ids the message actually
         states, and a Kalshi contract's own fields fill a missing strike or close time. Without inference the
-        narrow BTC pattern still works; anything else gets the same guidance as before.
+        dated price threshold pattern still works.
         """
         payload = extract_json_object(text)
         if payload is not None:
@@ -269,14 +306,27 @@ class ThesisLabService(ProductService[ThesisRequest, ThesisResponse]):
         return tchat.apply_marketgrid(request, results, self.request_hash(request))
 
 
-_BTC_RE = re.compile(r"\b(btc|bitcoin)\b.*?\b(above|below|over|under)\b\s*\$?([\d,]+(?:\.\d+)?)\s*(k)?", re.I)
+_ASSETS = {
+    "BTC": "BTC",
+    "BITCOIN": "BTC",
+    "ETH": "ETH",
+    "ETHER": "ETH",
+    "ETHEREUM": "ETH",
+    "SOL": "SOL",
+    "HYPE": "HYPE",
+    **{a: a for a in yahoo.US_SYMBOLS},
+    **{name.upper(): ticker for ticker, name in yahoo.US_SYMBOLS.items()},
+}
+_PRICE_RE = re.compile(
+    r"\b(" + "|".join(map(re.escape, _ASSETS)) + r")\b.*?\b(above|below|over|under)\b\s*\$?([\d,]+(?:\.\d+)?)\s*(k)?",
+    re.I,
+)
 _DATE_RE = re.compile(r"\b(?:by|on|at)\s+(\d{4}-\d{2}-\d{2})(?:[ t](\d{2}:\d{2}))?", re.I)
 
 
 def _template_from_text(text: str) -> dict[str, Any]:
-    """Offline fallback for chat when inference is off or unavailable. Only a narrow, unambiguous pattern is
-    accepted: 'Will BTC be above $X by YYYY-MM-DD[ HH:MM]?' Anything else needs a JSON request."""
-    m = _BTC_RE.search(text)
+    """Offline fallback for a dated price threshold, e.g. 'Will BTC be above $X by YYYY-MM-DD[ HH:MM]?' Anything else needs a JSON request."""
+    m = _PRICE_RE.search(text)
     d = _DATE_RE.search(text)
     if not m or not d:
         raise RequestValidationError(
@@ -295,25 +345,45 @@ def _template_from_text(text: str) -> dict[str, Any]:
     level = float(m.group(3).replace(",", "")) * (1000 if m.group(4) else 1)
     comparator = ">" if m.group(2).lower() in ("above", "over") else "<"
     when = f"{d.group(1)}T{d.group(2) or '00:00'}:00Z"
+    asset = _ASSETS[m.group(1).upper()]
+    if asset in yahoo.US_SYMBOLS:
+        if not d.group(2):
+            try:
+                hours = calendar.session(datetime.fromisoformat(d.group(1)).date())
+            except (ValueError, calendar.CalendarRangeError):
+                hours = None
+            if hours:
+                when = hours.close.isoformat()
+        source, series, frequency = "yahoo", asset, "daily"
+    elif asset == "HYPE" or "hyperliquid" in text.lower():
+        source, series, frequency = "hyperliquid", asset, "hourly"
+    else:
+        source, series, frequency = "binance", asset + "USDT", "daily"
+    units = "USDT" if source == "binance" else "USD"
+    label = tchat.RESOLUTION_SOURCES[source].format(series=series)
     markets = tchat.market_refs_from_text(text)
     families = ["exchange", "historical_analogues", "papers"] + (["prediction_markets"] if markets else [])
+    if source == "yahoo":
+        families.append("company")
     return {
         "question": text.strip()[:2000],
         "target": {
             "kind": "threshold",
-            "description": f"Binance BTCUSDT last trade {comparator} {level:g} USDT at {when}",
-            "observable": {"source": "binance", "series": "BTCUSDT", "transform": "level", "frequency": "daily"},
+            "description": f"{label} {comparator} {level:g} {units} at {when}",
+            "observable": {"source": source, "series": series, "transform": "level", "frequency": frequency},
             "comparator": comparator,
             "threshold": level,
-            "unit": "USDT",
+            "unit": units,
             "resolution_time": when,
-            "resolution_source": "Binance BTCUSDT spot (data-api.binance.vision)",
+            "resolution_source": label,
         },
         "decision_deadline": when,
         "sources": {
             "families": families,
-            "search_terms": ["bitcoin volatility forecasting"],
-            "exchange_symbols": tchat.FUNDING_SYMBOLS["BTCUSDT"],
+            "search_terms": [f"{asset} volatility forecasting"],
+            "exchange_symbols": []
+            if source == "yahoo"
+            else [*tchat.FUNDING_SYMBOLS.get(series, []), *tchat.crypto_checks(asset)][:6],
             "markets": markets,
         },
         "acceptable_uncertainty": 0.35,

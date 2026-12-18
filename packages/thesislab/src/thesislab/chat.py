@@ -27,6 +27,7 @@ from snowbank_core.chat.types import (
 )
 from snowbank_core.inference.grounding import normalize_text
 from snowbank_core.market_links import MarketLink, find_market_links
+from snowbank_core.marketdata import calendar, yahoo
 from snowbank_core.render import money, num, pct
 from snowbank_core.schemas import DataStatus, ValidationIssue
 from snowbank_core.timeutil import ensure_utc, iso, parse_timestamp
@@ -67,8 +68,17 @@ KNOWN_SERIES: dict[tuple[str, str], tuple[str, str, str, str, int | None]] = {
     ("fred", "DFF"): ("Effective federal funds rate (FRED)", "level", "daily", "percent", None),
     ("fred", "GASREGW"): ("US regular gasoline retail price (FRED)", "level", "weekly", "USD/gal", None),
 }
-DEFAULT_FREQUENCY = {"binance": "daily", "bls": "monthly", "fred": "daily", "eia": "daily"}
+DEFAULT_FREQUENCY = {
+    "hyperliquid": "hourly",
+    "yahoo": "daily",
+    "binance": "daily",
+    "bls": "monthly",
+    "fred": "daily",
+    "eia": "daily",
+}
 RESOLUTION_SOURCES = {
+    "yahoo": "Yahoo Finance {series} regular session close",
+    "hyperliquid": "Hyperliquid {series} perpetual candle close",
     "binance": "Binance {series} spot (data-api.binance.vision)",
     "bls": "BLS series {series} as first published",
     "eia": "EIA series {series}",
@@ -233,8 +243,8 @@ def expand_observable(value: str) -> dict[str, Any] | None:
         return None
     source = parts[0].lower()
     if source not in DEFAULT_FREQUENCY or len(parts) < 2:
-        raise ValueError(f"'{value}' is not source:series (source one of binance, bls, eia, fred)")
-    series = parts[1].upper() if source in ("binance", "bls") else parts[1]
+        raise ValueError(f"'{value}' is not source:series (source one of binance, hyperliquid, yahoo, bls, eia, fred)")
+    series = parts[1].upper() if source in ("binance", "bls", "yahoo", "hyperliquid") else parts[1]
     known = KNOWN_SERIES.get((source, series))
     transform = parts[2] if len(parts) > 2 else (known[1] if known else "level")
     frequency = known[2] if known else DEFAULT_FREQUENCY[source]
@@ -244,12 +254,21 @@ def expand_observable(value: str) -> dict[str, Any] | None:
 # ----------------------------------------------------------------------------------------------
 # chat text -> request draft
 # ----------------------------------------------------------------------------------------------
+def crypto_checks(coin: str) -> list[dict[str, str]]:
+    venues = ["hyperliquid", "coinbase", "kraken"]
+    if coin in ("BTC", "ETH"):
+        venues.insert(1, "deribit")
+    return [{"venue": v, "symbol": coin} for v in venues]
+
+
 def required_families(observable: dict[str, Any] | None, has_market: bool) -> list[str]:
     fams: list[str] = ["papers"]
     if observable:
         src, series = observable.get("source"), observable.get("series")
-        if src == "binance":
+        if src in ("binance", "hyperliquid", "yahoo"):
             fams += ["exchange", "historical_analogues"]
+            if src == "yahoo":
+                fams.append("company")
         else:
             fams += ["official_data", "historical_analogues"]
             if src in ("bls", "fred"):
@@ -319,6 +338,18 @@ def draft_to_request(
     if t.unit:
         target["unit"] = _clip(t.unit, 40)
     when = coerce_time(t.resolution_time_utc)
+    if observable and observable["source"] == "yahoo" and not market:
+        # Resolve an explicit date-only stock question against exchange hours. Leave any
+        # stated time intact so semantic validation can reject an off-session target.
+        dates = re.findall(r"\b\d{4}-\d{2}-\d{2}\b", message)
+        if len(dates) == 1 and not re.search(r"\b\d{1,2}(:\d{2}|\s*[ap]m\b)|noon|midnight", message, re.I):
+            try:
+                session = calendar.session(datetime.fromisoformat(dates[0]).date())
+            except (ValueError, calendar.CalendarRangeError):
+                session = None
+            if session:
+                target["resolution_time"] = session.close.isoformat()
+                when = None
     if when is not None:
         if _quote_in_message(t.resolution_time_quote, message):
             target["resolution_time"] = when
@@ -352,6 +383,9 @@ def draft_to_request(
         series = observable["series"]
         if observable["source"] == "binance" and series in FUNDING_SYMBOLS:
             sources["exchange_symbols"] = FUNDING_SYMBOLS[series]
+        if observable["source"] in ("binance", "hyperliquid"):
+            coin = series.upper().removesuffix("USDT") if observable["source"] == "binance" else series.upper()
+            sources["exchange_symbols"] = [*sources.get("exchange_symbols", []), *crypto_checks(coin)][:6]
         if observable["source"] in ("bls", "fred") and series in CPI_MOM_SERIES:
             sources["fred_series"] = ["GASREGW"]  # the gasoline nowcast driver used by the CPI example
         if (observable["source"], series) in NATGAS_SERIES:
@@ -799,6 +833,14 @@ def chat_summary(resp: ThesisResponse, *, watchable: bool) -> ChatSummary:
             f"{pct(p.lower, 1)} – {pct(p.upper, 1)} (median {pct(p.median, 1)}, {round(p.level * 100)}% interval, "
             f"width {pct(p.width, 1)})",
         )
+    for item in resp.market_context:
+        if item.name in (
+            "eps diluted quarter",
+            "revenue quarter",
+            "Deribit risk-neutral reference",
+            "Deribit strike IV",
+        ):
+            row(item.name, f"{_val(item.value)} {item.unit} · context only · {item.provenance.note or ''}")
     if mc is not None:
         q = mc.market
         row(
@@ -995,7 +1037,7 @@ def request_from_response(resp: ThesisResponse) -> dict[str, Any]:
     used = {f.family for f in resp.signal_families if f.status == "used"}
     fams: list[str] = []
     if t.observable is not None:
-        fams.append("exchange" if t.observable.source == "binance" else "official_data")
+        fams.append("exchange" if t.observable.source in ("binance", "hyperliquid", "yahoo") else "official_data")
     if "historical_analogues" in used:
         fams.append("historical_analogues")
     if "physical_constraints" in used:
@@ -1146,10 +1188,14 @@ def marketgrid_consult(request: ThesisRequest) -> ConsultRequest | None:
     venue, market_id = found
     obs = request.target.observable
     asset = _CRYPTO_ASSETS.get(obs.series.upper()) if obs is not None and obs.source == "binance" else None
+    if obs and obs.source == "hyperliquid" and obs.series.upper() in ("ETH", "BTC", "HYPE", "SOL"):
+        asset = obs.series.upper()
+    if obs and obs.source == "yahoo" and obs.series.upper() in yahoo.US_SYMBOLS:
+        asset = obs.series.upper()
     if asset is None and (request.context.asset or "").upper() in ("BTC", "ETH"):
         asset = (request.context.asset or "").upper()
     instruments: list[dict[str, Any]] = [{"venue": venue, "symbol": market_id, "kind": "event_contract"}]
-    if asset is not None:
+    if asset in ("BTC", "ETH"):
         # name the other event venue too, so MarketGrid's discovery looks for the same bet there
         for other in ("kalshi", "polymarket"):
             if other != venue:
@@ -1174,6 +1220,9 @@ def marketgrid_consult(request: ThesisRequest) -> ConsultRequest | None:
     }
     if asset is not None:
         payload["assets"] = [asset]
+        if obs and obs.source in ("yahoo", "hyperliquid"):
+            instruments.append({"venue": obs.source, "symbol": asset})
+            payload["fields"].extend(["history"] if obs.source == "yahoo" else ["funding"])
     return ConsultRequest(
         id=_clip(f"marketgrid:{venue}:{market_id}", 120),
         target="marketgrid",

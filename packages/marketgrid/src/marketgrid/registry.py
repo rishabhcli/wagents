@@ -16,6 +16,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from snowbank_core.marketdata import yahoo
+
 from marketgrid.schemas import InstrumentKind, Network, Venue
 
 
@@ -72,6 +74,13 @@ ASSETS: dict[str, Asset] = {
     ]
 }
 
+# The base vocabulary stays stable for recorded requests. Supply the more specialized
+# vocabulary to the language parser when the question or structured fields call for it.
+BASE_ASSETS = frozenset(ASSETS)
+ASSETS["HYPE"] = Asset("HYPE", "Hyperliquid token", frozenset({"hype"}))
+for _ticker, _name in yahoo.US_SYMBOLS.items():
+    ASSETS.setdefault(_ticker, Asset(_ticker, _name, frozenset({_name.lower()}), asset_class="equity"))
+
 _ALIAS_INDEX: dict[str, str] = {}
 for _asset in ASSETS.values():
     _ALIAS_INDEX[_asset.symbol.lower()] = _asset.symbol
@@ -92,6 +101,15 @@ VENUE_ALIASES: dict[str, Venue] = {
     "chainlink": Venue.CHAINLINK,
     "agentverse": Venue.AGENTVERSE,
     "glasser": Venue.GLASSER,
+    "hyperliquid": Venue.HYPERLIQUID,
+    "coinbase": Venue.COINBASE,
+    "kraken": Venue.KRAKEN,
+    "deribit": Venue.DERIBIT,
+    "yahoo": Venue.YAHOO,
+    "edgar": Venue.EDGAR,
+    "coingecko": Venue.COINGECKO,
+    "defillama": Venue.DEFILLAMA,
+    "fear and greed": Venue.FEAR_GREED,
 }
 
 # Venues that host an instrument kind, with the networks they expose.
@@ -108,6 +126,15 @@ VENUE_KINDS: dict[Venue, dict[InstrumentKind, tuple[Network | None, ...]]] = {
     Venue.POLYMARKET: {InstrumentKind.EVENT_CONTRACT: (Network.MAINNET,)},
     Venue.AGENTVERSE: {InstrumentKind.AGENT: (Network.MAINNET,)},
     Venue.GLASSER: {InstrumentKind.DATASET: (None,)},
+    Venue.HYPERLIQUID: {InstrumentKind.PERPETUAL: (Network.MAINNET,)},
+    Venue.COINBASE: {InstrumentKind.SPOT: (Network.MAINNET,)},
+    Venue.KRAKEN: {InstrumentKind.SPOT: (Network.MAINNET,)},
+    Venue.DERIBIT: {InstrumentKind.INDEX: (Network.MAINNET,)},
+    Venue.YAHOO: {InstrumentKind.DATASET: (None,)},
+    Venue.EDGAR: {InstrumentKind.DATASET: (None,)},
+    Venue.COINGECKO: {InstrumentKind.DATASET: (None,)},
+    Venue.DEFILLAMA: {InstrumentKind.DATASET: (None,)},
+    Venue.FEAR_GREED: {InstrumentKind.DATASET: (None,)},
 }
 
 
@@ -124,7 +151,7 @@ def canonical_asset(token: str | None) -> str | None:
 
 
 # Tickers that are also common English words only count when written in upper case.
-_WORD_TICKERS = {"near", "link", "uni", "sui", "dot", "op", "amd"}
+_WORD_TICKERS = {"near", "link", "uni", "sui", "dot", "op", "amd", "coin", "meta", "hood", "spy", "mu", "hype"}
 
 
 def assets_in_text(text: str) -> list[str]:
@@ -256,8 +283,17 @@ def parse_explicit_symbol(venue: Venue, symbol: str) -> tuple[InstrumentKind, st
         if s.isdigit() or not re.fullmatch(r"[A-Za-z0-9]+-USDC", s):
             return InstrumentKind.EVENT_CONTRACT, None
         return InstrumentKind.PERPETUAL, canonical_asset(s.split("-")[0])
-    if venue is Venue.BINANCE:
-        return InstrumentKind.SPOT, canonical_asset(s)
+    if venue in (Venue.BINANCE, Venue.COINBASE, Venue.KRAKEN):
+        return InstrumentKind.SPOT, canonical_asset(s.upper().replace("XDGUSD", "DOGEUSD"))
+    if venue is Venue.HYPERLIQUID:
+        asset = canonical_asset(s.upper().removeprefix("XYZ:"))
+        if s.upper().startswith("XYZ:") and asset not in yahoo.US_STOCKS:
+            return InstrumentKind.PERPETUAL, None
+        return InstrumentKind.PERPETUAL, asset
+    if venue is Venue.DERIBIT:
+        return InstrumentKind.INDEX, canonical_asset(s)
+    if venue in (Venue.YAHOO, Venue.EDGAR):
+        return InstrumentKind.DATASET, canonical_asset(s)
     if venue is Venue.OKX:
         kind = InstrumentKind.PERPETUAL if s.upper().endswith("-SWAP") else InstrumentKind.INDEX
         return kind, canonical_asset(s.split("-")[0])

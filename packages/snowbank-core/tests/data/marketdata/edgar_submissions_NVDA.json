@@ -1,0 +1,99 @@
+{
+ "cik": "0001045810",
+ "name": "NVIDIA CORP",
+ "tickers": [
+  "NVDA"
+ ],
+ "exchanges": [
+  "Nasdaq"
+ ],
+ "sic": "3674",
+ "sicDescription": "Semiconductors & Related Devices",
+ "fiscalYearEnd": "0131",
+ "entityType": "operating",
+ "filings": {
+  "recent": {
+   "accessionNumber": [
+    "0001696841-26-000022",
+    "0001921094-26-001326",
+    "0001243821-26-000011",
+    "0001588670-26-000018",
+    "0002152188-26-000012",
+    "0001283854-26-000014",
+    "0001696841-26-000020",
+    "0001958244-26-000786"
+   ],
+   "filingDate": [
+    "2026-12-16",
+    "2026-12-14",
+    "2026-12-11",
+    "2026-12-11",
+    "2026-12-11",
+    "2026-12-11",
+    "2026-12-11",
+    "2026-12-10"
+   ],
+   "reportDate": [
+    "2026-12-14",
+    "",
+    "2026-12-09",
+    "2026-12-09",
+    "2026-12-09",
+    "2026-12-09",
+    "2026-12-09",
+    ""
+   ],
+   "acceptanceDateTime": [
+    "2026-12-16T22:04:49.000Z",
+    "2026-12-14T21:26:08.000Z",
+    "2026-12-11T22:05:44.000Z",
+    "2026-12-11T22:04:47.000Z",
+    "2026-12-11T22:03:48.000Z",
+    "2026-12-11T22:02:49.000Z",
+    "2026-12-11T22:02:10.000Z",
+    "2026-12-10T22:40:27.000Z"
+   ],
+   "form": [
+    "4",
+    "144",
+    "4",
+    "4",
+    "4",
+    "4",
+    "4",
+    "144"
+   ],
+   "primaryDocument": [
+    "xslF345X06/wk-form4_1797458686.xml",
+    "xsl144X01/primary_doc.xml",
+    "xslF345X06/wk-form4_1797026742.xml",
+    "xslF345X06/wk-form4_1797026684.xml",
+    "xslF345X06/wk-form4_1797026626.xml",
+    "xslF345X06/wk-form4_1797026567.xml",
+    "xslF345X06/wk-form4_1797026527.xml",
+    "xsl144X01/primary_doc.xml"
+   ],
+   "primaryDocDescription": [
+    "FORM 4",
+    "",
+    "FORM 4",
+    "FORM 4",
+    "FORM 4",
+    "FORM 4",
+    "FORM 4",
+    ""
+   ],
+   "items": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ },
+ "_projection": "company header and the 8 most recent filings; older filings and other fields dropped"
+}

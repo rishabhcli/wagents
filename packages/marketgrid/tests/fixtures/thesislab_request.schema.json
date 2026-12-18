@@ -63,7 +63,11 @@
             "binance",
             "riverbit",
             "ex1024",
-            "okx"
+            "okx",
+            "hyperliquid",
+            "coinbase",
+            "kraken",
+            "deribit"
           ],
           "title": "Venue",
           "type": "string"
@@ -133,7 +137,9 @@
             "binance",
             "fred",
             "bls",
-            "eia"
+            "eia",
+            "yahoo",
+            "hyperliquid"
           ],
           "title": "Source",
           "type": "string"

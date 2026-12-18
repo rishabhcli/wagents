@@ -1,0 +1,41 @@
+{
+  "question": "Will ETH close above the specified strike?",
+  "sources": {
+    "families": [
+      "exchange",
+      "historical_analogues"
+    ],
+    "exchange_symbols": [
+      {
+        "venue": "hyperliquid",
+        "symbol": "ETH"
+      },
+      {
+        "venue": "deribit",
+        "symbol": "ETH"
+      },
+      {
+        "venue": "coinbase",
+        "symbol": "ETH"
+      },
+      {
+        "venue": "kraken",
+        "symbol": "ETH"
+      }
+    ]
+  },
+  "target": {
+    "description": "ETH above strike at close",
+    "observable": {
+      "source": "hyperliquid",
+      "series": "ETH",
+      "frequency": "hourly"
+    },
+    "threshold": 1500,
+    "comparator": ">",
+    "resolution_time": "2026-12-24T18:00:00Z",
+    "resolution_source": "Hyperliquid ETH"
+  },
+  "as_of": "2026-12-18T18:17:30Z",
+  "decision_deadline": "2026-12-24T18:00:00Z"
+}

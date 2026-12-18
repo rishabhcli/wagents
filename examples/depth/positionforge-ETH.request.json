@@ -1,0 +1,40 @@
+{
+  "portfolio_name": "ETH paper check",
+  "instruments": [
+    {
+      "id": "perp",
+      "venue": "hyperliquid",
+      "symbol": "ETH",
+      "allowed_sides": [
+        "long"
+      ]
+    },
+    {
+      "id": "ref",
+      "venue": "coinbase",
+      "symbol": "ETH-USD",
+      "tradable": false
+    }
+  ],
+  "price_views": [
+    {
+      "underlying": "ETH",
+      "source": "Illustrative bullish scenario",
+      "expected_return": 0.025,
+      "as_of": "2026-12-18T18:17:30Z"
+    }
+  ],
+  "capital": 10000,
+  "limits": {
+    "max_drawdown_pct": 0.08
+  },
+  "execution": {
+    "mode": "paper",
+    "submit": true
+  },
+  "horizon": {
+    "horizon_end": "2026-12-21T20:00:00Z"
+  },
+  "scenario_count": 1000,
+  "as_of": "2026-12-18T18:17:30Z"
+}

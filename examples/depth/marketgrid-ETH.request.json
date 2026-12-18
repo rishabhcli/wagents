@@ -1,0 +1,29 @@
+{
+  "question": "What does Deribit imply for ETH above $1500? Check spot liquidity, funding and market context.",
+  "assets": [
+    "ETH"
+  ],
+  "fields": [
+    "price",
+    "mark",
+    "funding",
+    "order_book",
+    "liquidity",
+    "open_interest",
+    "volume",
+    "volatility",
+    "derivatives",
+    "market_context"
+  ],
+  "source_allowlist": [
+    "hyperliquid",
+    "deribit",
+    "coinbase",
+    "kraken",
+    "coingecko",
+    "defillama",
+    "fear_greed"
+  ],
+  "decision_deadline": "2026-12-24T18:00:00Z",
+  "as_of": "2026-12-18T18:17:30Z"
+}

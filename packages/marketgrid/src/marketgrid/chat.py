@@ -73,6 +73,15 @@ VENUE_LABEL: dict[Venue, str] = {
     Venue.CHAINLINK: "Chainlink",
     Venue.AGENTVERSE: "Agentverse",
     Venue.GLASSER: "Glasser",
+    Venue.COINBASE: "Coinbase",
+    Venue.KRAKEN: "Kraken",
+    Venue.HYPERLIQUID: "Hyperliquid",
+    Venue.DERIBIT: "Deribit",
+    Venue.YAHOO: "Yahoo",
+    Venue.EDGAR: "SEC EDGAR",
+    Venue.DEFILLAMA: "DefiLlama",
+    Venue.COINGECKO: "CoinGecko",
+    Venue.FEAR_GREED: "Fear & Greed",
 }
 # Sponsors credited when their data is in the snapshot (in this order).
 SPONSOR_CREDITS: tuple[tuple[Venue, str], ...] = (
@@ -559,8 +568,47 @@ def _rows(r: MarketGridResponse) -> list[SummaryRow]:
         tolerance = groups[0].tolerance_bps
         add(
             "Stale or conflicting feeds",
-            "; ".join(issues[:3]) if issues else f"none: fresh mainnet prices agree within {tolerance:g} bps",
+            "; ".join(issues[:3])
+            if issues
+            else (
+                f"none: fresh mainnet prices agree within {tolerance:g} bps"
+                if all(len(_voters(g)) > 1 for g in groups)
+                else "A single fresh price cannot establish cross-venue agreement."
+            ),
         )
+    for o in r.snapshot:
+        if o.value is None:
+            continue
+        if o.venue is Venue.YAHOO and o.field == "last_price":
+            add(
+                f"{o.symbol.asset} share price (Yahoo)",
+                f"{_price(o.value)} · {o.freshness.value} · {o.provenance.note or ''}",
+            )
+        if o.field in ("revenue_quarter", "eps_diluted_quarter", "dvol_30d", "btc_dominance", "fear_greed"):
+            add(
+                f"{o.symbol.asset or 'Crypto'} {o.field.replace('_', ' ')}",
+                f"{o.value:,.3f} {o.units} · {o.provenance.note or o.freshness.value}",
+            )
+    for metric in r.derived:
+        if (
+            metric.id.startswith(
+                (
+                    "atm_iv:",
+                    "beta:",
+                    "session_return:",
+                    "option_prob_above_",
+                    "funding_percentile:",
+                    "net_margin_quarter:",
+                    "revenue_growth_quarter:",
+                )
+            )
+            and metric.value is not None
+        ):
+            add(
+                metric.name,
+                (f"{metric.value:.3f}" if metric.units == "ratio" else _pct(metric.value))
+                + (f" · {metric.note}" if metric.note else ""),
+            )
     if r.changes:
         shown = [c for c in r.changes if c.kind in ("value", "flag_added", "flag_removed", "settlement")][:3]
         text = "; ".join(
@@ -731,7 +779,15 @@ def _next_steps(r: MarketGridResponse, watch: WatchSpec | None) -> list[NextStep
 # =============================================================================================
 # ThesisLab handoff
 # =============================================================================================
-_EXCHANGE_VENUES = {Venue.OKX: "okx", Venue.RIVERBIT: "riverbit", Venue.EX1024: "ex1024"}
+_EXCHANGE_VENUES = {
+    Venue.OKX: "okx",
+    Venue.RIVERBIT: "riverbit",
+    Venue.EX1024: "ex1024",
+    Venue.HYPERLIQUID: "hyperliquid",
+    Venue.COINBASE: "coinbase",
+    Venue.KRAKEN: "kraken",
+    Venue.DERIBIT: "deribit",
+}
 
 
 def thesislab_handoff(r: MarketGridResponse) -> dict[str, Any] | None:
@@ -790,9 +846,12 @@ def thesislab_handoff(r: MarketGridResponse) -> dict[str, Any] | None:
             mapped
             and inst.asset == asset
             and inst.status == "resolved"
-            and inst.kind in (InstrumentKind.PERPETUAL, InstrumentKind.SPOT)
+            and (inst.kind in (InstrumentKind.PERPETUAL, InstrumentKind.SPOT) or inst.venue is Venue.DERIBIT)
         ):
-            entry = {"venue": mapped, "symbol": inst.venue_symbol}
+            entry = {
+                "venue": mapped,
+                "symbol": asset if inst.venue in {Venue.DERIBIT, Venue.COINBASE, Venue.KRAKEN} else inst.venue_symbol,
+            }
             if entry not in symbols:
                 symbols.append(entry)
     sources: dict[str, Any] = {"exchange_symbols": symbols[:6]}

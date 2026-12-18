@@ -57,6 +57,11 @@ VENUE_LABEL = {
     "kalshi": "Kalshi",
     "polymarket": "Polymarket",
     "binance": "Binance",
+    "hyperliquid": "Hyperliquid",
+    "coinbase": "Coinbase",
+    "kraken": "Kraken",
+    "deribit": "Deribit",
+    "yahoo": "Yahoo",
 }
 
 

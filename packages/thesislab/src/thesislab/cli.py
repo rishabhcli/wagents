@@ -26,7 +26,7 @@ _core_main = build_cli(ThesisLabService, default_http_port=8102, default_agent_p
 
 
 def _auto_outcome(service: ThesisLabService, target: dict[str, object]) -> int | None:
-    """Resolve a due target from its observable (Binance/FRED/BLS). Returns None if unresolvable."""
+    """Resolve a due target from its configured observable. Returns None if unresolvable."""
     from datetime import datetime
 
     from thesislab import adapters as ad
@@ -42,7 +42,19 @@ def _auto_outcome(service: ThesisLabService, target: dict[str, object]) -> int |
         return None
     ctx = service.new_context()
     try:
-        if obs.get("source") == "binance":
+        if obs.get("source") in ("yahoo", "hyperliquid"):
+            from datetime import timedelta
+
+            from thesislab.adapters import public
+
+            symbol = str(obs["series"]).upper()
+            if obs["source"] == "yahoo":
+                prices = public.yahoo_closes(ctx, symbol, when)
+                pts = [(t, v) for t, v in prices.points if t == when]
+            else:
+                prices = public.perp_closes(ctx, symbol, when, str(obs.get("frequency", "daily")))
+                pts = [(t, v) for t, v in prices.points if when - timedelta(seconds=1) <= t <= when]
+        elif obs.get("source") == "binance":
             series = ad.binance_klines(ctx, str(obs["series"]), "1h", 1000)
             pts = [(t, v) for t, v in series.points if t <= when]
         elif obs.get("source") == "fred":

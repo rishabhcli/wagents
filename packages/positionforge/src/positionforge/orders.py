@@ -69,7 +69,7 @@ def wire_payload(order: PaperOrder, snapshot: InstrumentSnapshot, leverage: int)
             client_order_id=order.client_order_id,
             time_in_force=order.time_in_force,
         )
-    if snapshot.venue is Venue.RIVERBIT_TESTNET:
+    if snapshot.venue in (Venue.RIVERBIT_TESTNET, Venue.HYPERLIQUID):
         return {
             "simulated": True,
             "coin": snapshot.symbol,
@@ -77,7 +77,9 @@ def wire_payload(order: PaperOrder, snapshot: InstrumentSnapshot, leverage: int)
             "sz": order.size,
             "limit_px": order.limit_price,
             "tif": "Ioc" if order.time_in_force == "IOC" else "Gtc",
-            "note": "Riverbit /exchange needs an EIP-712 wallet signature; simulated against the testnet book",
+            "note": "Hyperliquid public book, paper only"
+            if snapshot.venue is Venue.HYPERLIQUID
+            else "Riverbit /exchange needs an EIP-712 wallet signature; simulated against the testnet book",
         }
     if snapshot.venue is Venue.KALSHI:
         return {

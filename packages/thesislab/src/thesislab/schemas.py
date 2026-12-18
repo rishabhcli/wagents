@@ -86,7 +86,9 @@ def _utc(value: datetime | None) -> datetime | None:
 class Observable(StrictModel):
     """How ThesisLab observes the target variable."""
 
-    source: Literal["binance", "fred", "bls", "eia"] = Field(description="Data source that publishes the variable")
+    source: Literal["binance", "fred", "bls", "eia", "yahoo", "hyperliquid"] = Field(
+        description="Data source that publishes the variable"
+    )
     series: str = Field(
         min_length=1, max_length=64, description="Symbol or series id, e.g. BTCUSDT, DHHNGSP, CUSR0000SA0, NG.RNGWHHD.D"
     )
@@ -165,7 +167,7 @@ class MarketRef(StrictModel):
 
 
 class ExchangeSymbol(StrictModel):
-    venue: Literal["binance", "riverbit", "ex1024", "okx"]
+    venue: Literal["binance", "riverbit", "ex1024", "okx", "hyperliquid", "coinbase", "kraken", "deribit"]
     symbol: str = Field(min_length=1, max_length=40)
 
 
@@ -521,6 +523,9 @@ class ThesisResponse(StrictModel):
     probability: ProbabilityRange | None = Field(description="None only when evidence is insufficient")
     combination_method: str
     model_averaging_alternative: ProbabilityRange | None
+    market_context: list[ObservedInput] = Field(
+        default_factory=list, description="Price, options and filing cross-checks excluded from probability pooling"
+    )
     signal_families: list[SignalFamilyResult]
     evidence: list[EvidenceItem]
     strongest_opposing_evidence: list[str] = Field(description="Evidence ids or family names, strongest first")

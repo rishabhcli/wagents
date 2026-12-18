@@ -17,9 +17,10 @@ from snowbank_core.schemas import DataStatus, Freshness
 from snowbank_core.sources import LiveFetch, SourcePayload
 from snowbank_core.timeutil import parse_timestamp
 
-from marketgrid.freshness import assess, confidence
+from marketgrid.freshness import FUTURE_SKEW_TOLERANCE_S, assess, confidence
 from marketgrid.registry import VenueSymbol
 from marketgrid.schemas import (
+    DerivedMetric,
     FeedFlag,
     InstrumentKind,
     MarketField,
@@ -79,6 +80,7 @@ class CandleSeries:
     closes: list[float]
     payload: SourcePayload
     last_obs_id: str | None = None
+    periods_per_year: float | None = None
 
 
 @dataclass
@@ -121,6 +123,7 @@ class Collector:
     as_of: datetime
     observations: dict[str, ObservedValue] = field(default_factory=dict)
     books: list[Book] = field(default_factory=list)
+    metrics: list[DerivedMetric] = field(default_factory=list)
     candles: list[CandleSeries] = field(default_factory=list)
     funding: list[FundingInfo] = field(default_factory=list)
     contracts: dict[str, EventContract] = field(default_factory=dict)
@@ -234,6 +237,7 @@ class Collector:
         raw_field: str,
         source_ts: Any = None,
         scale: float = 1.0,
+        source_value: str | None = None,
         mapping_method: str = "registry",
         mapping_note: str | None = None,
         note: str | None = None,
@@ -257,7 +261,7 @@ class Collector:
             score, factors = 0.0, ["value missing in source payload"]
         obs_id = f"obs:{sym.instrument_id}:{field}"
         prov_note = note
-        if fa.future_skew_seconds:
+        if fa.future_skew_seconds and fa.future_skew_seconds > FUTURE_SKEW_TOLERANCE_S:
             prov_note = (prov_note + "; " if prov_note else "") + (
                 f"source timestamp is {fa.future_skew_seconds:.0f}s after as_of"
             )
@@ -287,7 +291,7 @@ class Collector:
             confidence_factors=factors,
             provenance=payload.provenance(
                 raw_field=raw_field,
-                raw_value=raw,
+                raw_value=source_value if source_value is not None else raw,
                 source_timestamp=ts,
                 note=prov_note,
             ),
@@ -306,7 +310,7 @@ class Collector:
                     f"({raw_field}={raw!r}); treated as missing, not zero",
                 )
             )
-        if fa.future_skew_seconds and fa.future_skew_seconds > 120 and fa.basis == "source":
+        if fa.future_skew_seconds and fa.future_skew_seconds > FUTURE_SKEW_TOLERANCE_S:
             self.flag(
                 FeedFlag(
                     id=f"flag:future:{obs_id}",

@@ -1,0 +1,11 @@
+{
+ "jsonrpc": "2.0",
+ "result": {
+  "estimated_delivery_price": 1499.95,
+  "index_price": 1499.95
+ },
+ "usIn": 1797613275451464,
+ "usOut": 1797613275451705,
+ "usDiff": 241,
+ "testnet": false
+}

@@ -49,6 +49,7 @@ from positionforge.schemas import (
     Side,
     Trigger,
     UnderlyingModel,
+    Venue,
     ViewResidual,
     plan_sha256,
     request_sha256,
@@ -288,6 +289,17 @@ class Pipeline:
                     "warning", "venue_not_allowed", f"{s.id}: venue {s.venue.value} is not allowed; not traded", [s.id]
                 )
             age = _quote_age(s, self.as_of)
+            if s.venue is Venue.HYPERLIQUID and s.tradable:
+                retrieved = s.reference_price.provenance.retrieved_at if s.reference_price else None
+                if (
+                    age is None
+                    or age < -120
+                    or not retrieved
+                    or not -120 <= (self.as_of - retrieved).total_seconds() <= max_age
+                ):
+                    s.tradable = False
+                    s.issues.append("Hyperliquid book or mark is missing, stale or future-dated")
+                    ctx.notice("warning", "invalid_perp_time", s.issues[-1], [s.id])
             if age is not None and age > max_age and s.tradable:
                 s.tradable = False
                 s.issues.append(f"order book is {age:,.0f}s old (limit {max_age:,.0f}s): not traded")
@@ -1576,7 +1588,11 @@ class Pipeline:
                     underlying=u,
                     spot=model.ref_spot[u],
                     volatility_annualized=spec.sigma,
-                    volatility_source="request" if vsrc == "request" else "observed_realized",
+                    volatility_source="request"
+                    if vsrc == "request"
+                    else "default"
+                    if vsrc == "default"
+                    else "observed_realized",
                     realized_vol_window=window,
                     drift_annualized_posterior=implied,
                     expected_return_to_time_stop=float(np.dot(terminal, scen.weights) / spec.spot - 1.0),
@@ -1597,7 +1613,12 @@ class Pipeline:
             entropy_pooling_converged=scen.converged,
             equations=[
                 "ln S(t+dt) = ln S(t) + (mu - sigma^2/2) dt + sigma sqrt(dt) Z,  Z ~ N(0, Corr)",
-                "settlement value on index I at t: S(t) exp(e_I,t),  e ~ N(0, b^2), e = 0 for the Binance reference",
+                "settlement value on index I at t: S(t) exp(e_I,t),  e ~ N(0, b^2), e = 0 for the "
+                + (
+                    "Binance reference"
+                    if all(s.reference_source == "binance" for s in scen.specs.values())
+                    else "underlying's scenario anchor"
+                ),
                 "q = argmin KL(q || p) s.t. E_q[g_j] = v_j  (entropy pooling)",
                 "CE = -(C / gamma) ln E_q[exp(-gamma X / C)]",
                 "binary Kelly f* = (p - c) / (1 - c);  linear Kelly f* = E[r] / Var[r];  cap = kelly_fraction x f*",

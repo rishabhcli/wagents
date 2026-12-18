@@ -47,7 +47,7 @@ uv run thesislab --data-mode live --inference-mode live ask "Is Kalshi mispricin
 # Score stored forecasts later
 uv run thesislab score                                   # open records and scorecards
 uv run thesislab score --forecast-id tl-... --outcome 1  # explicit outcome
-uv run thesislab score --auto                            # resolve due Binance/FRED/BLS targets from live data
+uv run thesislab score --auto                            # resolve due price and macro targets from live data
 
 # Local HTTP API (OpenAPI at http://127.0.0.1:8102/docs)
 uv run thesislab --data-mode fixture --inference-mode fixture serve --port 8102
@@ -103,7 +103,7 @@ Top level (`ThesisRequest`, strict: unknown fields are rejected):
 | --- | --- |
 | `kind` | `threshold` (observable vs threshold) or `binary_event` (needs a market or a prior) |
 | `description` | the unambiguous resolution definition |
-| `observable` | `{source: binance\|fred\|bls\|eia, series, transform: level\|pct_change_mom\|pct_change_yoy\|change, frequency, reference_period: YYYY-MM}`; Binance supports `level` only |
+| `observable` | `{source: binance\|hyperliquid\|yahoo\|fred\|bls\|eia, series, transform: level\|pct_change_mom\|pct_change_yoy\|change, frequency, reference_period: YYYY-MM}`; Binance, Hyperliquid and Yahoo support `level` only |
 | `comparator`, `threshold` | `>`, `>=`, `<`, `<=` and a number, given together |
 | `unit` | display unit |
 | `rounding_decimals` | decimals the resolution source reports; sets the effective threshold (below) |
@@ -113,7 +113,7 @@ Top level (`ThesisRequest`, strict: unknown fields are rejected):
 `historical_analogues`, `prediction_markets`, `exchange`, `company`. Identifiers: `search_terms`,
 `arxiv_ids`, `dois`, `urls`, `fred_series`, `bls_series`, `bea_tables`, `eia_storage`,
 `noaa_points` (`{name, lat, lon, ncei_station, weight}`), `markets` (`{venue: kalshi|polymarket|1024ex,
-market_id, outcome}`), `exchange_symbols` (`{venue: binance|riverbit|ex1024|okx, symbol}`),
+market_id, outcome}`), `exchange_symbols` (`{venue: binance|riverbit|ex1024|okx|hyperliquid|coinbase|kraken|deribit, symbol}`),
 `glasser_queries`.
 
 `PaperDecisionRequest`: `market`, `capital`, `currency`, `max_position_fraction` (default 0.05),
@@ -192,11 +192,28 @@ threshold that applies to the unrounded quantity is
 For the CPI example (`> −0.1`, one decimal) the effective threshold is −0.05. A unit test checks
 the equivalence on a dense grid for all four comparators.
 
+### Crypto and US stock forecasts
+
+[Replay the ETH and NVDA forecasts](../examples/depth/README.md). A `hyperliquid` target uses a
+coin such as `ETH`, with `hourly` or `daily` frequency and a UTC candle boundary. A `yahoo` target
+uses a stock or ETF ticker such as `NVDA` or `SPY`, daily frequency and the regular US close.
+The [NYSE calendar](https://www.nyse.com/trade/hours-calendars) covers 2026–27. The forecast and
+walk-forward windows count actual remaining session closes, including early closes. The equity
+model annualizes volatility at 252 sessions. It cannot forecast from a missing latest close.
+
+Select `exchange` and supply `exchange_symbols` for settled Hyperliquid funding or independent
+Coinbase, Kraken and Deribit observations. The funding adjustment uses completed hourly settlements.
+The other observations are listed under `market_context` and carry zero forecast weight.
+Selecting `company` for a stock adds [EDGAR](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
+filings, revenue, income, EPS and share count when available. Same-day filings are excluded because
+the fact records have only a filing date. Each option reference records the listed expiry separately
+from the forecast resolution time.
+
 ### Estimator families
 
 | family | model |
 | --- | --- |
-| `market_model` | lognormal (GBM) from the **last print**: P(S_T > K) = Φ((ln(S₀/K) + (μ − σ²/2)τ)/(σ√τ)). σ is EWMA(λ = 0.94) volatility of log returns (zero-mean convention), annualised at the series' **empirical observation rate** (≈ 250/yr for business-daily official series, 365 for daily crypto, 8,766 for hourly); μ = 0.25 × the trailing 30-period mean return. Parameter uncertainty is sampled: σ·√(χ²ₙ₋₁/(n−1)) and μ ~ N(μ̂, se). Hourly data is used when the horizon is ≤ 10 days. |
+| `market_model` | lognormal (GBM) from the **last print**: P(S_T > K) = Φ((ln(S₀/K) + (μ − σ²/2)τ)/(σ√τ)). σ is EWMA(λ = 0.94) volatility of log returns (zero-mean convention), annualised at 252 sessions for Yahoo, otherwise at the series' **empirical observation rate** (≈ 250/yr for business-daily official series, 365 for daily crypto, 8,766 for hourly); μ = 0.25 × the trailing 30-period mean return. Parameter uncertainty is sampled: σ·√(χ²ₙ₋₁/(n−1)) and μ ~ N(μ̂, se). Hourly data is used when the horizon is ≤ 10 days. |
 | `historical_analogues` | frequency of the same relative move (K/S₀) over the same number of observation steps in the same series, from the same last print: p ~ Beta(k_eff + ½, n_eff − k_eff + ½), n_eff = n/h because overlapping windows are not independent. FRED/EIA targets use the same calendar months when ≥ 30 such windows exist. For transformed macro targets: frequency of historical prints meeting the condition. |
 | `macro_model` | for `pct_change_*` targets: next print ~ N(mean of last 6, residual sd over 36 × √h), or a **nowcast** Δy_m = a + b·Δx_m + ε on a higher-frequency driver (e.g. FRED `GASREGW` for CPI). The nowcast's x_m uses only the first *k* driver observations of each month, where *k* is what is available in the reference month at `as_of`, so the fit, its walk-forward and the live nowcast share one information set. It refits on a rolling 60-month window and replaces the trend model only if its walk-forward Brier skill is higher. |
 | `prediction_market` | mid price with logit sd = max((logit ask − logit bid)/4, 0.1). A market on the same event at the same time is one opinion among several, never ground truth. A different definition at the same time keeps half weight and sd ≥ 0.75. A market that **resolves at a different time** is excluded and kept as context only. Weight is also scaled by liquidity, clip(log₁₀(volume + 1)/4, 0.5, 1.5). |
@@ -274,8 +291,8 @@ k = 1 − γ, a = n(1−c)/W and b = n·c/W. It is checked against a 60-digit re
 
 ### Scoring
 
-`thesislab score` resolves records with explicit outcomes, or with `--auto` for due Binance, FRED
-and BLS targets: Binance uses the last hourly close at or before resolution, a proxy for indexes
+`thesislab score` resolves records with explicit outcomes, or with `--auto` for due Binance, Hyperliquid,
+Yahoo, FRED and BLS targets. Yahoo and Hyperliquid require the exact resolving bar. Binance uses the last hourly close at or before resolution, a proxy for indexes
 such as CF BRTI. It writes scorecards with Brier, log loss and the market's Brier at issue, and
 prints running means.
 
@@ -416,7 +433,7 @@ resources of the `--glasser` examples.
   metadata. The ECB feed was malformed. BEA was down (503), so its keyed path has no recorded
   fixture. GHCND observations lag about a week. 1024EX BTC funding history was too short to use.
 - **Scope.** One contract per decision with no portfolio interaction. Kalshi taker fees follow the
-  published formula; other venues use `flat` or `none`. `score --auto` covers Binance, FRED and BLS
+  published formula; other venues use `flat` or `none`. `score --auto` covers Binance, Hyperliquid, Yahoo, FRED and BLS
   targets; EIA and venue-settled targets need explicit outcomes.
 - **Snapshots.** Examples are snapshots as of 2026-12-18 10:46Z (CPI, energy) and 11:07Z (BTC). Run
   live for current prices; the BTC contract settles 2026-12-18 22:00Z.

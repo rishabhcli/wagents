@@ -1,7 +1,7 @@
 # PositionForge
 
 PositionForge turns a trader's own thesis into a constrained, sized and paper-executed portfolio
-across perpetuals (Riverbit testnet, 1024EX) and binary event contracts (Kalshi, Polymarket,
+across perpetuals (Hyperliquid, Riverbit testnet, 1024EX) and binary event contracts (Kalshi, Polymarket,
 1024EX). You bring the views; PositionForge builds joint scenarios across every instrument, checks
 whether each hedge really offsets the risk it is meant to offset (same index, strike, instant and
 window, or a quantified proxy), sizes positions with capped fractional Kelly under CVaR, drawdown,
@@ -115,7 +115,14 @@ are rejected; every timestamp is ISO-8601 and normalised to UTC.
 | `as_of`, `rng_seed` | now; derived from the request hash | Analysis clock and simulation seed (both reported) |
 | `pretrade_checks[]` | `[]` | Checks run before the request (`source`, `severity` info/warning/critical, `message`, `instrument_ids`, `reference`), e.g. MarketGrid's feed and settlement check; reported as `pretrade_check` notices and recorded in the ledger; they never change sizes |
 
-Instruments: `riverbit_testnet` (`BTC`), `1024ex_testnet` / `1024ex_mainnet` (perps `BTC-USDC`,
+[Replay crypto, equity and mixed portfolios](../examples/depth/README.md) using public recordings.
+`hyperliquid` accepts coins such as `ETH` and active equity perpetuals such as `xyz:NVDA`.
+Hyperliquid orders are paper only. Coinbase and Kraken USD spot, the Deribit USD index and
+Yahoo share prices are read-only references. No stock order is created. The simulator assumes
+a 4.5 bps taker fee unless supplied in `costs.fees`, and a $10 minimum notional. Check these
+assumptions for the contract. Funding uses the [hourly rate](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding).
+
+Other venues include `riverbit_testnet` (`BTC`), `1024ex_testnet` / `1024ex_mainnet` (perps `BTC-USDC`,
 or a numeric event-market id), `kalshi` (market ticker, e.g. `KXBTCD-26DEC1817-T44499.99`),
 `polymarket` (market slug or id), `binance` (`BTCUSDT`, reference only). `terms` lets the buyer pin
 settlement terms (`underlying`, `reference_index`, `comparator`, `strike`, `strike_upper`,
@@ -193,11 +200,17 @@ Envelope fields follow `docs/architecture.md` (`schema_version`, `status`, `noti
 
    `ln S(t+dt) = ln S(t) + (mu − sigma²/2) dt + sigma √dt Z`, `Z ~ N(0, Corr)`
 
-   `sigma` is the realised volatility of the last 168 Binance 1-hour closes (or the buyer's),
-   `Corr` the hourly-return correlation, and the prior drift `mu = ln(1 + r) / T` for an expected
+   For crypto, `sigma` uses up to 168 hourly closes on Hyperliquid or Binance. For equity perpetuals
+   it uses up to 61 completed regular closes on Yahoo, annualized at 252 sessions. A buyer can
+   supply volatility directly. Without an override the Hyperliquid and equity paths require usable
+   history, with at least 24 hourly crypto closes or 25 daily stock closes. A fresh regular-session
+   share price anchors a stock scenario when available. Otherwise a notice identifies the fallback
+   oracle or mark. The perpetual path continues through nights and weekends.
+   `Corr` uses shared hourly bars for crypto portfolios and overlapping Yahoo daily dates for
+   portfolios containing stocks. UTC and US closing times differ. The prior drift `mu = ln(1 + r) / T` for an expected
    return `r`, or the mean of `mu_i = (sigma √t_i Phi⁻¹(p_i) − ln(S0 / K_i)) / t_i + sigma²/2` over
    probability anchors. A contract settling on index `I` sees `S(t) · exp(e_I,t)` with
-   `e ~ N(0, b²)` (`b = source_basis_vol_bps`, zero for the Binance reference), so two contracts on
+   `e ~ N(0, b²)` (`b = source_basis_vol_bps`, zero for the chosen scenario reference), so two contracts on
    different indices can disagree at the same instant. Events that are not price conditions are
    independent Bernoulli draws at the buyer's (or the market's) probability.
 4. **Views.** Probability and return views become expectation constraints and the scenario weights
@@ -257,9 +270,12 @@ Envelope fields follow `docs/architecture.md` (`schema_version`, `status`, `noti
 
 | Venue | Endpoints used | Data | Execution |
 | --- | --- | --- | --- |
+| Hyperliquid | public `/info` metadata, depth and hourly candles | recorded ETH and `xyz:NVDA` | paper only |
+| Yahoo Finance | daily chart | regular share price and historical risk | reference only |
+| Coinbase, Kraken and Deribit | public USD ticker or index | independent crypto references | reference only |
 | Riverbit testnet | `POST https://pre-api.riverbit.io/info` (`metaAndAssetCtxs`, `l2Book`) | live: mark, oracle, funding (hourly), L2 book, size decimals, max leverage | paper only: `/exchange` needs EIP-712 wallet signatures |
 | 1024EX testnet | `https://api-testnet-stable.1024ex.com/api/v1/perp/markets/{m}`, `/ticker`, `/orderbook`; `/prediction/markets/{id}`, `/orderbook?outcomeIndex=` | live: perps (tick 0.001, step 0.0001, 8 h funding, thin book) and binary event markets | **testnet**: HMAC auth verified with a real key (read + trade, no withdraw); one 0.0003 BTC-USDC IOC order was sent and rejected by the venue with `TRADE_INSUFFICIENT_MARGIN` (6.717407 required, 0 available) because the account holds no test funds; the documented faucet `POST /api/v1/testnet/faucet/claim` answered `503 SYS_UNAVAILABLE` ("chain backend not configured on this deployment") |
-| 1024EX mainnet | same paths on `api-mainnet.1024ex.com` | adapter is read-only; the host timed out during recording and, by operator instruction, was not used again; no example depends on it | paper only, never an order route |
+| 1024EX mainnet | same paths on `api-mainnet.1024ex.com` | The public NVDA endpoints timed out during the depth check. The replay examples run without this host. | paper only, never an order route |
 | Kalshi | `https://api.elections.kalshi.com/trade-api/v2/markets/{ticker}`, `/orderbook`, `/series/{s}` | live: `orderbook_fp` dollar bids (YES asks = 1 − NO bids), `close_time` as the observation instant, rules text, CF Benchmarks BRTI 60 s average | paper only |
 | Polymarket | `https://gamma-api.polymarket.com/markets?slug=`, `https://clob.polymarket.com/book?token_id=` | live: market, rules, end date, per-token books, fee schedule (`rate`, `exponent`) | paper only |
 | Binance | `https://data-api.binance.vision/api/v3/ticker/bookTicker`, `/klines` (1 h × 168) | live: reference spot and realised volatility/correlation | reference only |

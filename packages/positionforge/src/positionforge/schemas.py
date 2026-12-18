@@ -39,6 +39,11 @@ class Venue(StrEnum):
     EX1024_MAINNET = "1024ex_mainnet"  # read-only data; paper simulation only
     KALSHI = "kalshi"  # read-only data; paper simulation only
     POLYMARKET = "polymarket"  # read-only data; paper simulation only
+    HYPERLIQUID = "hyperliquid"  # paper perpetuals against the public mainnet book
+    COINBASE = "coinbase"
+    KRAKEN = "kraken"
+    YAHOO = "yahoo"
+    DERIBIT = "deribit"
     BINANCE = "binance"  # reference prices only, never traded
 
 
@@ -434,7 +439,7 @@ class UnderlyingModel(StrictModel):
     underlying: str
     spot: Observed
     volatility_annualized: float
-    volatility_source: Literal["observed_realized", "request"]
+    volatility_source: Literal["observed_realized", "request", "default"]
     realized_vol_window: str | None = None
     drift_annualized_posterior: float = Field(description="Implied by the view-weighted scenarios")
     expected_return_to_time_stop: float = Field(description="E_q[S_T / S_0 - 1] at the time stop")

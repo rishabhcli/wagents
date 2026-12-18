@@ -19,6 +19,7 @@ from typing import Any
 
 from pydantic import ValidationError
 from snowbank_core.chat.types import ConsultRequest, ConsultResult
+from snowbank_core.marketdata import yahoo
 
 from positionforge.adapters import infer_kind
 from positionforge.contracts import KALSHI_UNDERLYING, POLY_ASSETS, ContractHint, contract_hint
@@ -43,7 +44,7 @@ BLOCKING_FLAGS = {
     "crossed_book": "crossed book",
     "future_timestamp": "timestamp",
 }
-MG_ASSETS = {"BTC", "ETH", "SOL"}
+MG_ASSETS = {"BTC", "ETH", "SOL", "HYPE", *yahoo.US_SYMBOLS}
 TL_VENUE = {Venue.KALSHI: "kalshi", Venue.POLYMARKET: "polymarket"}
 
 
@@ -150,8 +151,14 @@ def _direction(req: PositionForgeRequest, iid: str) -> int:
 
 
 def _underlying(ref: InstrumentRef) -> str | None:
-    sym = ref.symbol.upper()
-    if ref.venue in (Venue.RIVERBIT_TESTNET, Venue.BINANCE, Venue.EX1024_TESTNET, Venue.EX1024_MAINNET):
+    sym = ref.symbol.upper().removeprefix("XYZ:")
+    if ref.venue in (
+        Venue.HYPERLIQUID,
+        Venue.RIVERBIT_TESTNET,
+        Venue.BINANCE,
+        Venue.EX1024_TESTNET,
+        Venue.EX1024_MAINNET,
+    ):
         base = re.split(r"[-/]|USDT$|USDC$|USD$", sym)[0]
         return base or None
     if ref.venue is Venue.KALSHI:
@@ -216,6 +223,8 @@ def conservative_bound(lower: float, upper: float, side: Side | None) -> float:
 def _mg_spec(ref: InstrumentRef) -> dict[str, Any] | None:
     sym = ref.symbol.strip()
     text = f"PositionForge instrument {ref.id}"
+    if ref.venue is Venue.HYPERLIQUID:
+        return {"venue": "hyperliquid", "network": "mainnet", "symbol": sym.upper().removesuffix("-PERP"), "text": text}
     if ref.venue is Venue.RIVERBIT_TESTNET:
         return {"venue": "riverbit", "network": "testnet", "symbol": sym.upper(), "text": text}
     if ref.venue in (Venue.EX1024_TESTNET, Venue.EX1024_MAINNET):
@@ -250,6 +259,7 @@ def marketgrid_plan(req: PositionForgeRequest) -> tuple[dict[str, Any] | None, l
             assets.append(u)
     if not specs:
         return None, []
+    has_event = any(infer_kind(ref) is InstrumentKind.BINARY for ref in req.instruments)
     payload: dict[str, Any] = {
         "schema_version": "marketgrid.v1",
         "question": (
@@ -258,13 +268,27 @@ def marketgrid_plan(req: PositionForgeRequest) -> tuple[dict[str, Any] | None, l
         ),
         "instruments": specs,
         "assets": assets,
-        "fields": ["price", "mark", "oracle", "order_book", "odds", "settlement_rules"],
+        "fields": [
+            "price",
+            "mark",
+            "oracle",
+            "order_book",
+            *(["odds", "settlement_rules"] if has_event else ["funding"]),
+        ],
         "comparison": "cross_venue",
         "detail": "summary",
         "reference_notional_usd": min(max(req.capital * req.limits.max_position_pct, 1.0), 50_000_000.0),
         "event_notional_usd": min(max(req.capital * req.limits.max_position_pct, 1.0), 5_000_000.0),
         "max_event_contracts_per_venue": 1,
     }
+    if all(s["venue"] == "hyperliquid" for s in specs):
+        # A pre-trade check needs independent USD quotes even when every leg is on one exchange.
+        venues = ["hyperliquid"]
+        if any(asset in yahoo.US_STOCKS for asset in assets):
+            venues.append("yahoo")
+        if any(_underlying(r) not in yahoo.US_STOCKS for r in req.instruments if r.venue is Venue.HYPERLIQUID):
+            venues.extend(["kraken", "coinbase", "deribit"])
+        payload["source_allowlist"] = venues
     if req.horizon.decision_deadline is not None:
         payload["decision_deadline"] = _iso(req.horizon.decision_deadline)
     if req.as_of is not None:
@@ -279,7 +303,9 @@ def _mg_owner_map(req: PositionForgeRequest, owners: list[str], mg: dict[str, An
     for iid in owners:
         ref = refs[iid]
         sym = ref.symbol.strip()
-        if ref.venue is Venue.RIVERBIT_TESTNET:
+        if ref.venue is Venue.HYPERLIQUID:
+            canonical[f"{sym.upper().removeprefix('XYZ:').removesuffix('-PERP')}-USD:perp:hyperliquid"] = iid
+        elif ref.venue is Venue.RIVERBIT_TESTNET:
             canonical[f"{sym.upper()}-USD:perp:riverbit-testnet"] = iid
         elif ref.venue in (Venue.EX1024_TESTNET, Venue.EX1024_MAINNET):
             net = "testnet" if ref.venue is Venue.EX1024_TESTNET else "mainnet"

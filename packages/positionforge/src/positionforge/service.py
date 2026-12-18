@@ -18,7 +18,8 @@ from snowbank_core.timeutil import parse_timestamp
 from snowbank_core.validation import issue
 
 from positionforge import __version__, chat, consult
-from positionforge.adapters.ex1024 import is_perp_symbol
+from positionforge.adapters import infer_kind
+from positionforge.adapters.public import REFERENCE_VENUES
 from positionforge.execution.safety import check_mode
 from positionforge.ledger import find_by_request
 from positionforge.pipeline import Pipeline
@@ -36,7 +37,7 @@ from positionforge.schemas import (
 )
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
-PERP_VENUES = {Venue.RIVERBIT_TESTNET}
+PERP_VENUES = {Venue.RIVERBIT_TESTNET, Venue.HYPERLIQUID}
 
 
 class PositionForgeService(ProductService[PositionForgeRequest, PositionForgeResponse]):
@@ -68,22 +69,19 @@ class PositionForgeService(ProductService[PositionForgeRequest, PositionForgeRes
             ref = ids.get(iid)
             if ref is None:
                 return None
-            if ref.kind is not None:
-                return ref.kind
-            if ref.venue in PERP_VENUES:
-                return InstrumentKind.PERPETUAL
-            if ref.venue is Venue.BINANCE:
-                return InstrumentKind.REFERENCE
-            if ref.venue in (Venue.EX1024_TESTNET, Venue.EX1024_MAINNET):
-                return InstrumentKind.PERPETUAL if is_perp_symbol(ref.symbol) else InstrumentKind.BINARY
-            return InstrumentKind.BINARY
+            return infer_kind(ref)
 
         for i, ref in enumerate(request.instruments):
             k = kind_of(ref.id)
-            if ref.venue is Venue.BINANCE and ref.tradable and ref.kind not in (None, InstrumentKind.REFERENCE):
-                issues.append(issue(f"instruments[{i}].kind", "Binance is a reference source and cannot be traded"))
-            if ref.venue is Venue.RIVERBIT_TESTNET and k is InstrumentKind.BINARY:
-                issues.append(issue(f"instruments[{i}].kind", "Riverbit lists perpetuals only"))
+            if ref.venue in REFERENCE_VENUES and k is not InstrumentKind.REFERENCE:
+                issues.append(
+                    issue(
+                        f"instruments[{i}].kind",
+                        f"{ref.venue.value.title()} is a reference source and cannot be traded",
+                    )
+                )
+            if ref.venue in PERP_VENUES and k is not InstrumentKind.PERPETUAL:
+                issues.append(issue(f"instruments[{i}].kind", f"{ref.venue.value} lists perpetuals only"))
             if ref.allowed_sides and k is not None:
                 valid = {
                     InstrumentKind.PERPETUAL: {Side.LONG, Side.SHORT},
@@ -142,7 +140,7 @@ class PositionForgeService(ProductService[PositionForgeRequest, PositionForgeRes
             )
         if request.allowed_venues is not None:
             for i, ref in enumerate(request.instruments):
-                if ref.venue not in request.allowed_venues and ref.venue is not Venue.BINANCE and ref.tradable:
+                if ref.venue not in request.allowed_venues and ref.venue not in REFERENCE_VENUES and ref.tradable:
                     issues.append(issue(f"instruments[{i}].venue", f"venue {ref.venue.value} is not in allowed_venues"))
         if request.horizon.horizon_end <= as_of:
             issues.append(
@@ -168,6 +166,8 @@ class PositionForgeService(ProductService[PositionForgeRequest, PositionForgeRes
                 issues.append(
                     issue(f"fixed_positions[{i}].instrument_id", f"unknown instrument id '{fp.instrument_id}'")
                 )
+            elif k is InstrumentKind.REFERENCE:
+                issues.append(issue(f"fixed_positions[{i}].instrument_id", "Reference instruments cannot be traded"))
             elif (k is InstrumentKind.PERPETUAL and fp.side not in (Side.LONG, Side.SHORT)) or (
                 k is InstrumentKind.BINARY and fp.side not in (Side.YES, Side.NO)
             ):

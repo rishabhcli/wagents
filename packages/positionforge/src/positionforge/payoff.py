@@ -44,6 +44,9 @@ def source_key(terms: ContractTerms | None) -> str:
         return "chainlink"
     if "pyth" in text:
         return "pyth"
+    for source in ("coinbase", "kraken", "yahoo", "hyperliquid", "deribit"):
+        if source in text:
+            return source
     if "riverbit" in text:
         return "riverbit_oracle"
     if "1024ex" in text:

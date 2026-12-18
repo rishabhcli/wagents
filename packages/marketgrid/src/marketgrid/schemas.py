@@ -38,6 +38,15 @@ class Venue(StrEnum):
     CHAINLINK = "chainlink"
     AGENTVERSE = "agentverse"
     GLASSER = "glasser"
+    HYPERLIQUID = "hyperliquid"
+    COINBASE = "coinbase"
+    KRAKEN = "kraken"
+    DERIBIT = "deribit"
+    YAHOO = "yahoo"
+    EDGAR = "sec_edgar"
+    COINGECKO = "coingecko"
+    DEFILLAMA = "defillama"
+    FEAR_GREED = "fear_greed"
 
 
 class InstrumentKind(StrEnum):
@@ -68,6 +77,10 @@ class MarketField(StrEnum):
     VOLATILITY = "volatility"
     LIQUIDITY = "liquidity"
     AGENT_INSIGHTS = "agent_insights"
+    DERIVATIVES = "derivatives"
+    FUNDAMENTALS = "fundamentals"
+    MARKET_CONTEXT = "market_context"
+    HISTORY = "history"
 
 
 DEFAULT_FIELDS: tuple[MarketField, ...] = (
@@ -98,6 +111,10 @@ DEFAULT_TOLERANCE_S: dict[MarketField, float] = {
     MarketField.SETTLEMENT_RULES: 7 * 86400.0,
     MarketField.VOLATILITY: 7200.0,
     MarketField.AGENT_INSIGHTS: 86400.0,
+    MarketField.DERIVATIVES: 900.0,
+    MarketField.FUNDAMENTALS: 86400.0,
+    MarketField.MARKET_CONTEXT: 86400.0,
+    MarketField.HISTORY: 5 * 86400.0,
 }
 
 

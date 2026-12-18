@@ -1,0 +1,152 @@
+{
+ "chart": {
+  "result": [
+   {
+    "meta": {
+     "currency": "USD",
+     "symbol": "NVDA",
+     "exchangeName": "NMS",
+     "isCMEFuture": false,
+     "fullExchangeName": "NasdaqGS",
+     "instrumentType": "EQUITY",
+     "firstTradeDate": 917015400,
+     "regularMarketTime": 1797613281,
+     "hasPrePostMarketData": true,
+     "gmtoffset": -18000,
+     "timezone": "EST",
+     "exchangeTimezoneName": "America/New_York",
+     "regularMarketPrice": 138.66,
+     "regularMarketChangePercent": 0.646,
+     "fulldayPrice": 138.66,
+     "fulldayChange": 0.89,
+     "fulldayChangePercent": 0.646,
+     "fiftyTwoWeekHigh": 243.37,
+     "fiftyTwoWeekLow": 118.25,
+     "regularMarketDayHigh": 138.669,
+     "regularMarketDayLow": 134.57,
+     "regularMarketVolume": 136519758,
+     "longName": "NVIDIA Corporation",
+     "shortName": "NVIDIA Corporation",
+     "chartPreviousClose": 174.14,
+     "priceHint": 2,
+     "currentTradingPeriod": {
+      "pre": {
+       "timezone": "EST",
+       "end": 1797604200,
+       "start": 1797584400,
+       "gmtoffset": -18000
+      },
+      "regular": {
+       "timezone": "EST",
+       "end": 1797627600,
+       "start": 1797604200,
+       "gmtoffset": -18000
+      },
+      "post": {
+       "timezone": "EST",
+       "end": 1797642000,
+       "start": 1797627600,
+       "gmtoffset": -18000
+      }
+     },
+     "dataGranularity": "1d",
+     "range": "1y",
+     "validRanges": [
+      "1d",
+      "5d",
+      "1mo",
+      "3mo",
+      "6mo",
+      "1y",
+      "2y",
+      "5y",
+      "10y",
+      "ytd",
+      "max"
+     ]
+    },
+    "timestamp": [
+     1796826600,
+     1796913000,
+     1796999400,
+     1797258600,
+     1797345000,
+     1797431400,
+     1797517800,
+     1797604200
+    ],
+    "indicators": {
+     "quote": [
+      {
+       "close": [
+        132.82000732421875,
+        125.56999969482422,
+        127.52999877929688,
+        123.62000274658203,
+        119.22000122070312,
+        123.27999877929688,
+        137.77000427246094,
+        138.65980529785156
+       ],
+       "volume": [
+        274179900,
+        269026700,
+        273610100,
+        213261600,
+        303972000,
+        312834900,
+        386340900,
+        136519758
+       ],
+       "low": [
+        128.75999450683594,
+        125.08000183105469,
+        123.87999725341797,
+        123.54000091552734,
+        119.11000061035156,
+        118.25,
+        130.35000610351562,
+        134.57000732421875
+       ],
+       "high": [
+        134.38999938964844,
+        132.88999938964844,
+        128.9199981689453,
+        129.6699981689453,
+        123.56999969482422,
+        124.44000244140625,
+        138.4600067138672,
+        138.66879272460938
+       ],
+       "open": [
+        129.9600067138672,
+        130.74000549316406,
+        125.3499984741211,
+        127.30999755859375,
+        123.13999938964844,
+        121.56999969482422,
+        130.41000366210938,
+        137.64999389648438
+       ]
+      }
+     ],
+     "adjclose": [
+      {
+       "adjclose": [
+        132.82000732421875,
+        125.56999969482422,
+        127.52999877929688,
+        123.62000274658203,
+        119.22000122070312,
+        123.27999877929688,
+        137.77000427246094,
+        138.65980529785156
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "error": null
+ }
+}

@@ -17,12 +17,13 @@ from snowbank_core.config import DataMode
 from snowbank_core.hashing import content_hash
 from snowbank_core.inference import find_numbers
 from snowbank_core.logging import get_logger, log_event
+from snowbank_core.marketdata import deribit, yahoo
 from snowbank_core.runtime import RunContext, collect_numbers, run_grounded
 from snowbank_core.schemas import DataStatus, Freshness, InferenceSource, Narrative, ResultStatus, RunMetadata
 from snowbank_core.timeutil import iso, parse_timestamp
 
+from marketgrid.adapters import depth, other, perps
 from marketgrid.adapters import events as ev
-from marketgrid.adapters import other, perps
 from marketgrid.adapters.common import Collector
 from marketgrid.analytics import Analysis, Analyzer
 from marketgrid.prompts import (
@@ -34,6 +35,7 @@ from marketgrid.prompts import (
 )
 from marketgrid.registry import (
     ASSETS,
+    BASE_ASSETS,
     VenueSymbol,
     assets_in_text,
     canonical_asset,
@@ -71,7 +73,30 @@ REFERENCE_FIELDS = {
     F.LIQUIDITY,
     F.VOLATILITY,
 }
+PUBLIC_VENUES = {
+    Venue.COINBASE,
+    Venue.KRAKEN,
+    Venue.HYPERLIQUID,
+    Venue.DERIBIT,
+    Venue.YAHOO,
+    Venue.EDGAR,
+    Venue.COINGECKO,
+    Venue.DEFILLAMA,
+    Venue.FEAR_GREED,
+}
+CONTEXT_VENUES = {Venue.COINGECKO, Venue.DEFILLAMA, Venue.FEAR_GREED}
+DEPTH_FIELDS = {F.FUNDAMENTALS, F.DERIVATIVES, F.HISTORY, F.MARKET_CONTEXT}
+DEPTH_KEYWORDS = [
+    (r"\b(option[s]?|deribit|dvol|iv|implied vol\w*|futures|term structure|basis|smile)\b", (F.DERIVATIVES,)),
+    (
+        r"\b(edgar|sec filings?|filings?|revenue|fundamentals?|eps|earnings|10-q|10-k|net income|net margin|profit margin)\b",
+        (F.FUNDAMENTALS,),
+    ),
+    (r"\b(history|historical|beta|correlation|returns?|performance|s&p 500)\b", (F.HISTORY,)),
+    (r"\b(coingecko|defillama|dominance|stablecoins?|depeg|fear (and|&) greed|market context)\b", (F.MARKET_CONTEXT,)),
+]
 KEYWORD_FIELDS: list[tuple[str, tuple[MarketField, ...]]] = [
+    *DEPTH_KEYWORDS,
     (r"\bfunding\b", (F.FUNDING,)),
     (
         r"\b(odds|chances?|probabilit\w*|kalshi|polymarket|contracts?|settle\w*|resolv\w*|event)\b",
@@ -150,15 +175,22 @@ class Pipeline:
         text_specs = [s.text for s in req.instruments if s.text and not (s.venue and s.symbol)]
         if req.question or text_specs:
             question = req.question or "; ".join(t for t in text_specs if t)
+            # Keep the parse vocabulary compact on focused queries about other venues.
+            advanced = bool(
+                (set(venues_in_text(question)) | set(venues)) & PUBLIC_VENUES
+                or (set(assets_in_text(question)) | set(assets)) - BASE_ASSETS
+                or set(fields) & DEPTH_FIELDS
+                or any(re.search(p, question, re.I) for p, _ in DEPTH_KEYWORDS)
+            )
             task = parse_request_task(
                 question,
                 iso(self.as_of) or "",
                 {
                     "stated_decision_deadline": iso(deadline),
                     "instrument_descriptions": text_specs,
-                    "known_assets": sorted(ASSETS),
-                    "known_venues": sorted(v.value for v in Venue),
-                    "allowed_fields": sorted(f.value for f in MarketField),
+                    "known_assets": sorted(ASSETS if advanced else BASE_ASSETS),
+                    "known_venues": sorted(v.value for v in Venue if advanced or v not in PUBLIC_VENUES),
+                    "allowed_fields": sorted(f.value for f in MarketField if advanced or f not in DEPTH_FIELDS),
                 },
             )
             result = self.ctx.engine.run(task)
@@ -199,9 +231,44 @@ class Pipeline:
                     "model parsing unavailable: assets, venues, fields, strikes and deadline were read with keyword "
                     "rules"
                 )
+            if advanced:
+                for venue in venues_in_text(question):
+                    if venue in PUBLIC_VENUES and venue not in venues:
+                        venues.append(venue)
+                if not req.fields:
+                    for pattern, additions in DEPTH_KEYWORDS:
+                        if re.search(pattern, question, re.I):
+                            fields.extend(f for f in additions if f not in fields)
+        if not req.fields:
+            named = set(venues) | set(req.source_allowlist or [])
+            if (
+                req.question
+                and re.search(r"\b(spot|price|quote)\b", req.question, re.I)
+                and F.PRICE not in fields
+                and set(fields) & {F.FUNDAMENTALS, F.MARKET_CONTEXT}
+            ):
+                fields.insert(0, F.PRICE)
+            if not fields and named and named <= PUBLIC_VENUES:
+                if named & {Venue.COINBASE, Venue.KRAKEN, Venue.HYPERLIQUID}:
+                    fields.extend([F.PRICE, F.VOLUME, F.LIQUIDITY])
+                if Venue.HYPERLIQUID in named:
+                    fields.extend([F.FUNDING, F.OPEN_INTEREST, F.VOLATILITY])
+                if Venue.YAHOO in named:
+                    fields.extend([F.PRICE, F.VOLUME, F.VOLATILITY, F.HISTORY])
+            if Venue.EDGAR in named:
+                fields.append(F.FUNDAMENTALS)
+            if Venue.DERIBIT in named:
+                fields.append(F.DERIVATIVES)
+            if named & CONTEXT_VENUES:
+                fields.append(F.MARKET_CONTEXT)
         if not fields:
-            fields = list(DEFAULT_FIELDS)
-        elif not req.fields and F.PRICE not in fields:
+            if assets and all(a in yahoo.US_SYMBOLS for a in assets):
+                fields = [F.PRICE, F.VOLUME, F.VOLATILITY, F.HISTORY]
+                if any(a in yahoo.US_STOCKS for a in assets):
+                    fields.append(F.FUNDAMENTALS)
+            else:
+                fields = list(DEFAULT_FIELDS)
+        elif not req.fields and F.PRICE not in fields and set(fields) - {F.MARKET_CONTEXT, F.FUNDAMENTALS}:
             fields.insert(0, F.PRICE)  # price context is always included for a question-derived query
         for fld in list(fields):
             for dep in FIELD_DEPENDENCIES.get(fld, ()):
@@ -306,7 +373,11 @@ class Pipeline:
         self, intent: ParsedIntent, fields: set[MarketField], allowed: set[Venue]
     ) -> list[tuple[str, Callable[[], None]]]:
         jobs: list[tuple[str, Callable[[], None]]] = []
-        ref_fields = fields & REFERENCE_FIELDS
+        named = set(intent.venues)
+        if F.MARKET_CONTEXT in fields:
+            for venue in sorted(allowed & (named & CONTEXT_VENUES or CONTEXT_VENUES)):
+                jobs.append((venue.value, partial(depth.market_context, self.col, venue)))
+        ref_fields = fields & (REFERENCE_FIELDS | {F.DERIVATIVES, F.HISTORY, F.FUNDAMENTALS})
         if not ref_fields and not (fields & {F.ODDS, F.SETTLEMENT_RULES}):
             return jobs
         price_fields = ref_fields | {F.PRICE}
@@ -317,6 +388,55 @@ class Pipeline:
                 continue
             why = f"asset {asset}"
             crypto = info.asset_class == "crypto"
+            if not crypto:
+                if (
+                    asset in yahoo.US_STOCKS
+                    and Venue.HYPERLIQUID in allowed
+                    and (Venue.HYPERLIQUID in named or not named)
+                    and ref_fields - {F.FUNDAMENTALS, F.HISTORY}
+                ):
+                    jobs.append((f"Hyperliquid xyz {asset}", partial(depth.hyperliquid, self.col, asset, price_fields)))
+                if Venue.EDGAR in allowed and asset not in yahoo.US_FUNDS and F.FUNDAMENTALS in fields:
+                    jobs.append((f"SEC {asset}", partial(depth.issuer, self.col, asset)))
+                if Venue.YAHOO in allowed and ref_fields - {F.FUNDAMENTALS}:
+                    jobs.append((f"Yahoo {asset}", partial(depth.equity, self.col, asset, fields)))
+            else:
+                # Broad snapshots include independent USD references. A venue-specific question
+                # adds those feeds when requested, without expanding every event lookup.
+                public = allowed & PUBLIC_VENUES
+                if named and not self.req.source_allowlist:
+                    public &= named
+                if F.HISTORY in fields and Venue.HYPERLIQUID in allowed:
+                    public.add(Venue.HYPERLIQUID)
+                if F.DERIVATIVES in fields and Venue.DERIBIT in allowed:
+                    public.add(Venue.DERIBIT)
+                for v in sorted(public & {Venue.COINBASE, Venue.KRAKEN}):
+                    jobs.append((f"{v} {asset}", partial(depth.spot, self.col, asset, price_fields, v)))
+                if Venue.HYPERLIQUID in public:
+                    jobs.append((f"Hyperliquid {asset}", partial(depth.hyperliquid, self.col, asset, price_fields)))
+                if Venue.DERIBIT in public and asset in deribit.DVOL_CURRENCIES:
+                    jobs.append(
+                        (
+                            f"Deribit {asset}",
+                            partial(
+                                depth.derivatives,
+                                self.col,
+                                asset,
+                                price_fields,
+                                intent.decision_deadline or intent.window_end,
+                                intent.strike_hints,
+                            ),
+                        )
+                    )
+            if not ref_fields - {F.FUNDAMENTALS, F.HISTORY, F.DERIVATIVES} and not fields & {
+                F.ODDS,
+                F.SETTLEMENT_RULES,
+            }:
+                continue
+            if named and named <= PUBLIC_VENUES and not self.req.source_allowlist:
+                continue
+            if not crypto and asset not in {"NVDA", "AAPL", "AMD"} and not named & {Venue.RIVERBIT, Venue.EX1024}:
+                continue
             if Venue.RIVERBIT in allowed:
                 jobs.append((f"riverbit {asset}", partial(perps.riverbit_perp, self.col, asset, price_fields, why)))
             if Venue.EX1024 in allowed:
@@ -356,6 +476,8 @@ class Pipeline:
             v, s = spec.venue, spec.symbol.strip()
             if kind is InstrumentKind.EVENT_CONTRACT:
                 continue  # handled with event discovery
+            if v in PUBLIC_VENUES and (asset or v in CONTEXT_VENUES):
+                continue  # requested once in _reference_jobs, including symbol-only requests
             if v is Venue.AGENTVERSE:
                 jobs.append((f"agentverse {s}", partial(other.agentverse_insights, self.col, s, why)))
             elif asset is None:
@@ -383,7 +505,7 @@ class Pipeline:
                 o.symbol.asset
                 and o.value
                 and o.network is not Network.TESTNET
-                and o.freshness is not Freshness.STALE
+                and o.freshness is Freshness.FRESH
                 and o.field in ("last_price", "mark_price", "index_price", "oracle_price")
                 and o.kind is not InstrumentKind.DATASET
             ):
@@ -793,6 +915,7 @@ class Pipeline:
                 "market mid minus lognormal reference",
             )
             or d.name.endswith("realized volatility")
+            or d in self.col.metrics
         ]
         return {
             "question": self.req.question,
@@ -851,7 +974,33 @@ class Pipeline:
                 for inst in sorted(self.col.instruments.values(), key=lambda i: i.id)
                 if inst.kind is InstrumentKind.AGENT and inst.status == "resolved"
             ],
-            "metrics": [{"id": d.id, "name": d.name, "value": rnd(d.value, 6), "units": d.units} for d in key_metrics],
+            **(
+                {
+                    "additional_data": [
+                        {
+                            "id": o.id,
+                            "value": o.value,
+                            "units": o.units,
+                            "freshness": o.freshness.value,
+                            "note": o.provenance.note,
+                        }
+                        for o in sorted(self.col.observations.values(), key=lambda o: o.id)
+                        if o.venue in PUBLIC_VENUES and o.value is not None
+                    ][:80]
+                }
+                if any(o.venue in PUBLIC_VENUES for o in self.col.observations.values())
+                else {}
+            ),
+            "metrics": [
+                {
+                    "id": d.id,
+                    "name": d.name,
+                    "value": rnd(d.value, 6),
+                    "units": d.units,
+                    **({"note": d.note} if d in self.col.metrics and d.note else {}),
+                }
+                for d in key_metrics
+            ],
             "flags": [
                 {"kind": f.kind, "message": f.message}
                 for f in a.flags

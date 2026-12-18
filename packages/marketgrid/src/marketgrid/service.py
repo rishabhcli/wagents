@@ -32,10 +32,9 @@ class MarketGridService(ProductService[MarketGridRequest, MarketGridResponse]):
     response_model = MarketGridResponse
     package_root: ClassVar[Path] = Path(__file__).resolve().parents[2]
     description: ClassVar[str] = (
-        "MarketGrid: a multi-source market terminal for agents. Normalizes perpetuals, spot, oracles and event "
-        "contracts across Riverbit testnet, 1024EX, Kalshi, Polymarket, Binance, OKX and Chainlink into one "
-        "timestamped, source-aware snapshot with staleness and conflict flags, settlement-rule interpretation and "
-        "exact invalidation conditions."
+        "MarketGrid compares crypto spot, perpetuals, options, US stocks, issuer filings, oracles and event "
+        "contracts. Each snapshot reports sources, data age, price conflicts, settlement terms and conditions "
+        "that would invalidate the comparison."
     )
 
     def validate_semantics(self, request: MarketGridRequest) -> list[ValidationIssue]:

@@ -6,10 +6,12 @@ recorded model outputs replay exactly in fixture mode.
 
 from __future__ import annotations
 
+import re
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, create_model
 from snowbank_core.inference import InferenceTask
+from snowbank_core.marketdata import yahoo
 
 FRAME_VERSION = "thesislab.frame.2026-12-18.1"
 EXTRACT_VERSION = "thesislab.extract.2026-12-18.3"
@@ -315,9 +317,28 @@ class ThesisDraft(_ParseOut):
     notes: str = Field(description="Ambiguities and how the message was read, one or two sentences")
 
 
+# A focused schema for US listings and perpetual-price targets. The macro and prediction
+# market parser retains its original input vocabulary and recorded calls.
+type PriceSource = Literal["binance", "hyperliquid", "yahoo", "fred", "bls", "eia"]
+_PriceObservable = create_model("PriceObservable", __base__=ObservableDraft, source=(PriceSource, ...))
+_PriceTarget = create_model("PriceTarget", __base__=TargetDraft, observable=(_PriceObservable | None, ...))
+_PriceDraft = create_model("PriceDraft", __base__=ThesisDraft, target=(_PriceTarget, ...))
+
+
 def parse_request_task(
     *, message: str, as_of_iso: str, as_of_weekday: str, market_links: list[dict[str, Any]]
 ) -> InferenceTask[ThesisDraft]:
+    expanded = bool(
+        re.search(r"\b(stock|shares?|equity|etf|yahoo|hyperliquid|hype|s&p 500)\b", message, re.I)
+        or set(re.findall(r"[A-Z]+", message.upper())) & yahoo.US_SYMBOLS.keys()
+        or any(n.lower() in message.lower() for n in yahoo.US_SYMBOLS.values())
+    )
+    guide = (
+        "Use yahoo for a US stock or ETF ticker with daily frequency and its regular session close. "
+        "Use hyperliquid for a perpetual price, coin only, hourly or daily UTC candle close. Use binance for crypto spot. "
+        if expanded
+        else "Observables come only from binance, fred, bls or eia. "
+    )
     mappings = "; ".join(f"{k} -> {v}" for k, v in SERIES_GUIDE)
     return InferenceTask(
         name="thesislab.parse_request",
@@ -326,7 +347,7 @@ def parse_request_task(
         instructions=(
             "Turn the message into a ThesisLab request draft. A threshold target compares one observable series "
             "with a number at one instant (the resolution time); a binary_event target is a yes/no event priced by a "
-            "prediction market. Observables come only from binance, fred, bls or eia. Well-known mappings you may "
+            "prediction market. " + guide + "Well-known mappings you may "
             f"apply without the message naming the series id: {mappings}. Any other series only if the message "
             "names its id. "
             + KALSHI_TICKER_GUIDE
@@ -348,6 +369,6 @@ def parse_request_task(
             "as_of_weekday": as_of_weekday,
             "market_links": market_links,
         },
-        output_model=ThesisDraft,
+        output_model=_PriceDraft if expanded else ThesisDraft,
         max_tokens=2500,
     )

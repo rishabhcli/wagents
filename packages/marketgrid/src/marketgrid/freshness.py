@@ -18,9 +18,9 @@ conflict with consensus     × 0.50
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, time
-from zoneinfo import ZoneInfo
+from datetime import datetime
 
+from snowbank_core.marketdata import calendar
 from snowbank_core.schemas import DataStatus, Freshness
 from snowbank_core.timeutil import ensure_utc
 
@@ -52,7 +52,7 @@ def assess(
     if age < 0:
         future = -age
         age = 0.0
-    if future is not None and future > FUTURE_SKEW_TOLERANCE_S and basis == "source":
+    if future is not None and future > FUTURE_SKEW_TOLERANCE_S:
         return FreshnessAssessment(age, Freshness.UNKNOWN, basis, future)
     return FreshnessAssessment(age, Freshness.STALE if age > tolerance_s else Freshness.FRESH, basis, future)
 
@@ -101,13 +101,9 @@ def confidence(
     return round(score, 4), factors
 
 
-_NEW_YORK = ZoneInfo("America/New_York")
-
-
 def equity_session_open(at: datetime) -> bool:
-    """True during the US equity regular session (Mon-Fri 09:30-16:00 America/New_York).
-
-    Exchange holidays and half days are not modelled; callers say so in their assumptions.
-    """
-    local = ensure_utc(at).astimezone(_NEW_YORK)
-    return local.weekday() < 5 and time(9, 30) <= local.time() < time(16, 0)
+    """Fail closed outside the published calendar."""
+    try:
+        return calendar.session_state(at) is calendar.SessionState.REGULAR
+    except calendar.CalendarRangeError:
+        return False
