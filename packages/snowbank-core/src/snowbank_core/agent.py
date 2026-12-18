@@ -28,6 +28,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from filelock import FileLock
+
 from snowbank_core.compat import ensure_event_loop
 from snowbank_core.config import Settings
 from snowbank_core.errors import RequestValidationError, SnowbankError
@@ -36,6 +38,10 @@ from snowbank_core.schemas import ErrorBody
 from snowbank_core.service import ProductService
 
 _LOG = get_logger("agent")
+
+# Agentverse requires a numeric protocol version. The JSON payload retains its own
+# product schema identifier (e.g. marketgrid.v1) inside the typed envelope.
+TYPED_PROTOCOL_VERSION = "1.0.0"
 
 
 # --------------------------------------------------------------------------------------------
@@ -72,13 +78,16 @@ def read_address_book(settings: Settings) -> dict[str, dict[str, Any]]:
 
 def publish_local_address(settings: Settings, name: str, address: str, endpoint: str) -> None:
     """Record name -> (address, endpoint) in the local address book (no network)."""
-    book = read_address_book(settings)
-    book[name] = {"address": address, "endpoint": endpoint, "updated_at": datetime.now(UTC).isoformat()}
     path = address_book_path(settings)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(book, indent=1), encoding="utf-8")
-    tmp.replace(path)
+    # systemd can start all three agents concurrently. Serialize the whole update so
+    # one agent cannot overwrite a sibling's freshly published entry.
+    with FileLock(str(path.with_suffix(".lock")), timeout=10):
+        book = read_address_book(settings)
+        book[name] = {"address": address, "endpoint": endpoint, "updated_at": datetime.now(UTC).isoformat()}
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(book, indent=1), encoding="utf-8")
+        tmp.replace(path)
 
 
 def _local_resolver(settings: Settings) -> Any:
@@ -192,7 +201,7 @@ def build_agent(
     )
 
     # -- typed product protocol -------------------------------------------------------------
-    proto = Protocol(name=f"Snowbank{service.product.capitalize()}", version=service.schema_version)
+    proto = Protocol(name=f"Snowbank{service.product.capitalize()}", version=TYPED_PROTOCOL_VERSION)
 
     @proto.on_message(SnowbankRequest, replies={SnowbankResponse})
     async def on_request(ctx: Context, sender: str, msg: Any) -> None:

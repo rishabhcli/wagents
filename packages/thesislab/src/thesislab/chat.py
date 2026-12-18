@@ -110,11 +110,6 @@ CPI_MOM_SERIES = {"CUSR0000SA0", "CUSR0000SA0L1E", "CPIAUCSL"}
 # Families whose only contribution needs the model (document evidence) or paid news; see recheck_request.
 DOCUMENT_FAMILIES = {"papers", "central_bank_research", "company"}
 
-# A Kalshi market ticker as written in chat (monthly series like KXCPI-26DEC-T-0.1 included), checked against the
-# message text so a market id is never invented.
-_KALSHI_MARKET = re.compile(
-    r"(?<![A-Za-z0-9-])(KX[A-Z0-9]+-[0-9]{2}[A-Z]{3}[0-9]{0,6}[A-Z0-9]*-[A-Z]?-?[0-9][0-9.]*)", re.I
-)
 _NUMBER = re.compile(
     r"(?P<sign>[-+−])?\$?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(?P<suffix>k\b|m\b)?", re.I
 )
@@ -222,8 +217,6 @@ def market_refs_from_text(text: str) -> list[dict[str, Any]]:
             seen.add(key)
             refs.append({"venue": venue, "market_id": market_id})
 
-    for m in _KALSHI_MARKET.finditer(text or ""):
-        add("kalshi", m.group(1).upper())
     for link in find_market_links(text or ""):
         if link.venue == "kalshi" and link.kind == "market":
             add("kalshi", link.id.upper())

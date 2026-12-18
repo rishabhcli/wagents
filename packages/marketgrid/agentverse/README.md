@@ -39,7 +39,7 @@ together and says:
 
 - Compare BTC and ETH across Hyperliquid, Coinbase, Kraken, Binance, OKX and Chainlink: prices, funding and which feeds are stale or disagree with the consensus.
 - Are these the same bet once settlement source, time and averaging are accounted for? https://kalshi.com/markets/kxbtcd and https://polymarket.com/event/bitcoin-above-on-december-19-2026
-- Check this agent before I hire it: agent1qfvwdag6z5976uxlgw90uf7j3f09ks2q8zdcdnxumckmvmkan4eey6k5lpq
+- Check this agent before I hire it: agent1qwzak9pq3dt9xqds3stkhxf0rjh7758jt9yrx95wr6lfgvezrnyf2vxel6f
 - How is NVDA trading against SPY and the Nasdaq 100 today, and how far does the NVDA perp trade from the share price?
 
 ## What you get back

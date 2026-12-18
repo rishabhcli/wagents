@@ -8,6 +8,7 @@ license = { text = "Proprietary" }
 dependencies = [
     "pydantic>=2.14,<3",
     "httpx>=0.28,<1",
+    "filelock>=3.16,<5",
     # Anthropic SDK 1.x: 2.x sends API version 2026-10-21, which Bedrock rejects for Claude Opus 4.6.
     "anthropic[bedrock]>=1.17,<2",
     "boto3>=1.40",

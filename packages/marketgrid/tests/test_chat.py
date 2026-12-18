@@ -153,6 +153,10 @@ def test_chat_summary_answers_first_and_credits_sponsors(service: MarketGridServ
     ("text", "instruments"),
     [
         (
+            "Check December CPI at KXCPI-26DEC-T-0.1.",
+            [{"venue": "kalshi", "symbol": "KXCPI-26DEC-T-0.1"}],
+        ),
+        (
             "Is KXBTCD-26DEC1817-T44999.99 cheap vs spot?",
             [{"venue": "kalshi", "symbol": "KXBTCD-26DEC1817-T44999.99"}],
         ),

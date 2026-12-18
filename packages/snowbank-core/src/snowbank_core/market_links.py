@@ -19,10 +19,12 @@ Venue = Literal["kalshi", "polymarket"]
 Kind = Literal["series", "event", "market", "event_slug", "market_slug"]
 
 _URL = re.compile(r"https?://[^\s<>()\"']+", re.I)
-# Kalshi tickers are upper-case in the API; chat text may be any case. A ticker starts with a letter,
-# has 3+ chars in the series, optional -<event part> and optional -<strike part>.
+# Monthly contracts omit the day. A minus sign after the strike type is part of the
+# price, e.g. KXCPI-26DEC-T-0.1. Leave sentence punctuation outside the ticker.
 _KALSHI_TICKER = re.compile(
-    r"(?<![A-Za-z0-9-])(KX[A-Z0-9]{2,}|[A-Z]{3,}[0-9]*)(-[0-9]{2}[A-Z]{3}[0-9]{2,6}[A-Z0-9]*)(-[A-Z]?[0-9][0-9.]*)?(?![A-Za-z0-9.-])"
+    r"(?<![A-Za-z0-9-])(?:KX[A-Z0-9]{2,}|[A-Z]{3,}[0-9]*)"
+    r"-[0-9]{2}(?:[A-Z]{3}[0-9]{2,6}[A-Z0-9]*|JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)"
+    r"(?:-[A-Z]?-?[0-9]+(?:\.[0-9]+)?)?(?![A-Za-z0-9-]|\.[0-9])"
 )
 _KALSHI_SERIES_ONLY = re.compile(r"(?<![A-Za-z0-9-])(KX[A-Z0-9]{3,})(?![A-Za-z0-9-])")
 
@@ -57,8 +59,13 @@ def _from_url(raw: str) -> MarketLink | None:
     parts = [p for p in parsed.path.split("/") if p]
     if host.endswith("kalshi.com") and parts and parts[0] == "markets" and len(parts) >= 2:
         # the last path element that looks like a ticker wins (event/market), else the series
-        candidates = [p for p in parts[1:] if re.fullmatch(r"[A-Za-z0-9]+(-[A-Za-z0-9.]+){0,2}", p)]
-        tickers = [p.upper() for p in candidates if "-" in p and re.search(r"-\d{2}[a-z]{3}\d", p, re.I)]
+        tickers = [
+            p.upper()
+            for p in parts[1:]
+            if _KALSHI_TICKER.fullmatch(p.upper())
+            # Some dated URL tickers end in an outcome label instead of a numeric strike.
+            or re.fullmatch(r"[A-Z0-9]+-[0-9]{2}[A-Z]{3}[0-9][A-Z0-9.]*(?:-[A-Z0-9.]+)?", p, re.I)
+        ]
         if tickers:
             t = tickers[-1]
             return MarketLink("kalshi", _kalshi_kind(t), t, url)
@@ -92,7 +99,7 @@ def find_market_links(text: str) -> list[MarketLink]:
         stripped = stripped.replace(m.group(0), " ")
     upper = stripped.upper()
     for m in _KALSHI_TICKER.finditer(upper):
-        ticker = "".join(g for g in m.groups() if g)
+        ticker = m.group(0)
         add(MarketLink("kalshi", _kalshi_kind(ticker), ticker))
     for m in _KALSHI_SERIES_ONLY.finditer(upper):
         add(MarketLink("kalshi", "series", m.group(1)))

@@ -38,7 +38,10 @@ uv run marketgrid chat "Compare BTC on Riverbit testnet, Binance and the nearest
 
 ### Typed product protocol
 
-`Snowbank<Product>` (version = the product schema version). `SnowbankRequest{schema_version,
+The `Snowbank<Product>` protocol uses version `1.0.0`. The payload keeps its product schema
+identifier, such as `marketgrid.v1`.
+
+`SnowbankRequest{schema_version,
 payload_json, response_format}` → `SnowbankResponse{status, request_id, payload_json, report_markdown}`.
 `payload_json` is the product's versioned request/response JSON, validated with the same Pydantic models
 as the CLI and HTTP API. It supports synchronous calls:

@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import json
 import shutil
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -155,13 +156,27 @@ def test_local_then_global_resolver(tmp_path: Path, monkeypatch: pytest.MonkeyPa
         loop.close()
 
 
-def _stub_network(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+def test_concurrent_startup_keeps_all_sibling_addresses(tmp_path: Path) -> None:
+    settings = make_settings(tmp_path)
+    names = [f"agent-{n}" for n in range(8)]
+
+    def publish(name: str) -> None:
+        publish_local_address(settings, name, f"address-{name}", f"http://127.0.0.1/{name}")
+
+    with ThreadPoolExecutor(max_workers=len(names)) as pool:
+        list(pool.map(publish, names))
+    assert {k: v["address"] for k, v in read_address_book(settings).items()} == {
+        name: f"address-{name}" for name in names
+    }
+
+
+def _stub_network(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]:
     import uagents.agent as uagent_module
 
-    published: list[str] = []
+    published: list[tuple[str, str]] = []
 
     async def record_manifest(self: Any, manifest: dict[str, Any]) -> None:
-        published.append(manifest["metadata"]["name"])
+        published.append((manifest["metadata"]["name"], manifest["metadata"]["version"]))
 
     monkeypatch.setattr(uagent_module, "get_almanac_contract", lambda network: None)
     monkeypatch.setattr(uagent_module.Agent, "publish_manifest", record_manifest)
@@ -183,7 +198,7 @@ def test_build_agent_in_mailbox_mode(tmp_path: Path, monkeypatch: pytest.MonkeyP
     profile = agent._build_registration_profile()  # what /connect sends; validates the 300-char limit
     assert profile.description == listing.description
     assert profile.readme.startswith("# ThesisLab")
-    assert sorted(published) == ["AgentChatProtocol", "SnowbankThesislab"]
+    assert sorted(published) == [("AgentChatProtocol", "0.3.0"), ("SnowbankThesislab", "1.0.0")]
     # the local address book still points siblings at the loopback endpoint
     assert read_address_book(settings)["thesislab"]["endpoint"] == "http://127.0.0.1:8002/submit"
 
