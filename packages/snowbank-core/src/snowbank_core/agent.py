@@ -2,8 +2,9 @@
 
 Each product runs as a uAgent that speaks two protocols:
 
-* ``AgentChatProtocol`` 0.3.0 (``uagents_core.contrib.protocols.chat``): free text or a JSON
-  request in, Markdown report plus compact JSON out. This is the protocol ASI:One uses.
+* ``AgentChatProtocol`` 0.3.0 (``uagents_core.contrib.protocols.chat``): a conversation run by
+  :class:`snowbank_core.chat.controller.ChatController` (progress messages, chat-shaped summaries,
+  interactive cards, follow-ups, sibling consultations, watches). This is the protocol ASI:One uses.
 * ``Snowbank<Product>`` (typed): ``SnowbankRequest`` in, ``SnowbankResponse`` out, carrying the
   product's versioned JSON request/response. Supports synchronous calls.
 
@@ -22,6 +23,7 @@ import asyncio
 import json
 import os
 import secrets
+from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -34,7 +36,6 @@ from snowbank_core.schemas import ErrorBody
 from snowbank_core.service import ProductService
 
 _LOG = get_logger("agent")
-CHAT_JSON_LIMIT = 48_000
 
 
 # --------------------------------------------------------------------------------------------
@@ -162,8 +163,6 @@ def build_agent(
     from uagents_core.contrib.protocols.chat import (
         ChatAcknowledgement,
         ChatMessage,
-        EndSessionContent,
-        TextContent,
         chat_protocol_spec,
     )
 
@@ -191,14 +190,42 @@ def build_agent(
     )
     publish_local_address(settings, agent_name, agent.address, endpoint)
 
+    # -- shared chat controller (conversation state, cards, consultations, watches) ----------
+    from uagents.storage import KeyValueStore
+
+    from snowbank_core.chat.controller import ChatController
+    from snowbank_core.chat.peers import PeerClient
+    from snowbank_core.chat.session import KVSessionStore
+
+    # A KeyValueStore like ctx.storage, but kept under <home>/chat instead of the process cwd.
+    chat_store_dir = settings.chat_dir / service.product
+    chat_store_dir.mkdir(parents=True, exist_ok=True)
+    controller = ChatController(
+        service,
+        KVSessionStore(KeyValueStore(f"{agent_name}-sessions", cwd=str(chat_store_dir))),
+        peers=PeerClient(settings, service.product),
+    )
+
     # -- typed product protocol -------------------------------------------------------------
     proto = Protocol(name=f"Snowbank{service.product.capitalize()}", version=service.schema_version)
 
     @proto.on_message(SnowbankRequest, replies={SnowbankResponse})
     async def on_request(ctx: Context, sender: str, msg: Any) -> None:
-        log_event(_LOG, 20, "typed request", product=service.product, sender=sender)
+        log_event(_LOG, 20, "typed request", product=service.product, sender=sender, format=msg.response_format)
+        if msg.response_format == "chat":
+            # Handoffs: chat-shaped Markdown (from chat_summary) for the asking agent to relay.
+            status, request_id, payload, markdown = await controller.typed_chat(
+                msg.payload_json, ctx=ctx, sender=sender
+            )
+            await ctx.send(
+                sender,
+                SnowbankResponse(status=status, request_id=request_id, payload_json=payload, report_markdown=markdown),
+            )
+            return
         try:
-            response = await asyncio.to_thread(service.run, msg.payload_json)
+            # A request JSON, or {"text": "..."} for the product's natural-language entry.
+            request, _ = await asyncio.to_thread(controller.typed_request, msg.payload_json)
+            response = await asyncio.to_thread(service.run, request)
             dumped = response.model_dump(mode="json")
             report = (
                 await asyncio.to_thread(service.render_markdown, response)
@@ -222,33 +249,8 @@ def build_agent(
     @chat.on_message(ChatMessage)
     async def on_chat(ctx: Context, sender: str, msg: Any) -> None:
         await ctx.send(sender, ChatAcknowledgement(acknowledged_msg_id=msg.msg_id))
-        text = msg.text().strip()
-        if not text:
-            return  # session start/end markers carry no text
-        try:
-            request = await asyncio.to_thread(service.request_from_text, text)
-            response = await asyncio.to_thread(service.run, request)
-            report = await asyncio.to_thread(service.render_markdown, response)
-            payload = response.model_dump_json()
-            parts = [TextContent(text=report)]
-            if len(payload) <= CHAT_JSON_LIMIT:
-                parts.append(TextContent(text=f"\n\n```json\n{payload}\n```"))
-            else:
-                parts.append(
-                    TextContent(
-                        text=(
-                            f"\n\nFull JSON is {len(payload):,} bytes; request it with the typed "
-                            f"Snowbank{service.product.capitalize()} protocol or the local HTTP API."
-                        )
-                    )
-                )
-        except RequestValidationError as exc:
-            lines = "\n".join(f"- `{i.field}`: {i.problem}" for i in exc.issues)
-            parts = [TextContent(text=f"I could not run {service.product}: the request is invalid.\n{lines}")]
-        except Exception as exc:
-            _, payload = _error_payload(exc)
-            parts = [TextContent(text=f"{service.product} failed: {payload}")]
-        await ctx.send(sender, ChatMessage(content=[*parts, EndSessionContent()]))
+        async for out in controller.handle(sender, msg, ctx=ctx):
+            await ctx.send(sender, out)
 
     @chat.on_message(ChatAcknowledgement)
     async def on_ack(ctx: Context, sender: str, msg: Any) -> None:
@@ -268,8 +270,18 @@ def build_agent(
             bedrock_model_id=h.get("bedrock_model_id"),
         )
 
-    agent.include(proto, publish_manifest=False)
-    agent.include(chat, publish_manifest=False)
+    @agent.on_interval(period=60)
+    async def check_watches(ctx: Context) -> None:
+        try:
+            alerts = await controller.watches.check_due()
+        except Exception:  # a broken re-check must never stop the agent
+            _LOG.exception("watch check failed")
+            return
+        for target, message in alerts:
+            await ctx.send(target, message)
+
+    agent.include(proto, publish_manifest=settings.published)
+    agent.include(chat, publish_manifest=settings.published)
     return agent
 
 
@@ -314,8 +326,40 @@ async def call_agent(
     }
 
 
-def chat_with_agent(settings: Settings, *, target: str, text: str, port: int = 8009, timeout: float = 600) -> str:
-    """Send one ChatMessage over AgentChatProtocol and return the reply text.
+def render_chat_message(msg: Any) -> str:
+    """Readable text for one ChatMessage: its text, plus any card as a title, rows and numbered buttons."""
+    from uagents_core.contrib.protocols.chat import MetadataContent, TextContent
+
+    from snowbank_core.chat.cards import describe_card
+
+    parts: list[str] = []
+    for block in msg.content:
+        if isinstance(block, TextContent) and block.text.strip():
+            parts.append(block.text)
+        elif isinstance(block, MetadataContent):
+            described = describe_card(block)
+            if described:
+                parts.append(described)
+    return "\n".join(parts)
+
+
+def chat_with_agent(
+    settings: Settings,
+    *,
+    target: str,
+    text: str,
+    port: int = 8009,
+    timeout: float = 600,
+    select: Sequence[int] = (),
+    on_message: Callable[[str], None] | None = None,
+) -> str:
+    """Send one ChatMessage over AgentChatProtocol and collect every reply until one ends the session.
+
+    Progress messages arrive first, then the final reply (``EndSessionContent``). Each reply is passed
+    to ``on_message`` as it arrives (rendered with :func:`render_chat_message`) and all of them are
+    returned joined. ``select`` lists 1-based button numbers to press in turn: after each final reply,
+    the next number's button on the latest card is sent back as a card response and the client keeps
+    listening.
 
     The short-lived client agent runs in a daemon thread with its own event loop (uAgents'
     shutdown cancels every task on its loop, so it must not share the caller's loop). It is
@@ -323,21 +367,28 @@ def chat_with_agent(settings: Settings, *, target: str, text: str, port: int = 8
     """
     import queue
     import threading
+    import time
 
     from uagents import Agent, Context, Protocol
     from uagents_core.contrib.protocols.chat import (
         ChatAcknowledgement,
         ChatMessage,
+        EndSessionContent,
+        MetadataContent,
         TextContent,
         chat_protocol_spec,
     )
+    from uagents_core.contrib.protocols.chat.cards import create_card_response_content, extract_card
+
+    from snowbank_core.chat.cards import card_ctas
 
     book = read_address_book(settings)
     entry = book.get(target) or next((e for e in book.values() if e.get("address") == target), None)
     if entry is None:
         raise SnowbankError(f"unknown local agent '{target}'; start it first")
-    replies: queue.Queue[str] = queue.Queue()
+    events: queue.Queue[tuple[str, str]] = queue.Queue()
     errors: queue.Queue[BaseException] = queue.Queue()
+    pending = list(select)
 
     def runner() -> None:
         try:
@@ -346,7 +397,7 @@ def chat_with_agent(settings: Settings, *, target: str, text: str, port: int = 8
             endpoint = f"http://127.0.0.1:{port}/submit"
             client = Agent(
                 name="snowbank-chat-client",
-                log_level="WARNING",  # the CLI prints only the reply
+                log_level="WARNING",  # the CLI prints only the replies
                 seed=secrets.token_hex(32),  # ephemeral identity, never stored
                 port=port,
                 endpoint=[endpoint],
@@ -361,6 +412,7 @@ def chat_with_agent(settings: Settings, *, target: str, text: str, port: int = 8
             )
             publish_local_address(settings, "snowbank-chat-client", client.address, endpoint)
             proto = Protocol(spec=chat_protocol_spec)
+            last_card: list[Any] = []
 
             @client.on_event("startup")
             async def start(ctx: Context) -> None:
@@ -373,7 +425,32 @@ def chat_with_agent(settings: Settings, *, target: str, text: str, port: int = 8
             @proto.on_message(ChatMessage)
             async def reply(ctx: Context, sender: str, msg: Any) -> None:
                 await ctx.send(sender, ChatAcknowledgement(acknowledged_msg_id=msg.msg_id))
-                replies.put(msg.text())
+                for block in msg.content:
+                    if isinstance(block, MetadataContent) and extract_card(block) is not None:
+                        last_card[:] = [block]
+                events.put(("msg", render_chat_message(msg)))
+                if not any(isinstance(c, EndSessionContent) for c in msg.content):
+                    return  # a progress message; the final reply is still coming
+                if pending:
+                    number = pending.pop(0)
+                    ctas = card_ctas(last_card[0]) if last_card else []
+                    if 1 <= number <= len(ctas):
+                        label, selection = ctas[number - 1]
+                        card = extract_card(last_card[0])
+                        events.put(("msg", f"> pressed {number}) {label}"))
+                        await ctx.send(
+                            sender,
+                            ChatMessage(
+                                content=[
+                                    create_card_response_content(
+                                        card_id=card.card_id if card else None, selection=selection
+                                    )
+                                ]
+                            ),
+                        )
+                        return
+                    events.put(("msg", f"> there is no button {number} to press"))
+                events.put(("done", ""))
 
             client.include(proto, publish_manifest=False)
             client.run()
@@ -381,9 +458,20 @@ def chat_with_agent(settings: Settings, *, target: str, text: str, port: int = 8
             errors.put(exc)
 
     threading.Thread(target=runner, name="snowbank-chat-client", daemon=True).start()
-    try:
-        return replies.get(timeout=timeout)
-    except queue.Empty:
-        if not errors.empty():
-            raise SnowbankError(f"chat client failed: {errors.get()!r}") from None
-        raise SnowbankError(f"no chat reply from '{target}' within {timeout:.0f}s") from None
+    collected: list[str] = []
+    deadline = time.monotonic() + timeout
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise SnowbankError(f"no final chat reply from '{target}' within {timeout:.0f}s")
+        try:
+            kind, value = events.get(timeout=min(remaining, 0.5))
+        except queue.Empty:
+            if not errors.empty():
+                raise SnowbankError(f"chat client failed: {errors.get()!r}") from None
+            continue
+        if kind == "done":
+            return "\n\n".join(collected)
+        collected.append(value)
+        if on_message is not None:
+            on_message(value)
