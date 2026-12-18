@@ -1,20 +1,12 @@
 {
   "schema_version": "positionforge.v1",
-  "portfolio_name": "Testnet execution requested without 1024EX testnet credentials (testnet and mainnet books)",
+  "portfolio_name": "Testnet execution requested without 1024EX testnet credentials",
   "capital": 10000,
   "currency": "USD",
   "instruments": [
     {
       "id": "btc_perp_1024ex",
       "venue": "1024ex_testnet",
-      "symbol": "BTC-USDC",
-      "allowed_sides": [
-        "long"
-      ]
-    },
-    {
-      "id": "btc_perp_1024ex_mainnet",
-      "venue": "1024ex_mainnet",
       "symbol": "BTC-USDC",
       "allowed_sides": [
         "long"
@@ -52,5 +44,5 @@
     "max_slippage_bps": 30,
     "max_book_participation": 0.25
   },
-  "as_of": "2026-12-18T10:04:25Z"
+  "as_of": "2026-12-18T15:02:18Z"
 }

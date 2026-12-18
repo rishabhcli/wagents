@@ -1,0 +1,55 @@
+{
+ "input_sha256": "ab336da9a8fd1d7551ddc71e5e3ca11f6c15dfd1a3ee15cb32ec26ea4772d2a4",
+ "input_tokens": 1870,
+ "model_id": "us.anthropic.claude-opus-4-6-v1",
+ "output": {
+  "ambiguities": [
+   "The observation window spans nearly a full year (Jan 9, 2026 1:00 PM ET to Dec 31, 2026 11:59 PM ET), but the formal settlement/resolution time is 2027-01-01T23:59:59Z — the market could resolve 'Yes' early if an outflow is detected at any point during the window",
+   "The rule text says 'any wallet labeled as belonging to Satoshi Nakamoto on Arkham's Intel Explorer' — the set of labeled wallets could change over time and is at Arkham's discretion",
+   "Fallback resolution ('consensus of credible sources') if Arkham becomes permanently unavailable is vague and undefined",
+   "No explicit definition of what constitutes an 'Outflow' or 'Swaps' transaction (e.g., dust transactions, consolidation, or coinjoin artifacts)",
+   "The rule text does not clarify whether transactions initiated by others (e.g., someone sending tokens to and then swapping from a Satoshi-labeled address) count"
+  ],
+  "averaging_window_seconds": null,
+  "comparator": "event",
+  "early_close_possible": true,
+  "quotes": [
+   {
+    "field": "underlying",
+    "quote": "Will Satoshi move any Bitcoin in 2026?"
+   },
+   {
+    "field": "reference_index",
+    "quote": "The resolution source for this market is Arkham's Intel Explorer, specifically the entity page for Satoshi Nakamoto available at https://intel.arkm.com/explorer/entity/satoshi-nakamoto"
+   },
+   {
+    "field": "settlement_source",
+    "quote": "The resolution source for this market is Arkham's Intel Explorer"
+   },
+   {
+    "field": "comparator",
+    "quote": "This market will resolve to \"Yes\" if any wallet labeled as belonging to Satoshi Nakamoto on Arkham's Intel Explorer shows an \"Outflow\" or \"Swaps\" transaction"
+   },
+   {
+    "field": "settlement_time_utc",
+    "quote": "End time: 2027-01-01T23:59:59Z; resolution time: 2027-01-01T23:59:59Z"
+   },
+   {
+    "field": "early_close_possible",
+    "quote": "This market will resolve to \"Yes\" if any wallet labeled as belonging to Satoshi Nakamoto on Arkham's Intel Explorer shows an \"Outflow\" or \"Swaps\" transaction at any time between January 9, 2026, 1:00 PM ET and December 31, 2026, 11:59 PM ET"
+   }
+  ],
+  "reference_index": "Arkham's Intel Explorer - Satoshi Nakamoto entity page",
+  "settlement_source": "Arkham",
+  "settlement_time_utc": "2027-01-01T23:59:59Z",
+  "strike": null,
+  "strike_upper": null,
+  "underlying": "BTC"
+ },
+ "output_tokens": 617,
+ "prompt_version": "2026-12-18.3",
+ "recorded_at": "2026-12-18T14:59:04.612456+00:00",
+ "response_model": "claude-opus-4-6",
+ "snapshot_id": null,
+ "task": "positionforge.extract_terms"
+}

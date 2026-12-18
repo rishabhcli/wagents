@@ -1,12 +1,12 @@
 {
  "fixture_version": 1,
  "source": "1024ex_testnet_orders",
- "resource": "order:/api/v1/perp/orders:ce3f91cabe11030eaa80c7df",
+ "resource": "order:16482e8c3a4d40b4c0f5c700:01:btc_perp_1024ex",
  "endpoint": "https://api-testnet-stable.1024ex.com/api/v1/perp/orders",
  "captured_at": "2026-12-18T14:56:45.974536Z",
  "capture_method": "live_recording",
  "synthetic_reason": null,
- "content_sha256": "a7c8a65b9cae6249aea58ce4aa15a3118b2ecbbd5d5f95d8408f4107dc259951",
+ "content_sha256": "83ed884120bf24300c0eec29fbf3aa542f734b7b8373ed86a2dd784f553e2fc8",
  "data": {
   "http_status": 400,
   "reply": {
@@ -24,7 +24,19 @@
     "requestId": "req_90592d248e9042c783be0941dacf3f88",
     "timestamp": 1797605805895
    }
+  },
+  "sent_body": {
+   "market": "BTC-USDC",
+   "side": "buy",
+   "type": "limit",
+   "size": "0.0003",
+   "leverage": 2,
+   "timeInForce": "IOC",
+   "clientOrderId": "pf-82e-798364-01-btc_perp_1024ex",
+   "price": "44737.98"
   }
  },
- "notes": []
+ "notes": [
+  "sent_body copied from the live run's own ledger (order_placed event) when the recording key changed from the order body hash to request + order index; reply unchanged"
+ ]
 }
