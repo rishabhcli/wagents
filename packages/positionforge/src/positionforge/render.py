@@ -35,7 +35,11 @@ def render_markdown(r: PositionForgeResponse) -> str:
         f"# PositionForge · {esc(r.portfolio_name)}",
         "",
         f"> **{BANNER[r.execution_mode] if r.decision == 'positions' else NO_ORDER_BANNER}**",
-        f"> {esc(r.execution_notice)}",
+        *(
+            []  # the paper banner already says everything the paper notice says
+            if r.decision == "positions" and r.execution_mode is ExecutionModeLabel.PAPER
+            else [f"> {esc(r.execution_notice)}"]
+        ),
         "",
         f"**Status:** `{r.status.value}` · **Decision:** `{r.decision}` · **Capital:** {money(r.capital, cur)} "
         f"· **As of:** {ts(r.metadata.as_of)} · **Portfolio:** `{r.portfolio_id}`",

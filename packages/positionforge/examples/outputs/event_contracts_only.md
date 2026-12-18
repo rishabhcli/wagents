@@ -1,9 +1,8 @@
 # PositionForge · Event contracts only: BTC strikes on Kalshi and Polymarket plus a 1024EX testnet event
 
 > **PAPER EXECUTION — simulated fills against observed books; no order reached any venue; no funds moved.**
-> PAPER: every order is simulated against the observed order book. No order reaches any venue; no funds move.
 
-**Status:** `complete` · **Decision:** `positions` · **Capital:** $5,000.00 · **As of:** 2026-12-18T14:58:54Z · **Portfolio:** `pf-20261218T1458-0e6ba5-bca43f`
+**Status:** `complete` · **Decision:** `positions` · **Capital:** $5,000.00 · **As of:** 2026-12-18T14:58:54Z · **Portfolio:** `pf-20261218T1458-0e6ba5-2689d3`
 
 ## Summary
 
@@ -63,17 +62,17 @@ Not traded:
 
 | Client order id | Mode | Venue | Symbol | Action | Side | Type | Limit | Size | TIF | Sent | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pf-ba5-bca43f-01-kalshi_btc_44500_5pm | PAPER | kalshi | KXBTCD-26DEC1817-T44499.99 | buy | no | limit | 0.410000 | 93 | IOC | simulated | filled |
-| pf-ba5-bca43f-02-poly_btc_46k_sat | PAPER | polymarket | bitcoin-above-46k-on-december-19-2026 | buy | no | limit | 0.850000 | 434 | IOC | simulated | filled |
-| pf-ba5-bca43f-03-satoshi_moves_2026 | PAPER | 1024ex_testnet | 990160426 | buy | yes | limit | 0.014000 | 1,360 | IOC | simulated | filled |
+| pf-ba5-2689d3-01-kalshi_btc_44500_5pm | PAPER | kalshi | KXBTCD-26DEC1817-T44499.99 | buy | no | limit | 0.410000 | 93 | IOC | simulated | filled |
+| pf-ba5-2689d3-02-poly_btc_46k_sat | PAPER | polymarket | bitcoin-above-46k-on-december-19-2026 | buy | no | limit | 0.850000 | 434 | IOC | simulated | filled |
+| pf-ba5-2689d3-03-satoshi_moves_2026 | PAPER | 1024ex_testnet | 990160426 | buy | yes | limit | 0.014000 | 1,360 | IOC | simulated | filled |
 
 ## Fill ledger
 
 | Fill | Mode | Instrument | Side | Price | Size | Notional | Fee | Slippage vs mid | Book |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pf-ba5-bca43f-01-kalshi_btc_44500_5pm-f1 | PAPER | kalshi_btc_44500_5pm | no | 0.400000 | 93 | $37.20 | $1.5700 | $0.4650 | FIXTURE 2026-12-18T14:59:41.982362Z |
-| pf-ba5-bca43f-02-poly_btc_46k_sat-f1 | PAPER | poly_btc_46k_sat | no | 0.840000 | 434 | $364.56 | $0.5833 | $4.3400 | FIXTURE 2026-12-18T14:58:55.140871Z |
-| pf-ba5-bca43f-03-satoshi_moves_2026-f1 | PAPER | satoshi_moves_2026 | yes | 0.013000 | 1,360 | $17.68 | $0.0000 | $1.3600 | FIXTURE 2026-12-18T14:58:55.475116Z |
+| pf-ba5-2689d3-01-kalshi_btc_44500_5pm-f1 | PAPER | kalshi_btc_44500_5pm | no | 0.400000 | 93 | $37.20 | $1.5700 | $0.4650 | FIXTURE 2026-12-18T14:59:41.982362Z |
+| pf-ba5-2689d3-02-poly_btc_46k_sat-f1 | PAPER | poly_btc_46k_sat | no | 0.840000 | 434 | $364.56 | $0.5833 | $4.3400 | FIXTURE 2026-12-18T14:58:55.140871Z |
+| pf-ba5-2689d3-03-satoshi_moves_2026-f1 | PAPER | satoshi_moves_2026 | yes | 0.013000 | 1,360 | $17.68 | $0.0000 | $1.3600 | FIXTURE 2026-12-18T14:58:55.475116Z |
 
 ## Settlement ledger
 
@@ -241,14 +240,14 @@ Equations:
 
 ## Ledger
 
-`$SNOWBANK_HOME/positionforge/ledgers/pf-20261218T1458-0e6ba5-bca43f.jsonl` · 11 events · head `a0989d41a49f0418…` (replay with `positionforge ledger replay pf-20261218T1458-0e6ba5-bca43f`)
+`$SNOWBANK_HOME/positionforge/ledgers/pf-20261218T1458-0e6ba5-2689d3.jsonl` · 11 events · head `fd78dc6852498d84…` (replay with `positionforge ledger replay pf-20261218T1458-0e6ba5-2689d3`)
 
 ## Run record
 
-- Request `pos-401b0e753af641bca43f` · positionforge 0.1.0 · schema positionforge.v1
-- As of 2026-12-18T14:58:54Z · started 2026-12-18T15:05:45.990733Z · 44 ms
+- Request `pos-11237c9e20d6462689d3` · positionforge 0.1.0 · schema positionforge.v1
+- As of 2026-12-18T14:58:54Z · started 2026-12-18T15:14:44.359583Z · 45 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=5)
-- Code `eba10ef56b2f-dirty` · config `175e17ca3ba9e793` · input sha256 `0e6ba5fc54a9b4bf…`
+- Code `e762005658d9-dirty` · config `175e17ca3ba9e793` · input sha256 `0e6ba5fc54a9b4bf…`
 - Simulation seed `241935868`
   - inference `positionforge.extract_terms` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T14:59:51.250760Z
   - inference `positionforge.extract_terms` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T14:59:03.580147Z

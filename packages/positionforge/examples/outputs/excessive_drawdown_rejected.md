@@ -3,7 +3,7 @@
 > **NO ORDERS — the decision is no position or a rejection; nothing was submitted or simulated.**
 > NO ORDERS EXECUTED: the portfolio was rejected; any orders shown are plan-only.
 
-**Status:** `rejected` · **Decision:** `rejected` · **Capital:** $20,000.00 · **As of:** 2026-12-18T14:59:18Z · **Portfolio:** `pf-20261218T1459-80ac08-d7b0c2`
+**Status:** `rejected` · **Decision:** `rejected` · **Capital:** $20,000.00 · **As of:** 2026-12-18T14:59:18Z · **Portfolio:** `pf-20261218T1459-80ac08-ed89d1`
 
 ## Why this portfolio was rejected
 
@@ -64,7 +64,7 @@ Concentration by venue: riverbit_testnet 44.9%
 
 | Client order id | Mode | Venue | Symbol | Action | Side | Type | Limit | Size | TIF | Sent | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pf-c08-d7b0c2-01-btc_perp | PLAN_ONLY | riverbit_testnet | BTC | buy | long | limit | 45,112.000000 | 0.2 | IOC | - | planned |
+| pf-c08-ed89d1-01-btc_perp | PLAN_ONLY | riverbit_testnet | BTC | buy | long | limit | 45,112.000000 | 0.2 | IOC | - | planned |
 
 ## Entry, exit, rebalance and time-stop triggers
 
@@ -142,9 +142,9 @@ Equations:
 
 ## Run record
 
-- Request `pos-5a7d258ff24543d7b0c2` · positionforge 0.1.0 · schema positionforge.v1
-- As of 2026-12-18T14:59:18Z · started 2026-12-18T15:05:46.084355Z · 29 ms
+- Request `pos-58d7bf6664034aed89d1` · positionforge 0.1.0 · schema positionforge.v1
+- As of 2026-12-18T14:59:18Z · started 2026-12-18T15:14:44.460887Z · 30 ms
 - Data mode `fixture` · inference mode `fixture` (model `us.anthropic.claude-opus-4-6-v1`; calls: fixture=1)
-- Code `eba10ef56b2f-dirty` · config `175e17ca3ba9e793` · input sha256 `80ac083fd219586c…`
+- Code `e762005658d9-dirty` · config `175e17ca3ba9e793` · input sha256 `80ac083fd219586c…`
 - Simulation seed `2158757951`
   - inference `positionforge.narrative` → fixture (us.anthropic.claude-opus-4-6-v1); recorded 2026-12-18T15:03:22.492071Z
