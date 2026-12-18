@@ -170,24 +170,9 @@ def build_agent(
     settings = service.settings
     agent_name = name or service.product
     endpoint = f"http://{host}:{port}/submit"
-    agent = Agent(
-        name=agent_name,
-        seed=load_or_create_seed(settings, agent_name),
-        port=port,
-        host=host,
-        endpoint=[endpoint],
-        mailbox=False,
-        proxy=False,
-        registration_policy=_local_only_policy(),
-        resolve=_local_resolver(settings),
-        network="testnet",
-        loop=loop,
-        enable_agent_inspector=False,
-        publish_agent_details=False,
-        report_events=False,
-        mark_inactive_on_shutdown=False,
-        description=service.description or service.product,
-    )
+    from snowbank_core.publish import agent_options  # local | mailbox (SNOWBANK_AGENT_MODE)
+
+    agent = Agent(loop=loop, **agent_options(settings, service, name=agent_name, host=host, port=port))
     publish_local_address(settings, agent_name, agent.address, endpoint)
 
     # -- shared chat controller (conversation state, cards, consultations, watches) ----------
