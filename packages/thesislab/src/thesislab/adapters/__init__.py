@@ -3,7 +3,7 @@
 from thesislab.adapters.exchange import binance_klines, ex1024_funding, okx_funding, riverbit_funding
 from thesislab.adapters.glasser import glasser_research
 from thesislab.adapters.markets import ex1024_market, fetch_market, kalshi_market, polymarket_market
-from thesislab.adapters.official import bea_table, bls_series, eia_storage, fred_series
+from thesislab.adapters.official import bea_table, bls_series, eia_series, eia_storage, fred_series
 from thesislab.adapters.papers import (
     arxiv_by_ids,
     arxiv_search,
@@ -13,7 +13,7 @@ from thesislab.adapters.papers import (
     semantic_scholar_search,
     url_document,
 )
-from thesislab.adapters.weather import ncei_normals, nws_forecast
+from thesislab.adapters.weather import cdo_observed, ncei_normals, nws_forecast
 
 __all__ = [
     "arxiv_by_ids",
@@ -21,8 +21,10 @@ __all__ = [
     "bea_table",
     "binance_klines",
     "bls_series",
+    "cdo_observed",
     "central_bank_feeds",
     "doi_lookup",
+    "eia_series",
     "eia_storage",
     "ex1024_funding",
     "ex1024_market",

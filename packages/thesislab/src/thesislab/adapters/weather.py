@@ -98,3 +98,59 @@ def ncei_normals(ctx: RunContext, station: str) -> Normals:
     except ValueError as exc:
         ctx.notice("warning", "ncei_unparseable", f"NCEI normals {station}: {exc}", [station])
         return Normals(station=station, hdd_by_day={}, tavg_by_day={}, payload=payload)
+
+
+# ----------------------------------------------------------------------------------------------
+# NOAA NCEI Climate Data Online (keyed): observed daily temperatures (GHCND TMAX/TMIN)
+# ----------------------------------------------------------------------------------------------
+CDO = "https://www.ncei.noaa.gov/cdo-web/api/v2/data"
+
+
+def parse_cdo_daily(data: Any) -> dict[str, tuple[float | None, float | None]]:
+    """date -> (tmax °F, tmin °F)."""
+    if not isinstance(data, dict):
+        raise ValueError("CDO payload must be an object")
+    out: dict[str, list[float | None]] = {}
+    for row in data.get("results") or []:
+        day = str(row.get("date", ""))[:10]
+        v = as_float(row.get("value"))
+        slot = out.setdefault(day, [None, None])
+        if row.get("datatype") == "TMAX":
+            slot[0] = v
+        elif row.get("datatype") == "TMIN":
+            slot[1] = v
+    return {k: (v[0], v[1]) for k, v in out.items()}
+
+
+def cdo_observed(ctx: RunContext, station: str, start: str, end: str) -> tuple[dict[str, tuple[float | None, float | None]], SourcePayload]:
+    token = ctx.settings.secret("NOAA_CDO_TOKEN")
+
+    def live() -> LiveFetch:
+        from snowbank_core.errors import SourceNotConfigured
+
+        if token is None:
+            raise SourceNotConfigured("NOAA_CDO_TOKEN is not set", source="ncei_cdo")
+        data, res = ctx.http.get_json(
+            CDO,
+            source="ncei_cdo",
+            headers={"token": token.get_secret_value()},
+            params={
+                "datasetid": "GHCND",
+                "stationid": f"GHCND:{station}",
+                "startdate": start,
+                "enddate": end,
+                "datatypeid": "TMAX,TMIN",
+                "units": "standard",
+                "limit": "1000",
+            },
+        )
+        return LiveFetch(data=data, endpoint=res.url, latency_ms=res.latency_ms)
+
+    payload = ctx.gateway.fetch("ncei_cdo", f"ghcnd:{station}:{start}:{end}", live)
+    if not payload.ok:
+        return {}, payload
+    try:
+        return parse_cdo_daily(payload.data), payload
+    except ValueError as exc:
+        ctx.notice("warning", "cdo_unparseable", f"NOAA CDO {station}: {exc}", [station])
+        return {}, payload

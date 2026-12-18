@@ -84,6 +84,7 @@ class Gathered:
     forecasts: list[Any] = field(default_factory=list)
     normals: dict[str, Any] = field(default_factory=dict)
     funding: list[FundingSnapshot] = field(default_factory=list)
+    observed: dict[str, Any] = field(default_factory=dict)
 
 
 class Pipeline:
@@ -113,6 +114,7 @@ class Pipeline:
         self.threshold = request.target.threshold
         self.market_alignment: dict[str, Any] = {}
         self._pm_snapshot: MarketSnapshot | None = None
+        self._market_horizon: float = self.horizon_hours
 
     # ------------------------------------------------------------------------------------------
     def run(self) -> ThesisResponse:
@@ -228,6 +230,8 @@ class Pipeline:
                         jobs["observable_hourly"] = pool.submit(ad.binance_klines, ctx, obs.series, "1h", 1000)
                 elif obs.source == "fred":
                     jobs["observable"] = pool.submit(ad.fred_series, ctx, obs.series)
+                elif obs.source == "eia":
+                    jobs["observable"] = pool.submit(ad.eia_series, ctx, obs.series)
                 elif obs.source == "bls":
                     jobs["observable"] = pool.submit(
                         ad.bls_series, ctx, obs.series, self.as_of.year - 9, self.as_of.year
@@ -242,9 +246,14 @@ class Pipeline:
             if {"physical", "official_data"} & self.allowed and req.sources.eia_storage:
                 jobs["eia"] = pool.submit(ad.eia_storage, ctx)
             if "physical" in self.allowed:
+                obs_start = (self.as_of - timedelta(days=8)).strftime("%Y-%m-%d")
+                obs_end = (self.as_of - timedelta(days=1)).strftime("%Y-%m-%d")
                 for pt in req.sources.noaa_points:
                     jobs[f"noaa:{pt.name}"] = pool.submit(ad.nws_forecast, ctx, pt.name, pt.lat, pt.lon)
                     jobs[f"ncei:{pt.ncei_station}"] = pool.submit(ad.ncei_normals, ctx, pt.ncei_station)
+                    jobs[f"cdo:{pt.ncei_station}"] = pool.submit(
+                        ad.cdo_observed, ctx, pt.ncei_station, obs_start, obs_end
+                    )
             if "exchange" in self.allowed:
                 for sym in req.sources.exchange_symbols:
                     if sym.venue == "riverbit":
@@ -273,6 +282,8 @@ class Pipeline:
                 self.g.normals[value.station] = value
             elif key.startswith("funding:"):
                 self.g.funding.append(value)
+            elif key.startswith("cdo:"):
+                self.g.observed[key.split(":", 1)[1]] = value
 
     def _search_terms(self) -> list[str]:
         terms = list(self.req.sources.search_terms)
@@ -607,12 +618,12 @@ class Pipeline:
         if self.g.observable_hourly is not None and self.g.observable_hourly.ok and self.horizon_hours <= 24 * 10:
             return self.g.observable_hourly, "hourly"
         if self.g.observable is not None and self.g.observable.ok:
-            return self.g.observable, "daily" if obs.source in ("binance", "fred") else obs.frequency
+            return self.g.observable, "daily" if obs.source in ("binance", "fred", "eia") else obs.frequency
         return None, ""
 
     def _level_target(self) -> bool:
         obs = self.req.target.observable
-        return obs is not None and obs.transform == "level" and obs.source in ("binance", "fred")
+        return obs is not None and obs.transform == "level" and obs.source in ("binance", "fred", "eia")
 
     def _market_family(self) -> fam.EstimatorResult | None:
         if not self._level_target():
@@ -633,8 +644,11 @@ class Pipeline:
             raise ValueError(f"only {len(pts)} observations at or before as_of")
         prices = [v for _, v in pts]
         strike = effective_threshold(self.threshold, self.comparator, self.req.target.rounding_decimals)
-        result = fam.market_model(prices, freq, strike, self.comparator, self.horizon_hours, self.rng)
         last_t, last_v = pts[-1]
+        # the diffusion runs from the last observed print, not from as_of (official series publish with a lag)
+        horizon_eff = max((self.req.target.resolution_time - last_t).total_seconds() / 3600.0, 0.0)
+        self._market_horizon = horizon_eff
+        result = fam.market_model(prices, freq, strike, self.comparator, horizon_eff, self.rng)
         age_h = (self.as_of - last_t).total_seconds() / 3600
         inputs = [
             ObservedInput(name="spot", value=last_v, unit=series.unit, provenance=series.provenance_at(last_t, last_v))
@@ -649,7 +663,7 @@ class Pipeline:
                 [series.series_id],
             )
         try:
-            steps = max(1, round(self.horizon_hours / (1 if freq == "hourly" else 24)))
+            steps = max(1, round(horizon_eff / (1 if freq == "hourly" else 24)))
             times = [t for t, _ in pts]
             wf = walk_forward_market(
                 times,
@@ -658,7 +672,7 @@ class Pipeline:
                 strike / last_v,
                 self.comparator,
                 steps,
-                self.horizon_hours,
+                horizon_eff,
                 cases=self.req.options.walk_forward_cases,
             )
             self.walk_forward["market_model"] = wf
@@ -685,9 +699,9 @@ class Pipeline:
             times = [t for t, _ in pts]
             strike = effective_threshold(self.threshold, self.comparator, self.req.target.rounding_decimals)
             ratio = strike / prices[-1]
-            steps = max(1, round(self.horizon_hours / 24))
+            steps = max(1, round((self.req.target.resolution_time - times[-1]).total_seconds() / 86400))
             months = None
-            if obs.source == "fred":
+            if obs.source in ("fred", "eia"):
                 start_month = self.as_of.month
                 end_month = self.req.target.resolution_time.month
                 months = {start_month, end_month}
@@ -950,7 +964,23 @@ class Pipeline:
                 raise ValueError("; ".join(f"{m.venue} {m.market_id}: {m.payload.error}" for m in self.g.markets))
             self._skip("prediction_market", "estimator", "not_applicable", "no market supplied")
             return None
-        ranked = sorted(snaps, key=lambda m: (not self._same_event(m)[0], m.market_id))
+
+        def time_gap_h(m: MarketSnapshot) -> float:
+            if m.close_time is None:
+                return float("inf")
+            return abs((m.close_time - self.req.target.resolution_time).total_seconds()) / 3600
+
+        usable = [m for m in snaps if time_gap_h(m) <= 36]
+        if not usable:
+            raise ValueError(
+                "supplied market(s) resolve at a different time than the target, so their prices are not "
+                "estimates of this event (kept as context only): "
+                + "; ".join(
+                    f"{m.venue} {m.market_id} closes {m.close_time.isoformat() if m.close_time else 'unknown'}"
+                    for m in snaps
+                )
+            )
+        ranked = sorted(usable, key=lambda m: (not self._same_event(m)[0], m.market_id))
         snap = ranked[0]
         self._pm_snapshot = snap
         same, reason = self._same_event(snap)
@@ -1136,6 +1166,31 @@ class Pipeline:
                 notes.append(f"{pt.name}: NCEI normals unavailable")
                 continue
             daily = fam.hdd_from_forecast(fc.periods)
+            observed, cdo_payload = self.g.observed.get(pt.ncei_station, ({}, None))
+            obs_days = {
+                day: max(0.0, 65.0 - (hi + lo) / 2)
+                for day, (hi, lo) in observed.items()
+                if hi is not None and lo is not None and day not in daily
+            }
+            if obs_days and cdo_payload is not None:
+                o_days = [d for d in sorted(obs_days) if d[5:] in normals.hdd_by_day]
+                if o_days:
+                    o_sum = sum(obs_days[d] for d in o_days)
+                    inputs.append(
+                        ObservedInput(
+                            name=f"{pt.name} observed HDD ({o_days[0]}→{o_days[-1]})",
+                            value=round(o_sum, 1),
+                            unit="°F-days",
+                            provenance=cdo_payload.provenance(
+                                raw_field="GHCND TMAX/TMIN",
+                                raw_value=f"{len(o_days)} days",
+                                note="HDD = max(0, 65 − (TMAX + TMIN)/2)",
+                            ),
+                        )
+                    )
+                    daily = {**{d: obs_days[d] for d in o_days}, **daily}
+            elif cdo_payload is not None and cdo_payload.error:
+                notes.append(f"{pt.name}: observed temperatures unavailable ({cdo_payload.error[:80]})")
             days = [d for d in sorted(daily) if d[5:] in normals.hdd_by_day]
             if not days:
                 notes.append(f"{pt.name}: no overlapping forecast days")
@@ -1363,7 +1418,7 @@ class Pipeline:
                     freq,
                     strike,
                     self.comparator,
-                    self.horizon_hours,
+                    self._market_horizon,
                     np.random.default_rng(self.seed),
                     vol_scale=scale,
                 )

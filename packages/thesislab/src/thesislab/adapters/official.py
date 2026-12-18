@@ -215,6 +215,12 @@ def bea_table(ctx: RunContext, table: str, years: list[int]) -> Series:
                 "ResultFormat": "JSON",
             },
         )
+        err = (((data or {}).get("BEAAPI") or {}).get("Results") or {}).get("Error") if isinstance(data, dict) else None
+        if err:
+            text = str(err)
+            if "userid" in text.lower() or "user id" in text.lower() or "not activated" in text.lower():
+                raise SourceNotConfigured(f"BEA rejected the UserID (activation may be pending): {text[:160]}", source="bea")
+            raise SourceFetchError(f"BEA error: {text[:200]}", source="bea", endpoint=res.url)
         return LiveFetch(data=data, endpoint=res.url, latency_ms=res.latency_ms)
 
     payload = ctx.gateway.fetch("bea", resource, live)
@@ -284,3 +290,53 @@ def eia_storage(ctx: RunContext) -> StorageReport | None:
     except (ValueError, KeyError, TypeError) as exc:
         ctx.notice("warning", "eia_unparseable", f"EIA storage report: {exc}", ["eia"])
         return StorageReport(None, None, None, None, None, None, payload)
+
+
+# ----------------------------------------------------------------------------------------------
+# EIA API v2 (keyed): any v1-style series id through /v2/seriesid
+# ----------------------------------------------------------------------------------------------
+EIA_V2 = "https://api.eia.gov/v2/seriesid"
+EIA_KNOWN: dict[str, tuple[str, str, str]] = {
+    "NG.RNGWHHD.D": ("Henry Hub natural gas spot price (EIA)", "USD/MMBtu", "daily"),
+    "NG.NW2_EPG0_SWO_R48_BCF.W": ("Working gas in storage, lower 48 (EIA)", "Bcf", "weekly"),
+    "PET.RWTC.D": ("WTI Cushing spot price (EIA)", "USD/bbl", "daily"),
+    "PET.EMM_EPMR_PTE_NUS_DPG.W": ("US regular gasoline retail price (EIA)", "USD/gal", "weekly"),
+}
+
+
+def parse_eia_v2(data: Any) -> list[tuple[datetime, float]]:
+    if not isinstance(data, dict) or "response" not in data:
+        raise ValueError(f"EIA v2 payload has no response: {str(data)[:200]}")
+    points = []
+    for row in data["response"].get("data") or []:
+        t = parse_timestamp(row.get("period"))
+        v = as_float(row.get("value"))
+        if t is not None and v is not None:
+            points.append((t, v))
+    points.sort(key=lambda p: p[0])
+    return points
+
+
+def eia_series(ctx: RunContext, series_id: str, length: int = 2500) -> Series:
+    sid = series_id.strip().upper()
+    key = ctx.settings.secret("EIA_API_KEY")
+
+    def live() -> LiveFetch:
+        if key is None:
+            raise SourceNotConfigured("EIA_API_KEY is not set", source="eia")
+        data, res = ctx.http.get_json(
+            f"{EIA_V2}/{sid}", source="eia", params={"api_key": key.get_secret_value(), "length": str(length)}
+        )
+        if isinstance(data, dict) and data.get("error"):
+            raise SourceFetchError(f"EIA error: {data.get('error')}", source="eia", endpoint=res.url)
+        return LiveFetch(data=data, endpoint=res.url, latency_ms=res.latency_ms)
+
+    payload = ctx.gateway.fetch("eia", f"series:{sid}:len={length}", live)
+    name, unit, freq = EIA_KNOWN.get(sid, (sid, "value", "daily"))
+    points: list[tuple[datetime, float]] = []
+    if payload.ok:
+        try:
+            points = parse_eia_v2(payload.data)
+        except ValueError as exc:
+            ctx.notice("warning", "eia_unparseable", f"EIA {sid}: {exc}", [sid])
+    return Series(source="eia", series_id=sid, name=name, unit=unit, frequency=freq, points=points, payload=payload)

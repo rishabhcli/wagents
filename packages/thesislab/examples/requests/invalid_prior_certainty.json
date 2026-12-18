@@ -1,0 +1,14 @@
+{
+  "question": "Will BTC close above 60k?",
+  "target": {
+    "kind": "threshold",
+    "description": "BTCUSDT above 60,000 at resolution.",
+    "observable": {"source": "binance", "series": "BTCUSDT", "transform": "pct_change_mom"},
+    "comparator": ">",
+    "resolution_time": "2026-01-01T00:00:00Z",
+    "resolution_source": "Binance"
+  },
+  "decision_deadline": "2026-12-31T00:00:00Z",
+  "prior": {"probability": 1.0, "source": "gut feeling", "timestamp": "2026-12-01T00:00:00Z"},
+  "acceptable_uncertainty": 0
+}
