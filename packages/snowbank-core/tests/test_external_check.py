@@ -300,3 +300,17 @@ def test_riskguard_address_and_timeout_overrides(clean_env: pytest.MonkeyPatch) 
     clean_env.setenv("SNOWBANK_RISKGUARD_ADDRESS", "not-an-address")
     with pytest.raises(ConfigError):
         load_settings()
+
+
+def test_summarize_quotes_only_riskguards_deterministic_verdict() -> None:
+    from snowbank_core.chat.external import summarize
+
+    report = (
+        "**RiskGuard Audit Report**\n\n**Deterministic Pre-Trade Firewall:** `REJECT`\n"
+        "- Leverage 12x exceeds hard 10x kill-switch (liquidation buffer <10%).\n\n---\n\n"
+        "**Mode:** TRADE RISK MODE\n- ~8.3% triggers liquidation\n" + "prose " * 500
+    )
+    assert summarize(report) == "REJECT: Leverage 12x exceeds hard 10x kill-switch (liquidation buffer <10%)."
+    ok = "**Deterministic Pre-Trade Firewall:** `APPROVE`\n- Leverage 2x is within 5x policy.\n---\nmore"
+    assert summarize(ok) == "APPROVE: Leverage 2x is within 5x policy."
+    assert summarize("plain answer   with  spaces") == "plain answer with spaces"

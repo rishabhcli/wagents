@@ -101,7 +101,12 @@ fi
 for spec in "${PRODUCTS[@]}"; do
   product="${spec%%:*}"
   port="${spec##*:}"
+  # Keep any other per-agent settings (for example SNOWBANK_PUBLIC_ENDPOINT); only the port is managed here.
+  extra="$(grep -v '^SNOWBANK_AGENT_PORT=' "${ETC_DIR}/agent-${product}.env" 2>/dev/null || true)"
   printf 'SNOWBANK_AGENT_PORT=%s\n' "${port}" >"${ETC_DIR}/agent-${product}.env"
+  if [[ -n "${extra}" ]]; then
+    printf '%s\n' "${extra}" >>"${ETC_DIR}/agent-${product}.env"
+  fi
   chmod 0644 "${ETC_DIR}/agent-${product}.env"
 done
 

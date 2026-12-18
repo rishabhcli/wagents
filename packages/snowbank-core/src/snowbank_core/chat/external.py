@@ -54,6 +54,30 @@ def quote(text: str, limit: int = MAX_QUOTE_CHARS) -> str:
     return flat if len(flat) <= limit else flat[: limit - 1].rstrip() + "…"
 
 
+_FIREWALL = re.compile(r"\*\*Deterministic Pre-Trade Firewall:\*\*\s*`([A-Z_]+)`(?P<rest>.*)", re.S)
+
+
+def summarize(text: str, limit: int = MAX_QUOTE_CHARS) -> str:
+    """RiskGuard's deterministic verdict and its one-line reason; the whole reply trimmed otherwise.
+
+    RiskGuard answers with one Markdown report: the deterministic firewall verdict and its reason
+    come first, then a long model-written section after a ``---`` rule that contains its own
+    estimates. Only the deterministic part is quoted.
+    """
+    match = _FIREWALL.search(text)
+    if not match:
+        return quote(text, limit)
+    reasons = []
+    for line in match.group("rest").splitlines():
+        line = line.strip()
+        if line.startswith("---"):
+            break
+        if line.startswith(("-", "*")) and not line.startswith("**"):
+            reasons.append(line.lstrip("-* ").strip())
+    summary = match.group(1) + (": " + "; ".join(reasons) if reasons else "")
+    return quote(summary, limit)
+
+
 class ExternalChatClient:
     """Asks one outside chat agent a single question and waits for its first text reply."""
 
@@ -125,7 +149,7 @@ class ExternalChatClient:
     def note(self, reply: ExternalReply) -> str:
         """The line shown to the user under "Asked the other agents"."""
         if reply.ok and reply.text:
-            return f"Independent check by {self.credit}: “{quote(reply.text)}” (advisory; the plan is unchanged)"
+            return f"Independent check by {self.credit}: “{summarize(reply.text)}” (advisory; the plan is unchanged)"
         if reply.status == "timeout":
             return f"{self.name} did not answer within {self.timeout_s:g} s; carried on without its check."
         return f"{self.name} couldn't be reached ({reply.status}); carried on without its check."
