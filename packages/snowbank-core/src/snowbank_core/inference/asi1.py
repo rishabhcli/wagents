@@ -6,6 +6,7 @@ provider: one JSON object matching the task schema, errors raised as InferencePr
 
 from __future__ import annotations
 
+import json
 import os
 import time
 from typing import Any
@@ -82,9 +83,17 @@ class Asi1Provider:
             text = _strip_fences(text)
             finish = choice.get("finish_reason")
             if finish == "length":
-                raise InferenceProviderError(
-                    f"output truncated at max_tokens={max_tokens}", kind="truncated", retryable=True, lane=self._lane
-                )
+                # ASI:One's JSON mode can pad a finished object with whitespace until the token limit.
+                # Accept the output when it already parses as one complete JSON value.
+                try:
+                    json.loads(text)
+                except ValueError:
+                    raise InferenceProviderError(
+                        f"output truncated at max_tokens={max_tokens} (tail {text[-60:]!r})",
+                        kind="truncated",
+                        retryable=True,
+                        lane=self._lane,
+                    ) from None
             usage = data.get("usage") or {}
             return ProviderResponse(
                 text=text,

@@ -375,6 +375,59 @@ def draft_to_request(
         deadline = parse_timestamp(draft.decision_deadline_utc)
         if deadline is not None:
             payload["horizon"]["decision_deadline"] = deadline.isoformat()
-    if missing and mark_missing_in_name:
+    _fill_stated_facts(payload, text, now)
+    if missing and mark_missing_in_name and not payload.get("instruments"):
         payload["portfolio_name"] = f"{payload['portfolio_name']} (missing: {', '.join(missing)[:60]})"
     return payload
+
+
+def _fill_stated_facts(payload: dict[str, Any], text: str, now: datetime) -> None:
+    """Fill essentials the model left out but the message states verbatim (capital, one perp, limits).
+
+    Only values written in the message are used; nothing is inferred or defaulted.
+    """
+    import re
+    from datetime import timedelta
+
+    t = text or ""
+    if payload.get("capital") is None:
+        m = re.search(r"\$\s?(\d[\d,]*(?:\.\d+)?)\s*(k\b)?", t, re.I)
+        if m:
+            payload["capital"] = float(m.group(1).replace(",", "")) * (1000 if m.group(2) else 1)
+    if not payload.get("instruments"):
+        asset = re.search(r"\b(BTC|ETH|SOL)\b", t, re.I)
+        venue = (
+            "riverbit_testnet"
+            if re.search(r"riverbit", t, re.I)
+            else ("1024ex_testnet" if re.search(r"1024\s?ex", t, re.I) else None)
+        )
+        side = re.search(r"\b(long|short)\b", t, re.I)
+        if asset and venue:
+            coin = asset.group(1).upper()
+            inst: dict[str, Any] = {
+                "id": f"{coin.lower()}_perp",
+                "venue": venue,
+                "symbol": coin if venue == "riverbit_testnet" else f"{coin}-USDC",
+                "kind": "perpetual",
+            }
+            if side:
+                inst["allowed_sides"] = [side.group(1).lower()]
+            payload["instruments"] = [inst]
+    limits = payload.setdefault("limits", {})
+    if "max_drawdown_pct" not in limits:
+        m = re.search(
+            r"(\d+(?:\.\d+)?)\s*%\s*(?:max(?:imum)?\s+)?drawdown|drawdown\D{0,12}(\d+(?:\.\d+)?)\s*%", t, re.I
+        )
+        if m:
+            limits["max_drawdown_pct"] = float(m.group(1) or m.group(2)) / 100
+    if "max_position_pct" not in limits:
+        m = re.search(r"(\d+(?:\.\d+)?)\s*%\s*position\s+cap|position\s+cap\D{0,12}(\d+(?:\.\d+)?)\s*%", t, re.I)
+        if m:
+            limits["max_position_pct"] = float(m.group(1) or m.group(2)) / 100
+    if not limits:
+        payload.pop("limits")
+    if "horizon" not in payload:
+        m = re.search(r"next\s+(\d{1,3})\s*(hours?|h|days?)\b", t, re.I)
+        if m:
+            n = int(m.group(1)) * (24 if m.group(2).lower().startswith("d") else 1)
+            payload["horizon"] = {"horizon_end": (now + timedelta(hours=n)).isoformat()}
