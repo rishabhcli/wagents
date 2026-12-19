@@ -303,6 +303,9 @@ def _fraction(value: float) -> float:
     return value / 100.0 if 1.0 < value <= 100.0 else value
 
 
+_NON_BINARY_VENUES = {"riverbit_testnet", "hyperliquid", "coinbase", "kraken", "yahoo", "deribit", "binance"}
+
+
 def _view_targets_binary(draft: RequestDraft, instrument_id: str) -> bool:
     """Keep a parsed probability view unless it clearly targets a non-binary instrument (model slip)."""
     from positionforge.schemas import _norm_instrument_id
@@ -311,7 +314,10 @@ def _view_targets_binary(draft: RequestDraft, instrument_id: str) -> bool:
     for inst in draft.instruments:
         if _norm_instrument_id(inst.id) == target:
             kind = getattr(inst, "kind", None)
-            return kind is None or str(getattr(kind, "value", kind)).lower() == "binary"
+            if kind is not None:
+                return str(getattr(kind, "value", kind)).lower() == "binary"
+            venue = str(getattr(inst.venue, "value", inst.venue)).lower()
+            return venue not in _NON_BINARY_VENUES
     return True
 
 
