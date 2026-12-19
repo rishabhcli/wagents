@@ -15,6 +15,8 @@ LLM prose can invent the number that tips a decision. Snowbank's agents return a
 number has a source, a timestamp and a freshness check**. Each one says when the evidence is not good enough
 to act on, and the model never sets a price, probability, size or fill.
 
+**Demo video (2:10):** [snowbank-demo-2m.mp4](https://github.com/rishabhcli/wagents/releases/download/winterhack-demo/snowbank-demo-2m.mp4)
+
 ## Use it on ASI:One
 
 Select an agent name to chat on ASI:One or its address to open its Agentverse profile.
@@ -103,9 +105,20 @@ The seller check (`python3 final-project-composer/scripts/check_sellers.py docs/
 
 Thanks to clai74, pickerof and tasos (AVemmos) for building the pieces Snowbank stands on.
 
+## Paper trades executed on ASI:One (2026-12-18)
+
+Both plans were built by PositionForge in ASI:One, checked by MarketGrid's pre-trade check and RiskGuard
+("APPROVE: Leverage 2x is within 5x policy."), and executed on paper only after the plan was approved in the chat.
+Nothing touched mainnet.
+
+| Trade | Fill | Fee | Ledger (hash-chained) | Shared chat |
+| --- | --- | --- | --- | --- |
+| Long 0.8245 ETH perpetual, Riverbit testnet, 2x | 0.8245 @ 1,515.8 | $0.56 | `pf-20261218T2350-c61d81-1f83d5` (4 events, head `bb0290604cc7`) | [ETH long](https://asi1.ai/shared-chat/c574655c-7922-4a30-b8d2-00f9399fe279) |
+| Short 0.02186 BTC perpetual, Riverbit testnet, 2x | 0.02186 @ 45,740 | $0.45 | `pf-20261218T2350-d5a80d-9eb23a` (4 events, head `bfee32487743`) | [BTC short](https://asi1.ai/shared-chat/a81ff111-0dfd-44ec-b5be-82ad92a9c0e5) |
+
 ## Status (verified 2026-12-18)
 
-- **779 tests pass** in fixture mode (`make test`). Ruff and strict mypy pass (`make lint types`).
+- **836 tests pass** in fixture mode (`make test`). Ruff and strict mypy pass (`make lint types`).
 - Each product installs and runs alone (`uv sync --package <product>`); `scripts/verify_clean.sh`
   checks this from a fresh clone.
 - All three ran **live** end to end with Claude Opus 4.6 on Amazon Bedrock (`us.anthropic.claude-opus-4-6-v1`,
