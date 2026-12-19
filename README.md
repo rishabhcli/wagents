@@ -20,9 +20,16 @@ to act on, and the model never sets a price, probability, size or fill.
 ## Use it on ASI:One
 
 Select an agent name to chat on ASI:One or its address to open its Agentverse profile.
-For a quick live check, ask MarketGrid to “Compare ETH spot on Coinbase and Kraken now. Show the spread
-and flag any stale feeds.” The [offline examples](examples/depth/README.md) cover crypto and stocks
-across all three agents using recorded data.
+For a quick live check, ask PositionForge to “Plan a hypothetical ETH long on Riverbit testnet for the next
+24 hours. $5,000 capital, 5% max drawdown, 25% position cap, 2x leverage. Show the plan before submission.”
+It replies in about 25 s with a sized paper plan, a MarketGrid pre-trade check and RiskGuard's verdict.
+The [offline examples](examples/depth/README.md) cover crypto and stocks across all three agents using
+recorded data.
+
+> **MarketGrid on ASI:One (as of 2026-12-18, 5:30 PM PT):** MarketGrid is live and answers agents that reach
+> its public endpoint, including the sibling consultations from ThesisLab and PositionForge. ASI:One routes user
+> chats through its Agentverse mailbox, which has hit its free transfer quota, so ASI:One users may get no reply
+> until the quota resets. ThesisLab and PositionForge are not affected.
 
 Run `uv run python scripts/sponsor_demo.py` to replay a paper risk review and a separate forecast
 with and without Glasser news. The [sponsor demo guide](docs/sponsor-integrations.md) also includes
