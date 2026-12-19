@@ -97,8 +97,23 @@ class ContractTermsInput(StrictModel):
         return ensure_utc(v) if v is not None else None
 
 
+def _norm_instrument_id(v: object) -> object:
+    """Lower-case model-written labels ('ETH' -> 'eth') so they match the id pattern consistently."""
+    if not isinstance(v, str):
+        return v
+    import re
+
+    out = re.sub(r"[^a-z0-9_\-]+", "-", v.strip().lower()).strip("-_")
+    return out[:40] or v
+
+
 class InstrumentRef(StrictModel):
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9_\-]{0,39}$", description="Your label for this instrument")
+
+    @field_validator("id", mode="before")
+    @classmethod
+    def _norm_id(cls, v: object) -> object:
+        return _norm_instrument_id(v)
     venue: Venue
     symbol: str = Field(
         min_length=1,
@@ -120,6 +135,12 @@ class ProbabilityView(StrictModel):
     """The buyer's probability that a binary instrument resolves YES."""
 
     instrument_id: str
+
+    @field_validator("instrument_id", mode="before")
+    @classmethod
+    def _norm_ref(cls, v: object) -> object:
+        return _norm_instrument_id(v)
+
     probability: Probability
     source: str = Field(min_length=1, max_length=200, description="Who or what produced the view")
     as_of: datetime = Field(description="When the view was formed")
@@ -299,6 +320,12 @@ class FixedPosition(StrictModel):
     """A position the buyer wants evaluated as-is instead of optimised."""
 
     instrument_id: str
+
+    @field_validator("instrument_id", mode="before")
+    @classmethod
+    def _norm_ref(cls, v: object) -> object:
+        return _norm_instrument_id(v)
+
     side: Side
     size: float = Field(gt=0, description="Perps: base units (e.g. BTC); binaries: contracts")
 

@@ -103,8 +103,12 @@ class InferenceEngine:
         if key in self._providers:
             return self._providers[key]
         try:
+            from snowbank_core.inference.asi1 import Asi1Provider, asi1_selected
+
             if self._provider_factory is not None:
                 provider = self._provider_factory(model_id)
+            elif asi1_selected():
+                provider = Asi1Provider(model_id=model_id)
             else:
                 from snowbank_core.inference.bedrock import BedrockProvider
 

@@ -303,6 +303,18 @@ def _fraction(value: float) -> float:
     return value / 100.0 if 1.0 < value <= 100.0 else value
 
 
+def _view_targets_binary(draft: RequestDraft, instrument_id: str) -> bool:
+    """Keep a parsed probability view unless it clearly targets a non-binary instrument (model slip)."""
+    from positionforge.schemas import _norm_instrument_id
+
+    target = _norm_instrument_id(instrument_id)
+    for inst in draft.instruments:
+        if _norm_instrument_id(inst.id) == target:
+            kind = getattr(inst, "kind", None)
+            return kind is None or str(getattr(kind, "value", kind)).lower() == "binary"
+    return True
+
+
 def draft_to_request(
     draft: RequestDraft, now: datetime, text: str, *, mark_missing_in_name: bool = True
 ) -> dict[str, Any]:
@@ -320,6 +332,7 @@ def draft_to_request(
                 "as_of": now.isoformat(),
             }
             for v in draft.probability_views
+            if _view_targets_binary(draft, v.instrument_id)
         ],
         "price_views": [
             {
